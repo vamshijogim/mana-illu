@@ -1,0 +1,43 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex,nofollow"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Mana Illu"><title>Mana Illu</title>
+<style id="ld">body{margin:0;font:16px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif;background:#f6f7fb;color:#111;display:grid;place-items:center;min-height:100vh}.c{max-width:420px;padding:28px;text-align:center}.c h1{font-size:22px;margin:0 0 8px}.c p{color:#555;margin:0}.sp{width:28px;height:28px;border:3px solid #ccd;border-top-color:#4f46e5;border-radius:50%;margin:0 auto 14px;animation:r 1s linear infinite}@keyframes r{to{transform:rotate(1turn)}}@media(prefers-color-scheme:dark){body{background:#0b0d12;color:#eee}.c p{color:#aaa}}</style></head>
+<body><div class="c" id="c"><div class="sp"></div><h1>Mana Illu</h1><p>Opening…</p></div>
+<script>
+(function () {
+  var EXEC = 'https://script.google.com/macros/s/AKfycbwR8BylWQUPSCn4SeTaqmNos7EBIyGoUhjiutBlzo7NGHrFgv0JeztKf9m_AgAXDrdi/exec';
+  var m = /[#&]k=([\w-]{20,80})/.exec(location.hash || ''), K = m ? m[1] : null;
+  try { if (K) localStorage.setItem('mana.k', K); else K = localStorage.getItem('mana.k'); } catch (e) {}
+  function show(h, t) { document.getElementById('c').innerHTML = '<h1>' + h + '</h1><p>' + t + '</p>'; }
+  if (!K) { show('Mana Illu', 'This phone or laptop is not set up yet. Open your Mana Illu link once (it is in the Gmail draft "FAMILY APP LINKS"). After that it opens by itself.'); return; }
+  if (!m) history.replaceState(null, '', location.pathname + '#k=' + K);
+  function call(fn, a) {
+    return fetch(EXEC, { method: 'POST', body: JSON.stringify({ k: K, fn: fn, a: a }) })
+      .then(function (r) { return r.json(); })
+      .then(function (j) {
+        if (j.err === 'key') { try { localStorage.removeItem('mana.k'); } catch (e) {} throw new Error('This link no longer works. Open the newest link in the Gmail draft "FAMILY APP LINKS".'); }
+        if (j.err) throw new Error(j.err);
+        return j.ok;
+      });
+  }
+  function runner(ok, fail) {
+    return new Proxy({}, { get: function (_, p) {
+      if (p === 'withSuccessHandler') return function (f) { return runner(f, fail); };
+      if (p === 'withFailureHandler') return function (f) { return runner(ok, f); };
+      return function (a) { call(p, a).then(ok || function () {}, fail || function () {}); };
+    } });
+  }
+  window.google = { script: { run: runner() } };
+  call('page').then(function (html) {
+    var d = new DOMParser().parseFromString(html, 'text/html');
+    document.title = d.title || 'Mana Illu';
+    document.getElementById('ld').remove();
+    Array.prototype.forEach.call(d.head.querySelectorAll('style,link[rel=stylesheet]'), function (n) { document.head.appendChild(document.importNode(n, true)); });
+    Array.prototype.forEach.call(d.documentElement.attributes, function (a) { if (a.name !== 'lang') document.documentElement.setAttribute(a.name, a.value); });
+    Array.prototype.forEach.call(d.body.attributes, function (a) { document.body.setAttribute(a.name, a.value); });
+    document.body.innerHTML = '';
+    Array.prototype.forEach.call(d.body.childNodes, function (n) {
+      if (n.nodeName === 'SCRIPT') { var s = document.createElement('script'); s.textContent = n.textContent; document.body.appendChild(s); }
+      else document.body.appendChild(document.importNode(n, true));
+    });
+  }, function (e) { show('Mana Illu', e.message || 'Could not open. Check the internet and try again.'); });
+})();
+</script></body></html>
