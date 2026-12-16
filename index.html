@@ -27,6 +27,17 @@
     } });
   }
   window.google = { script: { run: runner() } };
+  /* Phones: Study Notes opens as its own full page, not inside Mana Illu (iPhone ran out of memory with both in one page, 12/16). */
+  var PH = false; try { PH = matchMedia('(pointer:coarse)').matches && Math.min(screen.width, screen.height) < 900; } catch (e) {}
+  if (PH) {
+    var SN = 'https://vamshijogim.github.io/learn-hub/';
+    try { if (localStorage.getItem('hub_tab') === 'notes') localStorage.setItem('hub_tab', 'home'); } catch (e) {}
+    var fs = Object.getOwnPropertyDescriptor(HTMLIFrameElement.prototype, 'src');
+    Object.defineProperty(HTMLIFrameElement.prototype, 'src', { configurable: true, get: function () { return fs.get.call(this); }, set: function (v) {
+      if (String(v).indexOf(SN) === 0) { try { localStorage.setItem('hub_tab', 'home'); sessionStorage.setItem('fromMana', '1'); sessionStorage.setItem('snLeft', '1'); } catch (e) {} location.href = SN + '#listen'; return; }
+      fs.set.call(this, v); } });
+    addEventListener('pageshow', function (e) { var l = null; try { l = sessionStorage.getItem('snLeft'); sessionStorage.removeItem('snLeft'); } catch (x) {} if (e.persisted && l) location.reload(); });
+  }
   call('page').then(function (html) {
     var d = new DOMParser().parseFromString(html, 'text/html');
     document.title = d.title || 'Mana Illu';
