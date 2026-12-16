@@ -1,7 +1,7 @@
 {
  "name": "Mana Illu",
  "short_name": "Mana Illu",
- "scope": "./",
+ "scope": "/",
  "display": "standalone",
  "background_color": "#4f46e5",
  "theme_color": "#4f46e5",
