@@ -17,5 +17,44 @@
    "type": "image/png",
    "purpose": "any maskable"
   }
+ ],
+ "description": "Family home app: health, money, tax, tools, deals and study notes.",
+ "shortcuts": [
+  {
+   "name": "Deals",
+   "short_name": "Deals",
+   "url": "./?open=deals",
+   "icons": [
+    {
+     "src": "icon-192.png",
+     "sizes": "192x192",
+     "type": "image/png"
+    }
+   ]
+  },
+  {
+   "name": "Save a link",
+   "short_name": "Save link",
+   "url": "./?open=link",
+   "icons": [
+    {
+     "src": "icon-192.png",
+     "sizes": "192x192",
+     "type": "image/png"
+    }
+   ]
+  },
+  {
+   "name": "Tools",
+   "short_name": "Tools",
+   "url": "./?open=tools",
+   "icons": [
+    {
+     "src": "icon-192.png",
+     "sizes": "192x192",
+     "type": "image/png"
+    }
+   ]
+  }
  ]
 }
