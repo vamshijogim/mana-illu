@@ -21,6 +21,18 @@
  "description": "Family home app: health, money, tax, tools, deals and study notes.",
  "shortcuts": [
   {
+   "name": "Food plan",
+   "short_name": "Food",
+   "url": "./?open=food",
+   "icons": [
+    {
+     "src": "icon-192.png",
+     "sizes": "192x192",
+     "type": "image/png"
+    }
+   ]
+  },
+  {
    "name": "Deals",
    "short_name": "Deals",
    "url": "./?open=deals",
