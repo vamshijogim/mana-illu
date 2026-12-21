@@ -1,0 +1,130 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Mana Illu//Deals 1.0//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Mana Illu Deals
+X-WR-CALDESC:Deal days and Costco gas closures for Plano TX. Dates follow f
+ ixed rules\, so this calendar never needs updating.
+X-WR-TIMEZONE:America/Chicago
+REFRESH-INTERVAL;VALUE=DURATION:P1D
+X-PUBLISHED-TTL:P1D
+BEGIN:VEVENT
+UID:ross49@mana-illu
+DTSTAMP:20261221T220000Z
+DTSTART;VALUE=DATE:20270125
+DURATION:P1D
+RRULE:FREQ=YEARLY;BYMONTH=1;BYDAY=-1MO
+SUMMARY:Ross 49 cent day (unofficial)
+DESCRIPTION:Last Monday of January\, by past years. Ross does not announce 
+ it. Clearance tags ending in .49 at Ross stores near 75025. In store only.
+URL:https://vamshijogim.github.io/mana-illu/?open=deals
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Ross 49 cent day (unofficial)
+TRIGGER:-PT15H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:txemerg@mana-illu
+DTSTAMP:20261221T220000Z
+DTSTART;VALUE=DATE:20270424
+DURATION:P3D
+RRULE:FREQ=YEARLY;BYMONTH=4;BYDAY=SA;BYMONTHDAY=22,23,24,25,26,27,28
+SUMMARY:Texas tax-free: emergency supplies
+DESCRIPTION:Saturday through the last Monday of April. Texas Comptroller fo
+ rm 98-1017 lists the items.
+URL:https://vamshijogim.github.io/mana-illu/?open=deals
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Texas tax-free: emergency supplies
+TRIGGER:-PT15H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:txenergy@mana-illu
+DTSTAMP:20261221T220000Z
+DTSTART;VALUE=DATE:20270529
+DURATION:P3D
+RRULE:FREQ=YEARLY;BYMONTH=5;BYDAY=SA;BYMONTHDAY=23,24,25,26,27,28,29
+SUMMARY:Texas tax-free: ENERGY STAR and water-saving
+DESCRIPTION:Saturday through Memorial Day. Texas Comptroller form 96-1331 l
+ ists the items.
+URL:https://vamshijogim.github.io/mana-illu/?open=deals
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Texas tax-free: ENERGY STAR and water-saving
+TRIGGER:-PT15H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:txschool@mana-illu
+DTSTAMP:20261221T220000Z
+DTSTART;VALUE=DATE:20270806
+DURATION:P3D
+RRULE:FREQ=YEARLY;BYMONTH=8;BYDAY=FR;BYMONTHDAY=5,6,7,8,9,10,11
+SUMMARY:Texas tax-free weekend: school clothes and supplies
+DESCRIPTION:Friday through Sunday in August. Items under 100 dollars each. 
+ Texas Comptroller form 98-490.
+URL:https://vamshijogim.github.io/mana-illu/?open=deals
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Texas tax-free weekend: school clothes and supplies
+TRIGGER:-PT15H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:bf@mana-illu
+DTSTAMP:20261221T220000Z
+DTSTART;VALUE=DATE:20271126
+DURATION:P4D
+RRULE:FREQ=YEARLY;BYMONTH=11;BYDAY=FR;BYMONTHDAY=23,24,25,26,27,28,29
+SUMMARY:Black Friday through Cyber Monday
+DESCRIPTION:Friday after Thanksgiving through Monday. Check Mana Illu Deals
+  for store links.
+URL:https://vamshijogim.github.io/mana-illu/?open=deals
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Black Friday through Cyber Monday
+TRIGGER:-PT15H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:gasxmas@mana-illu
+DTSTAMP:20261221T220000Z
+DTSTART;VALUE=DATE:20261225
+DURATION:P1D
+RRULE:FREQ=YEARLY;BYMONTH=12;BYMONTHDAY=25
+SUMMARY:Costco gas closed (Christmas)
+DESCRIPTION:East Plano\, West Plano and Frisco warehouses and gas stations 
+ are closed. Fill up the day before.
+URL:https://vamshijogim.github.io/mana-illu/?open=deals
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Costco gas closed (Christmas)
+TRIGGER:-PT15H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:gasny@mana-illu
+DTSTAMP:20261221T220000Z
+DTSTART;VALUE=DATE:20270101
+DURATION:P1D
+RRULE:FREQ=YEARLY;BYMONTH=1;BYMONTHDAY=1
+SUMMARY:Costco gas closed (New Year's Day)
+DESCRIPTION:Costco is closed. Fill up the day before.
+URL:https://vamshijogim.github.io/mana-illu/?open=deals
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Costco gas closed (New Year's Day)
+TRIGGER:-PT15H
+END:VALARM
+END:VEVENT
+END:VCALENDAR

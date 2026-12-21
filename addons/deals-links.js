@@ -4,7 +4,7 @@
    so phone and laptop see the same list. Change a list below and nothing else needs to change. */
 (function () {
   'use strict';
-  var VER = 'deals-links-1.1 (2026-12-21)';
+  var VER = 'deals-links-1.2 (2026-12-21)';
 
   // ---- 1. Apps a link can be for. New app = one row. ----
   var APPS = [['auto', 'Let Mana decide'], ['tools', 'Tools and ideas'], ['home', 'Home'], ['health', 'Health'], ['vamfit', 'VamFit (exercise)'],
@@ -154,18 +154,17 @@
     return E('section', 'card pad', E('b', '', 'Make Mana Illu a real app on this device'), body);
   }
 
-  // ---- Today tile for the iPhone Home Screen (free Scriptable app, no Claude) ----
-  var TILE = 'const fm = FileManager.local(), path = fm.joinPath(fm.documentsDirectory(), "mana-today.js");\nlet code = null;\ntry { const r = new Request("https://vamshijogim.github.io/mana-illu/widget/today.js"); r.timeoutInterval = 10; code = await r.loadString(); if (code.indexOf("MANA_TODAY") >= 0) fm.writeString(path, code); else code = null; } catch (e) {}\nif (!code && fm.fileExists(path)) code = fm.readString(path);\nif (code) await eval("(async () => {\\n" + code + "\\n})()"); else { const w = new ListWidget(); w.addText("Mana Illu: no internet yet"); Script.setWidget(w); Script.complete(); }\n';
-  function tileCard() {
-    var msg = E('p', 'mu'), pre = E('pre', 'mu', TILE);
-    pre.style.cssText = 'white-space:pre-wrap;word-break:break-all;font-size:11px;max-height:7em;overflow:auto';
-    return E('section', 'card pad', E('b', '', 'Today tile on your iPhone Home Screen'),
-      E('p', '', 'Shows Costco gas open or closed, the next deal day and a To do button. Free, no Claude, updates by itself.'),
-      E('p', 'mu', 'Once: get the free Scriptable app, tap Copy below, in Scriptable tap + and paste, then add a Scriptable widget and pick that script.'),
-      E('div', 'chips', M.on(E('button', 'btn', 'Copy tile code'), function () {
-        var done = function () { msg.textContent = 'Copied. Paste it into a new script in Scriptable.'; };
-        try { navigator.clipboard.writeText(TILE).then(done, function () { msg.textContent = 'Press and hold the code below, then Copy.'; }); } catch (e) { msg.textContent = 'Press and hold the code below, then Copy.'; }
-      })), msg, pre);
+  // ---- Deal days in the phone's own Calendar app and widget (nothing to install) ----
+  var ICS = 'https://vamshijogim.github.io/mana-illu/deals.ics';
+  function calCard() {
+    var msg = E('p', 'mu'), a = E('a', 'btn', 'Add deal days to my Calendar');
+    a.href = ICS.replace(/^https:/, 'webcal:');
+    return E('section', 'card pad', E('b', '', 'Deal days in your Calendar'),
+      E('p', '', 'Ross 49\u00a2 day, Texas tax-free weekends, Black Friday and Costco gas closed days show in your phone\u2019s own Calendar and its Home Screen widget. Nothing to install; dates update by themselves every year.'),
+      E('div', 'chips', a, M.on(E('button', 'btn', 'Copy calendar link'), function () {
+        var done = function () { msg.textContent = 'Copied. In Outlook: Add calendar \u203a From internet, paste.'; };
+        try { navigator.clipboard.writeText(ICS).then(done, function () { msg.textContent = ICS; }); } catch (e) { msg.textContent = ICS; }
+      })), msg);
   }
 
   // ---- Tools: one tab ----
@@ -179,7 +178,7 @@
     var moved = k >= 0 ? i.splice(k, 2) : [];
     return [E('p', 'mu', 'One place now. Use now = helpers that work today. Ideas and news = what the morning job found in your videos and AI news; when an idea gets built, it moves up to Use now.'),
       E('div', 'chips', M.on(E('button', 'chip', M.ico('link'), 'Save a link for any app'), function () { openLink(); }), M.on(E('button', 'chip', 'Go to Ideas and news'), function () { var h = document.getElementById('mx-ideas'); if (h) h.scrollIntoView({ behavior: 'smooth', block: 'start' }); })),
-      installCard(), tileCard(), M.h2('Use now')].concat(t, moved, [(function () { var h = M.h2('Ideas and news'); h.id = 'mx-ideas'; return h; })()], i, [M.h2('Links you saved'), linkList(null, 30)]);
+      installCard(), calCard(), M.h2('Use now')].concat(t, moved, [(function () { var h = M.h2('Ideas and news'); h.id = 'mx-ideas'; return h; })()], i, [M.h2('Links you saved'), linkList(null, 30)]);
   }
 
   // ---- Deals ----
@@ -229,7 +228,7 @@
   function dealsView() {
     var t0 = today();
     return [E('p', 'mu', 'Deals near home (Plano 75025). Every link opens the store\u2019s own site. A code shows only when a deal post lists one.'),
-      M.h2('Gas'), gasCard(t0), M.h2('Coming up'), eventsBlock(t0)].concat(liveBlock() || [], [M.h2('Your stores'), storesBlock(), M.h2('Price check'), amazonBox(),
+      M.h2('Gas'), gasCard(t0), M.h2('Coming up'), eventsBlock(t0), calCard()].concat(liveBlock() || [], [M.h2('Your stores'), storesBlock(), M.h2('Price check'), amazonBox(),
       M.h2('Deal links you saved'), E('div', 'card pad', linkForm('deals')), linkList('deals', 20)]);
   }
 
