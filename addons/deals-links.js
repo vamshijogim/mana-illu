@@ -4,10 +4,10 @@
    so phone and laptop see the same list. Change a list below and nothing else needs to change. */
 (function () {
   'use strict';
-  var VER = 'deals-links-1.2 (2026-12-21)';
+  var VER = 'deals-links-1.3 (2026-12-22)';
 
   // ---- 1. Apps a link can be for. New app = one row. ----
-  var APPS = [['auto', 'Let Mana decide'], ['tools', 'Tools and ideas'], ['home', 'Home'], ['health', 'Health'], ['vamfit', 'VamFit (exercise)'],
+  var APPS = [['auto', 'Let Mana decide'], ['tools', 'Tools and ideas'], ['home', 'Home'], ['jobs', 'To do'], ['coming', 'Coming up'], ['health', 'Health'], ['vamfit', 'VamFit (exercise)'],
     ['food', 'Food and supper menu'], ['money', 'Money'], ['tax', 'Tax'], ['deals', 'Deals'], ['notes', 'Study Notes'], ['jy', 'Horoscope'],
     ['poker', 'Poker coach'], ['vibha', 'Vibha\u2019s app'], ['jeevika', 'Jeevika\u2019s app'], ['other', 'Somewhere else']];
   // ---- 2. Auto-route when no app is picked: first row that matches the link or your note wins. New rule = one row. ----
@@ -249,6 +249,7 @@
       var addB = M.q('add');
       if (addB && !M.q('mxlink')) { var b = M.el('button', 'ib'); b.id = 'mxlink'; b.setAttribute('aria-label', 'Save a link'); b.append(M.ico('link')); M.on(b, function () { openLink(); }); addB.before(b); }
     },
+    share: function () { return { APPS: APPS, route: route, appName: appName, check: check, isoD: isoD, today: today, host: host, linkForm: linkForm, linkList: linkList, css: css }; },
     _test: { route: route, check: check, events: events, nextEvent: nextEvent, EVENTS: EVENTS, saveLinks: saveLinks, APPS: APPS, ROUTES: ROUTES, setM: function (m) { M = m; } }
   });
 })();
