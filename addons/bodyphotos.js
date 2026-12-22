@@ -6,7 +6,7 @@
    If the card is not found, or this browser cannot keep photos, the old OneDrive link stays as it was. */
 (function () {
   'use strict';
-  var VER = 'bodyphotos-1.0 (2026-12-22)', LINK = 'a[href*="22d05647997d4868"]', POSES = ['Front', 'Side', 'Back'], WEEK = 6 * 864e5;
+  var VER = 'bodyphotos-1.1 (2026-12-22)', LINK = 'a[href*="22d05647997d4868"]', POSES = ['Front', 'Side', 'Back'], WEEK = 6 * 864e5;
   function E(t, c) { var e = document.createElement(t); if (c) e.className = c; for (var i = 2; i < arguments.length; i++) { var x = arguments[i]; if (x != null) e.append(x); } return e; }
   function day() { var n = new Date(); return n.getFullYear() + '-' + ('0' + (n.getMonth() + 1)).slice(-2) + '-' + ('0' + n.getDate()).slice(-2); }
   function db() { return new Promise(function (ok, no) { try { var r = indexedDB.open('vamfitPhotos', 1);
@@ -24,7 +24,7 @@
     im.src = u; }); }
   function newest(L) { var o = {}, now = Date.now(); L.forEach(function (r) { if (r && r.b && now - r.at <= WEEK && (!o[r.pose] || o[r.pose].at < r.at)) o[r.pose] = r; }); return o; }
 
-  var box = null, msg, slots, send, CUR = {}, URLS = [], SHARING = false;
+  var box = null, msg, slots, send, steps, see, SHOW = false, CUR = {}, URLS = [], SHARING = false;
   function say(t) { msg.textContent = t; }
   function todo() { return POSES.map(function (p) { return CUR[p]; }).filter(function (r) { return r && !r.sent; }); }
   function paint() {
@@ -33,9 +33,15 @@
       var r = CUR[p], inp = E('input'); inp.type = 'file'; inp.accept = 'image/*'; inp.setAttribute('aria-label', p + ' photo');
       inp.addEventListener('change', function () { var f = inp.files && inp.files[0]; if (f) add(p, f); });
       var l = E('label', 'bp-s' + (r ? ' has' : ''), inp);
-      if (r) { var u = URL.createObjectURL(r.b), im = E('img'); URLS.push(u); im.src = u; im.alt = p + ' ' + r.d; l.append(im); } else l.append(E('span', 'bp-i', '\ud83d\udcf7'));
+      if (r && !SHOW) l.append(E('span', 'bp-i', '\u2705')); else if (r) { var u = URL.createObjectURL(r.b), im = E('img'); URLS.push(u); im.src = u; im.alt = p + ' ' + r.d; l.append(im); } else l.append(E('span', 'bp-i', '\ud83d\udcf7'));
       l.append(E('b', '', p), E('span', 'bp-n', r ? (r.sent ? 'Saved \u2713' : 'Ready') + ' \u00b7 retake' : 'Tap to add')); return l; }));
-    var n = todo().length; send.hidden = !n; send.textContent = 'Save ' + (n === 1 ? '1 photo' : n + ' photos') + ' to OneDrive';
+    var got = POSES.filter(function (p) { return CUR[p]; }), n = todo().length, need = ['Front', 'Side'].filter(function (p) { return !CUR[p]; });
+    see.hidden = !got.length; see.textContent = SHOW ? 'Hide photos' : 'Show photos';
+    var S = [[!need.length, 'Photos', got.length ? got.join(', ') + ' added' + (need.length ? '. Still to add: ' + need.join(', ').toLowerCase() : '') : 'Tap the boxes below: front and side. Back is optional'],
+      [got.length > 0 && !n, 'Copy in OneDrive', !got.length ? 'After you add photos' : n ? 'Tap Save to OneDrive below' : 'Sent from this phone'],
+      [false, 'Waist and numbers', 'Save your waist below, then open VamFit \u203a Sunday body check. That is what updates your plan']], nx = 0; while (nx < 2 && S[nx][0]) nx++;
+    steps.replaceChildren.apply(steps, S.map(function (x, i) { return E('li', '', E('span', '', x[0] ? '\u2705' : i === nx ? '\ud83d\udc49' : '\u25ab\ufe0f'), E('div', '', E('b', '', x[1] + (!x[0] && i === nx ? ' \u00b7 next' : '')), E('div', 'mu', x[2]))); }));
+    send.hidden = !n; send.textContent = 'Save ' + (n === 1 ? '1 photo' : n + ' photos') + ' to OneDrive';
   }
   function load() { return all().then(function (L) { CUR = newest(L); paint(); }); }
   function add(p, f) {
@@ -58,9 +64,10 @@
   }
   function build(folder) {
     slots = E('div', 'bp-g'); send = E('button', 'btn bp-go'); send.type = 'button'; send.hidden = true; send.addEventListener('click', share);
+    steps = E('ol', 'bp-st'); see = E('button', 'chip'); see.type = 'button'; see.addEventListener('click', function () { SHOW = !SHOW; paint(); });
     msg = E('p', 'mu'); msg.setAttribute('aria-live', 'polite');
     var f = E('a', 'mu', 'See the folder in OneDrive'); f.href = folder; f.target = '_blank'; f.rel = 'noopener noreferrer';
-    box = E('div', 'bp', E('p', 'mu', 'Same spot, same light, before food. Tap each box to take or pick a photo.'), slots, send, msg,
+    box = E('div', 'bp', E('p', 'mu', 'Same spot, same light, before food. Tap each box to take or pick a photo.'), steps, slots, send, msg, see,
       E('p', 'mu', 'Saving opens the share sheet: pick OneDrive, then 05. Health \u203a 07. Body-Check. The photos go nowhere else.'), f);
   }
   function fix(root) {
@@ -70,7 +77,7 @@
     var p = card.querySelector('p.mu'); if (p && /OneDrive app tap/.test(p.textContent)) p.remove();
     row.replaceWith(box);
   }
-  function css() { var s = E('style'); s.textContent = '.bp{margin:8px 0 14px}.bp-g{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:10px 0}.bp-s{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:112px;padding:8px 4px;border:1.5px dashed currentColor;border-radius:14px;cursor:pointer;text-align:center;overflow:hidden}.bp-s.has{border-style:solid}.bp-s input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer;margin:0;padding:0}.bp-s:focus-within{outline:3px solid #0a84ff;outline-offset:2px}.bp-s img{width:100%;height:96px;object-fit:cover;border-radius:9px}.bp-i{font-size:26px;line-height:1.2}.bp-n{font-size:12px;opacity:.75}.bp-go{width:100%;min-height:48px}.bp-go[hidden]{display:none}'; document.head.append(s); }
+  function css() { var s = E('style'); s.textContent = '.bp{margin:8px 0 14px}.bp-g{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:10px 0}.bp-s{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:112px;padding:8px 4px;border:1.5px dashed currentColor;border-radius:14px;cursor:pointer;text-align:center;overflow:hidden}.bp-s.has{border-style:solid}.bp-s input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer;margin:0;padding:0}.bp-s:focus-within{outline:3px solid #0a84ff;outline-offset:2px}.bp-s img{width:100%;height:96px;object-fit:cover;border-radius:9px}.bp-st{list-style:none;margin:10px 0;padding:0}.bp-st li{display:flex;gap:10px;padding:5px 0}.bp-i{font-size:26px;line-height:1.2}.bp-n{font-size:12px;opacity:.75}.bp-go{width:100%;min-height:48px}.bp-go[hidden]{display:none}'; document.head.append(s); }
   window.MANA_ADDONS = window.MANA_ADDONS || [];
   window.MANA_ADDONS.push({ id: 'bodyphotos', ver: VER, views: {}, init: function (M) {
     var main = M.q('#main'); if (!main || !window.indexedDB) return;
