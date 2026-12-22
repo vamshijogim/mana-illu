@@ -211,16 +211,18 @@
   var DEALS_URL = 'https://vamshijogim.github.io/mana-illu/deals.json', FOUND = null, FTRY = 0, CAT = 'all';
   var PLACES = { costco: ['Costco', '3800 N Central Expy, Plano (also West Plano, Frisco)', 'Costco 3800 N Central Expy Plano TX 75074'], heb: ['H-E-B Plano', '6001 Preston Rd, Plano', 'H-E-B 6001 Preston Rd Plano TX 75093'],
     patel: ['Patel Brothers', '6205 Coit Rd, Suite 201, Plano', 'Patel Brothers 6205 Coit Rd Plano TX'], bazaar: ['India Bazaar', '832 W Spring Creek Pkwy, Plano', 'India Bazaar 832 W Spring Creek Pkwy Plano TX 75023'], mandi: ['Desi Mandi', '420 E Round Grove Rd, Unit 700, Lewisville', 'Desi Mandi 420 E Round Grove Rd Lewisville TX 75067'],
+    kroger: ['Kroger', 'your nearest store', 'Kroger near Plano TX 75025'], tomthumb: ['Tom Thumb', 'your nearest store', 'Tom Thumb near Plano TX 75025'],
     bestbuy: ['Best Buy Plano', '2800 N Central Expy, Plano', 'Best Buy 2800 N Central Expy Plano TX 75074'], amazon: ['Amazon', 'Online, delivered', ''] };
   var CATS = [['all', 'All'], ['list', 'For your list'], ['food', 'Food'], ['home', 'Home and car'], ['tech', 'Tech']];
   function usd(n) { return '$' + (n % 1 ? n.toFixed(2) : n); }
   function dayOf(s) { var p = String(s || '').split('-'); return p.length === 3 ? new Date(+p[0], +p[1] - 1, +p[2]) : null; }
   function loadDeals() { if (FOUND || Date.now() - FTRY < 20000) return; FTRY = Date.now(); fetch(DEALS_URL, { cache: 'no-cache' }).then(function (r) { return r.json(); }).then(function (j) { FOUND = j && Array.isArray(j.deals) ? j : { deals: [] }; if (M.view() === 'deals') M.draw(); }).catch(function () { FOUND = FOUND || { deals: [], bad: true }; if (M.view() === 'deals') M.draw(); setTimeout(function () { if (FOUND && FOUND.bad) FOUND = null; }, 20000); }); }
-  function liveNow(t0) { return (FOUND && FOUND.deals || []).filter(function (x) { var c = dayOf(x && x.c), e = dayOf(x && x.e); return x && x.t && PLACES[x.st] && (x.p > 0 || x.off > 0) && c && check(x.u).ok && (e ? e >= t0 : (t0 - c) / 864e5 <= 5); }).sort(function (a, b) { return (a.e || '9') < (b.e || '9') ? -1 : (a.e || '9') > (b.e || '9') ? 1 : 0; }); }
+  function liveNow(t0) { return (FOUND && FOUND.deals || []).filter(function (x) { var c = dayOf(x && x.c), e = dayOf(x && x.e); return x && x.t && PLACES[x.st] && (x.p > 0 || x.off > 0) && c && check(x.u).ok && (e ? e >= t0 : (t0 - c) / 864e5 <= 5); }).sort(function (a, b) { return pct(b) - pct(a) || ((a.e || '9') < (b.e || '9') ? -1 : (a.e || '9') > (b.e || '9') ? 1 : 0); }); }
+  function pct(x) { return x.was > x.p && x.p ? Math.round((1 - x.p / x.was) * 100) : 0; }
   function matches(text) { var W = String(text || '').toLowerCase().split(/[^a-z0-9]+/).filter(function (w) { return w.length > 3; }); if (!W.length) return []; return liveNow(today()).filter(function (x) { var h = ' ' + (x.t + ' ' + (x.k || '')).toLowerCase().replace(/[^a-z0-9]+/g, ' ') + ' ', n = W.filter(function (w) { return h.indexOf(' ' + w + ' ') >= 0; }).length; return n >= Math.min(2, W.length); }); }
   function dealCard(x, t0) {
     var P = PLACES[x.st], e = dayOf(x.e), left = e ? Math.round((e - t0) / 864e5) : null, save = x.was > x.p ? x.was - x.p : 0;
-    return E('section', 'card pad dl', E('div', 'dl-top', E('div', 'dl-p', x.p ? usd(x.p) : usd(x.off) + ' off'), save ? E('div', 'mu', E('s', '', usd(x.was)), ' save ' + usd(Math.round(save * 100) / 100)) : null, x.e ? E('span', 'mx-tag', left === 0 ? 'Ends today' : left === 1 ? 'Ends tomorrow' : 'Ends ' + fmt(e)) : null),
+    return E('section', 'card pad dl', E('div', 'dl-top', E('div', 'dl-p', x.p ? usd(x.p) : usd(x.off) + ' off'), save ? E('div', 'mu', E('s', '', usd(x.was)), ' save ' + pct(x) + '%') : null, x.e ? E('span', 'mx-tag', left === 0 ? 'Ends today' : left === 1 ? 'Ends tomorrow' : 'Ends ' + fmt(e)) : null),
       E('b', 'dl-t', x.t), x.n ? E('div', 'mu', x.n) : null, E('div', 'dl-w', E('b', '', P[0]), ' \u00b7 ' + P[1]),
       E('div', 'chips', M.out(x.u, 'See it at ' + P[0].replace(' Plano', ''), 'btn'), P[2] ? M.out('https://www.google.com/maps/dir/?api=1&destination=' + encodeURIComponent(P[2]), 'Directions', 'chip') : null),
       E('div', 'mx-url', 'Price read ' + fmt(dayOf(x.c)) + ' \u00b7 ', check(x.s).ok ? M.out(x.s, 'where it was listed', '') : null));
@@ -230,14 +232,14 @@
     var L = liveNow(t0), up = dayOf(FOUND.updated); if (!L.length) return [E('div', 'card pad', E('p', '', FOUND.bad ? 'The deals list could not be loaded. Check the internet and open Deals again.' : 'No current deals. The last list is from ' + (up ? fmt(up) : 'earlier') + ', and old prices are not shown.'))];
     if (CAT !== 'all' && !L.some(function (x) { return x.cat === CAT; })) CAT = 'all';
     var S = CAT === 'all' ? L : L.filter(function (x) { return x.cat === CAT; });
-    return [E('p', 'mu', L.length + ' deals, ending soonest first. Last updated ' + (up ? fmt(up) : '') + '. Prices can change; the store\u2019s own price counts.'),
+    return [E('p', 'mu', L.length + ' deals, biggest savings first. Last updated ' + (up ? fmt(up) : '') + '. Prices can change; the store\u2019s own price counts.'),
       E('div', 'chips dl-c', CATS.filter(function (c) { return c[0] === 'all' || L.some(function (x) { return x.cat === c[0]; }); }).map(function (c) { var b = E('button', 'chip', c[1]); b.setAttribute('aria-pressed', String(CAT === c[0])); return M.on(b, function () { CAT = c[0]; M.draw(); }); })),
       E('div', 'list', S.map(function (x) { return dealCard(x, t0); }))];
   }
   function indianStores() {
     var S = FOUND && FOUND.stores || {}, L = ['patel', 'bazaar', 'mandi'].filter(function (k) { return S[k] && check(S[k].flier).ok; }); if (!L.length) return [];
     var none = !liveNow(today()).some(function (x) { return L.indexOf(x.st) >= 0; });
-    return [M.h2('Indian stores'), E('section', 'card pad', none ? E('p', 'mu', 'No current flier prices found for these stores (checked Dec 22). Old flier prices are not shown.') : null, L.map(function (k) { return E('div', 'mx-row', E('div', '', E('b', '', PLACES[k][0]), E('div', 'mu', PLACES[k][1]), E('div', 'chips', M.out(S[k].flier, 'Store page', 'chip'), M.out('https://www.google.com/maps/dir/?api=1&destination=' + encodeURIComponent(PLACES[k][2]), 'Directions', 'chip')))); }))];
+    return [M.h2('Weekly groceries'), E('section', 'card pad', E('b', '', 'This week\u2019s shopping table'), E('p', 'mu', 'Every item on your VamFit meal plan with its price and the store to buy it at. Uses the same price list as this page.'), E('div', 'chips', M.out('https://vamshijogim.github.io/vamfit/#shop', 'Open the table', 'btn'))), M.h2('Indian stores'), E('section', 'card pad', none ? E('p', 'mu', 'No current fliers were found (checked Dec 22). Usual shelf prices for these stores are in the shopping table above.') : null, L.map(function (k) { return E('div', 'mx-row', E('div', '', E('b', '', PLACES[k][0]), E('div', 'mu', PLACES[k][1]), E('div', 'chips', M.out(S[k].flier, 'Store page', 'chip'), M.out('https://www.google.com/maps/dir/?api=1&destination=' + encodeURIComponent(PLACES[k][2]), 'Directions', 'chip')))); }))];
   }
   function more(title, body) { return E('details', 'card pad dl-m', E('summary', '', title), body); }
   function dealsView() {

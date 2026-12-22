@@ -10,8 +10,7 @@
    "u": "https://www.costco.com/s?keyword=Chobani+protein+Greek+yogurt",
    "s": "https://costco97.com/coupon-book/january-2027/",
    "e": "2027-01-18",
-   "c": "2026-12-22",
-   "g": "greek yogurt"
+   "c": "2026-12-22"
   },
   {
    "cat": "food",
@@ -34,19 +33,6 @@
    "s": "https://costco97.com/coupon-book/january-2027/",
    "e": "2027-01-18",
    "c": "2026-12-22"
-  },
-  {
-   "cat": "food",
-   "t": "H-E-B boneless skinless chicken breast, value pack",
-   "st": "heb",
-   "p": 2.99,
-   "u": "https://www.heb.com/search?q=boneless+skinless+chicken+breast+value+pack",
-   "s": "https://www.weeklyad.io/heb",
-   "e": "2026-12-24",
-   "c": "2026-12-22",
-   "n": "Price per lb",
-   "g": "chicken breast",
-   "unit": "per lb"
   },
   {
    "cat": "home",
@@ -180,6 +166,196 @@
    "c": "2026-12-18",
    "n": "Lowest price since Oct 23",
    "k": "blue ray light glasses"
+  },
+  {
+   "cat": "food",
+   "t": "Boneless chicken breast",
+   "st": "kroger",
+   "p": 2.29,
+   "u": "https://www.kroger.com/search?query=boneless+chicken+breast",
+   "s": "https://www.weeklyad.io/kroger",
+   "e": "2026-12-29",
+   "c": "2026-12-22",
+   "n": "Per lb. With Kroger card"
+  },
+  {
+   "cat": "food",
+   "t": "Large pineapple",
+   "st": "kroger",
+   "p": 0.99,
+   "was": 3.49,
+   "u": "https://www.kroger.com/search?query=pineapple",
+   "s": "https://www.weeklyad.io/kroger",
+   "e": "2026-12-29",
+   "c": "2026-12-22",
+   "n": "Digital coupon in the Kroger app"
+  },
+  {
+   "cat": "food",
+   "t": "Strawberries, 1 lb",
+   "st": "kroger",
+   "p": 2.99,
+   "was": 4.99,
+   "u": "https://www.kroger.com/search?query=strawberries",
+   "s": "https://www.weeklyad.io/kroger",
+   "e": "2026-12-29",
+   "c": "2026-12-22",
+   "n": "Digital coupon in the Kroger app"
+  },
+  {
+   "cat": "food",
+   "t": "Kroger butter, 16 oz",
+   "st": "kroger",
+   "p": 1.99,
+   "was": 3.49,
+   "u": "https://www.kroger.com/search?query=kroger+butter+16+oz",
+   "s": "https://www.weeklyad.io/kroger",
+   "e": "2026-12-29",
+   "c": "2026-12-22",
+   "n": "Digital coupon in the Kroger app"
+  },
+  {
+   "cat": "food",
+   "t": "Halos mandarins, 3 lb",
+   "st": "kroger",
+   "p": 3.77,
+   "u": "https://www.kroger.com/search?query=halos+mandarins",
+   "s": "https://www.weeklyad.io/kroger",
+   "e": "2026-12-29",
+   "c": "2026-12-22",
+   "n": "With Kroger card"
+  },
+  {
+   "cat": "food",
+   "t": "Raspberries or blackberries, 6 oz",
+   "st": "kroger",
+   "p": 2.99,
+   "u": "https://www.kroger.com/search?query=raspberries",
+   "s": "https://www.weeklyad.io/kroger",
+   "e": "2026-12-29",
+   "c": "2026-12-22",
+   "n": "With Kroger card"
+  },
+  {
+   "cat": "home",
+   "t": "Charmin, 12 mega rolls",
+   "st": "kroger",
+   "p": 12.99,
+   "was": 16.99,
+   "u": "https://www.kroger.com/search?query=charmin+12+mega",
+   "s": "https://www.weeklyad.io/kroger",
+   "e": "2026-12-29",
+   "c": "2026-12-22",
+   "n": "Digital coupon in the Kroger app"
+  },
+  {
+   "cat": "home",
+   "t": "Energizer Max AA or AAA, 16 count",
+   "st": "kroger",
+   "p": 9.99,
+   "was": 12.99,
+   "u": "https://www.kroger.com/search?query=energizer+max+16",
+   "s": "https://www.weeklyad.io/kroger",
+   "e": "2026-12-29",
+   "c": "2026-12-22",
+   "n": "Digital coupon in the Kroger app"
+  },
+  {
+   "cat": "food",
+   "t": "Yellow onions, 3 lb bag",
+   "st": "heb",
+   "p": 1.47,
+   "u": "https://www.heb.com/search?q=yellow+onions+3+lb",
+   "s": "https://www.weeklyad.io/heb",
+   "e": "2026-12-24",
+   "c": "2026-12-22",
+   "n": "Texas ad; the Plano price may differ"
+  },
+  {
+   "cat": "food",
+   "t": "Apples",
+   "st": "heb",
+   "p": 0.97,
+   "u": "https://www.heb.com/search?q=apples",
+   "s": "https://www.weeklyad.io/heb",
+   "e": "2026-12-24",
+   "c": "2026-12-22",
+   "n": "Per lb. Texas ad; the Plano price may differ"
+  },
+  {
+   "cat": "food",
+   "t": "Navel oranges, 4 lb bag",
+   "st": "heb",
+   "p": 2.97,
+   "u": "https://www.heb.com/search?q=navel+oranges+4+lb",
+   "s": "https://www.weeklyad.io/heb",
+   "e": "2026-12-24",
+   "c": "2026-12-22",
+   "n": "Texas ad; the Plano price may differ"
+  },
+  {
+   "cat": "food",
+   "t": "Green beans",
+   "st": "heb",
+   "p": 1.47,
+   "u": "https://www.heb.com/search?q=green+beans",
+   "s": "https://www.weeklyad.io/heb",
+   "e": "2026-12-24",
+   "c": "2026-12-22",
+   "n": "Per lb. Texas ad; the Plano price may differ"
+  },
+  {
+   "cat": "food",
+   "t": "Broccoli crowns",
+   "st": "tomthumb",
+   "p": 0.99,
+   "u": "https://www.tomthumb.com/shop/search-results.html?q=broccoli%20crowns",
+   "s": "https://www.weeklyad.io/tom-thumb",
+   "e": "2026-12-24",
+   "c": "2026-12-22",
+   "n": "Per lb, member price"
+  },
+  {
+   "cat": "food",
+   "t": "Optimum Nutrition whey, 5.5 lb",
+   "st": "costco",
+   "u": "https://www.costco.com/s?keyword=Optimum+Nutrition+whey",
+   "s": "https://costco97.com/coupon-book/january-2027/",
+   "e": "2027-01-18",
+   "c": "2026-12-22",
+   "n": "Shelf price is about $84 before the discount",
+   "off": 19
+  },
+  {
+   "cat": "home",
+   "t": "KitchenAid 6-quart bowl-lift mixer",
+   "st": "costco",
+   "p": 300,
+   "was": 400,
+   "u": "https://www.costco.com/s?keyword=KitchenAid+bowl-lift+mixer",
+   "s": "https://costcoguides.com/costco-holiday-ad/",
+   "e": "2026-12-24",
+   "c": "2026-12-22"
+  },
+  {
+   "cat": "tech",
+   "t": "Samsung 55-inch M70H TV",
+   "st": "costco",
+   "p": 329.99,
+   "u": "https://www.costco.com/s?keyword=Samsung+55+M70H",
+   "s": "https://costcoguides.com/costco-holiday-ad/",
+   "e": "2026-12-24",
+   "c": "2026-12-22"
+  },
+  {
+   "cat": "home",
+   "t": "Shark Navigator 2-in-1 robot vacuum and mop",
+   "st": "amazon",
+   "p": 289.99,
+   "was": 549.99,
+   "u": "https://www.amazon.com/s?k=Shark+Navigator+2-in-1+robot+vacuum+mop",
+   "s": "https://androidauthority.com/shark-navigator-2-in-1-robot-vacuum-mop-deal-3748809",
+   "c": "2026-12-21"
   }
  ],
  "stores": {
@@ -205,6 +381,565 @@
   "heb": {
    "n": "H-E-B",
    "a": "6001 Preston Rd, Plano"
+  },
+  "kroger": {
+   "n": "Kroger",
+   "a": "nearest store"
+  },
+  "tomthumb": {
+   "n": "Tom Thumb",
+   "a": "nearest store"
+  },
+  "aldi": {
+   "n": "Aldi",
+   "a": "nearest store"
   }
- }
+ },
+ "groceries": [
+  {
+   "g": "Onions",
+   "o": [
+    {
+     "st": "heb",
+     "p": 1.47,
+     "u": "3 lb bag",
+     "e": "2026-12-24"
+    },
+    {
+     "st": "heb",
+     "p": 2.52,
+     "u": "3 lb bag"
+    }
+   ]
+  },
+  {
+   "g": "Tomatoes",
+   "o": [
+    {
+     "st": "bazaar",
+     "p": 0.89,
+     "u": "per lb"
+    },
+    {
+     "st": "heb",
+     "p": 1.47,
+     "u": "per lb, roma"
+    }
+   ]
+  },
+  {
+   "g": "Spinach (palak)",
+   "o": [
+    {
+     "st": "heb",
+     "p": 2.98,
+     "u": "bunch, organic"
+    }
+   ]
+  },
+  {
+   "g": "Cucumber",
+   "o": [
+    {
+     "st": "heb",
+     "p": 0.65,
+     "u": "each"
+    }
+   ]
+  },
+  {
+   "g": "Curry leaves",
+   "o": [
+    {
+     "st": "bazaar",
+     "p": 0.99,
+     "u": "bunch"
+    }
+   ]
+  },
+  {
+   "g": "Gongura",
+   "o": [
+    {
+     "st": "bazaar",
+     "p": 6.99,
+     "u": "per lb"
+    }
+   ]
+  },
+  {
+   "g": "Lemon",
+   "o": [
+    {
+     "st": "heb",
+     "p": 1.0,
+     "u": "2 small"
+    },
+    {
+     "st": "kroger",
+     "p": 3.99,
+     "u": "2 lb bag",
+     "e": "2026-12-29"
+    }
+   ]
+  },
+  {
+   "g": "Coconut",
+   "o": [
+    {
+     "st": "heb",
+     "p": 2.22,
+     "u": "each"
+    }
+   ]
+  },
+  {
+   "g": "Coriander",
+   "o": [
+    {
+     "st": "kroger",
+     "p": 1.0,
+     "u": "2 bunches",
+     "e": "2026-12-29"
+    }
+   ]
+  },
+  {
+   "g": "Beans",
+   "o": [
+    {
+     "st": "heb",
+     "p": 1.47,
+     "u": "per lb",
+     "e": "2026-12-24"
+    }
+   ]
+  },
+  {
+   "g": "Broccoli",
+   "o": [
+    {
+     "st": "tomthumb",
+     "p": 0.99,
+     "u": "per lb, member price",
+     "e": "2026-12-24"
+    }
+   ]
+  },
+  {
+   "g": "Cauliflower",
+   "o": [
+    {
+     "st": "heb",
+     "p": 3.48,
+     "u": "each"
+    }
+   ]
+  },
+  {
+   "g": "Capsicum",
+   "o": [
+    {
+     "st": "heb",
+     "p": 1.38,
+     "u": "each, red"
+    }
+   ]
+  },
+  {
+   "g": "Green peas",
+   "o": [
+    {
+     "st": "heb",
+     "p": 1.38,
+     "u": "16 oz frozen"
+    }
+   ]
+  },
+  {
+   "g": "Mixed vegetables",
+   "o": [
+    {
+     "st": "heb",
+     "p": 1.28,
+     "u": "16 oz frozen"
+    },
+    {
+     "st": "kroger",
+     "p": 1.5,
+     "u": "10 to 12 oz frozen",
+     "e": "2026-12-29"
+    }
+   ]
+  },
+  {
+   "g": "Fruit for the week",
+   "o": [
+    {
+     "st": "kroger",
+     "p": 0.99,
+     "u": "pineapple",
+     "e": "2026-12-29",
+     "n": "Digital coupon in the Kroger app"
+    },
+    {
+     "st": "heb",
+     "p": 0.97,
+     "u": "per lb, apples",
+     "e": "2026-12-24"
+    },
+    {
+     "st": "heb",
+     "p": 2.18,
+     "u": "3 lb gala apples"
+    }
+   ]
+  },
+  {
+   "g": "Chicken breast",
+   "o": [
+    {
+     "st": "kroger",
+     "p": 2.29,
+     "u": "per lb, boneless",
+     "e": "2026-12-29"
+    },
+    {
+     "st": "heb",
+     "p": 2.99,
+     "u": "per lb, value pack",
+     "e": "2026-12-24"
+    }
+   ]
+  },
+  {
+   "g": "Eggs",
+   "o": [
+    {
+     "st": "costco",
+     "p": 3.39,
+     "u": "24 count, average price"
+    },
+    {
+     "st": "aldi",
+     "p": 1.85,
+     "u": "dozen"
+    }
+   ]
+  },
+  {
+   "g": "Greek yogurt",
+   "o": [
+    {
+     "st": "costco",
+     "p": 5.69,
+     "u": "48 oz plain nonfat, or less"
+    }
+   ]
+  },
+  {
+   "g": "Buttermilk",
+   "o": [
+    {
+     "st": "heb",
+     "p": 2.86,
+     "u": "half gallon, low fat"
+    }
+   ]
+  },
+  {
+   "g": "Paneer",
+   "o": [
+    {
+     "st": "costco",
+     "p": 6.99,
+     "u": "2 packs of 16 oz, or less"
+    },
+    {
+     "st": "heb",
+     "p": 4.98,
+     "u": "12 oz"
+    }
+   ]
+  },
+  {
+   "g": "Tofu",
+   "o": [
+    {
+     "st": "heb",
+     "p": 2.16,
+     "u": "14 oz firm"
+    }
+   ]
+  },
+  {
+   "g": "Oats",
+   "o": [
+    {
+     "st": "heb",
+     "p": 4.18,
+     "u": "42 oz"
+    }
+   ]
+  },
+  {
+   "g": "Vinegar",
+   "o": [
+    {
+     "st": "heb",
+     "p": 2.97,
+     "u": "64 oz"
+    }
+   ]
+  },
+  {
+   "g": "Alasande (black-eyed peas)",
+   "o": [
+    {
+     "st": "heb",
+     "p": 1.66,
+     "u": "1 lb dry"
+    }
+   ]
+  },
+  {
+   "g": "Toor dal",
+   "o": [
+    {
+     "st": "bazaar",
+     "p": 1.99,
+     "u": "400 g"
+    },
+    {
+     "st": "patel",
+     "p": 4.99,
+     "u": "2 lb"
+    }
+   ]
+  },
+  {
+   "g": "Moong dal",
+   "o": [
+    {
+     "st": "bazaar",
+     "p": 1.99,
+     "u": "400 g"
+    },
+    {
+     "st": "patel",
+     "p": 3.99,
+     "u": "2 lb"
+    }
+   ]
+  },
+  {
+   "g": "Whole moong (also for sprouts)",
+   "o": [
+    {
+     "st": "bazaar",
+     "p": 1.99,
+     "u": "400 g"
+    },
+    {
+     "st": "patel",
+     "p": 6.99,
+     "u": "4 lb"
+    }
+   ]
+  },
+  {
+   "g": "Chana dal",
+   "o": [
+    {
+     "st": "bazaar",
+     "p": 1.49,
+     "u": "400 g"
+    }
+   ]
+  },
+  {
+   "g": "Urad dal",
+   "o": [
+    {
+     "st": "bazaar",
+     "p": 6.99,
+     "u": "4 lb"
+    }
+   ]
+  },
+  {
+   "g": "Rajma",
+   "o": [
+    {
+     "st": "bazaar",
+     "p": 3.99,
+     "u": "2 lb"
+    },
+    {
+     "st": "patel",
+     "p": 3.99,
+     "u": "2 lb"
+    }
+   ]
+  },
+  {
+   "g": "Horsegram",
+   "o": [
+    {
+     "st": "bazaar",
+     "p": 1.49,
+     "u": "400 g",
+     "n": "may be out of stock"
+    }
+   ]
+  },
+  {
+   "g": "Idli rava",
+   "o": [
+    {
+     "st": "bazaar",
+     "p": 1.99,
+     "u": "2 lb"
+    },
+    {
+     "st": "patel",
+     "p": 3.49,
+     "u": "4 lb"
+    }
+   ]
+  },
+  {
+   "g": "Dosa rice",
+   "o": [
+    {
+     "st": "bazaar",
+     "p": 9.99,
+     "u": "10 lb idli rice"
+    }
+   ]
+  },
+  {
+   "g": "Ragi flour",
+   "o": [
+    {
+     "st": "bazaar",
+     "p": 4.99,
+     "u": "2 lb organic"
+    },
+    {
+     "st": "patel",
+     "p": 3.49,
+     "u": "14 oz"
+    }
+   ]
+  },
+  {
+   "g": "Jowar flour",
+   "o": [
+    {
+     "st": "patel",
+     "p": 3.99,
+     "u": "2 lb"
+    }
+   ]
+  },
+  {
+   "g": "Jowar grain",
+   "o": [
+    {
+     "st": "bazaar",
+     "p": 2.49,
+     "u": "500 g"
+    }
+   ]
+  },
+  {
+   "g": "Foxtail millet",
+   "o": [
+    {
+     "st": "bazaar",
+     "p": 4.49,
+     "u": "500 g",
+     "n": "may be out of stock"
+    }
+   ]
+  },
+  {
+   "g": "Thick poha",
+   "o": [
+    {
+     "st": "bazaar",
+     "p": 2.49,
+     "u": "800 g"
+    },
+    {
+     "st": "patel",
+     "p": 3.49,
+     "u": "2 lb"
+    }
+   ]
+  },
+  {
+   "g": "Cardamom",
+   "o": [
+    {
+     "st": "bazaar",
+     "p": 7.99,
+     "u": "100 g"
+    }
+   ]
+  },
+  {
+   "g": "Saunf",
+   "o": [
+    {
+     "st": "bazaar",
+     "p": 1.99,
+     "u": "200 g roasted"
+    },
+    {
+     "st": "patel",
+     "p": 3.29,
+     "u": "pack"
+    }
+   ]
+  },
+  {
+   "g": "Soya chunks",
+   "o": [
+    {
+     "st": "bazaar",
+     "p": 1.79,
+     "u": "220 g"
+    },
+    {
+     "st": "patel",
+     "p": 3.09,
+     "u": "pack"
+    }
+   ]
+  },
+  {
+   "g": "Peanuts",
+   "o": [
+    {
+     "st": "bazaar",
+     "p": 3.99,
+     "u": "2 lb"
+    }
+   ]
+  },
+  {
+   "g": "Whey",
+   "x": 1,
+   "o": [
+    {
+     "st": "costco",
+     "p": 64.99,
+     "u": "5.4 lb or less, not in total",
+     "n": "Kirkland. Lasts weeks"
+    }
+   ]
+  }
+ ]
 }
