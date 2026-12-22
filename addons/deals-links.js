@@ -4,7 +4,7 @@
    so phone and laptop see the same list. Change a list below and nothing else needs to change. */
 (function () {
   'use strict';
-  var VER = 'deals-links-1.3 (2026-12-22)';
+  var VER = 'deals-links-2.0 (2026-12-22)';
 
   // ---- 1. Apps a link can be for. New app = one row. ----
   var APPS = [['auto', 'Let Mana decide'], ['tools', 'Tools and ideas'], ['home', 'Home'], ['jobs', 'To do'], ['coming', 'Coming up'], ['health', 'Health'], ['vamfit', 'VamFit (exercise)'],
@@ -39,10 +39,6 @@
     { n: 'Costco Frisco', a: '11220 Dallas Pkwy, Frisco, TX 75033', u: 'https://www.costco.com/warehouse-locations/frisco-tx-1097.html' }];
   var GAS_HOURS = ['6 AM to 7:30 PM', '6 AM to 10 PM', '6 AM to 10 PM', '6 AM to 10 PM', '6 AM to 10 PM', '6 AM to 10 PM', '6 AM to 8:30 PM']; // Sun..Sat
   var GASBUDDY = 'https://www.gasbuddy.com/gasprices/texas/plano';
-  var STORES = [
-    { n: 'Costco', why: 'You shop here. The savings change each month in the warehouse.', l: [['This month\u2019s warehouse savings', 'https://www.costco.com/warehouse-savings.html']] },
-    { n: 'H-E-B', why: 'You shop here. Clip digital coupons in the H-E-B app or site before you go.', l: [['Weekly ad', 'https://www.heb.com/weekly-ads/weeklyadlanding.jsp'], ['How digital coupons work', 'https://www.heb.com/help/savings/what-are-digital-coupons'], ['Clearance', 'https://www.heb.com/category/clearance/2864/427806']] },
-    { n: 'Ross', why: 'In store only (no online shop). Clearance has pink tags; new markdowns land on Mondays in January.', l: [['Ross stores near home', 'https://www.google.com/maps/search/?api=1&query=Ross+Dress+for+Less+near+Plano+TX+75025']] }];
   function lastDow(y, m, dow) { var d = new Date(y, m + 1, 0); while (d.getDay() !== dow) d.setDate(d.getDate() - 1); return d; }
   function nthDow(y, m, dow, n) { var d = new Date(y, m, 1); while (d.getDay() !== dow) d.setDate(d.getDate() + 1); d.setDate(d.getDate() + 7 * (n - 1)); return d; }
   function add(d, n) { var x = new Date(d); x.setDate(x.getDate() + n); return x; }
@@ -102,7 +98,7 @@
   function css() {
     if (CSS_DONE) return; CSS_DONE = true;
     var s = document.createElement('style'); s.id = 'mx-css';
-    s.textContent = '.mx-tag{display:inline-block;font-size:12px;font-weight:650;padding:2px 9px;border-radius:999px;background:var(--acs,#e0e7ff);color:var(--ac,#4f46e5)}' +
+    s.textContent = '#main h2{scroll-margin-top:calc(var(--jt,60px) + 62px)}.dl{margin-bottom:12px}.dl-top{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}.dl-top .mx-tag{margin-left:auto}.dl-p{font-size:28px;font-weight:700;line-height:1.15}.dl-t{display:block;margin:4px 0 2px}.dl-w{font-size:15px;margin-bottom:10px}.dl .mx-url{margin-top:8px}.dl .mx-url a{color:inherit;text-decoration:underline}.dl-c{margin:8px 0 12px}.dl-c .chip[aria-pressed=true]{background:var(--fg,#1c1c1e);color:var(--bg,#fff)}.dl-m{margin-bottom:12px}.dl-m summary{font-weight:650;cursor:pointer;min-height:28px}.mx-tag{display:inline-block;font-size:12px;font-weight:650;padding:2px 9px;border-radius:999px;background:var(--acs,#e0e7ff);color:var(--ac,#4f46e5)}' +
       '.mx-row{display:flex;gap:10px;align-items:flex-start;justify-content:space-between;padding:10px 0;border-top:1px solid var(--ln)}.mx-row:first-of-type{border-top:0}' +
       '.mx-row>div{min-width:0;flex:1}.mx-url{font-size:13px;color:var(--mu);overflow-wrap:anywhere}.mx-big{font-size:28px;font-weight:700;line-height:1.1}' +
       '.mx-f textarea,.mx-f input,.mx-f select{width:100%;box-sizing:border-box;border:1px solid var(--ln);border-radius:12px;padding:10px 12px;background:var(--soft);margin:4px 0 10px;font-size:16px}' +
@@ -183,12 +179,10 @@
 
   // ---- Deals ----
   function gasCard(t0) {
-    var md = t0.getMonth() * 100 + t0.getDate(), closed = md === 1125 || md === 1, hrs = closed ? 'Closed today (Christmas and New Year\u2019s Day)' : 'Gas today ' + GAS_HOURS[t0.getDay()];
-    var live = LIVE && LIVE.gas || null;
-    return E('section', 'card pad', E('b', '', 'Gas near home \u00b7 Costco first'),
-      live && live.tx ? E('div', 'rt', E('div', '', E('div', 'mx-big', '$' + live.tx.price), E('div', 'mu', 'Texas average, regular, week of ' + live.tx.week + ' (U.S. Energy Information Administration)'))) : null,
-      COSTCO.map(function (c) { return E('div', 'mx-row', E('div', '', E('b', '', c.n), E('div', 'mu', c.a + ' \u00b7 ' + hrs)), E('div', 'chips', M.out(c.u, 'Costco page', 'chip'), M.out('https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(c.a), 'Directions', 'chip'))); }),
-      E('div', 'mx-row', E('div', '', E('b', '', 'Lowest price anywhere in Plano right now'), E('div', 'mu', 'GasBuddy lists every station by price, updated by drivers through the day. Costco needs your membership card at the pump.')), M.out(GASBUDDY, 'See lowest', 'chip')));
+    var md = t0.getMonth() * 100 + t0.getDate(), closed = md === 1125 || md === 1, hrs = closed ? 'Closed today' : 'Today ' + GAS_HOURS[t0.getDay()];
+    return E('section', 'card pad', E('p', 'mu', hrs + ' at all three. Membership card needed. No price here: the sites that list Costco gas prices do not agree, so Mana does not guess.'),
+      COSTCO.map(function (c) { return E('div', 'mx-row', E('div', '', E('b', '', c.n), E('div', 'mu', c.a)), M.out('https://www.google.com/maps/dir/?api=1&destination=' + encodeURIComponent('Costco Gas ' + c.a), 'Directions', 'chip')); }),
+      E('div', 'mx-row', E('div', '', E('b', '', 'Lowest price in Plano now')), M.out(GASBUDDY, 'See on GasBuddy', 'chip')));
   }
   function eventsBlock(t0) {
     return E('div', 'list', events(t0).map(function (ev) {
@@ -196,9 +190,6 @@
       return E('section', 'card pad', E('div', 'rt', E('div', '', E('b', '', ev.n), E('div', 'mu', fmt(ev.s) + (same ? '' : ' to ' + fmt(ev.e)))), E('span', 'mx-tag', when(ev, t0))),
         E('p', 'mu', ev.note), ev.lu ? E('div', 'chips', M.out(ev.lu, ev.lt, 'chip')) : null);
     }));
-  }
-  function storesBlock() {
-    return E('div', 'list', STORES.map(function (s) { return E('section', 'card pad', E('b', '', s.n), E('p', 'mu', s.why), E('div', 'chips', s.l.map(function (l) { return M.out(l[1], l[0], 'chip'); })), E('div', 'mx-url', 'Opens ' + host(s.l[0][1]))); }));
   }
   function amazonBox() {
     var f = E('input'); f.placeholder = 'Paste an Amazon product link'; f.setAttribute('aria-label', 'Amazon link');
@@ -215,21 +206,44 @@
     f.oninput = run;
     return E('section', 'card pad mx-f', E('b', '', 'Is this Amazon price a real deal?'), f, m, o);
   }
-  function liveBlock() {
-    if (!M.cloud) return null;
-    if (!LIVE_TRIED) { LIVE_TRIED = true; try { google.script.run.withSuccessHandler(function (r) { if (r && typeof r === 'object') { LIVE = r; if (M.view() === 'deals') M.draw(); } }).withFailureHandler(function () {}).deals(); } catch (e) {} }
-    var L = LIVE && Array.isArray(LIVE.deals) ? LIVE.deals.filter(function (x) { return x && check(x.url).ok; }).slice(0, 12) : [];
-    if (!L.length) return null;
-    return [M.h2('Live deals for your stores'), E('div', 'card pad', L.map(function (x) {
-      return E('div', 'mx-row', E('div', '', M.out(x.url, String(x.t || '').slice(0, 140), 'ttl'), E('div', 'mx-url', (x.store ? x.store + ' \u00b7 ' : '') + host(x.url) + (x.src ? ' \u00b7 found on ' + x.src : '')),
-        x.code ? E('div', '', 'Code ', E('span', 'mx-code', String(x.code).slice(0, 30)), ' ', M.copyBtn ? M.copyBtn(function () { return x.code; }) : null) : null));
-    }), E('p', 'mu', 'Prices and codes come from the deal post. Check the price at checkout before you pay.'))];
+  // ---- Real deals with price, place and link (Vamshi 12/22: "publish along with price and location, link"). List: deals.json in this repo.
+  // Every row has the date its price was read. A row leaves the page after its end date, or 5 days after that reading if it has none.
+  var DEALS_URL = 'https://vamshijogim.github.io/mana-illu/deals.json', FOUND = null, FTRY = 0, CAT = 'all';
+  var PLACES = { costco: ['Costco', '3800 N Central Expy, Plano (also West Plano, Frisco)', 'Costco 3800 N Central Expy Plano TX 75074'], heb: ['H-E-B Plano', '6001 Preston Rd, Plano', 'H-E-B 6001 Preston Rd Plano TX 75093'],
+    patel: ['Patel Brothers', '6205 Coit Rd, Suite 201, Plano', 'Patel Brothers 6205 Coit Rd Plano TX'], bazaar: ['India Bazaar', '832 W Spring Creek Pkwy, Plano', 'India Bazaar 832 W Spring Creek Pkwy Plano TX 75023'], mandi: ['Desi Mandi', '420 E Round Grove Rd, Unit 700, Lewisville', 'Desi Mandi 420 E Round Grove Rd Lewisville TX 75067'],
+    bestbuy: ['Best Buy Plano', '2800 N Central Expy, Plano', 'Best Buy 2800 N Central Expy Plano TX 75074'], amazon: ['Amazon', 'Online, delivered', ''] };
+  var CATS = [['all', 'All'], ['list', 'For your list'], ['food', 'Food'], ['home', 'Home and car'], ['tech', 'Tech']];
+  function usd(n) { return '$' + (n % 1 ? n.toFixed(2) : n); }
+  function dayOf(s) { var p = String(s || '').split('-'); return p.length === 3 ? new Date(+p[0], +p[1] - 1, +p[2]) : null; }
+  function loadDeals() { if (FOUND || Date.now() - FTRY < 20000) return; FTRY = Date.now(); fetch(DEALS_URL, { cache: 'no-cache' }).then(function (r) { return r.json(); }).then(function (j) { FOUND = j && Array.isArray(j.deals) ? j : { deals: [] }; if (M.view() === 'deals') M.draw(); }).catch(function () { FOUND = FOUND || { deals: [], bad: true }; if (M.view() === 'deals') M.draw(); setTimeout(function () { if (FOUND && FOUND.bad) FOUND = null; }, 20000); }); }
+  function liveNow(t0) { return (FOUND && FOUND.deals || []).filter(function (x) { var c = dayOf(x && x.c), e = dayOf(x && x.e); return x && x.t && PLACES[x.st] && (x.p > 0 || x.off > 0) && c && check(x.u).ok && (e ? e >= t0 : (t0 - c) / 864e5 <= 5); }).sort(function (a, b) { return (a.e || '9') < (b.e || '9') ? -1 : (a.e || '9') > (b.e || '9') ? 1 : 0; }); }
+  function matches(text) { var W = String(text || '').toLowerCase().split(/[^a-z0-9]+/).filter(function (w) { return w.length > 3; }); if (!W.length) return []; return liveNow(today()).filter(function (x) { var h = ' ' + (x.t + ' ' + (x.k || '')).toLowerCase().replace(/[^a-z0-9]+/g, ' ') + ' ', n = W.filter(function (w) { return h.indexOf(' ' + w + ' ') >= 0; }).length; return n >= Math.min(2, W.length); }); }
+  function dealCard(x, t0) {
+    var P = PLACES[x.st], e = dayOf(x.e), left = e ? Math.round((e - t0) / 864e5) : null, save = x.was > x.p ? x.was - x.p : 0;
+    return E('section', 'card pad dl', E('div', 'dl-top', E('div', 'dl-p', x.p ? usd(x.p) : usd(x.off) + ' off'), save ? E('div', 'mu', E('s', '', usd(x.was)), ' save ' + usd(Math.round(save * 100) / 100)) : null, x.e ? E('span', 'mx-tag', left === 0 ? 'Ends today' : left === 1 ? 'Ends tomorrow' : 'Ends ' + fmt(e)) : null),
+      E('b', 'dl-t', x.t), x.n ? E('div', 'mu', x.n) : null, E('div', 'dl-w', E('b', '', P[0]), ' \u00b7 ' + P[1]),
+      E('div', 'chips', M.out(x.u, 'See it at ' + P[0].replace(' Plano', ''), 'btn'), P[2] ? M.out('https://www.google.com/maps/dir/?api=1&destination=' + encodeURIComponent(P[2]), 'Directions', 'chip') : null),
+      E('div', 'mx-url', 'Price read ' + fmt(dayOf(x.c)) + ' \u00b7 ', check(x.s).ok ? M.out(x.s, 'where it was listed', '') : null));
   }
+  function dealsList(t0) {
+    loadDeals(); if (!FOUND) return [E('p', 'mu', 'Loading deals\u2026')];
+    var L = liveNow(t0), up = dayOf(FOUND.updated); if (!L.length) return [E('div', 'card pad', E('p', '', FOUND.bad ? 'The deals list could not be loaded. Check the internet and open Deals again.' : 'No current deals. The last list is from ' + (up ? fmt(up) : 'earlier') + ', and old prices are not shown.'))];
+    if (CAT !== 'all' && !L.some(function (x) { return x.cat === CAT; })) CAT = 'all';
+    var S = CAT === 'all' ? L : L.filter(function (x) { return x.cat === CAT; });
+    return [E('p', 'mu', L.length + ' deals, ending soonest first. Last updated ' + (up ? fmt(up) : '') + '. Prices can change; the store\u2019s own price counts.'),
+      E('div', 'chips dl-c', CATS.filter(function (c) { return c[0] === 'all' || L.some(function (x) { return x.cat === c[0]; }); }).map(function (c) { var b = E('button', 'chip', c[1]); b.setAttribute('aria-pressed', String(CAT === c[0])); return M.on(b, function () { CAT = c[0]; M.draw(); }); })),
+      E('div', 'list', S.map(function (x) { return dealCard(x, t0); }))];
+  }
+  function indianStores() {
+    var S = FOUND && FOUND.stores || {}, L = ['patel', 'bazaar', 'mandi'].filter(function (k) { return S[k] && check(S[k].flier).ok; }); if (!L.length) return [];
+    var none = !liveNow(today()).some(function (x) { return L.indexOf(x.st) >= 0; });
+    return [M.h2('Indian stores'), E('section', 'card pad', none ? E('p', 'mu', 'No item prices read from this week\u2019s fliers yet. Open the flier for now.') : null, L.map(function (k) { return E('div', 'mx-row', E('div', '', E('b', '', PLACES[k][0]), E('div', 'mu', PLACES[k][1]), E('div', 'chips', M.out(S[k].flier, 'Flier', 'chip'), M.out('https://www.google.com/maps/dir/?api=1&destination=' + encodeURIComponent(PLACES[k][2]), 'Directions', 'chip')))); }))];
+  }
+  function more(title, body) { return E('details', 'card pad dl-m', E('summary', '', title), body); }
   function dealsView() {
     var t0 = today();
-    return [E('p', 'mu', 'Deals near home (Plano 75025). Every link opens the store\u2019s own site. A code shows only when a deal post lists one.'),
-      M.h2('Gas'), gasCard(t0), M.h2('Coming up'), eventsBlock(t0), calCard()].concat(liveBlock() || [], [M.h2('Your stores'), storesBlock(), M.h2('Price check'), amazonBox(),
-      M.h2('Deal links you saved'), E('div', 'card pad', linkForm('deals')), linkList('deals', 20)]);
+    return [M.h2('Deals now')].concat(dealsList(t0), indianStores(), [M.h2('Gas'), gasCard(t0), M.h2('More'),
+      more('Coming sale days', [eventsBlock(t0), calCard()]), more('Check an Amazon price', amazonBox()), more('Deal links you saved', [E('div', '', linkForm('deals')), linkList('deals', 20)])]);
   }
 
   window.MANA_ADDONS = window.MANA_ADDONS || [];
@@ -245,11 +259,11 @@
       oldTools = M.V.tools; oldIdeas = M.V.ideas;
       if (oldTools && oldIdeas) { M.V.tools = function () { return toolsView(); }; M.V.ideas = M.V.tools; }
       if (M.BUILT) M.BUILT.forEach(function (b) { if (b[2] === 'ideas') { b[2] = 'tools'; b[1] = String(b[1]).replace('Discover, further down', 'Tools, under Ideas and news'); } if (b[2] === 'tools' && b[1] === 'Tools') b[1] = 'Tools, under Use now'; });
-      if (M.BUILT) M.BUILT.splice(Math.max(0, M.BUILT.length - 1), 0, ['\ud83c\udff7 Deals: Costco gas first, lowest gas in Plano, Ross 49\u00a2 day, Texas tax-free weekends, Amazon price check', 'Deals', 'deals'], ['\ud83d\udd17 Save a link for any app', 'Link button at the top', 'tools']);
+      if (M.BUILT) M.BUILT.splice(Math.max(0, M.BUILT.length - 1), 0, ['\ud83c\udff7 Deals: real prices with store, address and link; gas, sale days, Amazon price check', 'Deals', 'deals'], ['\ud83d\udd17 Save a link for any app', 'Link button at the top', 'tools']);
       var addB = M.q('add');
       if (addB && !M.q('mxlink')) { var b = M.el('button', 'ib'); b.id = 'mxlink'; b.setAttribute('aria-label', 'Save a link'); b.append(M.ico('link')); M.on(b, function () { openLink(); }); addB.before(b); }
     },
-    share: function () { return { APPS: APPS, route: route, appName: appName, check: check, isoD: isoD, today: today, host: host, linkForm: linkForm, linkList: linkList, css: css }; },
+    share: function () { return { matches: matches, usd: usd, APPS: APPS, route: route, appName: appName, check: check, isoD: isoD, today: today, host: host, linkForm: linkForm, linkList: linkList, css: css }; },
     _test: { route: route, check: check, events: events, nextEvent: nextEvent, EVENTS: EVENTS, saveLinks: saveLinks, APPS: APPS, ROUTES: ROUTES, setM: function (m) { M = m; } }
   });
 })();

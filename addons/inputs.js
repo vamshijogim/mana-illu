@@ -197,19 +197,19 @@
     var rows = L.map(function (it) {
       var s = status(it), lp = lastPrice(it), P = prices(it.id), row;
       row = E('div', 'mx-row mi-track', E('div', '', it.who === 'photo' ? thumb(it.id) : null, E('b', '', it.t), E('div', 'mx-url', it.where + (lp ? ' \u00b7 last ' + money(lp.amt) + ' on ' + lp.d + (lp.where && lp.where !== it.where ? ' at ' + lp.where : '') : '')),
-        E('div', s[1] || 'mu', s[0]), P.length > 1 ? E('div', 'mx-url', 'Prices you saw: ' + P.slice(-5).map(function (x) { return money(x.amt); }).join(', ')) : null,
+        E('div', s[1] || 'mu', s[0]), (DL.matches && !bought(it) ? DL.matches(it.t).slice(0, 3) : []).map(function (x) { return E('div', 'mi-m', E('b', '', DL.usd(x.p) + ' '), M.out(x.u, x.t, '')); }), P.length > 1 ? E('div', 'mx-url', 'Prices you saw: ' + P.slice(-5).map(function (x) { return money(x.amt); }).join(', ')) : null,
         E('div', 'chips', checkLinks(it).map(function (l) { return M.out(l[1], l[0], 'chip'); }).concat([
           M.on(E('button', 'chip', 'Log a price'), function () { logPrice(it, row); }),
           M.on(E('button', 'chip', bought(it) ? 'Track again' : 'Bought it'), function () { var x = adds().filter(function (a) { return a.id === it.id; })[0]; if (x) x.g = bought(x) ? 'Item you track' : 'Item you bought'; M.save(); M.draw(); })]))), rmItem(it));
       return row;
     });
-    return [M.h2('Items you track'), E('div', 'card pad', E('p', 'mu', 'Snap or describe something you want. Mana keeps the prices you log and tells you when one is at or under your target. Check prices opens each store\u2019s own search; Mana never makes up a price.'),
+    return [M.h2('Items you track'), E('div', 'card pad', E('p', 'mu', 'Prices found for your items show here. You can also log a price you saw and set a target.'),
       rows.length ? rows : null, E('details', 'mi-new', E('summary', 'btn', 'Track a new item'), trackForm(function () { setTimeout(M.draw, 600); })))];
   }
 
   function css() {
     if (document.getElementById('mi-css')) return; var s = document.createElement('style'); s.id = 'mi-css';
-    s.textContent = '.mi-ph{width:96px;height:96px;border-radius:12px;overflow:hidden;background:var(--soft);display:flex;align-items:center;justify-content:center;margin:2px 0 6px;font-size:12px;text-align:center}' +
+    s.textContent = '.mi-m{margin:4px 0;font-size:15px}.mi-m a{text-decoration:underline;color:inherit}.mi-ph{width:96px;height:96px;border-radius:12px;overflow:hidden;background:var(--soft);display:flex;align-items:center;justify-content:center;margin:2px 0 6px;font-size:12px;text-align:center}' +
       '.mi-ph img{width:100%;height:100%;object-fit:cover}.mi-tabs .chip[aria-pressed=true]{background:var(--ac,#4f46e5);color:#fff}.mi-new summary{list-style:none;display:inline-block;margin-top:8px;cursor:pointer}' +
       '.mi-new summary::-webkit-details-marker{display:none}.mi-track .chips{margin-top:6px}';
     document.head.appendChild(s);
@@ -228,7 +228,7 @@
         var old = M.V[k];
         M.V[k] = function () {
           var r = old.apply(this, arguments); r = Array.isArray(r) ? r.slice() : [r];
-          if (k === 'deals') { var at = -1; r.forEach(function (n, i) { if (at < 0 && n && n.tagName === 'H2' && /Your stores/.test(n.textContent)) at = i; }); var tb = trackBlock(); if (at < 0) r = r.concat(tb); else r.splice.apply(r, [at, 0].concat(tb)); }
+          if (k === 'deals') { var at = -1; r.forEach(function (n, i) { if (at < 0 && n && n.tagName === 'H2' && /^Gas$/.test(n.textContent)) at = i; }); var tb = trackBlock(); if (at < 0) r = r.concat(tb); else r.splice.apply(r, [at, 0].concat(tb)); }
           return r.concat(yoursBlock(k === 'ideas' ? 'tools' : k));
         };
       });

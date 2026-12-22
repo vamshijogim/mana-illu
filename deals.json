@@ -1,0 +1,210 @@
+{
+ "updated": "2026-12-22",
+ "deals": [
+  {
+   "cat": "food",
+   "t": "Chobani 20g protein Greek yogurt, 16 count",
+   "st": "costco",
+   "p": 12.99,
+   "was": 18.99,
+   "u": "https://www.costco.com/s?keyword=Chobani+protein+Greek+yogurt",
+   "s": "https://costco97.com/coupon-book/january-2027/",
+   "e": "2027-01-18",
+   "c": "2026-12-22",
+   "g": "greek yogurt"
+  },
+  {
+   "cat": "food",
+   "t": "Orgain organic protein + superfoods powder",
+   "st": "costco",
+   "p": 25.99,
+   "was": 33.99,
+   "u": "https://www.costco.com/s?keyword=Orgain+protein+superfoods",
+   "s": "https://costco97.com/coupon-book/january-2027/",
+   "e": "2027-01-18",
+   "c": "2026-12-22"
+  },
+  {
+   "cat": "food",
+   "t": "Orgain creatine powder",
+   "st": "costco",
+   "p": 14.99,
+   "was": 19.99,
+   "u": "https://www.costco.com/s?keyword=Orgain+creatine",
+   "s": "https://costco97.com/coupon-book/january-2027/",
+   "e": "2027-01-18",
+   "c": "2026-12-22"
+  },
+  {
+   "cat": "food",
+   "t": "H-E-B boneless skinless chicken breast, value pack",
+   "st": "heb",
+   "p": 2.99,
+   "u": "https://www.heb.com/search?q=boneless+skinless+chicken+breast+value+pack",
+   "s": "https://www.weeklyad.io/heb",
+   "e": "2026-12-24",
+   "c": "2026-12-22",
+   "n": "Price per lb",
+   "g": "chicken breast",
+   "unit": "per lb"
+  },
+  {
+   "cat": "home",
+   "t": "Charmin Ultra Soft, 30 rolls",
+   "st": "costco",
+   "p": 23.99,
+   "was": 29.99,
+   "u": "https://www.costco.com/s?keyword=Charmin+Ultra+Soft",
+   "s": "https://costco97.com/coupon-book/january-2027/",
+   "e": "2027-01-18",
+   "c": "2026-12-22"
+  },
+  {
+   "cat": "home",
+   "t": "Michelin tires, any set of 4",
+   "st": "costco",
+   "u": "https://tires.costco.com/",
+   "s": "https://costco97.com/coupon-book/january-2027/",
+   "e": "2027-01-18",
+   "c": "2026-12-22",
+   "n": "With installation at the Costco tire center",
+   "off": 80
+  },
+  {
+   "cat": "home",
+   "t": "Stanley Quencher tumbler, 30 oz",
+   "st": "amazon",
+   "p": 20,
+   "was": 40,
+   "u": "https://www.amazon.com/s?k=Stanley+Quencher+H2.0+30+oz",
+   "s": "https://shopping.yahoo.com/deals/article/amazon-super-saturday-sale-last-minute-gifts-that-still-arrive-by-christmas-picked-by-a-gifting-expert-181807246.html",
+   "c": "2026-12-19"
+  },
+  {
+   "cat": "tech",
+   "t": "MacBook Air 13-inch M5, 16GB, 512GB",
+   "st": "amazon",
+   "p": 999,
+   "was": 1299,
+   "u": "https://www.amazon.com/s?k=MacBook+Air+13+M5+16GB+512GB",
+   "s": "https://9to5toys.com/guides/apple/",
+   "c": "2026-12-22",
+   "k": "laptop college macbook"
+  },
+  {
+   "cat": "tech",
+   "t": "HP OmniBook 3 laptop, 16-inch",
+   "st": "bestbuy",
+   "p": 399.99,
+   "u": "https://www.bestbuy.com/site/searchpage.jsp?st=HP+OmniBook+3+16",
+   "s": "https://www.techradar.com/seasonal-sales/best-buy-has-launched-a-last-minute-savings-sale-airpods-tvs-cheap-laptops-and-more-that-arrive-before-christmas",
+   "e": "2026-12-24",
+   "c": "2026-12-22",
+   "k": "laptop college"
+  },
+  {
+   "cat": "tech",
+   "t": "Lenovo IdeaPad Slim laptop, 15.6-inch",
+   "st": "bestbuy",
+   "p": 249.99,
+   "u": "https://www.bestbuy.com/site/searchpage.jsp?st=Lenovo+IdeaPad+Slim+15.6",
+   "s": "https://www.techradar.com/seasonal-sales/best-buy-has-launched-a-last-minute-savings-sale-airpods-tvs-cheap-laptops-and-more-that-arrive-before-christmas",
+   "e": "2026-12-24",
+   "c": "2026-12-22",
+   "k": "laptop college"
+  },
+  {
+   "cat": "tech",
+   "t": "AirPods 5",
+   "st": "amazon",
+   "p": 89,
+   "was": 129,
+   "u": "https://www.amazon.com/s?k=AirPods+5",
+   "s": "https://9to5toys.com/guides/apple/",
+   "c": "2026-12-22",
+   "k": "headphones earbuds"
+  },
+  {
+   "cat": "tech",
+   "t": "AirPods Pro 3",
+   "st": "amazon",
+   "p": 149,
+   "was": 249,
+   "u": "https://www.amazon.com/s?k=AirPods+Pro+3",
+   "s": "https://9to5toys.com/guides/apple/",
+   "c": "2026-12-22",
+   "k": "headphones earbuds"
+  },
+  {
+   "cat": "tech",
+   "t": "Beats Studio Pro headphones",
+   "st": "bestbuy",
+   "p": 139.99,
+   "u": "https://www.bestbuy.com/site/searchpage.jsp?st=Beats+Studio+Pro",
+   "s": "https://9to5toys.com/2026/12/18/best-buy-launches-final-last-minute-doorbuster-savings-sale/",
+   "e": "2026-12-24",
+   "c": "2026-12-22",
+   "k": "headphones"
+  },
+  {
+   "cat": "tech",
+   "t": "Sony WH-1000XM6 headphones",
+   "st": "bestbuy",
+   "p": 348,
+   "was": 458,
+   "u": "https://www.bestbuy.com/site/searchpage.jsp?st=Sony+WH-1000XM6",
+   "s": "https://www.techradar.com/seasonal-sales/best-buy-has-launched-a-last-minute-savings-sale-airpods-tvs-cheap-laptops-and-more-that-arrive-before-christmas",
+   "e": "2026-12-24",
+   "c": "2026-12-22",
+   "k": "headphones"
+  },
+  {
+   "cat": "list",
+   "t": "Blue light glasses, 2 pack",
+   "st": "amazon",
+   "p": 6.98,
+   "u": "https://www.amazon.com/dp/B0C6Q8PZ8Y",
+   "s": "https://budgetbuzz.deals/product/B0C6Q8PZ8Y/blue-light-blocking-glasses-2-pack-blue-light-glasses-men-blue-light-glasses-b0c6q8pz8y/",
+   "c": "2026-12-21",
+   "n": "Lowest price since Oct 31",
+   "k": "blue ray light glasses"
+  },
+  {
+   "cat": "list",
+   "t": "Clarity rimless blue light glasses",
+   "st": "amazon",
+   "p": 18.99,
+   "was": 23.99,
+   "u": "https://www.amazon.com/dp/B0H761ZYRT",
+   "s": "https://budgetbuzz.deals/product/B0H761ZYRT/clarity-blue-glasses-for-women-and-men-blue-light-blocking-glasses-rimless-b0h761zyrt/",
+   "c": "2026-12-18",
+   "n": "Lowest price since Oct 23",
+   "k": "blue ray light glasses"
+  }
+ ],
+ "stores": {
+  "patel": {
+   "n": "Patel Brothers",
+   "a": "6205 Coit Rd, Suite 201, Plano",
+   "flier": "https://www.patelbros.com/store-promotions"
+  },
+  "bazaar": {
+   "n": "India Bazaar",
+   "a": "832 W Spring Creek Pkwy, Plano",
+   "flier": "https://www.weeklyad.io/india-bazaar"
+  },
+  "mandi": {
+   "n": "Desi Mandi",
+   "a": "420 E Round Grove Rd, Unit 700, Lewisville",
+   "flier": "https://desimate.app/"
+  },
+  "costco": {
+   "n": "Costco",
+   "a": "3800 N Central Expy, Plano"
+  },
+  "heb": {
+   "n": "H-E-B",
+   "a": "6001 Preston Rd, Plano"
+  }
+ }
+}
