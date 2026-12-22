@@ -176,9 +176,9 @@
     t = t.filter(Boolean); i = i.filter(Boolean);
     var k = -1; i.forEach(function (n, j) { if (k < 0 && n.tagName === 'H2' && /Tools built for you/.test(n.textContent)) k = j; });
     var moved = k >= 0 ? i.splice(k, 2) : [];
-    return [E('p', 'mu', 'One place now. Use now = helpers that work today. Ideas and news = what the morning job found in your videos and AI news; when an idea gets built, it moves up to Use now.'),
+    return [E('p', 'mu', 'Use now = tools that work today. Ideas and news = what the morning run found for you to decide on.'),
       E('div', 'chips', M.on(E('button', 'chip', M.ico('link'), 'Save a link for any app'), function () { openLink(); }), M.on(E('button', 'chip', 'Go to Ideas and news'), function () { var h = document.getElementById('mx-ideas'); if (h) h.scrollIntoView({ behavior: 'smooth', block: 'start' }); })),
-      installCard(), calCard(), M.h2('Use now')].concat(t, moved, [(function () { var h = M.h2('Ideas and news'); h.id = 'mx-ideas'; return h; })()], i, [M.h2('Links you saved'), linkList(null, 30)]);
+      window.MANA_IDEAS && window.MANA_IDEAS.top || null, M.h2('Use now')].concat(t, moved, [installCard(), calCard(), (function () { var h = M.h2('Ideas and news'); h.id = 'mx-ideas'; return h; })()], i, [M.h2('Links you saved'), linkList(null, 30)]).filter(Boolean);
   }
 
   // ---- Deals ----

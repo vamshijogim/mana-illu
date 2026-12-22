@@ -26,6 +26,7 @@
       var bad = PATCHES.filter(function (p) { return count(html, p.re) !== 1; }).map(function (p) { return p.id; });
       if (bad.length) { ST.why = 'page changed, hook not found: ' + bad.join(', '); console.log('Mana add-ons off: ' + ST.why); return html; }
       PATCHES.forEach(function (p) { html = html.replace(p.re, p.to); });
+      (window.MANA_OPT || []).forEach(function (p) { try { var c = count(html, p.re); if (c === 1 || (p.all && c > 0)) html = html.replace(p.re, p.to); else console.log('Mana add-on: optional patch skipped', p.id); } catch (e) {} }); // small extras: skipped alone if the page changed
       ST.ok = true; return html;
     } catch (e) { ST.why = 'patch error'; console.log('Mana add-ons', e); return html; }
   };
