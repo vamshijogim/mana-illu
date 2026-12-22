@@ -289,7 +289,7 @@
   function coupons(t0) {
     if (!LV) return [none('Loading coupons\u2026')];
     var G = codeGroups(t0), am = G.filter(function (g) { return g.st === 'Amazon'; }), ot = G.filter(function (g) { return g.st !== 'Amazon'; }), C = clipsNow(t0), ch = (LV.codes && LV.codes.checked || []).filter(function (s) { return !G.some(function (g) { return g.st === s; }); });
-    var T = (FOUND && FOUND.tryc || []).filter(function (x) { return check(x.u).ok && ago(x.c, t0) <= 10; });
+    var T = (LV && LV.tryc || []).filter(function (x) { return check(x.u).ok && ago(x.c, t0) <= 10; });
     return [E('p', 'mu', 'Tap a code to copy it, then paste it at checkout. Only codes re-checked in the last few days are here. A store can still end one early.'),
       head('Amazon', 'Amazon codes work on one product each.'), am.length ? E('div', 'dx-grid', am.map(function (g) { return codeCard(g, t0); })) : none('No checked Amazon code today.'),
       T.length ? E('section', 'card pad dx-try', E('b', '', 'Blue light glasses'), E('p', 'dx-n', 'No current coupon was found for the two pairs on your list. This other pair may have one:'), T.map(function (x) { return E('div', 'dx-on', M.out(x.u, x.t, ''), E('span', 'dx-n', x.n)); })) : null,
