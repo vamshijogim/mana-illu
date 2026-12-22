@@ -30,7 +30,8 @@
     return out;
   };
   window.MANA_GYM.text = gymText;
-  window.MANA_OPT = (window.MANA_OPT || []).concat([{ id: 'gym', re: /var GYM = (\['', '[^\]]*\]);/g, to: function (m, l) { return 'var GYM = window.MANA_GYM ? window.MANA_GYM(' + l + ') : ' + l + ';'; } },
+  window.MANA_OPT = (window.MANA_OPT || []).concat([{ id: 'tax-india', re: /(Wise transfers to India) \([^)"]*\)/g, to: function (m, l) { return l; } }, // one amount only, in Money
+    { id: 'gym', re: /var GYM = (\['', '[^\]]*\]);/g, to: function (m, l) { return 'var GYM = window.MANA_GYM ? window.MANA_GYM(' + l + ') : ' + l + ';'; } },
     // Shaolin + Japanese practice as its own line in Today (time can be changed in Edit my routine; a tick counts as a day with movement)
     { id: 'practice-key', re: /\['ganji', 'Ragi ganji', 340\]/g, to: function () { return "['practice', 'Shaolin + Japanese practice', 305], ['ganji', 'Saunf water', 340]"; } },
     // VamFit: only saunf water until breakfast, so the old ragi ganji line is corrected here too
