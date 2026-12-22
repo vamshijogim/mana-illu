@@ -57,8 +57,9 @@ input[type=range]{width:100%}
 .hide{display:none!important}
 .inp{display:block;width:100%;margin-top:4px;padding:10px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);font-size:16px;min-height:44px}
 </style></head><body>
-<header class="top"><div class="hrow"><h1>Poker Coach</h1><span class="badge" id="rank">Rookie</span></div><nav class="tabs" id="tabs" aria-label="Sections"></nav></header>
+<header class="top"><div class="hrow"><a id="bk" href="../" hidden style="text-decoration:none;color:var(--ac);font-weight:600;padding:10px 4px;margin:-6px 0">‹ Mana Illu</a><h1>Poker Coach</h1><span class="badge" id="rank">Rookie</span></div><nav class="tabs" id="tabs" aria-label="Sections"></nav></header>
 <main class="wrap" id="main"></main><div class="toast hide" id="toast" role="status"></div>
+<script src="table.js?v=20261222b"></script>
 <script>/* Poker Coach engine: cards, 7-card evaluator, equity, ranges, side pots. No network, no libraries. */
 var PE = (function () {
   var RANKS = '23456789TJQKA', SUITS = 'shdc', SUITSYM = ['♠', '♥', '♦', '♣'];
@@ -685,13 +686,14 @@ if (typeof module !== 'undefined') module.exports = PK;
   function fmt(n) { return PC.fmt(n); } function pc(x) { return Math.round(x * 100) + '%'; }
   function pick(a) { return a[Math.floor(Math.random() * a.length)]; }
   var tt; function toast(t, ms) { var el = $('#toast'); el.innerHTML = t; el.classList.remove('hide'); clearTimeout(tt); tt = setTimeout(function () { el.classList.add('hide'); }, ms || 2600); }
-  var main = $('#main'), view = 'home', sub = null;
-  var TABS = [['home', 'Home'], ['learn', 'Learn'], ['drills', 'Drills'], ['play', 'Play'], ['legends', 'Legends'], ['tips', 'Coach tips'], ['real', 'Real games'], ['me', 'Progress']];
+  var main = $('#main'), view = 'table', sub = null;
+  var TABS = [['table', 'Guided table'], ['home', 'Home'], ['learn', 'Learn'], ['drills', 'Drills'], ['play', 'Play'], ['legends', 'Legends'], ['tips', 'Coach tips'], ['real', 'Real games'], ['me', 'Progress']];
   function nav() { $('#tabs').innerHTML = TABS.map(function (t) { return '<button data-v="' + t[0] + '" class="' + (view === t[0] ? 'on' : '') + '">' + t[1] + '</button>'; }).join(''); }
   $('#tabs').addEventListener('click', function (e) { var b = e.target.closest('button'); if (b) go(b.dataset.v); });
   function go(v, s) { view = v; sub = s || null; nav(); draw(); window.scrollTo(0, 0); try { localStorage.setItem(KEY + '.tab', v); } catch (e) {} }
   function paintBadge() { $('#rank').textContent = rankOf(S.xp).name; }
-  function draw() { var f = { home: home, learn: learn, drills: drills, play: play, legends: legends, tips: tips, real: real, me: me }[view] || home; f(); }
+  function table() { PT.mount(main); }
+  function draw() { if (view !== 'table') PT.unmount(main); var f = { table: table, home: home, learn: learn, drills: drills, play: play, legends: legends, tips: tips, real: real, me: me }[view] || home; f(); }
   main.addEventListener('click', function (e) { var b = e.target.closest('[data-go]'); if (b) { var p = b.dataset.go.split(':'); go(p[0], p[1]); } });
   function allLessons() { var L = []; PK.levels.forEach(function (lv) { lv.lessons.forEach(function (x) { L.push({ lv: lv, l: x }); }); }); return L; }
   function nextLesson() { var L = allLessons(); for (var i = 0; i < L.length; i++) if (!S.done[L[i].l.id]) return L[i]; return null; }
@@ -704,7 +706,7 @@ if (typeof module !== 'undefined') module.exports = PK;
       '<div class="grid2" style="margin-top:12px"><div class="meter"><b>' + nd + '/' + L.length + '</b><span>lessons done</span></div><div class="meter"><b>' + (tot ? Math.round((g.great + g.ok * 0.5) / tot * 100) + '%' : '-') + '</b><span>coach score</span></div></div></div>' +
       '<div class="card"><b>Coach:</b> I will take you from your first hand to playing with confidence. Learn a lesson, drill it, then play practice hands where I explain every decision. Practice only, no real money.</div>' +
       (nl ? '<button class="btn wide" data-go="learn:' + nl.l.id + '">Next lesson: ' + esc(nl.l.t) + '</button>' : '<div class="fb good">All lessons done. Keep playing and drilling to reach World Champion.</div>') +
-      '<div class="grid2" style="margin-top:8px"><button class="btn ghost" data-go="play">Play a hand</button><button class="btn ghost" data-go="drills">Quick drill</button></div>' +
+      '<div class="grid2" style="margin-top:8px"><button class="btn ghost" data-go="table">Guided table</button><button class="btn ghost" data-go="drills">Quick drill</button></div>' +
       '<div class="card"><b>Tip of the day</b><div>' + esc(tip) + '</div></div>' +
       '<div class="card"><b>Getting ready for a game with clients?</b><div class="muted">Read the playbook under Coach tips, then play 50 practice hands.</div><button class="btn ghost" style="margin-top:8px" data-go="tips">Open playbook</button></div>';
   }
@@ -1085,8 +1087,9 @@ if (typeof module !== 'undefined') module.exports = PK;
   function theme(t) { document.documentElement.dataset.theme = t === 'dark' ? 'dark' : 'light'; }
   var qp = new URLSearchParams(location.search); if (qp.get('theme')) theme(qp.get('theme')); else if (window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches) theme('dark');
   addEventListener('message', function (e) { if (e.data && e.data.miTheme) theme(e.data.miTheme); });
-  try { var t0 = localStorage.getItem(KEY + '.tab'); if (t0 && TABS.some(function (t) { return t[0] === t0; })) view = t0; } catch (e) {}
+  try { var t0 = localStorage.getItem(KEY + '.tab'); if (t0 && localStorage.getItem('pokerTable.v1') && TABS.some(function (t) { return t[0] === t0; })) view = t0; } catch (e) {}
   if (location.hash && TABS.some(function (t) { return '#' + t[0] === location.hash; })) view = location.hash.slice(1);
+  try { if (/from=mana/.test(location.search) || sessionStorage.getItem('pkMana')) { sessionStorage.setItem('pkMana', '1'); $('#bk').hidden = false; document.body.classList.add('fm'); } } catch (e) {}
   paintBadge(); nav(); draw();
   window.PokerCoach = { go: go, state: function () { return S; }, game: function () { return G; }, heroAct: heroAct, newGame: newGame };
 })();

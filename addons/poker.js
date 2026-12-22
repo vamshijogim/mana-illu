@@ -5,7 +5,7 @@
    Wide screens: a Poker tab after Study Notes. Phones: a Poker Coach card at the top of Tools, so the bottom bar keeps its 8 buttons. */
 (function () {
   'use strict';
-  var VER = 'poker-1.1 (2026-12-22)';
+  var VER = 'poker-2.0 (2026-12-22)';
   var PAGE = 'poker/';
   var M = null, F = null;
   function wide() { try { return matchMedia('(min-width: 600px)').matches; } catch (e) { return innerWidth >= 600; } }
@@ -28,8 +28,10 @@
     }
     return F;
   }
+  function full() { location.href = PAGE + '?from=mana&theme=' + (dark() ? 'dark' : 'light'); }
   function pokerView() {
-    var bar = E('div', 'snbar', E('span', 'mu', 'Texas Hold\u2019em from the rules up: lessons, drills, practice hands with a coach, Pro mode. Practice chips only.'),
+    if (!wide()) return [E('div', 'card pad', E('b', '', '\u2660 Poker Coach'), E('p', 'mu', 'Two cards each, everyone\u2019s cards face up, and a coach that says wait, play or fold, and why.'), M.on(E('button', 'btn', 'Open the table'), full))];
+    var bar = E('div', 'snbar', E('span', 'mu', 'Guided practice, lessons and drills. Practice chips only.'),
       M.out(new URL(PAGE, location.href).href, 'Open full screen', 'chip', 'share'));
     var f = frame();
     requestAnimationFrame(fit); setTimeout(fit, 300);
@@ -37,8 +39,8 @@
   }
   function toolsCard() {
     return E('div', 'card pad mxpokercard', E('b', '', '\u2660 Poker Coach'),
-      E('div', 'mu', 'Learn and practice Texas Hold\u2019em before client games: lessons, a coach on every hand, Pro mode with casino fees.'),
-      E('div', 'chips', M.on(E('button', 'btn', 'Open Poker Coach'), function () { M.go('poker'); })));
+      E('div', 'mu', 'Guided table: see every hand, and a coach tells you to wait, play or fold, and why.'),
+      E('div', 'chips', M.on(E('button', 'btn', 'Open Poker Coach'), full)));
   }
 
   window.MANA_ADDONS = window.MANA_ADDONS || [];
@@ -51,7 +53,7 @@
       out.splice(at < 0 ? out.length : at + 1, 0, ['poker', 'Poker']); return out;
     },
     init: function (m) {
-      M = m;
+      M = m; var cs = document.createElement('style'); cs.textContent = 'body:has(#mxpoker) #find{display:none}'; document.head.append(cs);
       if (M.P && !M.P.poker) M.P.poker = 'M12 3c3 4 7 6 7 10a4 4 0 0 1-7 2.5V18l2 3H10l2-3v-2.5A4 4 0 0 1 5 13c0-4 4-6 7-10z';
       var oldTools = M.V.tools;
       if (oldTools) M.V.tools = function () {
