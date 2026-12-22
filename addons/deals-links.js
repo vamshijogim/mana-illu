@@ -237,7 +237,7 @@
   function indianStores() {
     var S = FOUND && FOUND.stores || {}, L = ['patel', 'bazaar', 'mandi'].filter(function (k) { return S[k] && check(S[k].flier).ok; }); if (!L.length) return [];
     var none = !liveNow(today()).some(function (x) { return L.indexOf(x.st) >= 0; });
-    return [M.h2('Indian stores'), E('section', 'card pad', none ? E('p', 'mu', 'No item prices read from this week\u2019s fliers yet. Open the flier for now.') : null, L.map(function (k) { return E('div', 'mx-row', E('div', '', E('b', '', PLACES[k][0]), E('div', 'mu', PLACES[k][1]), E('div', 'chips', M.out(S[k].flier, 'Flier', 'chip'), M.out('https://www.google.com/maps/dir/?api=1&destination=' + encodeURIComponent(PLACES[k][2]), 'Directions', 'chip')))); }))];
+    return [M.h2('Indian stores'), E('section', 'card pad', none ? E('p', 'mu', 'No current flier prices found for these stores (checked Dec 22). Old flier prices are not shown.') : null, L.map(function (k) { return E('div', 'mx-row', E('div', '', E('b', '', PLACES[k][0]), E('div', 'mu', PLACES[k][1]), E('div', 'chips', M.out(S[k].flier, 'Store page', 'chip'), M.out('https://www.google.com/maps/dir/?api=1&destination=' + encodeURIComponent(PLACES[k][2]), 'Directions', 'chip')))); }))];
   }
   function more(title, body) { return E('details', 'card pad dl-m', E('summary', '', title), body); }
   function dealsView() {
