@@ -228,6 +228,7 @@
         var old = M.V[k];
         M.V[k] = function () {
           var r = old.apply(this, arguments); r = Array.isArray(r) ? r.slice() : [r];
+          if (k === 'deals' && DL && DL.tab && DL.tab() !== 'tools') return r;
           if (k === 'deals') { var at = -1; r.forEach(function (n, i) { if (at < 0 && n && n.tagName === 'H2' && /^Gas$/.test(n.textContent)) at = i; }); var tb = trackBlock(); if (at < 0) r = r.concat(tb); else r.splice.apply(r, [at, 0].concat(tb)); }
           return r.concat(yoursBlock(k === 'ideas' ? 'tools' : k));
         };
