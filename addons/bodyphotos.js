@@ -2,11 +2,11 @@
    Asked for: "there is no option for me to drag and drop on phone ... easy option to upload in app directly".
    The Body check card used to open the OneDrive web folder, which cannot upload from a phone. It now has Front, Side and Back buttons
    (camera or photo library) and one button that hands all of them to the phone's share sheet, where OneDrive is picked.
-   Photos stay in this browser's own storage, the same place and shape VamFit uses. No network calls, no AI, no keys in this file.
+   Photos stay in this browser's own storage, the same place and shape VamFit uses. Once OneDrive is connected (one time, in VamFit) they are saved by themselves through the family backend; no AI, no keys in this file.
    If the card is not found, or this browser cannot keep photos, the old OneDrive link stays as it was. */
 (function () {
   'use strict';
-  var VER = 'bodyphotos-1.1 (2026-12-22)', LINK = 'a[href*="22d05647997d4868"]', POSES = ['Front', 'Side', 'Back'], WEEK = 6 * 864e5;
+  var VER = 'bodyphotos-1.2 (2026-12-22)', LINK = 'a[href*="22d05647997d4868"]', POSES = ['Front', 'Side', 'Back'], WEEK = 6 * 864e5;
   function E(t, c) { var e = document.createElement(t); if (c) e.className = c; for (var i = 2; i < arguments.length; i++) { var x = arguments[i]; if (x != null) e.append(x); } return e; }
   function day() { var n = new Date(); return n.getFullYear() + '-' + ('0' + (n.getMonth() + 1)).slice(-2) + '-' + ('0' + n.getDate()).slice(-2); }
   function db() { return new Promise(function (ok, no) { try { var r = indexedDB.open('vamfitPhotos', 1);
@@ -24,7 +24,7 @@
     im.src = u; }); }
   function newest(L) { var o = {}, now = Date.now(); L.forEach(function (r) { if (r && r.b && now - r.at <= WEEK && (!o[r.pose] || o[r.pose].at < r.at)) o[r.pose] = r; }); return o; }
 
-  var box = null, msg, slots, send, steps, see, SHOW = false, CUR = {}, URLS = [], SHARING = false;
+  var box = null, msg, slots, send, steps, see, SHOW = false, CUR = {}, URLS = [], SHARING = false, AUTO = false, BUSY = false, note;
   function say(t) { msg.textContent = t; }
   function todo() { return POSES.map(function (p) { return CUR[p]; }).filter(function (r) { return r && !r.sent; }); }
   function paint() {
@@ -38,10 +38,10 @@
     var got = POSES.filter(function (p) { return CUR[p]; }), n = todo().length, need = ['Front', 'Side'].filter(function (p) { return !CUR[p]; });
     see.hidden = !got.length; see.textContent = SHOW ? 'Hide photos' : 'Show photos';
     var S = [[!need.length, 'Photos', got.length ? got.join(', ') + ' added' + (need.length ? '. Still to add: ' + need.join(', ').toLowerCase() : '') : 'Tap the boxes below: front and side. Back is optional'],
-      [got.length > 0 && !n, 'Copy in OneDrive', !got.length ? 'After you add photos' : n ? 'Tap Save to OneDrive below' : 'Sent from this phone'],
+      [got.length > 0 && !n, 'Copy in OneDrive', !got.length ? 'After you add photos' : n ? (AUTO ? 'Saving by itself\u2026' : 'Tap Save to OneDrive below') : got.every(function (p) { return CUR[p].od; }) ? 'Saved by itself' : 'Sent from this phone'],
       [false, 'Waist and numbers', 'Save your waist below, then open VamFit \u203a Sunday body check. That is what updates your plan']], nx = 0; while (nx < 2 && S[nx][0]) nx++;
     steps.replaceChildren.apply(steps, S.map(function (x, i) { return E('li', '', E('span', '', x[0] ? '\u2705' : i === nx ? '\ud83d\udc49' : '\u25ab\ufe0f'), E('div', '', E('b', '', x[1] + (!x[0] && i === nx ? ' \u00b7 next' : '')), E('div', 'mu', x[2]))); }));
-    send.hidden = !n; send.textContent = 'Save ' + (n === 1 ? '1 photo' : n + ' photos') + ' to OneDrive';
+    send.hidden = !n || AUTO; note.textContent = AUTO ? 'Photos save to your OneDrive by themselves, in the Apps folder.' : 'Saving opens the share sheet: pick OneDrive, then 05. Health \u203a 07. Body-Check. The photos go nowhere else.'; send.textContent = 'Save ' + (n === 1 ? '1 photo' : n + ' photos') + ' to OneDrive';
   }
   function load() { return all().then(function (L) { CUR = newest(L); paint(); }); }
   function add(p, f) {
@@ -49,9 +49,19 @@
     say('Adding ' + p.toLowerCase() + '\u2026');
     shrink(f).then(function (b) { var d = day(), at = Date.now(), r = { id: d + '-' + p + '-' + at + '-' + Math.random().toString(36).slice(2, 7), d: d, pose: p, b: b, at: at }, old = CUR[p];
       return write([r], old && old.d === d ? [old.id] : []).then(function () { CUR[p] = r; paint(); var left = POSES.filter(function (x) { return !CUR[x]; });
-        say(left.length ? p + ' added. Next: ' + left[0].toLowerCase() + ', or save now.' : 'All added. Tap Save to OneDrive.'); });
+        if (AUTO) { auto(); return; } say(left.length ? p + ' added. Next: ' + left[0].toLowerCase() + ', or save now.' : 'All added. Tap Save to OneDrive.'); });
     }).catch(function () { say('Could not keep the photo on this phone (storage full or private browsing).'); });
   }
+  function od(a) { return new Promise(function (ok, no) { google.script.run.withSuccessHandler(ok).withFailureHandler(no).od(a); }); }
+  function b64(b) { return new Promise(function (ok, no) { var r = new FileReader(); r.onload = function () { ok(String(r.result).split(',')[1] || ''); }; r.onerror = function () { no(r.error); }; r.readAsDataURL(b); }); }
+  function auto() { // one photo at a time; any trouble brings the Save button back
+    var r = todo()[0]; if (!AUTO || BUSY || !r || !box) return; BUSY = true; say('Saving ' + r.pose.toLowerCase() + ' to OneDrive\u2026');
+    b64(r.b).then(function (x) { return od({ act: 'put', name: 'Vamshi - Body Check - ' + r.pose + ' - ' + r.d + '.jpg', b64: x }); }).then(function (o) {
+      if (!o || !o.saved) { var e = new Error('no'); e.sign = o && o.bad === 'signin'; throw e; }
+      r.sent = Date.now(); r.od = 1; return write([r]).then(function () { BUSY = false; say('\u2705 ' + r.pose + ' is in your OneDrive.'); paint(); auto(); });
+    }).catch(function (e) { BUSY = AUTO = false; paint(); say(e.sign ? 'OneDrive needs your OK again: open VamFit \u203a Progress photos \u203a Automatic save to OneDrive.' : 'Could not reach OneDrive. The photo is safe on this phone. It tries again next time, or tap Save.'); });
+  }
+  function odCheck() { try { od({ act: 'status' }).then(function (o) { if (o && o.v && o.on) { AUTO = true; if (box) { paint(); auto(); } } }).catch(function () {}); } catch (e) {} }
   function share() {
     var L = todo(); if (!L.length || SHARING) return;
     var F = L.map(function (r) { return new File([r.b], 'Vamshi - Body Check - ' + r.pose + ' - ' + r.d + '.jpg', { type: r.b.type || 'image/jpeg' }); }); // no waiting before share(): iPhone needs it right after the tap
@@ -68,7 +78,7 @@
     msg = E('p', 'mu'); msg.setAttribute('aria-live', 'polite');
     var f = E('a', 'mu', 'See the folder in OneDrive'); f.href = folder; f.target = '_blank'; f.rel = 'noopener noreferrer';
     box = E('div', 'bp', E('p', 'mu', 'Same spot, same light, before food. Tap each box to take or pick a photo.'), steps, slots, send, msg, see,
-      E('p', 'mu', 'Saving opens the share sheet: pick OneDrive, then 05. Health \u203a 07. Body-Check. The photos go nowhere else.'), f);
+      note = E('p', 'mu'), f);
   }
   function fix(root) {
     var a = root.querySelector(LINK); if (!a || (box && box.contains(a))) return;
@@ -83,8 +93,8 @@
     var main = M.q('#main'); if (!main || !window.indexedDB) return;
     all().then(function (L) { css(); CUR = newest(L);
       (M.BUILT || []).forEach(function (b) { if (/Body check: waist here/.test(b[0])) b[0] = '\ud83d\udcf8 Body check: waist and photos here, saved to your OneDrive'; });
-      var run = function () { try { var had = !!box; fix(main); if (!had && box) paint(); } catch (e) { console.log('Mana bodyphotos', e); } };
-      new MutationObserver(run).observe(main, { childList: true, subtree: true }); run();
+      var run = function () { try { var had = !!box; fix(main); if (!had && box) { paint(); auto(); } } catch (e) { console.log('Mana bodyphotos', e); } };
+      new MutationObserver(run).observe(main, { childList: true, subtree: true }); run(); odCheck();
       document.addEventListener('visibilitychange', function () { if (!document.hidden && box && !SHARING) load().catch(function () {}); });
     }).catch(function () {}); // no storage: the old link stays
   } });
