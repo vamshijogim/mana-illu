@@ -5,34 +5,26 @@
    Wide screens: a Food tab in the top bar. Phones: the first card in Health, so the bottom bar keeps its 8 buttons. */
 (function () {
   'use strict';
-  var VER = 'food-1.0 (2026-12-21)';
+  var VER = 'food-2.0 (2026-12-22)';
   var PAGE = 'food/';
   var M = null, F = null;
   function wide() { try { return matchMedia('(min-width: 600px)').matches; } catch (e) { return innerWidth >= 600; } }
   function E(t, c, k) { return M.el.apply(null, arguments); }
-  function fit() {
-    if (!F || !F.isConnected) return;
-    var top = F.getBoundingClientRect().top + (window.scrollY || 0), nav = innerWidth < 900 ? (M.q('nav') ? M.q('nav').offsetHeight : 0) : 0;
-    F.style.height = Math.max(420, Math.floor(innerHeight - Math.max(0, top - (window.scrollY || 0)) - nav - 8)) + 'px';
-  }
   function frame() {
     if (!F) {
       F = document.createElement('iframe'); F.id = 'mxfood'; F.title = 'Food plan'; F.src = PAGE;
-      F.style.cssText = 'border:0;width:100%;height:calc(100dvh - 160px);display:block;border-radius:16px;background:transparent';
-      addEventListener('resize', fit);
+      F.style.cssText = 'border:0;width:100%;height:1400px;display:block;background:transparent'; F.scrolling = 'no';
     }
     return F;
   }
   function foodView() {
-    var bar = E('div', 'snbar', E('span', 'mu', 'Breakfast and lunch from VamFit, supper from the restaurant dishes. Tap Change on any meal.'),
+    var bar = E('div', 'snbar', E('span', 'mu', 'What to cook, how to make it and what to buy. Send any of it to the family.'),
       M.out(new URL(PAGE, location.href).href, 'Open full screen', 'chip', 'share'));
-    var f = frame();
-    requestAnimationFrame(fit); setTimeout(fit, 300);
-    return [bar, f];
+    return [bar, frame()]; // the food page sets its own height, so there is one scrollbar
   }
   function healthCard() {
     return E('div', 'card pad mxfoodcard', E('b', '', 'Food plan'),
-      E('div', 'mu', 'Today\u2019s breakfast, lunch and supper, with a Change button and recipe videos.'),
+      E('div', 'mu', 'What to cook today, how to make it and what to buy this week.'),
       E('div', 'chips', M.on(E('button', 'btn', 'Open food plan'), function () { M.go('food'); })));
   }
 
@@ -54,7 +46,7 @@
         try { if (!wide()) { r = Array.isArray(r) ? r.slice() : [r]; r.unshift(healthCard()); } } catch (e) { console.log('Mana food card', e); }
         return r;
       };
-      if (M.BUILT) M.BUILT.splice(Math.max(0, M.BUILT.length - 1), 0, ['\ud83c\udf5b Food plan: breakfast, lunch and supper for each day, Change any meal, recipe videos', wide() ? 'Food' : 'Health, first card', 'food']);
+      if (M.BUILT) M.BUILT.splice(Math.max(0, M.BUILT.length - 1), 0, ['\ud83c\udf5b Food plan: what to cook, how to make it, what to buy; send it to the family', wide() ? 'Food' : 'Health, first card', 'food']);
     }
   });
 })();
