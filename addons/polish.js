@@ -4,10 +4,11 @@
    2. Ideas for today: leaves out lines that only report a past status, shows dates as "Jan 4", and drops a wrong name on his own health lines.
    3. Says so when the morning job has not refreshed the to-do list or calendar.
    4. Layout: gaps between cards, buttons that stay inside their card, icons level with their text, a soft fade when the tab changes.
+   5. Laptop: titles line up with the cards, short cards share the width, Show all never leaves a half-empty row. Phone: the date under the title stays on one line.
    No Apps Script deploy, no network calls, no personal data in this file. */
 (function () {
   'use strict';
-  var VER = 'polish-1.0 (2026-12-22)', DAY = 864e5, W1 = Date.UTC(2026, 9, 26), FROM = 10;
+  var VER = 'polish-1.1 (2026-12-22)', DAY = 864e5, W1 = Date.UTC(2026, 9, 26), FROM = 10;
   // ---- 1. gym text ----
   var N = { A: 'Upper A', B: 'Lower A', C: 'Upper B', D: 'Lower B', E: 'Push + glutes', F: 'Back + quads', G: 'Back + legs', H: 'Chest + hamstrings', I: 'Legs: hamstrings + glutes', J: 'Push + arms', K: 'Legs: quads + calves', L: 'Pull + arms' };
   var WEEKS = ['EFGH', 'IJKL', 'ABCD', 'DCBA'];
@@ -69,9 +70,23 @@
     '#main>.card+.card,#main>.card+details,#main>details+.card,#main>.tiles+.card,#main>.tiles+details,.cols>div>.card+.card,.cols>div>.card+details,.cols>div>.tiles+.card,.cols>div>.tiles+details{margin-top:12px}' +
     '#main>.chips+.card,#main>.chips+details,#main>.chip+.card,#main>.btn+.card,#main>.mu+.chips,#main .btn+.list,#main .list+.card,#main .card+.list{margin-top:12px}' +
     '.vfc .ic{width:40px;height:40px;border-radius:12px;display:grid;place-items:center}.vfc .chip{flex:none}' +
+    '.chips{align-items:center}.chips>.btn{margin-top:0}.chips:has(>.btn){margin-top:10px}.two:has(>label){align-items:end}.bar.stack~.kv,.card .kv{max-width:560px}.kv .amt{margin-left:auto}' +
+    '@media(max-width:599px){.top small{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}}' +
+    '@media(min-width:900px){.top{padding-left:24px!important;padding-right:24px!important}.kv.k6{max-width:none;display:grid;grid-template-columns:repeat(auto-fill,minmax(330px,1fr));gap:8px 56px}.list.w>.card{height:100%;margin:0}.list.w{align-items:stretch!important}.addrow{grid-template-columns:repeat(auto-fit,minmax(160px,240px))}#main .mu{max-width:110ch}}' +
+    '@media(min-width:1280px){.top{padding-left:32px!important;padding-right:32px!important}.tiles.apps,.tiles.apps.apptop{grid-template-columns:repeat(auto-fit,minmax(140px,1fr))!important}.tiles:not(.apps){grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}}' +
     '.cols>div>.chips+.card{margin-top:12px}.px-old{background:var(--ab);color:var(--a);border-radius:14px;padding:12px 14px;margin:0 0 12px;display:grid;gap:2px;font-size:14px;line-height:1.4}' +
     '@media(prefers-reduced-motion:no-preference){.btn,.chip,.ib,.tile,nav button{transition:transform .16s ease,background-color .16s ease}.btn:active,.chip:active,.ib:active,.tile:active,nav button:active{transform:scale(.96)}' +
     '#main.px-in>*{animation:pxin .32s cubic-bezier(.2,.7,.3,1) both}#main.px-in>*:nth-child(2){animation-delay:.03s}#main.px-in>*:nth-child(3){animation-delay:.06s}#main.px-in>*:nth-child(n+4){animation-delay:.09s}@keyframes pxin{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}}';
+  function layout(M, main) { // after every redraw
+    var W = innerWidth, sm = document.getElementById('day');
+    if (sm) { var t = sm.textContent, full = sm.dataset.full || (sm.dataset.full = t), want = W < 600 && M.view() !== 'home' ? full.replace(/^Hi [^,]+, /, '') : full; if (t !== want) sm.textContent = want; }
+    Array.prototype.forEach.call(main.querySelectorAll('.kv'), function (k) { if (k.children.length >= 6 && !k.classList.contains('k6')) k.classList.add('k6'); });
+    if (W < 900) return;
+    Array.prototype.forEach.call(main.querySelectorAll('.list.w'), function (L) { // fill the last row before the Show all button
+      var c = Array.prototype.slice.call(L.children), n = c.filter(function (x) { return !x.hidden; }).length, b = L.nextElementSibling; if (n === c.length || !n || !b || !/^Show all/.test(b.textContent)) return;
+      var cols = getComputedStyle(L).gridTemplateColumns.split(' ').length, to = Math.ceil(n / cols) * cols; if (to === n) return;
+      c.slice(0, to).forEach(function (x) { x.hidden = false; }); if (to >= c.length) b.remove(); });
+  }
   window.MANA_ADDONS = window.MANA_ADDONS || [];
   window.MANA_ADDONS.push({ id: 'polish', ver: VER, views: {}, init: function (M) {
     if (!document.getElementById('px-css')) { var s = document.createElement('style'); s.id = 'px-css'; s.textContent = CSS; document.head.appendChild(s); }
@@ -82,7 +97,8 @@
       try { var o = stale(M); if (o) { r = Array.isArray(r) ? r.slice() : [r]; r.unshift(o); } } catch (e) { console.log('Mana polish', e); }
       return r;
     };
-    var main = M.q('#main'), last = '', tm = 0; if (!main) return;
-    new MutationObserver(function () { var v = M.view(); if (v === last) return; last = v; main.classList.add('px-in'); clearTimeout(tm); tm = setTimeout(function () { main.classList.remove('px-in'); }, 600); }).observe(main, { childList: true });
+    var main = M.q('main'), last = '', tm = 0; if (!main) return;
+    var lay = function () { try { layout(M, main); } catch (e) { console.log('Mana polish', e); } }; lay(); addEventListener('resize', lay);
+    new MutationObserver(function () { lay(); var v = M.view(); if (v === last) return; last = v; main.classList.add('px-in'); clearTimeout(tm); tm = setTimeout(function () { main.classList.remove('px-in'); }, 600); }).observe(main, { childList: true });
   } });
 })();
