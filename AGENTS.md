@@ -31,6 +31,7 @@ Written so a person or any AI coding tool can take over. Nothing here depends on
 ## Tools that a person must refresh now and then (nothing breaks if they do not)
 - Health check "What should I do?": edit `vamfit/build_help.py` (problems, sources, prices, doctors), run it, publish `docs/help.json`. Every tip needs a source or the label "Common sense". Read ratings, insurance listings and prices again about every 3 months; a price older than 45 days hides itself.
 - Cooking playlists: `vamfit/read_lists.py` (runs by itself weekly).
+- Immigration page: `addons/immig.js` (page), `addons/immig-data.js` (general steps, questions, lawyers and prices; raise `checked` after a hand check), `tools/immig_news.py` writes `immig.json` in the morning job, `tools/immig_voice.py` records changed lines. Never write family facts in these files.
 - Item prices for the Deals search: `tools/item_deals.py`, word list `Q`. Costco gas: `tools/costco_gas.py`. Both run in the morning job on GitHub.
 - Lessons with moving pictures: `learn-hub/concepts.js` and `tools/`; a nightly job on GitHub makes new ones and the kids' news (needs GEMINI_API_KEY). `tools/cx_voice.py` records the voice.
 - Exercise figures: `vamfit/docs/moves.js` (poses and cues). Cooking steps: `vamfit/docs/cook.js` (used by VamFit, the Food page and both kids' apps). New or changed sentence: record it with `vamfit/tools/moves_voice.py` (steps at the top of the file).

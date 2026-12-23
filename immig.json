@@ -1,0 +1,191 @@
+{
+ "at": "2026-12-23T18:32Z",
+ "old": [],
+ "chart": {
+  "m": "2027-01",
+  "use": "filing"
+ },
+ "india": {
+  "m": "2027-01",
+  "u": "https://www.murthy.com/2026/12/22/january-2027-visa-bulletin/",
+  "eb1": "2023-06-01",
+  "eb2": "2014-03-01",
+  "eb3": "2014-05-22"
+ },
+ "pages": [
+  {
+   "id": "h1b",
+   "t": "H-1B work visa",
+   "u": "https://www.uscis.gov/working-in-the-united-states/h-1b-specialty-occupations",
+   "d": "2026-09-21"
+  },
+  {
+   "id": "h1breg",
+   "t": "H-1B registration (the lottery)",
+   "u": "https://www.uscis.gov/working-in-the-united-states/temporary-workers/h-1b-specialty-occupations/h-1b-electronic-registration-process",
+   "d": "2026-09-21"
+  },
+  {
+   "id": "h1bfaq",
+   "t": "H-1B questions: job change, travel, after year six",
+   "u": "https://www.uscis.gov/working-in-the-united-states/temporary-workers/h-1b-specialty-occupations/faqs-for-individuals-in-h-1b-nonimmigrant-status",
+   "d": "2025-12-23"
+  },
+  {
+   "id": "cos",
+   "t": "Changing from one visa to another inside the US",
+   "u": "https://www.uscis.gov/visit-the-united-states/change-my-nonimmigrant-status",
+   "d": "2024-04-11"
+  },
+  {
+   "id": "h4ead",
+   "t": "H-4 spouse work card",
+   "u": "https://www.uscis.gov/working-in-the-united-states/temporary-workers/h-1b-specialty-occupations/employment-authorization-for-certain-h-4-dependent-spouses",
+   "d": "2024-08-02"
+  },
+  {
+   "id": "l1a",
+   "t": "L-1A managers",
+   "u": "https://www.uscis.gov/working-in-the-united-states/temporary-workers/l-1a-intracompany-transferee-executive-or-manager",
+   "d": "2026-08-31"
+  },
+  {
+   "id": "cspa",
+   "t": "Children turning 21 (CSPA)",
+   "u": "https://www.uscis.gov/green-card/green-card-processes-and-procedures/child-status-protection-act-cspa",
+   "d": "2025-11-14"
+  },
+  {
+   "id": "eb1",
+   "t": "EB-1 green card",
+   "u": "https://www.uscis.gov/working-in-the-united-states/permanent-workers/employment-based-immigration-first-preference-eb-1",
+   "d": "2025-01-24"
+  },
+  {
+   "id": "chart",
+   "t": "Which visa bulletin chart to use this month",
+   "u": "https://www.uscis.gov/green-card/green-card-processes-and-procedures/visa-availability-priority-dates/adjustment-of-status-filing-charts-from-the-visa-bulletin",
+   "d": "2026-12-23"
+  },
+  {
+   "id": "addr",
+   "t": "Change of address (AR-11)",
+   "u": "https://www.uscis.gov/addresschange",
+   "d": "2026-11-23"
+  }
+ ],
+ "news": [
+  {
+   "d": "2026-12-23",
+   "k": "Green card",
+   "t": "USCIS May Re-Validate Advance Parole After an I-485 Denial Is Reversed",
+   "u": "https://www.murthy.com/2026/12/23/uscis-may-re-validate-advance-parole-after-an-i-485-denial-is-reversed/",
+   "s": "Murthy Law Firm"
+  },
+  {
+   "d": "2026-12-23",
+   "k": "H-1B",
+   "t": "Reclaiming H1B Time Spent Abroad",
+   "u": "https://www.murthy.com/2026/12/23/reclaiming-h1b-time-spent-abroad/",
+   "s": "Murthy Law Firm"
+  },
+  {
+   "d": "2026-12-22",
+   "k": "Bulletin",
+   "t": "January 2027 Visa Bulletin",
+   "u": "https://www.murthy.com/2026/12/22/january-2027-visa-bulletin/",
+   "s": "Murthy Law Firm"
+  },
+  {
+   "d": "2026-12-22",
+   "k": "Green card",
+   "t": "My green card application has been pending with USCIS for well beyond normal processing times. If I file a writ of mandamus lawsuit, can the federal judge approve my application?",
+   "u": "https://www.murthy.com/2026/12/22/my-green-card-application-has-been-pending-with-uscis-for-well-beyond-normal-processing-times-if-i-file-a-writ-of-mandamus-lawsuit-can-the-federal-judge-approve-my-application/",
+   "s": "Murthy Law Firm"
+  },
+  {
+   "d": "2026-12-22",
+   "k": "Student",
+   "t": "HSI and USCIS Detail STEM OPT Compliance Sweep in National Capital Region",
+   "u": "https://www.murthy.com/2026/12/22/newsflash-hsi-and-uscis-detail-stem-opt-compliance-sweep-in-national-capital-region/",
+   "s": "Murthy Law Firm"
+  },
+  {
+   "d": "2026-12-21",
+   "k": "Student",
+   "t": "HSI, USCIS, Interagency Partners Conduct STEM OPT Compliance Operation in National Capital Region",
+   "u": "https://www.uscis.gov/newsroom/news-releases/hsi-uscis-interagency-partners-conduct-stem-opt-compliance-operation-in-national-capital-region",
+   "s": "USCIS"
+  },
+  {
+   "d": "2026-12-18",
+   "k": "Rules",
+   "t": "USCIS rule book update: Unlawful Presence Grounds of Inadmissibility",
+   "u": "https://www.uscis.gov/policy-manual/updates",
+   "s": "USCIS"
+  },
+  {
+   "d": "2026-12-18",
+   "k": "Rules",
+   "t": "USCIS Issues Policy Manual Guidance on Unlawful Presence Inadmissibility",
+   "u": "https://www.murthy.com/2026/12/18/newsflash-uscis-issues-policy-manual-guidance-on-unlawful-presence-inadmissibility/",
+   "s": "Murthy Law Firm"
+  },
+  {
+   "d": "2026-12-16",
+   "k": "H-4",
+   "t": "Using Mandamus Delay Lawsuits to Address H-4 EAD Processing Delays",
+   "u": "https://www.murthy.com/2026/12/16/using-mandamus-delay-lawsuits-to-address-h-4-ead-processing-delays/",
+   "s": "Murthy Law Firm"
+  },
+  {
+   "d": "2026-12-15",
+   "k": "L-1",
+   "t": "I have an EB3 I-140 petition, but I am not yet eligible to file an I-485 application for adjustment of status. I have only one year left in L-1 status. What are my options?",
+   "u": "https://www.murthy.com/2026/12/15/i-have-an-eb3-i-140-petition-but-i-am-not-yet-eligible-to-file-an-i-485-application-for-adjustment-of-status-i-have-only-one-year-left-in-l-1-status-what-are-my-options/",
+   "s": "Murthy Law Firm"
+  },
+  {
+   "d": "2026-12-14",
+   "k": "Rules",
+   "t": "DHS Proposes Changes to Premium Processing Timeframes and Fee Retention",
+   "u": "https://www.murthy.com/2026/12/14/newsflash-dhs-proposes-changes-to-premium-processing-timeframes-and-fee-retention/",
+   "s": "Murthy Law Firm"
+  },
+  {
+   "d": "2026-12-09",
+   "k": "Rules",
+   "t": "USCIS Updated Guidance on Address Reporting Requirements",
+   "u": "https://www.uscis.gov/newsroom/alerts/uscis-updated-guidance-on-address-reporting-requirements",
+   "s": "USCIS"
+  },
+  {
+   "d": "2026-12-09",
+   "k": "Travel",
+   "t": "USCIS rule book update: Secure Travel and Identity Document Replacement",
+   "u": "https://www.uscis.gov/policy-manual/updates",
+   "s": "USCIS"
+  },
+  {
+   "d": "2026-12-09",
+   "k": "Rules",
+   "t": "USCIS rule book update: Change of Address Requirements for Aliens in the United States",
+   "u": "https://www.uscis.gov/policy-manual/updates",
+   "s": "USCIS"
+  },
+  {
+   "d": "2026-10-27",
+   "k": "L-1",
+   "t": "USCIS rule book update: Fee Guidance for L-1 Intracompany Transferees",
+   "u": "https://www.uscis.gov/policy-manual/updates",
+   "s": "USCIS"
+  },
+  {
+   "d": "2026-09-30",
+   "k": "Rules",
+   "t": "USCIS Announces FY 2027 Inflation Increase for Certain Immigration-Related Fees",
+   "u": "https://www.uscis.gov/newsroom/alerts/uscis-announces-fy-2027-inflation-increase-for-certain-immigration-related-fees",
+   "s": "USCIS"
+  }
+ ]
+}

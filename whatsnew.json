@@ -2,6 +2,13 @@
  "app": "Mana Illu",
  "items": [
   {
+   "id": "mi-immig",
+   "d": "2026-12-23",
+   "t": "Immigration: its own page",
+   "w": "Law and rule updates every morning, visa guides with pictures and voice, what to ask before a big decision, lawyers with prices, and a box for anything you want checked.",
+   "go": "immig"
+  },
+  {
    "id": "mi-cook",
    "d": "2026-12-23",
    "t": "Food: how to make each dish",
