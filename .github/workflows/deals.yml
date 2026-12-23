@@ -5,14 +5,14 @@ on:
   workflow_dispatch:
   push:
     branches: [main]
-    paths: ["tools/auto_deals.sh", "tools/update_live_v2.py", "tools/costco_gas.py", "tools/item_deals.py", "tools/immig_news.py", ".github/workflows/deals.yml"]
+    paths: ["tools/auto_deals.sh", "tools/update_live_v2.py", "tools/costco_gas.py", "tools/item_deals.py", "tools/immig_news.py", "tools/check_links.py", ".github/workflows/deals.yml"]
 permissions:
   contents: write
 concurrency: deals
 jobs:
   refresh:
     runs-on: ubuntu-latest
-    timeout-minutes: 12
+    timeout-minutes: 25
     steps:
       # Plain git and python only: no third-party action whose version can be retired.
       - env:
