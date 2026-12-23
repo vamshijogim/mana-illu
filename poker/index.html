@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="color-scheme" content="light dark"><title>Poker Coach</title><meta name="claude:search" content="A Texas Hold'em poker coach that teaches the game from the rules to advanced strategy. You work through short lessons and quizzes, run drills on hand rankings, outs and pot odds, and play practice hands on a green felt table against five computer players while a coach explains every decision. Also replays famous championship hands. Practice chips only, like a poker trainer or poker school app.">
-<style>:root{--bg:#f5f5f7;--card:#fff;--ink:#1d1d1f;--ink2:#6e6e73;--line:#e5e5ea;--ac:#0071e3;--acs:#e8f1fd;--g:#16a34a;--gb:#dcfce7;--r:#dc2626;--rb:#fee2e2;--a:#b45309;--ab:#fef3c7;--felt:#0f5132;--felt2:#14633e;--pcbg:#fff;--red:#d1221b;--blk:#111}
+<style>:root{--bg:#f5f5f7;--card:#fff;--ink:#1d1d1f;--ink2:#6e6e73;--line:#e5e5ea;--ac:#0066cc;--acs:#e8f1fd;--g:#15703a;--gb:#dcfce7;--r:#b91c1c;--rb:#fee2e2;--a:#b45309;--ab:#fef3c7;--felt:#0f5132;--felt2:#14633e;--pcbg:#fff;--red:#d1221b;--blk:#111}
 [data-theme=dark]{--bg:#000;--card:#1c1c1e;--ink:#f5f5f7;--ink2:#a1a1a6;--line:#2c2c2e;--ac:#2997ff;--acs:#0b2a4a;--g:#4ade80;--gb:#14301f;--r:#f87171;--rb:#3b1515;--a:#f7cf85;--ab:#3a321a;--felt:#0b3b25;--felt2:#0f4a2f;--pcbg:#f2f2f2}
 *{box-sizing:border-box}html,body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;-webkit-text-size-adjust:100%}
 button{font:inherit;color:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
@@ -9,7 +9,7 @@ header.top{position:sticky;top:0;z-index:20;background:var(--bg);background:colo
 .hrow{display:flex;align-items:center;gap:8px;max-width:760px;margin:0 auto;padding:calc(8px + env(safe-area-inset-top)) 12px 4px}
 .hrow h1{font-size:19px;margin:0;flex:1;letter-spacing:-.2px}.badge{font-size:12px;padding:3px 8px;border-radius:99px;background:var(--acs);color:var(--ac);white-space:nowrap}
 nav.tabs{display:flex;gap:6px;overflow-x:auto;max-width:760px;margin:0 auto;padding:4px 12px 8px;scrollbar-width:none}nav.tabs::-webkit-scrollbar{display:none}
-nav.tabs button{border:0;background:var(--card);border:1px solid var(--line);border-radius:99px;padding:7px 13px;font-size:14px;white-space:nowrap;min-height:36px}
+nav.tabs button{border:0;background:var(--card);border:1px solid var(--line);border-radius:99px;padding:7px 13px;font-size:14px;white-space:nowrap;min-height:44px}@media(min-width:900px){nav.tabs,.hrow{max-width:1100px}}
 nav.tabs button.on{background:var(--ac);border-color:var(--ac);color:#fff}
 h2{font-size:18px;margin:18px 0 8px}h3{font-size:16px;margin:12px 0 6px}
 .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;margin:10px 0}
@@ -59,7 +59,7 @@ input[type=range]{width:100%}
 </style></head><body>
 <header class="top"><div class="hrow"><a id="bk" href="../" hidden style="text-decoration:none;color:var(--ac);font-weight:600;padding:10px 4px;margin:-6px 0">‹ Mana Illu</a><h1>Poker Coach</h1><span class="badge" id="rank">Rookie</span></div><nav class="tabs" id="tabs" aria-label="Sections"></nav></header>
 <main class="wrap" id="main"></main><div class="toast hide" id="toast" role="status"></div>
-<script src="table.js?v=20261222b"></script>
+<script src="table.js?v=20261222c"></script>
 <script>/* Poker Coach engine: cards, 7-card evaluator, equity, ranges, side pots. No network, no libraries. */
 var PE = (function () {
   var RANKS = '23456789TJQKA', SUITS = 'shdc', SUITSYM = ['♠', '♥', '♦', '♣'];
@@ -1085,7 +1085,7 @@ if (typeof module !== 'undefined') module.exports = PK;
   }
   /* ---------- theme + start ---------- */
   function theme(t) { document.documentElement.dataset.theme = t === 'dark' ? 'dark' : 'light'; }
-  var qp = new URLSearchParams(location.search); if (qp.get('theme')) theme(qp.get('theme')); else if (window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches) theme('dark');
+  var qp = new URLSearchParams(location.search); var mt = null; try { mt = localStorage.getItem('fdTheme'); } catch (e) {} if (qp.get('theme')) theme(qp.get('theme')); else if (mt === 'dark' || mt === 'light') theme(mt); else if (window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches) theme('dark');
   addEventListener('message', function (e) { if (e.data && e.data.miTheme) theme(e.data.miTheme); });
   try { var t0 = localStorage.getItem(KEY + '.tab'); if (t0 && localStorage.getItem('pokerTable.v1') && TABS.some(function (t) { return t[0] === t0; })) view = t0; } catch (e) {}
   if (location.hash && TABS.some(function (t) { return '#' + t[0] === location.hash; })) view = location.hash.slice(1);

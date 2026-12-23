@@ -8,7 +8,7 @@
    No Apps Script deploy, no network calls, no personal data in this file. */
 (function () {
   'use strict';
-  var VER = 'polish-1.1 (2026-12-22)', DAY = 864e5, W1 = Date.UTC(2026, 9, 26), FROM = 10;
+  var VER = 'polish-1.2 (2026-12-22)', DAY = 864e5, W1 = Date.UTC(2026, 9, 26), FROM = 10;
   // ---- 1. gym text ----
   var N = { A: 'Upper A', B: 'Lower A', C: 'Upper B', D: 'Lower B', E: 'Push + glutes', F: 'Back + quads', G: 'Back + legs', H: 'Chest + hamstrings', I: 'Legs: hamstrings + glutes', J: 'Push + arms', K: 'Legs: quads + calves', L: 'Pull + arms' };
   var WEEKS = ['EFGH', 'IJKL', 'ABCD', 'DCBA'];
@@ -37,6 +37,9 @@
     { id: 'practice-key', re: /\['ganji', 'Ragi ganji', 340\]/g, to: function () { return "['practice', 'Shaolin + Japanese practice', 305], ['ganji', 'Saunf water', 340]"; } },
     // VamFit: only saunf water until breakfast, so the old ragi ganji line is corrected here too
     { id: 'practice-row', re: /add\('ganji', 340, 'Ragi ganji \+ saunf water', ''/g, to: function () { return "add('practice', w === 1 || w === 3 || w === 5 ? 305 : 335, 'Shaolin + Japanese practice', (w === 0 || w === 6 ? 20 : 15) + ' minutes at home, matched to today\\'s gym', w === 0 || w === 6 ? 20 : 15, VF, 'move'); add('ganji', 340, 'Saunf water only', 'Fasting until breakfast'"; } },
+    // Home: horoscope is one short card; the whole guidance is one tap away (design review 12/22)
+    { id: 'jy-short', re: /if \(jySeen\(\)\) \{ b\.append\(el\('p', 'jy1', 'Avoid: ' \+ R\.no\[0\] \+ '\. Rahu Kalam ' \+ jyR\(P\.rahu, pl\) \+ '\.'\)/g, to: function () { return "if (true) { b.append(el('p', 'jy1', el('b', '', 'Avoid: '), R.no[0] + '.'), el('p', 'jy1', el('b', '', 'Rahu Kalam: '), jyR(P.rahu, pl)), sl ? el('p', 'jy1', el('b', '', 'Good time: '), jyR(sl.t, pl)) : ''"; } },
+    { id: 'tax-529', re: /("id":"t18"[^}]*?"when":"Jan 2027",)"s":"r","label":"Missing"/g, to: function (m, a) { return a + '"s":"a","label":"Wait or check"'; } }, // not late: expected Jan 2027
     { id: 'practice-moved', re: /k === 'gym' \|\| k === 'walk' \|\| k === 'yoga' \|\|/g, to: function (m) { return m + " k === 'practice' ||"; } }]);
 
   // ---- 2. ideas ----
@@ -64,7 +67,7 @@
   }
 
   // ---- 4. layout ----
-  var CSS = '.btn:not([hidden]):not(.fft){display:inline-flex;align-items:center;justify-content:center;gap:6px}.btn svg.i{width:18px;height:18px}.btn.more{display:flex}' +
+  var CSS = ':root:not([data-theme=dark]){--g:#15703a;--r:#b91c1c}#nowcard{margin-bottom:12px}.jym .jy1{margin:4px 0}@media(max-width:599px){nav button{font-size:10.5px!important;white-space:nowrap;letter-spacing:-.02em}}' + '.btn:not([hidden]):not(.fft){display:inline-flex;align-items:center;justify-content:center;gap:6px}.btn svg.i{width:18px;height:18px}.btn.more{display:flex}' +
     'summary.btn::after{display:none!important}' +
     '#main .card a.btn,#main .card .btn{max-width:100%}#main .card a.btn{white-space:normal;text-align:center}#main .card a.btn svg{flex:none}' +
     '#main>.card+.card,#main>.card+details,#main>details+.card,#main>.tiles+.card,#main>.tiles+details,.cols>div>.card+.card,.cols>div>.card+details,.cols>div>.tiles+.card,.cols>div>.tiles+details{margin-top:12px}' +
@@ -95,8 +98,17 @@
       try { M.S.agent = tidy(M.S.agent); } catch (e) { console.log('Mana polish', e); }
       var r = home.apply(this, arguments);
       try { var o = stale(M); if (o) { r = Array.isArray(r) ? r.slice() : [r]; r.unshift(o); } } catch (e) { console.log('Mana polish', e); }
+      try { // what to do first: next up, needs you now, apps, then the horoscope
+        r = Array.isArray(r) ? r.slice() : [r]; var top = [];
+        ['px-old', '#nowcard', 'ff', 'apptop', 'jym'].forEach(function (k) { var i = r.findIndex(function (x) { return x && x.nodeType === 1 && (k[0] === '#' ? x.id === k.slice(1) : x.classList.contains(k)); }); if (i >= 0) top.push(r.splice(i, 1)[0]); });
+        r = top.concat(r);
+      } catch (e) { console.log('Mana polish', e); }
       return r;
     };
+    // Log with an empty box: say what is missing
+    document.addEventListener('click', function (e) {
+      var b = e.target.closest && e.target.closest('.logbar .lrow .btn'); if (!b) return; var i = b.parentNode.querySelector('input'), p = b.parentNode.nextElementSibling; if (!i || i.value.trim()) return;
+      if (!p || !p.classList.contains('px-say')) { p = M.el('p', 'mu px-say', 'Type what you did first.'); p.setAttribute('role', 'status'); b.parentNode.after(p); } i.focus(); }, true);
     var main = M.q('main'), last = '', tm = 0; if (!main) return;
     var lay = function () { try { layout(M, main); } catch (e) { console.log('Mana polish', e); } }; lay(); addEventListener('resize', lay);
     new MutationObserver(function () { lay(); var v = M.view(); if (v === last) return; last = v; main.classList.add('px-in'); clearTimeout(tm); tm = setTimeout(function () { main.classList.remove('px-in'); }, 600); }).observe(main, { childList: true });
