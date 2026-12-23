@@ -28,6 +28,11 @@
       E('div', 'chips', M.on(E('button', 'btn', 'Open food plan'), function () { M.go('food'); })));
   }
 
+  function homeRow() {
+    var b = E('button', 'card pad im-card', E('i', '', M.ico('food')), E('span', '', E('b', '', 'Food plan'), E('small', '', 'What to cook, and send the week to the family')));
+    b.type = 'button'; b.style.order = '-1'; return M.on(b, function () { M.go('food'); });
+  }
+
   window.MANA_ADDONS = window.MANA_ADDONS || [];
   window.MANA_ADDONS.push({
     id: 'food', ver: VER, titles: { food: 'Food plan' },
@@ -46,7 +51,14 @@
         try { if (!wide()) { r = Array.isArray(r) ? r.slice() : [r]; r.unshift(healthCard()); } } catch (e) { console.log('Mana food card', e); }
         return r;
       };
-      if (M.BUILT) M.BUILT.splice(Math.max(0, M.BUILT.length - 1), 0, ['\ud83c\udf5b Food plan: what to cook, how to make it, what to buy; send it to the family', wide() ? 'Food' : 'Health, first card', 'food']);
+      /* phone and small tablet: Food has no tab there, so it gets its own row on Home, above the apps (Vamshi could not find it, 2026-12-23) */
+      var oldHome = M.V.home;
+      if (oldHome) M.V.home = function () {
+        var r = oldHome.apply(this, arguments);
+        try { if (!wide()) { var ap = r.filter(function (x) { return x && x.classList && x.classList.contains('apptop'); })[0]; if (ap) ap.prepend(homeRow()); } } catch (e) { console.log('Mana food row', e); }
+        return r;
+      };
+      if (M.BUILT) M.BUILT.splice(Math.max(0, M.BUILT.length - 1), 0, ['\ud83c\udf5b Food plan: what to cook, how to make it, what to buy; send it to the family', wide() ? 'Food' : 'Home, above your apps', 'food']);
     }
   });
 })();

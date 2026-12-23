@@ -54,6 +54,9 @@ def main():
         if not u.endswith(('=', '/dp/', '/product/', '+')) and 'vamshijogim.github.io' not in u: S[u] = 1
     for f in ('live.json', 'deals.json'):
         for u in urls(json.load(open(os.path.join(R, f), encoding='utf-8'))): S[u] = 1
+    # Sale dates: every store has its sale page and its front page in shops.json
+    SH = json.load(open(os.path.join(R, 'shops.json'), encoding='utf-8'))
+    for a, b in SH.values(): S[a] = S[b] = 1
     # the search list is long: a quarter of it each day, after the links people see first
     I = sorted({x['u'] for x in json.load(open(os.path.join(R, 'items.json'), encoding='utf-8'))['L']} - set(S)); day = dt.date.today().toordinal() % 4; shown = len(S)
     for u in I[day::4]: S[u] = 1
@@ -68,10 +71,17 @@ def main():
     for k in ('dead', 'ended'):   # what was found on the other days stays off the page while the item is still in the list
         for u in old.get(k, []):
             if u in I and u not in got: got[u] = k
+    # which page each store opens: the sale page only when it was really seen to open, else the store's front page; 'no' = neither
+    said = {k: ('sale' if got.get(a) == 'ok' and a != b else 'no' if got.get(b) == 'dead' else 'front') for k, (a, b) in SH.items()}
+    sites = {k: [got.get(a), got.get(b)] for k, (a, b) in SH.items()}
+    # a sale with no store in shops.json would show without a link: say so loudly
+    cal = {x['n'] for x in json.load(open(os.path.join(R, 'live.json'), encoding='utf-8'))['cal']['L']}
+    nolink = sorted(cal - set(SH))
+    if nolink: print('NO LINK FOR:', ', '.join(nolink))
     shops = {}
     for k in re.findall(r"bf: '([a-z0-9-]+)'", page):
         try: shops[k] = shop(k)
         except Exception as e: print('  shop not read:', k, type(e).__name__)
     shops = {**old.get('shops', {}), **{k: v for k, v in shops.items() if v}}
-    json.dump({'at': dt.datetime.now(dt.timezone.utc).strftime('%Y-%m-%dT%H:%MZ'), 'n': n['ok'], 'dead': sorted(u for u, s in got.items() if s == 'dead'), 'ended': sorted(u for u, s in got.items() if s == 'ended'), 'unsure': sorted({urlparse(u).netloc for u, s in got.items() if s == 'unsure'}), 'shops': shops}, open(OUT, 'w', encoding='utf-8'), indent=0)
+    json.dump({'at': dt.datetime.now(dt.timezone.utc).strftime('%Y-%m-%dT%H:%MZ'), 'n': n['ok'], 'dead': sorted(u for u, s in got.items() if s == 'dead'), 'ended': sorted(u for u, s in got.items() if s == 'ended'), 'unsure': sorted({urlparse(u).netloc for u, s in got.items() if s == 'unsure'}), 'shops': shops, 'sale': said, 'sites': sites, 'nolink': nolink}, open(OUT, 'w', encoding='utf-8'), indent=0)
 if __name__ == '__main__': main()
