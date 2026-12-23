@@ -26,7 +26,7 @@ h2{font-size:18px;margin:18px 0 8px}h3{font-size:16px;margin:12px 0 6px}
 .pc.sm{width:26px;height:36px;border-radius:5px}.pc.sm b{font-size:13px}.pc.sm i{font-size:12px}
 .pc.lg{width:48px;height:66px;border-radius:8px}.pc.lg b{font-size:22px}.pc.lg i{font-size:20px}
 .pc.back{background:repeating-linear-gradient(45deg,#1e40af 0 4px,#2563eb 4px 8px);border-color:#1e3a8a}.pc.slot{background:transparent;border:1px dashed rgba(255,255,255,.35);box-shadow:none}
-.lesson p{margin:0 0 12px}.lesson .stepn{font-size:12px;color:var(--ink2)}
+.lesson p{margin:0 0 12px}.now{background:var(--acs);border-radius:8px}.lesson .stepn{font-size:12px;color:var(--ink2)}
 .opt{display:block;width:100%;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px;margin:6px 0;min-height:48px}
 .opt.right{background:var(--gb);border-color:var(--g)}.opt.wrong{background:var(--rb);border-color:var(--r)}
 .fb{border-radius:12px;padding:10px 12px;margin:8px 0;font-size:15px}.fb.good{background:var(--gb)}.fb.bad{background:var(--rb)}.fb.mid{background:var(--ab)}
@@ -56,10 +56,11 @@ details{margin-top:6px}summary{cursor:pointer;color:var(--ac);font-size:14px;min
 input[type=range]{width:100%}
 .hide{display:none!important}
 .inp{display:block;width:100%;margin-top:4px;padding:10px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);font-size:16px;min-height:44px}
+@media(max-width:859px){.vt header.top{position:static}}
 </style></head><body>
 <header class="top"><div class="hrow"><a id="bk" href="../" hidden style="text-decoration:none;color:var(--ac);font-weight:600;padding:10px 4px;margin:-6px 0">‹ Mana Illu</a><h1>Poker Coach</h1><span class="badge" id="rank">Rookie</span></div><nav class="tabs" id="tabs" aria-label="Sections"></nav></header>
 <main class="wrap" id="main"></main><div class="toast hide" id="toast" role="status"></div>
-<script src="table.js?v=20261222f"></script>
+<script src="hands.js?v=20261223h"></script><script src="odds.js?v=20261223h"></script><script src="table.js?v=20261223h"></script><script src="guide.js?v=20261223h"></script>
 <script>/* Poker Coach engine: cards, 7-card evaluator, equity, ranges, side pots. No network, no libraries. */
 var PE = (function () {
   var RANKS = '23456789TJQKA', SUITS = 'shdc', SUITSYM = ['♠', '♥', '♦', '♣'];
@@ -596,45 +597,6 @@ PK.rankEx = [
   ['Three of a kind', 'Three cards of one rank', '[8c 8d 8s Kh 3c]'], ['Two pair', 'Two different pairs', '[Ac Ad 5h 5s Jd]'],
   ['One pair', 'Two cards of one rank', '[Kc Kh 9d 6s 2c]'], ['High card', 'None of the above', '[Ah Jd 8c 5s 3h]']
 ];
-/* Famous hands: only facts from the cited reports. Unknown suits or cards are left out. */
-PK.legends = [
-  { id: 'mm03', title: '2003: The bluff of the century', who: 'Chris Moneymaker vs Sam Farha, WSOP Main Event heads-up', src: 'PokerNews and Card Player hand reports', you: 'Moneymaker',
-    blinds: 'Blinds 20,000/40,000, ante 5,000', hero: '[Ks 7h]', villain: '[Qs 9h]', villainName: 'Farha',
-    steps: [
-      { board: '', text: 'Moneymaker, an amateur who won his seat online, raised to 100,000 on the button. Farha called from the big blind.' },
-      { board: '[9s 2d 6s]', text: 'Flop. Farha checks to you.', ask: { q: 'You have only king high. The king of spades and the seven give you small chances at a flush or straight later. What do you do?', a: ['Check behind', 'Bet'], best: 0, why: 'Moneymaker checked. With almost nothing, taking a free card is fine.' } },
-      { board: '[9s 2d 6s 8s]', text: 'Turn: 8 of spades. Farha bets 300,000 into 210,000.', ask: { q: 'You now have a flush draw (king of spades) and a straight draw (any ten or five). What do you do?', a: ['Fold', 'Call', 'Raise'], best: 2, why: 'Moneymaker raised to 800,000: a semi-bluff. Against Farha\'s pair of nines he had 17 outs (any spade, ten, five or king), about 39%, plus the chance Farha folds. Farha called.' } },
-      { board: '[9s 2d 6s 8s 3h]', text: 'River: 3 of hearts. You missed everything. Farha checks. The pot is about 1.8 million.', ask: { q: 'You only have king high. Checking loses for sure. What do you do?', a: ['Check and give up', 'Go all-in'], best: 1, why: 'Moneymaker moved all-in. His story (raise on the turn, shove the river) looked like a strong hand. Farha thought for a long time and folded the best hand, a pair of nines.' } }
-    ], lesson: 'A bluff works when your actions tell a believable story and your opponent can fold. It worked against a thinking pro, not a calling station. Moneymaker went on to win, and his win started the poker boom.' },
-  { id: 'cs88', title: '1988: The trap (seen in the movie Rounders)', who: 'Johnny Chan vs Erik Seidel, WSOP Main Event final hand', src: 'Vegas Slots Online and PokerListings hand reports', you: 'Chan',
-    blinds: 'Blinds 10,000/20,000, no ante', hero: '[Jc 9c]', villain: '[Qc 7h]', villainName: 'Seidel',
-    steps: [
-      { board: '', text: 'Chan limped (just called) on the button. Seidel checked in the big blind.' },
-      { board: '[Qs Th 8d]', text: 'Flop. You have the best possible hand right now: a queen-high straight (Q-J-T-9-8). Seidel checks.', ask: { q: 'You have the nuts. What do you do?', a: ['Bet small', 'Go all-in'], best: 0, why: 'Chan bet 40,000, a small bet that invites action. Seidel, with top pair, raised to 90,000.' } },
-      { board: '[Qs Th 8d]', text: 'Seidel raises to 90,000.', ask: { q: 'You still have the nuts. What do you do?', a: ['Just call', 'Re-raise all-in'], best: 0, why: 'Chan just called. Re-raising might scare Seidel off. Calling keeps him thinking his pair of queens is best.' } },
-      { board: '[Qs Th 8d 2s]', text: 'Turn: 2 of spades. Seidel checks.', ask: { q: 'What do you do?', a: ['Check', 'Bet big'], best: 0, why: 'Chan checked again, showing weakness on purpose. This is slow-playing.' } },
-      { board: '[Qs Th 8d 2s 6d]', text: 'River: 6 of diamonds. Seidel moves all-in for his last 185,000.', ask: { q: 'What do you do?', a: ['Call', 'Fold'], best: 0, why: 'Chan called instantly and won his second world title in a row.' } }
-    ], lesson: 'With a monster hand, sometimes the best play is to look weak and let your opponent bet for you. Slow-play only when you are very far ahead and the board is unlikely to change.' },
-  { id: 'iv03', title: '2003: A painful cooler', who: 'Chris Moneymaker vs Phil Ivey, WSOP Main Event, 10 players left', src: 'Card Player hand report', you: 'Moneymaker',
-    hero: '[Ah Qd]', villain: '[9s 9h]', villainName: 'Ivey',
-    steps: [
-      { board: '', text: 'Moneymaker opened for 60,000 from early position. Ivey called from the cutoff, and another player called from the small blind.' },
-      { board: '[Qh Qs 6s]', text: 'Flop. You have three queens with an ace kicker. The small blind checks.', ask: { q: 'What do you do?', a: ['Bet', 'Check'], best: 0, why: 'Moneymaker bet 70,000. Ivey called and the small blind folded.' } },
-      { board: '[Qh Qs 6s 9c]', text: 'Turn: 9 of clubs. Unknown to you, Ivey now has a full house (nines full of queens). You bet 200,000 and Ivey moves all-in for 300,000 more.', ask: { q: 'Three queens with the best kicker. Do you call?', a: ['Call', 'Fold'], best: 0, why: 'Moneymaker called right away. Very few players could fold here; this is a "cooler", a spot where a strong hand runs into a stronger one.' } },
-      { board: '[Qh Qs 6s 9c As]', text: 'River: ace of spades. Moneymaker makes a bigger full house (queens full of aces) and knocks out Ivey in 10th place.' }
-    ], lesson: 'Some losses (and wins) are just coolers. Do not punish yourself for them. Focus on the decisions you control.' },
-  { id: 'mm03b', title: '2003: The winning hand', who: 'Chris Moneymaker vs Sam Farha, final hand', src: 'Vegas Slots Online and Card Player hand reports', you: 'Moneymaker',
-    hero: '[5d 4s]', villain: '[Jh Td]', villainName: 'Farha',
-    steps: [
-      { board: '[Js 5s 4h]', text: 'Flop: J-5-4. You flopped two pair (fives and fours). Farha has top pair with a ten kicker. The chips went in on the flop, and the turn and river did not help Farha.', ask: { q: 'Two pair against what looks like top pair. Are you happy to get all your chips in?', a: ['Yes', 'No'], best: 0, why: 'Two pair beats one pair. Get the money in when you are ahead.' } }
-    ], lesson: 'When you are ahead, build the pot. Moneymaker became the 2003 world champion with this hand.' },
-  { id: 'cf00', title: '2000: Why A-9 is a trap hand', who: 'Chris Ferguson vs T.J. Cloutier, WSOP Main Event final hand', src: 'PokerListings report (suits and board not recorded there)', you: 'Ferguson',
-    hero: null, villain: null,
-    steps: [
-      { board: '', text: 'Cloutier was all-in with A-Q. Ferguson called with A-9.', ask: { q: 'A-9 against A-Q all-in before the flop. Who is the big favorite?', a: ['A-Q', 'A-9'], best: 0, why: 'A-Q wins about 3 times in 4, because both have an ace and the queen out-kicks the nine. A-9 is "dominated".' } },
-      { board: '', text: 'The flop and turn did not change anything. Then one of the three nines left in the deck came on the river, and Ferguson won the world title.' }
-    ], lesson: 'Dominated hands lose most of the time. Ferguson won this one, but over time calling with A-9 against A-Q loses. Fold dominated hands to raises.' }
-];
 PK.tips = [
   'Fold more before the flop. Most of your profit comes from the hands you don\'t play.',
   'Position is power: play more hands on the button, fewer under the gun.',
@@ -686,14 +648,18 @@ if (typeof module !== 'undefined') module.exports = PK;
   function fmt(n) { return PC.fmt(n); } function pc(x) { return Math.round(x * 100) + '%'; }
   function pick(a) { return a[Math.floor(Math.random() * a.length)]; }
   var tt; function toast(t, ms) { var el = $('#toast'); el.innerHTML = t; el.classList.remove('hide'); clearTimeout(tt); tt = setTimeout(function () { el.classList.add('hide'); }, ms || 2600); }
-  var main = $('#main'), view = 'table', sub = null;
-  var TABS = [['table', 'Guided table'], ['home', 'Home'], ['learn', 'Learn'], ['drills', 'Drills'], ['play', 'Play'], ['legends', 'Legends'], ['tips', 'Coach tips'], ['real', 'Real games'], ['me', 'Progress']];
+  var main = $('#main'), view = 'start', sub = null;
+  var TABS = [['start', 'Start here'], ['table', 'Practice'], ['cards', 'My cards'], ['read', 'Read players'], ['learn', 'Learn'], ['drills', 'Drills'], ['play', 'Full table'], ['tips', 'Coach tips'], ['real', 'Real games'], ['me', 'Progress'], ['home', 'Overview']];
   function nav() { $('#tabs').innerHTML = TABS.map(function (t, i) { return '<button' + (i > 3 && view !== t[0] ? ' class="xt"' : '') + ' data-v="' + t[0] + '" ' + (view === t[0] ? 'class="on"' : '') + '>' + t[1] + '</button>'; }).join('') + '<button class="mo" data-more aria-expanded="false">More</button>'; }
   $('#tabs').addEventListener('click', function (e) { var b = e.target.closest('button'); if (!b) return; if ('more' in b.dataset) { var o = this.classList.toggle('all'); b.setAttribute('aria-expanded', o); b.textContent = o ? 'Less' : 'More'; return; } this.classList.remove('all'); go(b.dataset.v); });
-  function go(v, s) { view = v; sub = s || null; nav(); draw(); window.scrollTo(0, 0); try { localStorage.setItem(KEY + '.tab', v); } catch (e) {} }
+  function go(v, s) { view = v; sub = s || null; nav(); window.scrollTo(0, 0); draw(); try { localStorage.setItem(KEY + '.tab', v); } catch (e) {} }
   function paintBadge() { $('#rank').textContent = rankOf(S.xp).name; }
-  function table() { PT.mount(main); }
-  function draw() { if (view !== 'table') PT.unmount(main); var f = { table: table, home: home, learn: learn, drills: drills, play: play, legends: legends, tips: tips, real: real, me: me }[view] || home; f(); }
+  var want = null;
+  function table() { var w = want; want = null; var real = sub && window.PH.some(function (h) { return h.id === sub; }) ? sub : null; PT.mount(main, w ? { cards: w } : real ? { real: real } : null); }
+  function start() { PG.start(); } function cards() { PG.cards(); } function read() { PG.read(); }
+  function draw() { PG.quiet(); main.onclick = null; main.classList.remove('gw'); document.body.classList.toggle('vt', view === 'table'); PT.unmount(main); var f = { start: start, cards: cards, read: read, table: table, home: home, learn: learn, drills: drills, play: play, tips: tips, real: real, me: me }[view] || start; f(); }
+  var PG = window.PG({ main: main, esc: esc, S: function () { return S; }, quiz: function (q, box) { runQuiz(q, box, function () {}); }, sit: function (id) { go('table', id); }, playCards: function (h) { want = h; go('table'); } });
+  PT.onDone = function (id) { if (!S.legends[id]) { S.legends[id] = 1; save(); addXP(25); } }; PT.onMenu = function () { go('start'); }; PT.onPlay = function () { go('table'); };
   main.addEventListener('click', function (e) { var b = e.target.closest('[data-go]'); if (b) { var p = b.dataset.go.split(':'); go(p[0], p[1]); } });
   function allLessons() { var L = []; PK.levels.forEach(function (lv) { lv.lessons.forEach(function (x) { L.push({ lv: lv, l: x }); }); }); return L; }
   function nextLesson() { var L = allLessons(); for (var i = 0; i < L.length; i++) if (!S.done[L[i].l.id]) return L[i]; return null; }
@@ -706,7 +672,7 @@ if (typeof module !== 'undefined') module.exports = PK;
       '<div class="grid2" style="margin-top:12px"><div class="meter"><b>' + nd + '/' + L.length + '</b><span>lessons done</span></div><div class="meter"><b>' + (tot ? Math.round((g.great + g.ok * 0.5) / tot * 100) + '%' : '-') + '</b><span>coach score</span></div></div></div>' +
       '<div class="card"><b>Coach:</b> I will take you from your first hand to playing with confidence. Learn a lesson, drill it, then play practice hands where I explain every decision. Practice only, no real money.</div>' +
       (nl ? '<button class="btn wide" data-go="learn:' + nl.l.id + '">Next lesson: ' + esc(nl.l.t) + '</button>' : '<div class="fb good">All lessons done. Keep playing and drilling to reach World Champion.</div>') +
-      '<div class="grid2" style="margin-top:8px"><button class="btn ghost" data-go="table">Guided table</button><button class="btn ghost" data-go="drills">Quick drill</button></div>' +
+      '<div class="grid2" style="margin-top:8px"><button class="btn ghost" data-go="table">Practice table</button><button class="btn ghost" data-go="drills">Quick drill</button></div>' +
       '<div class="card"><b>Tip of the day</b><div>' + esc(tip) + '</div></div>' +
       '<div class="card"><b>Getting ready for a game with clients?</b><div class="muted">Read the playbook under Coach tips, then play 50 practice hands.</div><button class="btn ghost" style="margin-top:8px" data-go="tips">Open playbook</button></div>';
   }
@@ -721,7 +687,7 @@ if (typeof module !== 'undefined') module.exports = PK;
   }
   function lessonView(id) {
     var L = allLessons(), idx = L.findIndex(function (x) { return x.l.id === id; }); if (idx < 0) { sub = null; return learn(); }
-    var lv = L[idx].lv, l = L[idx].l, h = '<button class="btn ghost" data-go="learn">← All lessons</button><div class="muted small" style="margin-top:10px">' + esc(lv.title) + '</div><h2 style="margin-top:2px">' + esc(l.t) + '</h2><div class="card lesson">' + l.cards.map(function (c) { return '<p>' + rich(c) + '</p>'; }).join('') + '</div>';
+    var lv = L[idx].lv, l = L[idx].l, h = '<button class="btn ghost" data-go="learn">← All lessons</button><div class="muted small" style="margin-top:10px">' + esc(lv.title) + '</div><h2 style="margin-top:2px">' + esc(l.t) + '</h2><div style="margin:8px 0">' + PG.LB + '</div><div class="card lesson">' + l.cards.map(function (c) { return '<p>' + rich(c) + '</p>'; }).join('') + '</div>';
     if (l.rankings) h += '<div class="card">' + PK.rankEx.map(function (r, i) { return '<div class="rk"><span class="n">' + (i + 1) + '</span><span class="d"><b>' + r[0] + '</b><span>' + r[1] + '</span></span><span style="white-space:nowrap">' + rich(r[2], 'sm') + '</span></div>'; }).join('') + '</div>';
     if (l.chart) h += '<div class="card"><div class="sizes" id="cpos">' + ['UTG', 'HJ', 'CO', 'BTN', 'SB'].map(function (p, i) { return '<button data-p="' + p + '" class="' + (i === 0 ? 'on' : '') + '">' + p + '</button>'; }).join('') + '</div><div id="chart"></div><div class="muted small" id="chartn"></div></div>';
     h += '<h3>Quiz</h3><div id="quiz"></div>';
@@ -729,6 +695,7 @@ if (typeof module !== 'undefined') module.exports = PK;
     main.innerHTML = h;
     if (l.chart) { var paint = function (p) { var set = PC.OPEN[p], codes = PE.allCodes(), n = 0; $('#chart').innerHTML = '<div class="chart">' + codes.map(function (c) { var on = !!set[c]; if (on) n += c.length === 2 ? 6 : c[2] === 's' ? 4 : 12; return '<span class="' + (on ? 'in' : '') + '">' + c.replace(/[so]$/, '') + '</span>'; }).join('') + '</div>'; $('#chartn').textContent = p + ': raise about ' + Math.round(n / 1326 * 100) + '% of hands when nobody has raised.'; };
       paint('UTG'); $('#cpos').addEventListener('click', function (e) { var b = e.target.closest('button'); if (!b) return; [].forEach.call(this.children, function (x) { x.classList.toggle('on', x === b); }); paint(b.dataset.p); }); }
+    PG.listen($('[data-listen]'), function () { return l.cards; }, '.lesson p');
     runQuiz(l.quiz, $('#quiz'), function (score) { var first = !S.done[l.id]; S.done[l.id] = Math.max(S.done[l.id] || 0, score); save(); if (first) addXP(30); $('#lnext').classList.remove('hide'); });
   }
   function runQuiz(qs, box, done) {
@@ -1014,36 +981,6 @@ if (typeof module !== 'undefined') module.exports = PK;
     else if (hero.folded) h += '<div class="muted small" style="margin-top:8px">The hand ended before all five cards came out.</div>';
     return h + '</div>';
   }
-  /* ---------- LEGENDS ---------- */
-  function legends() {
-    if (sub) return legendView(sub);
-    main.innerHTML = '<h2>Legendary hands</h2><div class="muted">Real World Series of Poker hands. You sit in the champion\'s seat and decide, then see what they did and why. Details come from published hand reports; cards or suits that were not recorded are left out.</div><div class="list">' +
-      PK.legends.map(function (l) { return '<button class="item" data-go="legends:' + l.id + '"><span class="dot ' + (S.legends[l.id] ? 'done' : '') + '">' + (S.legends[l.id] ? '✓' : '') + '</span><span class="t"><b>' + esc(l.title) + '</b><span>' + esc(l.who) + '</span></span></button>'; }).join('') + '</div>';
-  }
-  function legendView(id) {
-    var L = PK.legends.find(function (x) { return x.id === id; }); if (!L) { sub = null; return legends(); }
-    var step = 0, matched = 0, asked = 0;
-    var heroC = L.hero ? L.hero.slice(1, -1).split(' ').map(PE.card) : null, vilC = L.villain ? L.villain.slice(1, -1).split(' ').map(PE.card) : null;
-    function bd(s) { return s ? s.slice(1, -1).split(' ').map(PE.card) : []; }
-    function show() {
-      var st = L.steps[step], board = bd(st.board), end = step >= L.steps.length - 1 && !st.ask;
-      var eq = heroC && vilC && board.length < 5 ? PE.equity(heroC, board, [{ known: vilC }], 3000) : null;
-      var h = '<button class="btn ghost" data-go="legends">← All hands</button><h2>' + esc(L.title) + '</h2><div class="muted small">' + esc(L.who) + (L.blinds ? ' · ' + esc(L.blinds) : '') + '</div>' +
-        '<div class="felt"><div class="row" style="justify-content:space-between"><div><div class="small">' + esc(L.villainName || 'Opponent') + '</div>' + (vilC ? (end || st.revealV ? cardsH(vilC, 'sm') : cardH('back', 'sm') + cardH('back', 'sm')) : '') + '</div><div style="text-align:right"><div class="small">You (' + esc(L.you) + ')</div>' + (heroC ? cardsH(heroC, 'sm') : '') + '</div></div>' +
-        '<div class="boardrow">' + [0, 1, 2, 3, 4].map(function (i) { return cardH(board[i] != null ? board[i] : null); }).join('') + '</div></div>' +
-        '<div class="card">' + rich(st.text) + (eq != null && (end || step > 0) ? '<div class="muted small" style="margin-top:6px">With both hands known, ' + esc(L.you) + ' wins ' + pc(eq) + ' from here.</div>' : '') + '<div id="lq"></div></div>';
-      main.innerHTML = h;
-      var box = $('#lq');
-      function nextBtn() { if (step < L.steps.length - 1) { box.insertAdjacentHTML('beforeend', '<button class="btn wide" id="lnx" style="margin-top:8px">Next</button>'); $('#lnx').onclick = function () { step++; show(); }; } else { box.insertAdjacentHTML('beforeend', '<div class="fb good" style="margin-top:8px"><b>Lesson:</b> ' + esc(L.lesson) + (asked ? '<br>You matched the champion on ' + matched + ' of ' + asked + ' decisions.' : '') + '</div><div class="muted small">Source: ' + esc(L.src) + '</div><button class="btn ghost wide" data-go="legends" style="margin-top:8px">More legendary hands</button>'); if (!S.legends[id]) { S.legends[id] = 1; save(); addXP(20); } } }
-      if (st.ask) { box.innerHTML = '<div style="margin-top:10px"><b>' + rich(st.ask.q) + '</b></div>' + st.ask.a.map(function (a, k) { return '<button class="opt" data-k="' + k + '">' + esc(a) + '</button>'; }).join('');
-        box.querySelectorAll('.opt').forEach(function (b) { b.onclick = function () { if (box.dataset.l === String(step)) return; box.dataset.l = String(step); var k = +b.dataset.k, ok = k === st.ask.best; asked++; if (ok) { matched++; addXP(5); } b.classList.add(ok ? 'right' : 'wrong'); box.querySelectorAll('.opt')[st.ask.best].classList.add('right');
-          box.insertAdjacentHTML('beforeend', '<div class="fb ' + (ok ? 'good' : 'mid') + '">' + (ok ? 'Same as the champion. ' : 'The champion chose "' + esc(st.ask.a[st.ask.best]) + '". ') + rich(st.ask.why) + '</div>');
-          if (step === L.steps.length - 1) { /* reveal villain on last decision */ var f = main.querySelector('.felt .row div'); if (f && vilC) f.innerHTML = '<div class="small">' + esc(L.villainName) + '</div>' + cardsH(vilC, 'sm'); }
-          nextBtn(); }; }); }
-      else nextBtn();
-    }
-    show();
-  }
   /* ---------- REAL GAMES: session log ---------- */
   var ROOMS = ['Choctaw Casino (Durant, OK)', 'Texas Card House', 'Home game', 'Other'];
   function num(v) { var n = parseFloat(String(v).replace(/[$,]/g, '')); return isFinite(n) ? n : 0; }
@@ -1070,8 +1007,9 @@ if (typeof module !== 'undefined') module.exports = PK;
   }
   /* ---------- TIPS & PROGRESS ---------- */
   function tips() {
-    main.innerHTML = '<h2>Playbook for a game with clients</h2>' + PK.playbook.map(function (p) { return '<div class="card"><b>' + esc(p[0]) + '</b><div>' + esc(p[1]) + '</div></div>'; }).join('') +
+    main.innerHTML = '<h2>Playbook for a game with clients</h2>' + PG.LB + PK.playbook.map(function (p) { return '<div class="card tpl"><b>' + esc(p[0]) + '</b><div>' + esc(p[1]) + '</div></div>'; }).join('') +
       '<h2>20 rules from the coach</h2><div class="card"><ol style="margin:0;padding-left:20px">' + PK.tips.map(function (t) { return '<li style="margin:6px 0">' + esc(t) + '</li>'; }).join('') + '</ol></div>';
+    PG.listen($('[data-listen]'), function () { return PK.playbook.map(function (p) { return p[0] + '. ' + p[1]; }).concat(PK.tips); }, '.tpl,ol li');
   }
   function me() {
     var g = S.grades, tot = g.great + g.ok + g.mistake, L = allLessons(), nd = L.filter(function (x) { return S.done[x.l.id]; }).length, r = rankOf(S.xp);
@@ -1087,10 +1025,11 @@ if (typeof module !== 'undefined') module.exports = PK;
   function theme(t) { document.documentElement.dataset.theme = t === 'dark' ? 'dark' : 'light'; }
   var qp = new URLSearchParams(location.search); var mt = null; try { mt = localStorage.getItem('fdTheme'); } catch (e) {} if (qp.get('theme')) theme(qp.get('theme')); else if (mt === 'dark' || mt === 'light') theme(mt); else if (window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches) theme('dark');
   addEventListener('message', function (e) { if (e.data && e.data.miTheme) theme(e.data.miTheme); });
-  try { var t0 = localStorage.getItem(KEY + '.tab'); if (t0 && localStorage.getItem('pokerTable.v1') && TABS.some(function (t) { return t[0] === t0; })) view = t0; } catch (e) {}
+  try { var t0 = localStorage.getItem(KEY + '.tab'); if (t0 && localStorage.getItem('pokerGuide.v1') && TABS.some(function (t) { return t[0] === t0; })) view = t0; } catch (e) {}
   if (location.hash && TABS.some(function (t) { return '#' + t[0] === location.hash; })) view = location.hash.slice(1);
   try { if (window.top === window.self && (/from=mana/.test(location.search) || sessionStorage.getItem('pkMana') || localStorage.getItem('mana.k'))) { sessionStorage.setItem('pkMana', '1'); $('#bk').hidden = false; document.body.classList.add('fm'); } } catch (e) {}
+  try { localStorage.setItem('pokerGuide.v1', '1'); } catch (e) {}
   paintBadge(); nav(); draw();
-  window.PokerCoach = { go: go, state: function () { return S; }, game: function () { return G; }, heroAct: heroAct, newGame: newGame };
+  window.PokerCoach = { go: go, guide: PG, PK: PK, state: function () { return S; }, game: function () { return G; }, heroAct: heroAct, newGame: newGame };
 })();
 </script></body></html>

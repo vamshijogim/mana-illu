@@ -2,6 +2,13 @@
  "app": "Mana Illu",
  "items": [
   {
+   "id": "mi-poker3",
+   "d": "2026-12-23",
+   "t": "Poker: rebuilt from zero",
+   "w": "Sit in a real champion's seat. Every move is explained: their cards, why they did it, what you should do, and how it was won. New: pick any two cards and see how to play them, and how to read players and when to quit.",
+   "go": "poker"
+  },
+  {
    "id": "mi-ask-horo",
    "d": "2026-12-23",
    "t": "Horoscope: ask about your plan",
