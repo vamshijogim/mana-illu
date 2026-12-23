@@ -2,6 +2,27 @@
  "app": "Mana Illu",
  "items": [
   {
+   "id": "mi-ask-horo",
+   "d": "2026-12-23",
+   "t": "Horoscope: ask about your plan",
+   "w": "Type what you want to do, such as talking to a team member about a rating. It says go or wait, the best time, why, and how to begin.",
+   "go": "jy"
+  },
+  {
+   "id": "mi-today-fest",
+   "d": "2026-12-23",
+   "t": "Horoscope: what is today?",
+   "w": "The festival or holy day, how to keep it, and if the day is auspicious. Your reading now names the old text behind each line, with steps.",
+   "go": "jy"
+  },
+  {
+   "id": "mi-ask-health",
+   "d": "2026-12-23",
+   "t": "Health: write your problem in your own words",
+   "w": "An open box right on the Health page. Eyesight and dry eyes are new, with steps, warning signs and eye doctors.",
+   "go": "health"
+  },
+  {
    "id": "mi-help",
    "d": "2026-12-23",
    "t": "What should I do?",
