@@ -37,7 +37,7 @@ Written so a person or any AI coding tool can take over. Nothing here depends on
 - Immigration page: `addons/immig.js` (page), `addons/immig-data.js` (general steps, questions, lawyers and prices; raise `checked` after a hand check), `tools/immig_news.py` writes `immig.json` in the morning job, `tools/immig_voice.py` records changed lines. Never write family facts in these files.
 - Item prices for the Deals search: `tools/item_deals.py`, word list `Q`. Costco gas: `tools/costco_gas.py`. Both run in the morning job on GitHub.
 - Lessons with moving pictures: `learn-hub/concepts.js` and `tools/`; a nightly job on GitHub makes new ones and the kids' news (needs GEMINI_API_KEY). `tools/cx_voice.py` records the voice.
-- Exercise figures: `vamfit/docs/moves.js` (poses and cues). Cooking steps: `vamfit/docs/cook.js` (used by VamFit, the Food page and both kids' apps). New or changed sentence: record it with `vamfit/tools/moves_voice.py` (steps at the top of the file).
+- Exercises: no drawn figures (removed 2026-12-23, not realistic enough). A move's name opens YouTube; `vamfit/docs/moves.js` holds the short tips and the recorded voice. The kids' workouts (`vibha/feel.js`, copied to Jeevika by `vibha/tools/make_jeevika_copy.py`) show a countdown ring and a YouTube link for each move; `learn-hub/nolinks.js` lets only workout and cooking videos open.
 - Feel good page of the kids' apps: change `vibha/feel.js`, record with `vibha/tools/feel_voice.py`, then run `vibha/tools/make_jeevika_copy.py`.
 - The kids' apps show a way back to the hub only when they were opened from the hub in the same tab (`#hub`).
 
