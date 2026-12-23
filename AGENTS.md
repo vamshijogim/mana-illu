@@ -14,6 +14,7 @@ Written so a person or any AI coding tool can take over. Nothing here depends on
 `runs.json` is the list and `auto.json` holds the last deals run; the app shows both under "What runs by itself". Keep `runs.json` true when a job changes.
 - Deals: `.github/workflows/deals.yml` runs `tools/auto_deals.sh` every morning. No AI, no keys. To run it now: Actions, Daily deals refresh, Run workflow.
 - Deals links: `tools/check_links.py` opens every link in the same job and writes `links.json` (dead, ended, unsure, and the rating, hours and daily price of each returns shop). `addons/deals-links.js` hides what is dead or ended.
+- Sharing: nothing sent to family may carry our github.io address, because it shows the account name. Send files (the week is a PDF made on the device, every dish a link) or plain YouTube links. Only exception: the device approval reply for the kids' apps.
 - Food and Poker pages: run `python tools/stamp.py` before publishing. Without it an open tab keeps the old page (this happened on 2026-12-23).
 - Poker lessons: `poker/school.js` (scenes, questions, quick games, word list). After changing a spoken line, save `PokerCoach.guide.lines(PokerCoach.PK)` as lines.json and run `tools/poker_voice.py`; only new lines are recorded.
 - Food list: `vamfit/.github/workflows/food.yml`. Study Notes: `learn-hub/.github/workflows/` (needs the repository secret GEMINI_API_KEY).

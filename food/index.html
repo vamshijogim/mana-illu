@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Food plan</title><script src="../fresh.js?v=1" data-build="b969c79bb8" defer></script><meta property="og:title" content="Food plan for the week"><meta property="og:description" content="Tap here, then tap any dish for its video."><meta property="og:type" content="website"><meta property="og:image" content="https://vamshijogim.github.io/mana-illu/food/card.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Food plan"><link rel="apple-touch-icon" href="../icon-180.png">
+<title>Food plan</title><script src="../fresh.js?v=1" data-build="cfcfec3ab8" defer></script><meta property="og:title" content="Food plan for the week"><meta property="og:description" content="Tap here, then tap any dish for its video."><meta property="og:type" content="website"><meta property="og:image" content="https://vamshijogim.github.io/mana-illu/food/card.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Food plan"><link rel="apple-touch-icon" href="../icon-180.png">
 
 <style>
 :root{color-scheme:light;--bg:#f5f5f7;--ink:#1d1d1f;--mu:#6e6e73;--card:#fff;--ln:#e3e3e8;--soft:#f2f2f5;--ac:#0b7a45;--acs:#e5f4ec;--pill:#e8e8ed;--sh:0 1px 2px rgba(0,0,0,.04),0 6px 18px rgba(0,0,0,.05)}
@@ -53,7 +53,7 @@ input[type=search],input[type=text]{width:100%;font:inherit;font-size:16px;min-h
 <div class="buy" id="buy"></div>
 <p class="mu foot">Breakfast and lunch follow the VamFit plan. Dinner is a home version of restaurant dishes. Your changes and ticks stay on this phone or laptop.</p></div>
 <dialog id="wks"><div class="dh"><div><h2>Send the week</h2></div><button class="x" id="wkx" type="button" aria-label="Close">×</button></div>
-<div class="db"><ol id="wkst"></ol><div class="acts"><button class="b go" id="wkp" type="button"></button><button class="b" id="wkl" type="button"></button></div><p class="mu">In WhatsApp the table is a picture, and a picture cannot be tapped. The link under it opens this table, where every dish can be tapped.</p><p class="wkh4">What they will see. Try it: tap any dish.</p><table id="wktb"></table></div></dialog>
+<div class="db"><ol id="wkst"></ol><div class="acts"><button class="b go" id="wkp" type="button"></button><button class="b" id="wkl" type="button"></button></div><p class="mu">They get one PDF. They open it and tap a dish for its video. Your name and web address are not in it.</p><p class="mu">If a phone does not open the dishes, send the links as text too.</p><div class="acts"><button class="b" id="wkt" type="button"></button></div><p class="wkh4">What they will see. Try it: tap any dish.</p><table id="wktb"></table></div></dialog>
 <dialog id="dlg"><div class="dh"><div><h2 id="dt">Change</h2><p class="mu" id="dsub"></p></div><button class="x" id="dx" type="button" aria-label="Close">×</button></div>
 <div class="db"><input type="search" id="q" aria-label="Search dishes" placeholder="Search: idli, chapati, paneer, chicken…" autocomplete="off">
 <div class="seg" id="scope"><button type="button" data-s="slot" aria-pressed="true">This meal's dishes</button><button type="button" data-s="all" aria-pressed="false">All dishes</button></div>
@@ -135,32 +135,33 @@ const share=m=>m.url.replace('https://www.youtube.com/watch?v=','https://youtu.b
 const dayText=t=>fmt(t,{weekday:'long',month:'short',day:'numeric'})+'\n'+SLOTS.map(([sl,lab,tm])=>{const m=meal(t,sl);return'\n'+lab.toUpperCase()+' '+tm+'\n'+m.name+(m.own?'':(m.buy?'\nNeed: '+m.buy:'')+'\nPlate: '+m.plate+(m.how?'\nTip: '+m.how:''))+(m.url?'\n'+(m.exact?'Recipe video: ':'Recipe videos: ')+share(m):'')}).join('\n');
 const weekText=()=>'Food plan '+range()+'\n'+[0,1,2,3,4,5,6].map(i=>'\n'+fmt(mon+i*DAY,{weekday:'long'}).toUpperCase()+'\n'+SLOTS.map(x=>{const m=meal(mon+i*DAY,x[0]);return x[1]+': '+m.name+(m.url?'\n'+share(m):'')}).join('\n')).join('\n');
 // the week as a short address: only dishes that differ from the standard plan are listed in it
-function weekLink(){const ch=[];for(let i=0;i<7;i++)for(const [sl] of SLOTS){const t=mon+i*DAY,m=meal(t,sl);CLEAN=true;const p=planned(t,sl);CLEAN=!!SH;if(m.own)ch.push(i+sl+'='+encodeURIComponent(m.name).replace(/[()'!*]/g,c=>'%'+c.charCodeAt(0).toString(16)));else if(m.k!==p.k)ch.push(i+sl+encodeURIComponent(m.k))}
-  return'https://vamshijogim.github.io/mana-illu/food/#w='+key(mon)+(ch.length?'&c='+ch.join(','):'')}
-const weekCap=()=>'Food plan '+range()+'\nTap this link, then tap any dish for its video:\n'+weekLink();
-// the table as a picture: WhatsApp has no tables, a picture keeps the rows and columns
-function weekPic(){const W=1080,X=[36,206,494,782],CW=[160,270,270,262],F='-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif',c=document.createElement('canvas'),g=c.getContext('2d'),LH=38;
+// nothing that is shared may carry our own web address: it shows the account name (Vamshi, 2026-12-23)
+// the table as a PDF: WhatsApp has no tables and its pictures cannot be tapped; a PDF keeps the table and every dish is a link
+function weekPdf(){const W=1080,Z=2,HOT=[],X=[36,206,494,782],CW=[160,270,270,262],F='-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif',c=document.createElement('canvas'),g=c.getContext('2d'),LH=38;
   const wrap=(tx,w)=>{const o=[];let l='';for(const x of tx.split(' ')){const n=l?l+' '+x:x;if(l&&g.measureText(n).width>w){o.push(l);l=x}else l=n}o.push(l);return o};
   g.font='500 29px '+F;const rows=[0,1,2,3,4,5,6].map(i=>{const t=mon+i*DAY,C=SLOTS.map((x,n)=>wrap(meal(t,x[0]).name,CW[n+1]));return{t,C,h:Math.max(2,...C.map(z=>z.length))*LH+36}});
-  c.width=W;c.height=212+rows.reduce((n,z)=>n+z.h,0)+76;g.textBaseline='alphabetic';g.fillStyle='#fff';g.fillRect(0,0,W,c.height);
+  const H=212+rows.reduce((n,z)=>n+z.h,0)+76;c.width=W*Z;c.height=H*Z;g.scale(Z,Z);g.textBaseline='alphabetic';g.fillStyle='#fff';g.fillRect(0,0,W,H);
   g.fillStyle='#1d1d1f';g.font='700 50px '+F;g.fillText('Food plan',X[0],70);g.fillStyle='#515154';g.font='400 30px '+F;g.fillText(range(),X[0],114);
   let y=140;g.fillStyle='#2f6b45';g.fillRect(0,y,W,64);g.fillStyle='#fff';g.font='700 29px '+F;['Day',...SLOTS.map(x=>x[1])].forEach((x,n)=>g.fillText(x,X[n],y+42));y+=64;
   rows.forEach((z,i)=>{if(i%2){g.fillStyle='#f0f5f1';g.fillRect(0,y,W,z.h)}g.fillStyle='#1d1d1f';g.font='700 31px '+F;g.fillText(fmt(z.t,{weekday:'short'}),X[0],y+46);g.fillStyle='#515154';g.font='400 27px '+F;g.fillText(fmt(z.t,{month:'numeric',day:'numeric'}),X[0],y+82);
-    g.fillStyle='#1d1d1f';g.font='500 29px '+F;z.C.forEach((L,n)=>L.forEach((l,k)=>g.fillText(l,X[n+1],y+46+k*LH)));y+=z.h;g.fillStyle='#d5dbd6';g.fillRect(0,y-1,W,1)});
-  g.fillStyle='#0b57d0';g.font='600 29px '+F;g.fillText('To open a dish, tap the link sent with this picture.',X[0],y+48);
-  return new Promise(ok=>c.toBlob(ok,'image/png'))}
-let PIC=null;
-async function weekSheet(){PIC=await weekPic();const f=new File([PIC],'food-plan-'+key(mon)+'.png',{type:'image/png'}),touch=matchMedia('(pointer:coarse)').matches,can=touch&&navigator.canShare&&navigator.canShare({files:[f]});
-  const src=URL.createObjectURL(PIC);$('wktb').innerHTML=$('wk').innerHTML;const p=$('wkp'),l=$('wkl'),paste=/Mac/.test(navigator.platform)?'\u2318V':'Ctrl + V',nm=(b,x)=>{clearTimeout(b.tm);b.dataset.o=b.textContent=x},steps=a=>$('wkst').innerHTML=a.map(x=>'<li>'+x+'</li>').join('');
-  p.classList.add('go');l.classList.remove('go');
-  if(can){steps(['Send the table to WhatsApp.','Then send the link to the same person. <b>Without it, no dish can be tapped.</b>']);nm(p,'1. Send the table');nm(l,'2. Send the link')}
-  else{steps(['Click <b>Send on WhatsApp</b>. WhatsApp opens with the link already typed.','Choose the person.','Press <b>'+paste+'</b>. The table comes in. Press <b>Enter</b>.','If the link is still in the message box, press <b>Enter</b> once more.']);nm(p,'Send on WhatsApp');nm(l,'Copy the link only')}
-  const copy=()=>navigator.clipboard.write([new ClipboardItem({'image/png':PIC})]);
-  p.onclick=async()=>{if(can){try{await navigator.share({files:[f]});nm(p,'✓ Table sent');p.classList.remove('go');l.classList.add('go');nm(l,'Now send the link');$('msg').textContent='Now send the link'}catch(e){if(e&&e.name!=='AbortError')save()}return}
-    let ok=true;try{await copy()}catch(e){ok=false;save()}
-    const w=window.open('https://api.whatsapp.com/send?text='+encodeURIComponent(weekCap()),'_blank');if(w){try{w.opener=null}catch(e){}if(ok)tell(p,'Table copied. Paste it there')}else tell(p,'Allow pop-ups, then try again')};
-  const save=()=>{const a=document.createElement('a');a.href=src;a.download=f.name;document.body.append(a);a.click();a.remove();tell(p,'Saved to Downloads. Attach it')};
-  l.onclick=()=>send(l,weekCap());place($('wks'));$('wks').showModal()}
+    g.font='500 29px '+F;z.C.forEach((L,n)=>{const m=meal(z.t,SLOTS[n][0]);g.fillStyle=m.url?'#0b57d0':'#1d1d1f';L.forEach((l,k)=>{g.fillText(l,X[n+1],y+46+k*LH);if(m.url)g.fillRect(X[n+1],y+51+k*LH,g.measureText(l).width,2)});if(m.url)HOT.push([X[n+1]-10,y,n<2?288:298,z.h,share(m)])});y+=z.h;g.fillStyle='#d5dbd6';g.fillRect(0,y-1,W,1)});
+  g.fillStyle='#515154';g.font='500 29px '+F;g.fillText('Tap any dish for its video.',X[0],y+48);
+  return new Promise(ok=>c.toBlob(async b=>ok(pdf(new Uint8Array(await b.arrayBuffer()),W,H,Z,HOT)),'image/jpeg',.9))}
+// a one-page PDF written by hand: the drawn table, and one link area per dish. No author, no web address of ours, nothing leaves the device
+function pdf(jpg,W,H,Z,HOT){const E=new TextEncoder(),k=.5,out=[],off=[];let n=0;const w=x=>{const b=typeof x==='string'?E.encode(x):x;out.push(b);n+=b.length},ob=(i,...x)=>{off[i]=n;w(i+' 0 obj\n');x.forEach(w);w('\nendobj\n')},f=x=>(x*k).toFixed(1),q=u=>u.replace(/[\\()]/g,c=>'\\'+c),c='q '+f(W)+' 0 0 '+f(H)+' 0 0 cm /T Do Q';
+  w('%PDF-1.4\n');ob(1,'<</Type/Catalog/Pages 2 0 R>>');ob(2,'<</Type/Pages/Kids[3 0 R]/Count 1>>');ob(3,'<</Type/Page/Parent 2 0 R/MediaBox[0 0 '+f(W)+' '+f(H)+']/Resources<</XObject<</T 5 0 R>>>>/Contents 4 0 R/Annots['+HOT.map((_,i)=>(6+i)+' 0 R').join(' ')+']>>');
+  ob(4,'<</Length '+c.length+'>>\nstream\n'+c+'\nendstream');ob(5,'<</Type/XObject/Subtype/Image/Width '+W*Z+'/Height '+H*Z+'/ColorSpace/DeviceRGB/BitsPerComponent 8/Filter/DCTDecode/Length '+jpg.length+'>>\nstream\n',jpg,'\nendstream');
+  HOT.forEach((a,i)=>ob(6+i,'<</Type/Annot/Subtype/Link/F 4/Border[0 0 0]/Rect['+f(a[0])+' '+f(H-a[1]-a[3])+' '+f(a[0]+a[2])+' '+f(H-a[1])+']/A<</Type/Action/S/URI/URI('+q(a[4])+')>>>>'));
+  const at=n,N=6+HOT.length;w('xref\n0 '+N+'\n0000000000 65535 f \n'+off.slice(1).map(o=>String(o).padStart(10,'0')+' 00000 n \n').join('')+'trailer\n<</Size '+N+'/Root 1 0 R>>\nstartxref\n'+at+'\n%%EOF\n');return new Blob(out,{type:'application/pdf'})}
+async function weekSheet(){$('wktb').innerHTML=$('wk').innerHTML;const f=new File([await weekPdf()],'Food plan '+range()+'.pdf',{type:'application/pdf'}),touch=matchMedia('(pointer:coarse)').matches,can=touch&&navigator.canShare&&navigator.canShare({files:[f]});
+  const p=$('wkp'),l=$('wkl'),t=$('wkt'),nm=(b,x)=>{clearTimeout(b.tm);b.dataset.o=b.textContent=x},steps=a=>$('wkst').innerHTML=a.map(x=>'<li>'+x+'</li>').join('');
+  const save=()=>{const a=document.createElement('a'),u=URL.createObjectURL(f);a.href=u;a.download=f.name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),6e4);tell(p,'Saved in Downloads')};
+  nm(t,'Send the dish links as text');l.hidden=can;
+  if(can){steps(['Tap <b>Send the table</b>.','Choose <b>WhatsApp</b>, then the person.']);nm(p,'Send the table')}
+  else{steps(['Click <b>1. Save the table</b>. The file goes to Downloads.','Click <b>2. Open WhatsApp</b> and open the chat.','Click <b>+</b>, then <b>Document</b>, and choose <b>'+esc(f.name)+'</b>.','Click <b>Send</b>.']);nm(p,'1. Save the table');nm(l,'2. Open WhatsApp')}
+  p.onclick=async()=>{if(!can)return save();try{await navigator.share({files:[f]})}catch(e){if(e&&e.name!=='AbortError')save()}};
+  l.onclick=()=>window.open('https://web.whatsapp.com/','_blank','noopener');
+  t.onclick=()=>send(t,weekText());place($('wks'));$('wks').showModal()}
 const shopTxt=()=>{const g=got();return'Shopping '+range()+'\n'+shopping().map(x=>({st:x.st,L:x.L.filter(r=>!g[r.item])})).filter(x=>x.L.length).map(x=>'\n'+x.st.toUpperCase()+'\n'+x.L.map(r=>'☐ '+r.item+(r.p?': $'+r.p.toFixed(2)+(r.u?', '+r.u:''):'')).join('\n')).join('\n')};
 function tell(b,x){const o=b.dataset.o||(b.dataset.o=b.textContent);b.textContent=x;$('msg').textContent=x;clearTimeout(b.tm);b.tm=setTimeout(()=>{b.textContent=o;$('msg').textContent=''},3500)}
 function old(tx){const a=document.createElement('textarea');a.value=tx;a.style.cssText='position:fixed;top:0;opacity:0';document.body.append(a);a.select();let ok=false;try{ok=document.execCommand('copy')}catch(e){}a.remove();return ok}
