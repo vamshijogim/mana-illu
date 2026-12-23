@@ -57,6 +57,12 @@
    "w": "Free version ready: Mana helper on your laptop moves files with a clear name after 2 days. A scan with no clear name waits for you."
   },
   {
+   "t": "Safety copy of all app code",
+   "s": "next",
+   "by": "Mana helper on your laptop, weekly",
+   "w": "First copy is saved. The weekly copy starts once Mana helper is installed (OneDrive, If Claude stops working)."
+  },
+  {
    "t": "New dates and opportunities in the girls' apps",
    "s": "claude",
    "by": "Claude",
