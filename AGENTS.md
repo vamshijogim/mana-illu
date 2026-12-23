@@ -33,6 +33,8 @@ Written so a person or any AI coding tool can take over. Nothing here depends on
 - Cooking playlists: `vamfit/read_lists.py` (runs by itself weekly).
 - Item prices for the Deals search: `tools/item_deals.py`, word list `Q`. Costco gas: `tools/costco_gas.py`. Both run in the morning job on GitHub.
 - Lessons with moving pictures: `learn-hub/concepts.js` and `tools/`; a nightly job on GitHub makes new ones and the kids' news (needs GEMINI_API_KEY). `tools/cx_voice.py` records the voice.
+- Exercise figures: `vamfit/docs/moves.js` (poses and cues). Cooking steps: `vamfit/docs/cook.js` (used by VamFit, the Food page and both kids' apps). New or changed sentence: record it with `vamfit/tools/moves_voice.py` (steps at the top of the file).
+- Feel good page of the kids' apps: change `vibha/feel.js`, record with `vibha/tools/feel_voice.py`, then run `vibha/tools/make_jeevika_copy.py`.
 - The kids' apps show a way back to the hub only when they were opened from the hub in the same tab (`#hub`).
 
 ## Before you publish
