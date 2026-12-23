@@ -1,0 +1,32 @@
+/* Mana Illu add-on: "What runs by itself" (Vamshi 12/23: "if I stopped using Claude today, will my apps get affected? How to track?").
+   Lists every regular job, who runs it, and when it last ran. The list is runs.json; the dates are read from what each job published.
+   No family data is kept in this file. */
+(function () {
+  'use strict';
+  var B = 'https://vamshijogim.github.io/', T = { free: ['Runs without Claude', '#15803d'], next: ['Needs Claude today, free version planned', '#b45309'], claude: ['Needs Claude or another AI', '#b91c1c'] }, C = null, D = {};
+  function get(p) { return fetch(B + p + '?' + Math.floor(Date.now() / 3e5), { cache: 'no-store' }).then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; }); }
+  function load(M, done) { Promise.all([get('mana-illu/runs.json'), get('mana-illu/auto.json'), get('vamfit/food.json'), get('learn-hub/ideas/ideas.json')]).then(function (r) {
+    C = r[0]; if (r[1] && r[1].deals) { D.deals = r[1].deals.at; D.old = r[1].deals.old || []; D.of = r[1].deals.of; } if (r[2]) D.food = r[2].checked; if (r[3]) D.notes = r[3].updated || r[3].date || r[3].at || '';
+    var j = M.S && M.S.jobs, s = j && j.snap && String(j.snap.text || '').match(/cloud-merged (\d{4}-\d\d-\d\d)/); if (s) D.memory = s[1]; done(); }); }
+  function when(v) { // "Today", "Yesterday" or the date, and whether it is late
+    if (!v) return null; var d = new Date(String(v).slice(0, 10) + 'T12:00'), n = new Date(); n.setHours(12, 0, 0, 0); if (isNaN(d)) return null; var a = Math.round((n - d) / 864e5);
+    return { a: a, t: a <= 0 ? 'today' : a === 1 ? 'yesterday' : d.toLocaleDateString('en-US', { month: 'short', day: 'numeric' }) }; }
+  function view(M) {
+    var E = M.el, root = E('div', 'aut'), body = E('div', '', E('p', 'mu', 'Reading\u2026')); root.append(body);
+    load(M, function () {
+      if (!C) { body.replaceChildren(E('p', 'mu', 'The list could not be read. Check the connection and open this page again.')); return; }
+      var out = [E('p', 'mu', 'If Claude stopped today, the first group carries on.')];
+      ['free', 'next', 'claude'].forEach(function (k) { var L = C.items.filter(function (x) { return x.s === k; }); if (!L.length) return;
+        var h = E('b', 'aut-h', T[k][0] + ' \u00b7 ' + L.length); h.style.borderColor = T[k][1];
+        out.push(E('section', 'card pad', h, L.map(function (x) { var w = x.date && when(D[x.date]), late = w && w.a > 2;
+          var extra = x.date === 'deals' && D.old && D.old.length ? (D.of - D.old.length) + ' of ' + D.of + ' parts were read; the rest kept their last good copy.' : '';
+          return E('div', 'aut-r', E('b', '', x.t), E('span', 'mu', x.by), x.w ? E('span', '', x.w) : null, extra ? E('span', '', extra) : null,
+            w ? E('span', late ? 'aut-l' : 'aut-k', (late ? 'Late: last ran ' : 'Last ran ') + w.t) : x.date ? E('span', 'mu', 'No run seen yet') : null); }))); });
+      out.push(E('section', 'card pad', E('b', '', 'Track what you approve'), E('p', 'mu', 'Tap Build this on an idea. It moves to Waiting, then to Built with a button that opens it.'), M.on(E('button', 'btn', 'Open your approved ideas'), function () { M.go('tools'); })));
+      body.replaceChildren.apply(body, out); });
+    return [root]; }
+  function card(M) { var E = M.el; return E('section', 'card pad', E('b', '', 'What runs by itself'), E('p', 'mu', 'Which jobs need Claude, which do not, and when each one last ran.'), M.on(E('button', 'btn s', 'Show the list'), function () { M.go('auto'); })); }
+  (window.MANA_ADDONS = window.MANA_ADDONS || []).push({ id: 'auto', ver: 'auto-1.0 (2026-12-23)', titles: { auto: 'What runs by itself' }, views: { auto: view }, init: function (M) {
+    var s = document.createElement('style'); s.textContent = '.aut section{margin-bottom:14px}.aut-h{display:block;border-left:5px solid;padding-left:10px;margin-bottom:4px}.aut-r{display:grid;gap:2px;padding:12px 0;border-top:1px solid rgba(120,120,128,.25);font-size:15px;line-height:1.45}.aut-r:first-of-type{border-top:0}.aut-r span{font-size:14px}.aut-k,.aut-l{font-weight:600}.aut-l{color:#b91c1c}'; document.head.appendChild(s);
+    var I = window.MANA_IDEAS; if (I && I.block) { var b = I.block; I.block = function () { return [card(M)].concat(b.apply(this, arguments)); }; } } });
+})();

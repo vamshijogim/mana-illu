@@ -2,6 +2,13 @@
  "app": "Mana Illu",
  "items": [
   {
+   "id": "mi-auto",
+   "d": "2026-12-23",
+   "t": "What runs by itself",
+   "w": "Which jobs work without Claude, which still need it, and when each one last ran. Deals now refresh without Claude.",
+   "go": "auto"
+  },
+  {
    "id": "kid-v-study",
    "d": "2026-12-22",
    "t": "Study room added for Vibha",

@@ -1,0 +1,23 @@
+name: Daily deals refresh
+on:
+  schedule:
+    - cron: "43 9 * * *"   # 3:43 AM Central in winter, 4:43 AM in summer
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ["tools/auto_deals.sh", "tools/update_live_v2.py", ".github/workflows/deals.yml"]
+permissions:
+  contents: write
+concurrency: deals
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      # Plain git and python only: no third-party action whose version can be retired.
+      - env:
+          TOKEN: ${{ github.token }}
+        run: |
+          git clone --depth 1 "https://x-access-token:${TOKEN}@github.com/${GITHUB_REPOSITORY}.git" app
+          cd app
+          bash tools/auto_deals.sh
