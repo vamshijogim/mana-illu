@@ -1,8 +1,10 @@
 {
-"at": "2026-12-23T19:52Z",
-"n": 786,
+"at": "2026-12-23T21:18Z",
+"n": 836,
 "dead": [
-"https://www.binfever.com/store/"
+"https://www.barnesandnoble.com/b/bargain-books/_/N-2vw",
+"https://www.binfever.com/store/",
+"https://www.gymshark.com/collections/all-sale"
 ],
 "ended": [
 "https://slickdeals.net/f/20177286-100-cinemark-gift-card-80-200-160-best-buy",
@@ -59,6 +61,7 @@
 "https://slickdeals.net/f/20554080-160-fs-lowe-s-toro-flex-force-60-volt-max-cordless-battery-string-trimmer-and-leaf-blower-and-combo-kit-2-ah-battery-included-charger-included-169",
 "https://slickdeals.net/f/20556240-spigen-bands-cases-for-apple-watch-pixel-watch-galaxy-watch-from-7-50",
 "https://slickdeals.net/f/20556630-adidas-men-s-classic-cushioned-roller-crew-socks-6-pack-7-7",
+"https://slickdeals.net/f/20557023-behost-8-inch-medium-firm-cooling-6-layer-memory-foam-twin-mattress-starting-at-94-99-ac",
 "https://slickdeals.net/f/20557068-renegade-game-studios-lanterns-the-harvest-festival-board-game-7-09-free-shipping-w-prime-or-on-35",
 "https://slickdeals.net/f/20557566-new-balance-unisex-adult-fuelcell-xc7-v5-cross-country-running-shoes-urgent-red-black-white-select-sizes-29-51-free-shipping-w-prime-or-on-35",
 "https://slickdeals.net/f/20558370-avanti-mighty-ice-26-lb-countertop-bullet-ice-maker-black-39-99-free-shipping-costco-com",
@@ -95,6 +98,7 @@
 "https://slickdeals.net/f/20574381-altra-men-s-lone-peak-9-trail-running-shoes-various-from-82-14-free-shipping",
 "https://slickdeals.net/f/20574528-jansport-half-pint-fx-mini-backpack-2-colors-17-98-free-shipping-on-49",
 "https://slickdeals.net/f/20575929-25-count-3-35-oz-glade-plugins-scented-oil-air-freshener-refills-hawaiian-breeze-15-68-w-s-s-free-shipping-w-prime-or-on-35",
+"https://slickdeals.net/f/20576856-vanguard-veo-3x-235cbp-carbon-fiber-travel-tripod-ball-head-119-95-at-b-h-259-95",
 "https://slickdeals.net/f/20577516-nintendo-animal-crossing-kids-insulated-lunch-box-2-04",
 "https://slickdeals.net/f/20578119-30-lb-wellness-complete-health-adult-dry-dog-food-whitefish-sweet-potato-26-17-w-s-s-free-shipping-w-prime-or-on-35",
 "https://slickdeals.net/f/20578173-hanes-men-s-ecosmart-fleece-hoodie-various-sizes-6-71",
@@ -104,17 +108,73 @@
 ],
 "unsure": [
 "androidauthority.com",
+"athleta.gap.com",
+"bananarepublic.gap.com",
 "budgetbuzz.deals",
 "camelcamelcamel.com",
+"costco97.com",
+"oldnavy.gap.com",
+"shop.lululemon.com",
+"shopgoodwill.com",
+"tjmaxx.tjx.com",
+"usa.tommy.com",
+"www.acehardware.com",
+"www.adidas.com",
 "www.amazon.com",
+"www.ashleyfurniture.com",
+"www.asics.com",
+"www.bathandbodyworks.com",
 "www.bestbuy.com",
+"www.brooksbrothers.com",
+"www.cabelas.com",
+"www.calvinklein.us",
+"www.carters.com",
+"www.clarks.com",
+"www.coach.com",
+"www.coachoutlet.com",
+"www.converse.com",
 "www.costco.com",
 "www.costcotravel.com",
+"www.crateandbarrel.com",
 "www.dealnews.com",
+"www.dell.com",
+"www.dickssportinggoods.com",
 "www.ebay.com",
+"www.fabletics.com",
 "www.facebook.com",
+"www.gap.com",
+"www.harborfreight.com",
+"www.hoka.com",
+"www.homedepot.com",
+"www.hp.com",
+"www.jcpenney.com",
+"www.jcrew.com",
+"www.josbank.com",
+"www.katespade.com",
+"www.kitchenaid.com",
+"www.kohls.com",
 "www.kroger.com",
-"www.yelp.com"
+"www.levi.com",
+"www.lowes.com",
+"www.macys.com",
+"www.marshalls.com",
+"www.mattressfirm.com",
+"www.michaelkors.com",
+"www.nellisauction.com",
+"www.newbalance.com",
+"www.potterybarn.com",
+"www.premiumoutlets.com",
+"www.ralphlauren.com",
+"www.rei.com",
+"www.sephora.com",
+"www.thenorthface.com",
+"www.underarmour.com",
+"www.uniqlo.com",
+"www.vans.com",
+"www.wayfair.com",
+"www.williams-sonoma.com",
+"www.yelp.com",
+"www2.hm.com"
 ],
 "shops": {
 "crazy-hot-deals-garland-tx": {
@@ -353,5 +413,460 @@
 ]
 ]
 }
-}
+},
+"sale": {
+"ASICS": "front",
+"Abercrombie & Fitch": "sale",
+"Academy Sports + Outdoors": "sale",
+"Ace Hardware": "front",
+"Adidas": "front",
+"Aerie": "sale",
+"Amazon Big Spring Sale": "sale",
+"American Eagle": "sale",
+"Ann Taylor": "sale",
+"Ashley Furniture": "front",
+"Athleta": "front",
+"Banana Republic": "front",
+"Barnes & Noble": "front",
+"Bath & Body Works": "front",
+"Best Buy": "front",
+"Brooks Brothers": "front",
+"Cabela's": "front",
+"Calvin Klein": "front",
+"Carter's": "front",
+"Clarks": "front",
+"Coach": "front",
+"Coach Outlet": "front",
+"Converse": "front",
+"Costco": "sale",
+"Crate & Barrel": "front",
+"Crocs": "sale",
+"DSW": "sale",
+"Dell": "front",
+"Dick's Sporting Goods": "front",
+"Dillard's": "sale",
+"Discount Tire": "sale",
+"Fabletics": "front",
+"Foot Locker": "sale",
+"Gap": "front",
+"Gymshark": "front",
+"H&M": "front",
+"HP": "front",
+"Harbor Freight": "front",
+"Hoka": "front",
+"Hollister": "sale",
+"Home Depot": "front",
+"IKEA": "sale",
+"J.Crew": "front",
+"JCPenney": "front",
+"Jos. A. Bank": "front",
+"Kate Spade": "front",
+"KitchenAid": "front",
+"Kohl's": "front",
+"L.L.Bean": "sale",
+"LOFT": "sale",
+"Le Creuset": "sale",
+"Lenovo": "sale",
+"Levi's": "front",
+"Lowe's": "front",
+"Lululemon": "front",
+"Macy's": "front",
+"Marshalls": "front",
+"Mattress Firm": "front",
+"Michael Kors": "front",
+"Michaels": "sale",
+"New Balance": "front",
+"Nike": "sale",
+"Nordstrom": "sale",
+"Nordstrom Rack": "sale",
+"Old Navy": "front",
+"Patagonia": "sale",
+"Pottery Barn": "front",
+"Prime Big Deal Days": "sale",
+"Prime Day": "sale",
+"REI": "front",
+"Ralph Lauren": "front",
+"Rooms To Go": "sale",
+"Ross": "front",
+"Sam's Club": "sale",
+"Samsung": "sale",
+"Sephora": "front",
+"Skechers": "sale",
+"TJ Maxx": "front",
+"Target": "sale",
+"The North Face": "front",
+"Tommy Hilfiger": "front",
+"Tory Burch": "sale",
+"Ulta Beauty": "sale",
+"Under Armour": "front",
+"Uniqlo": "front",
+"Vans": "front",
+"Walmart": "sale",
+"Wayfair Way Day": "front",
+"Williams Sonoma": "front",
+"Yankee Candle": "sale"
+},
+"sites": {
+"ASICS": [
+"unsure",
+"unsure"
+],
+"Abercrombie & Fitch": [
+"ok",
+"ok"
+],
+"Academy Sports + Outdoors": [
+"ok",
+"ok"
+],
+"Ace Hardware": [
+"unsure",
+"unsure"
+],
+"Adidas": [
+"unsure",
+"unsure"
+],
+"Aerie": [
+"ok",
+"ok"
+],
+"Amazon Big Spring Sale": [
+"ok",
+"ok"
+],
+"American Eagle": [
+"ok",
+"ok"
+],
+"Ann Taylor": [
+"ok",
+"ok"
+],
+"Ashley Furniture": [
+"unsure",
+"unsure"
+],
+"Athleta": [
+"unsure",
+"unsure"
+],
+"Banana Republic": [
+"unsure",
+"unsure"
+],
+"Barnes & Noble": [
+"dead",
+"ok"
+],
+"Bath & Body Works": [
+"unsure",
+"unsure"
+],
+"Best Buy": [
+"unsure",
+"unsure"
+],
+"Brooks Brothers": [
+"unsure",
+"unsure"
+],
+"Cabela's": [
+"unsure",
+"unsure"
+],
+"Calvin Klein": [
+"unsure",
+"unsure"
+],
+"Carter's": [
+"unsure",
+"unsure"
+],
+"Clarks": [
+"unsure",
+"unsure"
+],
+"Coach": [
+"unsure",
+"unsure"
+],
+"Coach Outlet": [
+"unsure",
+"unsure"
+],
+"Converse": [
+"unsure",
+"unsure"
+],
+"Costco": [
+"ok",
+"ok"
+],
+"Crate & Barrel": [
+"unsure",
+"unsure"
+],
+"Crocs": [
+"ok",
+"ok"
+],
+"DSW": [
+"ok",
+"ok"
+],
+"Dell": [
+"unsure",
+"ok"
+],
+"Dick's Sporting Goods": [
+"unsure",
+"unsure"
+],
+"Dillard's": [
+"ok",
+"ok"
+],
+"Discount Tire": [
+"ok",
+"ok"
+],
+"Fabletics": [
+"unsure",
+"unsure"
+],
+"Foot Locker": [
+"ok",
+"ok"
+],
+"Gap": [
+"unsure",
+"unsure"
+],
+"Gymshark": [
+"dead",
+"ok"
+],
+"H&M": [
+"unsure",
+"unsure"
+],
+"HP": [
+"unsure",
+"ok"
+],
+"Harbor Freight": [
+"unsure",
+"unsure"
+],
+"Hoka": [
+"unsure",
+"unsure"
+],
+"Hollister": [
+"ok",
+"ok"
+],
+"Home Depot": [
+"unsure",
+"unsure"
+],
+"IKEA": [
+"ok",
+"ok"
+],
+"J.Crew": [
+"unsure",
+"unsure"
+],
+"JCPenney": [
+"unsure",
+"unsure"
+],
+"Jos. A. Bank": [
+"unsure",
+"unsure"
+],
+"Kate Spade": [
+"unsure",
+"unsure"
+],
+"KitchenAid": [
+"unsure",
+"unsure"
+],
+"Kohl's": [
+"unsure",
+"unsure"
+],
+"L.L.Bean": [
+"ok",
+"ok"
+],
+"LOFT": [
+"ok",
+"ok"
+],
+"Le Creuset": [
+"ok",
+"ok"
+],
+"Lenovo": [
+"ok",
+"ok"
+],
+"Levi's": [
+"unsure",
+"unsure"
+],
+"Lowe's": [
+"unsure",
+"ok"
+],
+"Lululemon": [
+"unsure",
+"unsure"
+],
+"Macy's": [
+"unsure",
+"unsure"
+],
+"Marshalls": [
+"unsure",
+"unsure"
+],
+"Mattress Firm": [
+"unsure",
+"unsure"
+],
+"Michael Kors": [
+"unsure",
+"unsure"
+],
+"Michaels": [
+"ok",
+"ok"
+],
+"New Balance": [
+"unsure",
+"unsure"
+],
+"Nike": [
+"ok",
+"ok"
+],
+"Nordstrom": [
+"ok",
+"ok"
+],
+"Nordstrom Rack": [
+"ok",
+"ok"
+],
+"Old Navy": [
+"unsure",
+"unsure"
+],
+"Patagonia": [
+"ok",
+"ok"
+],
+"Pottery Barn": [
+"unsure",
+"unsure"
+],
+"Prime Big Deal Days": [
+"ok",
+"ok"
+],
+"Prime Day": [
+"ok",
+"ok"
+],
+"REI": [
+"unsure",
+"unsure"
+],
+"Ralph Lauren": [
+"unsure",
+"unsure"
+],
+"Rooms To Go": [
+"ok",
+"ok"
+],
+"Ross": [
+"ok",
+"ok"
+],
+"Sam's Club": [
+"ok",
+"ok"
+],
+"Samsung": [
+"ok",
+"ok"
+],
+"Sephora": [
+"unsure",
+"ok"
+],
+"Skechers": [
+"ok",
+"ok"
+],
+"TJ Maxx": [
+"unsure",
+"unsure"
+],
+"Target": [
+"ok",
+"ok"
+],
+"The North Face": [
+"unsure",
+"unsure"
+],
+"Tommy Hilfiger": [
+"unsure",
+"unsure"
+],
+"Tory Burch": [
+"ok",
+"ok"
+],
+"Ulta Beauty": [
+"ok",
+"ok"
+],
+"Under Armour": [
+"unsure",
+"unsure"
+],
+"Uniqlo": [
+"unsure",
+"unsure"
+],
+"Vans": [
+"unsure",
+"unsure"
+],
+"Walmart": [
+"ok",
+"ok"
+],
+"Wayfair Way Day": [
+"unsure",
+"unsure"
+],
+"Williams Sonoma": [
+"unsure",
+"unsure"
+],
+"Yankee Candle": [
+"ok",
+"ok"
+]
+},
+"nolink": []
 }
