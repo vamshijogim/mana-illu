@@ -2,6 +2,13 @@
  "app": "Mana Illu",
  "items": [
   {
+   "id": "mi-cook",
+   "d": "2026-12-23",
+   "t": "Food: how to make each dish",
+   "w": "Every dish now has cooking steps with moving pictures and a voice, right on the Food page.",
+   "go": "food"
+  },
+  {
    "id": "mi-poker3",
    "d": "2026-12-23",
    "t": "Poker: rebuilt from zero",

@@ -69,6 +69,7 @@
   // ---- 4. layout ----
   var CSS = ':root:not([data-theme=dark]){--g:#15703a;--r:#b91c1c}#nowcard{margin-bottom:12px}.px-hide{display:none!important}h2.px-f{cursor:pointer;display:flex;align-items:center;min-height:48px;margin:4px 0!important}h2.px-f::after{content:"\u2303";margin-left:auto;color:var(--mu);font-size:18px}h2.px-shut::after{content:"\u203a";font-size:24px}h2.px-shut{border-bottom:1px solid var(--ln)}.jump .chip{min-height:44px!important}.px-tight{padding-block:10px!important}.px-tight .aghd .mu{display:none}.px-tight .aghd h2{font-size:17px;margin:0}.px-tight>.mu{margin:0}.shr{width:44px!important;height:44px!important;top:0!important;right:0!important;background:none!important;border:0!important}@media(max-width:899px){nav button[data-v=notes]{display:none!important}}.px-one{margin:0 0 12px}.px-one>summary{min-height:44px;display:flex;align-items:center;cursor:pointer;color:var(--mu);font-weight:600}.px-one>summary b{color:var(--fg,inherit);margin-right:6px}.jym .jy1{margin:4px 0}@media(max-width:599px){nav button{font-size:11px!important;white-space:nowrap;letter-spacing:-.02em}}' + '.btn:not([hidden]):not(.fft){display:inline-flex;align-items:center;justify-content:center;gap:6px}.btn svg.i{width:18px;height:18px}.btn.more{display:flex}' +
     'summary.btn::after{display:none!important}' +
+    '.trow .chip.on,.logbar .chip.on{background:#15703a!important;border-color:#15703a!important;color:#fff!important}.score .gdone{color:#15703a}:root[data-theme=dark] .score .gdone{color:#4ade80}.trow .arr{color:var(--ac)}.hero .chip.hb{color:#15703a}.top>*{min-width:0}@media(max-width:599px){.top{gap:7px}.top .ib{flex:none}.trow .ckb{min-width:44px;min-height:44px}a.tlink,.mx-l a{display:inline-block;padding:9px 0}}' +
     '#main .card a.btn,#main .card .btn{max-width:100%}#main .card a.btn{white-space:normal;text-align:center}#main .card a.btn svg{flex:none}' +
     '#main>.card+.card,#main>.card+details,#main>details+.card,#main>.tiles+.card,#main>.tiles+details,.cols>div>.card+.card,.cols>div>.card+details,.cols>div>.tiles+.card,.cols>div>.tiles+details{margin-top:12px}' +
     '#main>.chips+.card,#main>.chips+details,#main>.chip+.card,#main>.btn+.card,#main>.mu+.chips,#main .btn+.list,#main .list+.card,#main .card+.list{margin-top:12px}' +
@@ -78,7 +79,7 @@
     '@media(min-width:900px){.top{padding-left:24px!important;padding-right:24px!important}.kv.k6{max-width:none;display:grid;grid-template-columns:repeat(auto-fill,minmax(330px,1fr));gap:8px 56px}.list.w>.card{height:100%;margin:0}.list.w{align-items:stretch!important}.addrow{grid-template-columns:repeat(auto-fit,minmax(160px,240px))}#main .mu{max-width:110ch}}' +
     '@media(min-width:1280px){.top{padding-left:32px!important;padding-right:32px!important}.tiles.apps,.tiles.apps.apptop{grid-template-columns:repeat(auto-fit,minmax(140px,1fr))!important}.tiles:not(.apps){grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}}' +
     '.cols>div>.chips+.card{margin-top:12px}.px-old{background:var(--ab);color:var(--a);border-radius:14px;padding:12px 14px;margin:0 0 12px;display:grid;gap:2px;font-size:14px;line-height:1.4}' +
-    '@media(prefers-reduced-motion:no-preference){.btn,.chip,.ib,.tile,nav button{transition:transform .16s ease,background-color .16s ease}.btn:active,.chip:active,.ib:active,.tile:active,nav button:active{transform:scale(.96)}' +
+    '@media(prefers-reduced-motion:no-preference){.btn,.chip,.ib,.tile,nav button{transition:transform .16s ease}.btn:active,.chip:active,.ib:active,.tile:active,nav button:active{transform:scale(.96)}' +
     '#main.px-in>*{animation:pxin .32s cubic-bezier(.2,.7,.3,1) both}#main.px-in>*:nth-child(2){animation-delay:.03s}#main.px-in>*:nth-child(3){animation-delay:.06s}#main.px-in>*:nth-child(n+4){animation-delay:.09s}@keyframes pxin{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}}';
   // Phone: on the long pages every section after the first is one line; tap its title or the button at the top to open it
   var KEEP = { tools: /^Use now/, health: /^(Blood pressure|Labs to watch)/ }, OPEN = {};
@@ -99,7 +100,7 @@
   function layout(M, main) { // after every redraw
     folds(M, main);
     var W = innerWidth, sm = document.getElementById('day');
-    if (sm) { var t = sm.textContent, full = sm.dataset.full || (sm.dataset.full = t), want = W < 600 && M.view() !== 'home' ? full.replace(/^Hi [^,]+, /, '') : full; if (t !== want) sm.textContent = want; }
+    if (sm) { var t = sm.textContent, full = sm.dataset.full || (sm.dataset.full = t), want = W < 600 && M.view() !== 'home' ? full.replace(/^Hi [^,]+, /, '') : W < 480 ? full.replace(/\b(Sun|Mon|Tue|Wed|Thu|Fri|Sat)[a-z]*day, ([A-Z][a-z]{2})[a-z]*/, '$1, $2') : full; if (t !== want) sm.textContent = want; }
     Array.prototype.forEach.call(main.querySelectorAll('.kv'), function (k) { if (k.children.length >= 6 && !k.classList.contains('k6')) k.classList.add('k6'); });
     if (W < 900) return;
     Array.prototype.forEach.call(main.querySelectorAll('.list.w'), function (L) { // fill the last row before the Show all button
