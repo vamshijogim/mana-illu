@@ -1,7 +1,9 @@
 {
-"at": "2026-12-23T19:46Z",
-"n": 774,
-"dead": [],
+"at": "2026-12-23T19:52Z",
+"n": 786,
+"dead": [
+"https://www.binfever.com/store/"
+],
 "ended": [
 "https://slickdeals.net/f/20177286-100-cinemark-gift-card-80-200-160-best-buy",
 "https://slickdeals.net/f/20503014-5-tneltueb-artificial-dracaena-indoor-fake-tree-w-tall-planter-36-02-free-shipping",
@@ -94,9 +96,11 @@
 "https://slickdeals.net/f/20574528-jansport-half-pint-fx-mini-backpack-2-colors-17-98-free-shipping-on-49",
 "https://slickdeals.net/f/20575929-25-count-3-35-oz-glade-plugins-scented-oil-air-freshener-refills-hawaiian-breeze-15-68-w-s-s-free-shipping-w-prime-or-on-35",
 "https://slickdeals.net/f/20577516-nintendo-animal-crossing-kids-insulated-lunch-box-2-04",
+"https://slickdeals.net/f/20578119-30-lb-wellness-complete-health-adult-dry-dog-food-whitefish-sweet-potato-26-17-w-s-s-free-shipping-w-prime-or-on-35",
 "https://slickdeals.net/f/20578173-hanes-men-s-ecosmart-fleece-hoodie-various-sizes-6-71",
+"https://slickdeals.net/f/20578182-375-count-98-govee-rgbwic-christmas-string-lights-w-app-control-37-48-free-shipping",
 "https://slickdeals.net/f/20579013-apple-airtag-2nd-generation-bluetooth-item-tracker-17-48-free-s-h",
-"https://slickdeals.net/f/20579268-restored-like-new-hp-255-g9-15-6-fhd-ryzen-5-5625u-8gb-ddr4-128gb-ssd-win-11-pro-197-89"
+"https://slickdeals.net/f/20579289-fanatics-pittsburg-steelers-office-chair-40-84"
 ],
 "unsure": [
 "androidauthority.com",
@@ -104,11 +108,250 @@
 "camelcamelcamel.com",
 "www.amazon.com",
 "www.bestbuy.com",
+"www.costco.com",
 "www.costcotravel.com",
 "www.dealnews.com",
 "www.ebay.com",
 "www.facebook.com",
 "www.kroger.com",
 "www.yelp.com"
+],
+"shops": {
+"crazy-hot-deals-garland-tx": {
+"shut": false,
+"r": 4.6,
+"k": 928,
+"w": [
+[
+"10 AM",
+"8 PM",
+4.0
+],
+[
+"9 AM",
+"8 PM",
+2.0
+],
+[
+"9 AM",
+"8 PM",
+1.0
+],
+[
+"9 AM",
+"6 PM",
+0.5
+],
+0,
+[
+"9 AM",
+"8 PM",
+8.0
+],
+[
+"9 AM",
+"8 PM",
+6.0
 ]
+]
+},
+"daily-deals-carrollton-tx": {
+"shut": false,
+"r": 4.6,
+"k": 539,
+"w": [
+[
+"10 AM",
+"7 PM",
+7.0
+],
+[
+"10 AM",
+"7 PM",
+5.0
+],
+[
+"10 AM",
+"7 PM",
+3.0
+],
+[
+"10 AM",
+"4 PM",
+1.0
+],
+[
+"10 AM",
+"7 PM",
+12.0
+],
+[
+"9 AM",
+"8 PM",
+12.0
+],
+[
+"9 AM",
+"8 PM",
+9.0
+]
+]
+},
+"bullseye-bargains-bin-store-and-more-garland-tx": {
+"shut": false,
+"r": 4.5,
+"k": 4,
+"w": [
+[
+"10 AM",
+"4 PM",
+6.0
+],
+[
+"9 AM",
+"5 PM",
+4.0
+],
+[
+"9 AM",
+"5 PM",
+2.0
+],
+[
+"9 AM",
+"5 PM",
+1.0
+],
+0,
+[
+"9 AM",
+"5 PM",
+12.0
+],
+[
+"10 AM",
+"4 PM",
+8.0
+]
+]
+},
+"mega-deals-ofertas-garland-tx": {
+"shut": false,
+"r": 4.1,
+"k": 56,
+"w": [
+[
+"10 AM",
+"8 PM",
+6.0
+],
+[
+"10 AM",
+"8 PM",
+4.0
+],
+[
+"10 AM",
+"8 PM",
+2.0
+],
+[
+"10 AM",
+"7 PM",
+1.0
+],
+0,
+[
+"10 AM",
+"8 PM",
+10.0
+],
+[
+"10 AM",
+"8 PM",
+8.0
+]
+]
+},
+"bargain-bins-inc-garland-tx": {
+"shut": false,
+"r": 4.1,
+"k": 14,
+"w": [
+[
+"10 AM",
+"7 PM",
+4.0
+],
+[
+"10 AM",
+"7 PM",
+3.0
+],
+[
+"10 AM",
+"7 PM",
+2.0
+],
+[
+"10 AM",
+"7 PM",
+1.0
+],
+0,
+[
+"9 AM",
+"7 PM",
+7.0
+],
+[
+"9 AM",
+"7 PM",
+5.0
+]
+]
+},
+"crazy-deals-mckinney-tx": {
+"shut": false,
+"r": 3.9,
+"k": 18,
+"w": [
+[
+"9 AM",
+"8 PM",
+4.0
+],
+[
+"9 AM",
+"8 PM",
+3.0
+],
+[
+"9 AM",
+"8 PM",
+2.0
+],
+[
+"9 AM",
+"8 PM",
+1.0
+],
+[
+"9 AM",
+"8 PM",
+8.0
+],
+[
+"9 AM",
+"8 PM",
+6.5
+],
+[
+"9 AM",
+"8 PM",
+5.0
+]
+]
+}
+}
 }
