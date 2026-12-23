@@ -38,3 +38,16 @@
   document.addEventListener('click', function (e) { var a = e.target.closest && e.target.closest('a[href]'), h = a && !a.hasAttribute('download') && own(a.href); if (h) { note(); a.href = h; a.target = '_self'; } }, true);
   var o = window.open; window.open = function (u, t, f) { var h = u ? own(String(u)) : ''; if (h) { note(); location.href = h; return window; } return o.call(window, u, t, f); };
 })();
+// An open tab moves to the newest version by itself when you come back to it (Vamshi 12/23: a fix was live but the old tab still showed the problem).
+// It never reloads while you are typing or a window is open; then it shows an Update button instead.
+(function () {
+  var sig = function (h) { return (h.match(/addons\/[\w-]+\.js\?v=\w+/g) || []).sort().join(); }, mine = [].map.call(document.scripts, function (x) { return x.getAttribute('src') || ''; }).filter(function (x) { return /^addons\//.test(x); }).sort().join(), last = Date.now(), wait = 0;
+  function bar() { if (document.getElementById('mxup')) return; var b = document.createElement('button'); b.id = 'mxup'; b.type = 'button'; b.textContent = 'New version ready. Update'; b.style.cssText = 'position:fixed;left:50%;transform:translateX(-50%);bottom:calc(84px + env(safe-area-inset-bottom));z-index:9999;background:#0066cc;color:#fff;border:0;border-radius:99px;min-height:48px;padding:0 22px;font:600 16px system-ui,sans-serif;box-shadow:0 6px 24px rgba(0,0,0,.25);cursor:pointer'; b.onclick = function () { location.reload(); }; document.body.append(b); }
+  function look(back) { if (wait || document.hidden) return; wait = 1; last = Date.now(); fetch('index.html?t=' + last, { cache: 'no-store' }).then(function (r) { return r.ok ? r.text() : ''; }).then(function (h) { var a = sig(h); if (!a || a === mine) return;
+      var tried = ''; try { tried = sessionStorage.getItem('mxup'); } catch (e) {} var e = document.activeElement, busy = document.querySelector('dialog[open]') || e && /^(INPUT|TEXTAREA|SELECT|IFRAME)$/.test(e.tagName) || [].some.call(document.querySelectorAll('textarea'), function (t) { return t.value; });
+      if (back && !busy && tried !== a) { try { sessionStorage.setItem('mxup', a); } catch (x) {} location.reload(); } else bar(); }).catch(function () {}).then(function () { wait = 0; }); }
+  document.addEventListener('visibilitychange', function () { if (!document.hidden && Date.now() - last > 6e4) look(true); });
+  addEventListener('focus', function () { if (Date.now() - last > 6e4) look(true); });
+  setInterval(function () { look(false); }, 9e5);
+  window.MANA_UP = look;
+})();
