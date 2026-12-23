@@ -1,12 +1,78 @@
-{"checked": "2026-12-23", "items": [
- {"t": "Your apps opening and saving", "s": "free", "by": "GitHub and Google", "w": "Every app, the girls' apps and what you save in them."},
- {"t": "Deals, gas, coupons, flights and trips", "s": "free", "by": "GitHub, every morning", "date": "deals"},
- {"t": "VamFit food list", "s": "free", "by": "GitHub, every morning", "date": "food"},
- {"t": "Study Notes episodes and ideas", "s": "free", "by": "GitHub and free Google AI", "date": "notes"},
- {"t": "Girls' Mentor and Homework coach", "s": "free", "by": "Free Google AI", "w": "Answers when they ask."},
- {"t": "Memory update and backup", "s": "next", "by": "Claude, every morning", "w": "Next to build: a free copy job on your Google account.", "date": "memory"},
- {"t": "To-do list from your email", "s": "next", "by": "Claude, every morning", "w": "Can be partly replaced by simple rules (bills, appointments). Judging a letter still needs an AI or you."},
- {"t": "Sorting files into folders", "s": "next", "by": "Claude, every morning", "w": "Next to build: a free laptop program that sorts by file name. A scan with no clear name waits for you."},
- {"t": "Grocery prices from store fliers", "s": "claude", "by": "Claude, weekly", "w": "Fliers are pictures. Without an AI, sale prices go blank and usual prices stay."},
- {"t": "New features and fixes", "s": "claude", "by": "Claude", "w": "Another AI can take over from the guide AGENTS.md kept with the app."}
-]}
+{
+ "checked": "2026-12-23",
+ "items": [
+  {
+   "t": "Mana Illu, VamFit, Poker and Study Notes",
+   "s": "free",
+   "by": "GitHub and Google",
+   "w": "Opening them, using them and saving in them."
+  },
+  {
+   "t": "Deals, gas, coupons, flights and trips",
+   "s": "free",
+   "by": "GitHub, every morning",
+   "date": "deals"
+  },
+  {
+   "t": "VamFit food list",
+   "s": "free",
+   "by": "GitHub, every morning",
+   "date": "food"
+  },
+  {
+   "t": "Study Notes episodes and ideas",
+   "s": "free",
+   "by": "GitHub and free Google AI",
+   "date": "notes"
+  },
+  {
+   "t": "Vibha's app",
+   "s": "free",
+   "by": "GitHub and free Google AI",
+   "w": "Lessons, Study room, Mentor, Homework coach and countdowns."
+  },
+  {
+   "t": "Jeevika's app",
+   "s": "free",
+   "by": "GitHub and free Google AI",
+   "w": "Lessons, Study room, Mentor, Homework coach and progress."
+  },
+  {
+   "t": "Memory update and backup",
+   "s": "next",
+   "by": "Claude, every morning",
+   "w": "Free version ready: Mana helper on your laptop saves a daily copy. Install it once from OneDrive.",
+   "date": "memory"
+  },
+  {
+   "t": "To-do list from your email",
+   "s": "next",
+   "by": "Claude, every morning",
+   "w": "Can be partly replaced by simple rules (bills, appointments). Judging a letter still needs an AI or you."
+  },
+  {
+   "t": "Sorting files into folders",
+   "s": "next",
+   "by": "Claude, every morning",
+   "w": "Free version ready: Mana helper on your laptop moves files with a clear name after 2 days. A scan with no clear name waits for you."
+  },
+  {
+   "t": "New dates and opportunities in the girls' apps",
+   "s": "claude",
+   "by": "Claude",
+   "w": "Dates already in the apps keep counting down. New ones need an AI or you to read the email or website."
+  },
+  {
+   "t": "Grocery prices from store fliers",
+   "s": "claude",
+   "by": "Claude, weekly",
+   "w": "Fliers are pictures. Without an AI, sale prices go blank and usual prices stay."
+  },
+  {
+   "t": "New features and fixes",
+   "s": "claude",
+   "by": "Claude",
+   "w": "Another AI can take over from the guide AGENTS.md kept with the app."
+  }
+ ]
+}

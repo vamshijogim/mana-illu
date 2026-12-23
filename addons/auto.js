@@ -3,7 +3,7 @@
    No family data is kept in this file. */
 (function () {
   'use strict';
-  var B = 'https://vamshijogim.github.io/', T = { free: ['Runs without Claude', '#15803d'], next: ['Needs Claude today, free version planned', '#b45309'], claude: ['Needs Claude or another AI', '#b91c1c'] }, C = null, D = {};
+  var B = 'https://vamshijogim.github.io/', T = { free: ['Runs without Claude', '#15803d'], next: ['Needs Claude today, free version ready or planned', '#b45309'], claude: ['Needs Claude or another AI', '#b91c1c'] }, C = null, D = {};
   function get(p) { return fetch(B + p + '?' + Math.floor(Date.now() / 3e5), { cache: 'no-store' }).then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; }); }
   function load(M, done) { Promise.all([get('mana-illu/runs.json'), get('mana-illu/auto.json'), get('vamfit/food.json'), get('learn-hub/ideas/ideas.json')]).then(function (r) {
     C = r[0]; if (r[1] && r[1].deals) { D.deals = r[1].deals.at; D.old = r[1].deals.old || []; D.of = r[1].deals.of; } if (r[2]) D.food = r[2].checked; if (r[3]) D.notes = r[3].updated || r[3].date || r[3].at || '';
