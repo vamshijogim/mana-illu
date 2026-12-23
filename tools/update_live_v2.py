@@ -289,6 +289,74 @@ def clips():
         out.append({"o": g[1].replace(".00", ""), "w": "Any participating US salon" if "participating" in t[1] else t[1].replace("Great Clips ", ""), "u": "https://offers.greatclips.com/" + i, **({"e": ends} if ends else {})})
     assert out; return {"d": D, "L": sorted(out, key=lambda x: "Any" not in x["w"])}
 
+# ---- Fun: Cinemark gift card tracker, movie ticket deals, free weekend events, flights from Dallas and trips
+CINE = "https://www.costco.com/p/-/cinemark-theatres-4-x-25-egift-cards/4201061562"
+def feed(q):   # one Slickdeals search feed: (title, link, date)
+    out = []
+    for it in re.findall(r"<item>(.*?)</item>", get("https://slickdeals.net/newsearch.php?q=%s&rss=1" % q, 1), re.S):
+        g = lambda k: (re.search(r"<%s[^>]*>(.*?)</%s>" % (k, k), it, re.S) or [0, ""])[1].replace("<![CDATA[", "").replace("]]>", "").strip()
+        try: when = dt.datetime.strptime(g("pubDate")[:25], "%a, %d %b %Y %H:%M:%S").replace(tzinfo=dt.timezone.utc).astimezone(ZoneInfo("America/Chicago")).date()
+        except ValueError: continue
+        u = html.unescape(g("link")).split("?")[0]
+        if re.match(r"https://slickdeals\.net/f/\d+", u): out.append((txt(html.unescape(g("title"))), u, when))
+    return out
+def cine(old):   # Costco's own page: price and whether it can be bought online today
+    s = get(CINE); m = re.search(r'"availability":"https://schema\.org/(\w+)","priceCurrency":"USD","price":([\d.]+)', s)
+    assert m and "4 X $25" in s; p = float(m[2]); assert 50 < p < 100
+    c = {"p": p, "v": 100, "in": m[1] == "InStock", "u": CINE, "d": D, "h": [x for x in old.get("h", []) if x[0] != D][-59:] + [[D, p, int(m[1] == "InStock")]], "o": []}
+    try:
+        for t, u, w in feed("cinemark"):
+            if re.search(r"cinemark", t, re.I) and re.search(r"gift|ticket|movie club|\$\d", t, re.I) and (TODAY - w).days <= 90: c["o"].append({"t": t[:140], "u": u, "d": w.isoformat()})
+    except Exception as e: print("fun cinemark deals", repr(e)[:80])
+    try:
+        time.sleep(1); t = txt(re.sub(r"(?s)<(script|style).*?</\1>", " ", get("https://www.cinemark.com/discounts/discount-tuesdays"))); b = re.search(r"[^.!?]*(?:not (?:valid|available|offered)|exclud|except)[^.!?]*(?:Nov|Dec|Jan|\d+/\d+)[^!?]{0,120}", t, re.I)
+        if b: c["tue"] = b[0].strip()[:240]
+    except Exception as e: print("fun tuesday", repr(e)[:80])
+    return c
+def events():
+    out, seen = [], set(); M = {m: i + 1 for i, m in enumerate("January February March April May June July August September October November December".split())}
+    for wk in ("weekend", "next-weekend"):
+        s = get("https://dallas.kidsoutandabout.com/content/free-things-do-%s-and-around-dallas" % wk); time.sleep(10)   # the site asks for 10 seconds between pages
+        for u, t, r in re.findall(r'<p><strong><a href="(https://dallas\.kidsoutandabout\.com/content/[\w-]+)"[^>]*>(.*?)</a></strong>(.*?)</p>', s, re.S):
+            t, r = txt(t), txt(r).lstrip("-– "); m = re.search(r",\s*((?:%s) \d.*)$" % "|".join(M), r)
+            if not m or u in seen or re.search(r"\b(baby|babies|toddler|infant|preschool|storytime|story time)\b", t, re.I): continue
+            days = []
+            for mo, a, b in re.findall(r"(%s) (\d+)(?:[–-](\d+))?" % "|".join(M), m[1]):
+                for n in {int(a), int(b or a)}: days.append(dt.date(TODAY.year + (M[mo] < TODAY.month - 6), M[mo], n))
+            if not days or max(days) < TODAY or (max(days) - TODAY).days > 21: continue
+            w = r[:m.start()].strip(" ,"); ci = re.search(r"([A-Z][A-Za-z ]+), TX", w); seen.add(u)
+            out.append({"t": t[:110], "w": w[:140], "c": ci[1].strip() if ci else "Dallas area", "b": min(days).isoformat(), "e": max(days).isoformat(), "h": m[1][:120], "u": u})
+    near = ["Plano", "Allen", "Frisco", "Richardson", "McKinney"]; assert out
+    return sorted(out, key=lambda x: (x["b"], x["c"] not in near))[:40]
+US = r"\b(hawaii|alaska|las vegas|orlando|florida|california|new york|colorado|texas|san antonio|austin|galveston|arizona|sedona|nashville|branson|washington|chicago|new orleans|seattle|san diego|miami|rv\b|puerto rico|virgin islands|usvi)"
+def trips():
+    out = []
+    for q in ("dallas", "dfw+airfare"):
+        for t, u, w in feed(q):
+            if (TODAY - w).days > 8 or not re.search(r"\b(dallas|dfw)\b", t, re.I) or not re.search(r"airfare|flight|round ?trip|nonstop", t, re.I) or re.search(r"award|miles", t, re.I) or any(x["u"] == u for x in out): continue
+            p = re.search(r"\$(\d[\d,]*)", t)
+            if p: out.append({"k": "fly", "t": re.sub(r"\s+", " ", re.sub(r"\s*\$[\d,]+", "", t, count=1))[:130], "p": int(p[1].replace(",", "")), "per": "round trip" if re.search(r"round ?trip", t, re.I) else "", "u": u, "d": w.isoformat(), "v": "Slickdeals"})
+        time.sleep(1.5)
+    for b in re.split(r'<div id="auto-id-\d+" class="content-media', get("https://www.dealnews.com/c206/Travel-Entertainment/", 1))[1:]:
+        g = lambda r: txt((re.search(r, b, re.S) or [0, ""])[1]); i = re.search(r'data-id="(\d+)" data-type="OFFER"', b); t = g(r'title="([^"]+)">\s*<a class="title-link"'); t = txt(t); c = g(r'<div class="callout [^>]*>(.*?)</div>'); st, _, ver = g(r'class="key-attribute [^>]*>(.*?)</div>').partition(" · ")
+        v = re.search(r"(\d+) (min|hr|day|wk)s? ago", ver); n = v and int(v[1]) * {"min": 0, "hr": 0, "day": 1, "wk": 7}[v[2]]
+        if not (i and t and c and v) or n > 7 or any(x["t"] == t[:110] for x in out): continue
+        mv = re.search(r"\b(AMC|Cinemark|Regal|Fandango|movie|theat)", t, re.I); m = re.match(r"(From )?\$([\d,.]+)(?: for (\d))?(?: \$([\d,.]+))?$", c)
+        r = {"k": "movie" if mv else "us" if not re.search(r"cruise", t, re.I) and re.search(US, t + " " + st, re.I) else "abroad", "t": t[:110], "o": c[:70], "s": st[:40], "u": "https://www.dealnews.com/lw/click.html?20,2," + i[1], "d": (TODAY - dt.timedelta(days=n)).isoformat(), "v": "DealNews"}
+        if m:
+            r["o"] = (m[1] or "") + "$" + m[2] + (" for " + m[3] if m[3] else "")
+            if m[4]: r["was"] = "$" + m[4]
+        out.append(r)
+    for t, u, w in feed("movie+ticket"):
+        if (TODAY - w).days <= 7 and re.search(r"\b(AMC|Cinemark|Regal|Fandango)\b", t) and re.search(r"ticket|gift|gc\b", t, re.I) and not re.search(r"ymmv|expired", t, re.I): out.append({"k": "movie", "t": t[:130], "u": u, "d": w.isoformat(), "v": "Slickdeals"})
+    assert out; return out
+def fun(old=None):
+    old = dict(old or {}); r = dict(old); n = 0
+    for k, f in (("cine", lambda: cine(old.get("cine", {}))), ("ev", events), ("tr", trips)):
+        try: r[k] = f(); r[k + "D"] = D; n += 1
+        except Exception as e: print("KEPT OLD: fun", k, repr(e)[:140])
+    assert n; return r
+
 def main():
     try: old = json.load(open(OUT, encoding="utf-8"))
     except Exception: old = {}
@@ -296,7 +364,7 @@ def main():
     P = {"gas": gas, "goruck": goruck, "local": local, "cal": cal, "clips": clips, "gasaway": gasaway}
     def news():   # one after the other: DealNews asks for 2 seconds between pages
         r = {}
-        for k, f in (("hot", hot), ("codes", codes), ("stores", stores), ("brands", brands)):
+        for k, f in (("hot", hot), ("codes", codes), ("stores", stores), ("brands", brands), ("fun", lambda: fun(old.get("fun")))):
             try: r[k] = f()
             except Exception as e: r[k] = e
         return r
@@ -309,6 +377,6 @@ def main():
         if isinstance(v, Exception): bad.append(k); print("KEPT OLD:", k, repr(v)[:160])
         else: new[k] = v
     new["updated"] = STAMP; json.dump(new, open(OUT, "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
-    g = new.get("gas", {}); print("LIVE: gas", [c["r"] for c in g.get("costco", [])], "Dallas avg", g.get("aaa", {}).get("now"), "| areas", [a["c"] for a in g.get("areas", [])], "| goruck", len(new.get("goruck", {}).get("L", [])), "| local", len(new.get("local", {}).get("L", [])), "| calendar", len(new.get("cal", {}).get("L", [])), "| hot", len(new.get("hot", {}).get("L", [])), "| codes", len(new.get("codes", {}).get("L", [])), "| great clips", len(new.get("clips", {}).get("L", [])), "| store items", new.get("stores", {}).get("n"), "| brand items", len(new.get("brands", {}).get("L", [])), "| gas away", len(new.get("gasaway", {}).get("tx", {})), "| problems:", ", ".join(bad) or "none")
-    return 1 if len(bad) == len(P) + 4 else 0
+    g = new.get("gas", {}); print("LIVE: gas", [c["r"] for c in g.get("costco", [])], "Dallas avg", g.get("aaa", {}).get("now"), "| areas", [a["c"] for a in g.get("areas", [])], "| goruck", len(new.get("goruck", {}).get("L", [])), "| local", len(new.get("local", {}).get("L", [])), "| calendar", len(new.get("cal", {}).get("L", [])), "| hot", len(new.get("hot", {}).get("L", [])), "| codes", len(new.get("codes", {}).get("L", [])), "| great clips", len(new.get("clips", {}).get("L", [])), "| store items", new.get("stores", {}).get("n"), "| brand items", len(new.get("brands", {}).get("L", [])), "| gas away", len(new.get("gasaway", {}).get("tx", {})), "| fun", {k: len(v) if isinstance(v, list) else v.get("p") for k, v in new.get("fun", {}).items() if k in ("cine", "ev", "tr")}, "| problems:", ", ".join(bad) or "none")
+    return 1 if len(bad) == len(P) + 5 else 0
 if __name__ == "__main__": sys.exit(main())

@@ -2,6 +2,13 @@
  "app": "Mana Illu",
  "items": [
   {
+   "id": "mi-fun",
+   "d": "2026-12-22",
+   "t": "Deals: Movies and trips",
+   "w": "Cinemark gift card price checked daily, movie tickets, free weekend events, flights from Dallas and trips.",
+   "go": "deals:fun"
+  },
+  {
    "id": "mi-horo",
    "d": "2026-12-22",
    "t": "Horoscope: best time to…",
