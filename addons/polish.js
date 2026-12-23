@@ -8,7 +8,7 @@
    No Apps Script deploy, no network calls, no personal data in this file. */
 (function () {
   'use strict';
-  var VER = 'polish-1.4 (2026-12-22)', DAY = 864e5, W1 = Date.UTC(2026, 9, 26), FROM = 10;
+  var VER = 'polish-1.5 (2026-12-22)', DAY = 864e5, W1 = Date.UTC(2026, 9, 26), FROM = 10;
   // ---- 1. gym text ----
   var N = { A: 'Upper A', B: 'Lower A', C: 'Upper B', D: 'Lower B', E: 'Push + glutes', F: 'Back + quads', G: 'Back + legs', H: 'Chest + hamstrings', I: 'Legs: hamstrings + glutes', J: 'Push + arms', K: 'Legs: quads + calves', L: 'Pull + arms' };
   var WEEKS = ['EFGH', 'IJKL', 'ABCD', 'DCBA'];
@@ -67,7 +67,7 @@
   }
 
   // ---- 4. layout ----
-  var CSS = ':root:not([data-theme=dark]){--g:#15703a;--r:#b91c1c}#nowcard{margin-bottom:12px}.px-tight{padding-block:10px!important}.px-tight .aghd .mu{display:none}.px-tight .aghd h2{font-size:17px;margin:0}.px-tight>.mu{margin:0}.shr{width:44px!important;height:44px!important;top:0!important;right:0!important;background:none!important;border:0!important}@media(max-width:899px){nav button[data-v=notes]{display:none!important}}.px-one{margin:0 0 12px}.px-one>summary{min-height:44px;display:flex;align-items:center;cursor:pointer;color:var(--mu);font-weight:600}.px-one>summary b{color:var(--fg,inherit);margin-right:6px}.jym .jy1{margin:4px 0}@media(max-width:599px){nav button{font-size:11px!important;white-space:nowrap;letter-spacing:-.02em}}' + '.btn:not([hidden]):not(.fft){display:inline-flex;align-items:center;justify-content:center;gap:6px}.btn svg.i{width:18px;height:18px}.btn.more{display:flex}' +
+  var CSS = ':root:not([data-theme=dark]){--g:#15703a;--r:#b91c1c}#nowcard{margin-bottom:12px}.px-hide{display:none!important}h2.px-f{cursor:pointer;display:flex;align-items:center;min-height:48px;margin:4px 0!important}h2.px-f::after{content:"\u2303";margin-left:auto;color:var(--mu);font-size:18px}h2.px-shut::after{content:"\u203a";font-size:24px}h2.px-shut{border-bottom:1px solid var(--ln)}.jump .chip{min-height:44px!important}.px-tight{padding-block:10px!important}.px-tight .aghd .mu{display:none}.px-tight .aghd h2{font-size:17px;margin:0}.px-tight>.mu{margin:0}.shr{width:44px!important;height:44px!important;top:0!important;right:0!important;background:none!important;border:0!important}@media(max-width:899px){nav button[data-v=notes]{display:none!important}}.px-one{margin:0 0 12px}.px-one>summary{min-height:44px;display:flex;align-items:center;cursor:pointer;color:var(--mu);font-weight:600}.px-one>summary b{color:var(--fg,inherit);margin-right:6px}.jym .jy1{margin:4px 0}@media(max-width:599px){nav button{font-size:11px!important;white-space:nowrap;letter-spacing:-.02em}}' + '.btn:not([hidden]):not(.fft){display:inline-flex;align-items:center;justify-content:center;gap:6px}.btn svg.i{width:18px;height:18px}.btn.more{display:flex}' +
     'summary.btn::after{display:none!important}' +
     '#main .card a.btn,#main .card .btn{max-width:100%}#main .card a.btn{white-space:normal;text-align:center}#main .card a.btn svg{flex:none}' +
     '#main>.card+.card,#main>.card+details,#main>details+.card,#main>.tiles+.card,#main>.tiles+details,.cols>div>.card+.card,.cols>div>.card+details,.cols>div>.tiles+.card,.cols>div>.tiles+details{margin-top:12px}' +
@@ -80,7 +80,24 @@
     '.cols>div>.chips+.card{margin-top:12px}.px-old{background:var(--ab);color:var(--a);border-radius:14px;padding:12px 14px;margin:0 0 12px;display:grid;gap:2px;font-size:14px;line-height:1.4}' +
     '@media(prefers-reduced-motion:no-preference){.btn,.chip,.ib,.tile,nav button{transition:transform .16s ease,background-color .16s ease}.btn:active,.chip:active,.ib:active,.tile:active,nav button:active{transform:scale(.96)}' +
     '#main.px-in>*{animation:pxin .32s cubic-bezier(.2,.7,.3,1) both}#main.px-in>*:nth-child(2){animation-delay:.03s}#main.px-in>*:nth-child(3){animation-delay:.06s}#main.px-in>*:nth-child(n+4){animation-delay:.09s}@keyframes pxin{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}}';
+  // Phone: on the long pages every section after the first is one line; tap its title or the button at the top to open it
+  var KEEP = { jy: /^Today/, tools: /^Use now/, health: /^(Blood pressure|Labs to watch)/ }, OPEN = {};
+  function body(h) { var L = [], n = h.nextElementSibling; while (n && n.tagName !== 'H2' && !(n.classList.contains('hrow') && n.querySelector('h2'))) { L.push(n); n = n.nextElementSibling; } return L; }
+  function setFold(h, k, open) { OPEN[k] = open; h.classList.toggle('px-shut', !open); h.setAttribute('aria-expanded', open); body(h).forEach(function (x) { x.classList.toggle('px-hide', !open); }); }
+  function folds(M, main) {
+    var v = M.view(), keep = KEEP[v], ia = v === 'tools' && main.querySelector(':scope>.ia'), nx = ia && !ia.dataset.px && Array.prototype.filter.call(main.children, function (x) { return x.tagName === 'H2' && /^Ideas and news/.test(x.textContent); })[0];
+    if (nx) { ia.dataset.px = 1; main.insertBefore(ia, nx); } // tools you can use come before the count of built ideas
+    if (innerWidth >= 900 || !keep) return;
+    Array.prototype.forEach.call(main.children, function (h) {
+      if (h.tagName !== 'H2' || h.classList.contains('px-f')) return; var t = h.textContent.replace(/[\s·]*\(?\d+\)?$/, '').trim(), k = v + '|' + t; if (keep.test(t) || !body(h).length) return;
+      h.classList.add('px-f'); h.setAttribute('role', 'button'); h.tabIndex = 0; setFold(h, k, !!OPEN[k]);
+      var f = function () { setFold(h, k, h.classList.contains('px-shut')); }; h.addEventListener('click', f); h.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); f(); } }); });
+  }
+  document.addEventListener('click', function (e) { // a button at the top opens the section it goes to
+    var b = e.target.closest && e.target.closest('.jump .chip'), m = document.getElementById('main'); if (!b || !m) return;
+    var h = Array.prototype.filter.call(m.querySelectorAll('h2.px-shut'), function (x) { return x.textContent.indexOf(b.textContent) === 0; })[0]; if (h) h.click(); }, true);
   function layout(M, main) { // after every redraw
+    folds(M, main);
     var W = innerWidth, sm = document.getElementById('day');
     if (sm) { var t = sm.textContent, full = sm.dataset.full || (sm.dataset.full = t), want = W < 600 && M.view() !== 'home' ? full.replace(/^Hi [^,]+, /, '') : full; if (t !== want) sm.textContent = want; }
     Array.prototype.forEach.call(main.querySelectorAll('.kv'), function (k) { if (k.children.length >= 6 && !k.classList.contains('k6')) k.classList.add('k6'); });
@@ -104,9 +121,12 @@
         r = top.concat(r);
         r.forEach(function (x) { // Today: now and the next 3, the rest one tap away
           var T = x && x.nodeType === 1 && x.querySelector('.today'); if (!T || T.dataset.px) return; T.dataset.px = 1;
-          var R = Array.prototype.filter.call(T.querySelectorAll('.trow'), function (y) { return !y.hidden && !/^Logged/.test(y.textContent); }), i = R.reduce(function (n, y, j) { return y.classList.contains('past') ? j + 1 : n; }, 0), c = R.findIndex(function (y) { return y.classList.contains('cur'); });
-          var L = R.slice((c >= 0 ? c : i) + 4); if (L.length < 2) return; L.forEach(function (y) { y.hidden = true; });
-          L[0].before(M.on(M.el('button', 'btn ghost', 'Show the rest of today (' + L.length + ')'), function () { L.forEach(function (y) { y.hidden = false; }); this.remove(); })); });
+          var A = Array.prototype.filter.call(T.querySelectorAll('.trow'), function (y) { return !/^Logged/.test(y.textContent); }), P0 = A.reduce(function (n, y, j) { return y.classList.contains('past') ? j + 1 : n; }, 0), c = A.findIndex(function (y) { return y.classList.contains('cur'); }), i = Math.min(c >= 0 ? c : P0, A.length);
+          var ob = Array.prototype.filter.call(T.querySelectorAll('button'), function (y) { return /^Show earlier today/.test(y.textContent); })[0]; if (ob) ob.remove();
+          var E = A.slice(0, i), L = A.slice(i + 4), ms = E.filter(function (y) { return y.querySelector('.tks') && !/\b(did|skp)\b/.test(y.className); }).length;
+          var fold = function (G, t) { G.forEach(function (y) { y.hidden = true; }); G[0].before(M.on(M.el('button', 'btn ghost', t), function () { G.forEach(function (y) { y.hidden = false; }); this.remove(); })); };
+          if (E.length) fold(E, ms ? ms + ' not marked earlier. Show' : 'Show earlier today (' + E.length + ')');
+          if (L.length > 1) fold(L, 'Show the rest of today (' + L.length + ')'); });
         r.forEach(function (x) { if (x && x.nodeType === 1 && x.classList.contains('ff') && !x.querySelector('.ffr')) x.classList.add('px-tight'); });
         r = r.map(function (x) { // an empty Ideas card is one line; the question box is one tap away
           if (!x || x.nodeType !== 1 || !x.classList.contains('agent') || x.classList.contains('kids') || x.querySelector('.agc,.agwait') || !/Nothing to suggest/.test(x.textContent)) return x;

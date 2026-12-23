@@ -97,7 +97,7 @@
   function css() {
     if (CSS_DONE) return; CSS_DONE = true;
     var s = document.createElement('style'); s.id = 'mx-css';
-    s.textContent = '#main h2{scroll-margin-top:calc(var(--jt,60px) + 62px)}.list.w>.dl{display:flex;flex-direction:column;align-items:flex-start;margin-bottom:0}.dl-top{width:100%}.dl .chips{margin-top:auto}.dl-top{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}.dl-top .mx-tag{margin-left:auto}.dl-p{font-size:28px;font-weight:700;line-height:1.15}.dl-t{display:block;margin:4px 0 2px}.dl-w{font-size:15px;margin-bottom:10px}.dl .mx-url{margin-top:8px}.dl .mx-url a{color:inherit;text-decoration:underline}.dl-c{margin:8px 0 12px}.dl-c .chip[aria-pressed=true]{background:var(--fg,#1c1c1e);color:var(--bg,#fff)}.dl-m{margin-bottom:12px}.dl-m summary{font-weight:650;cursor:pointer;min-height:28px}.mx-tag{display:inline-block;font-size:12px;font-weight:650;padding:2px 9px;border-radius:999px;background:var(--acs,#e0e7ff);color:var(--ac,#4f46e5)}' +
+    s.textContent = 'a.dx-src{display:inline-flex;align-items:center;min-height:44px;padding:0 8px}#main h2{scroll-margin-top:calc(var(--jt,60px) + 62px)}.list.w>.dl{display:flex;flex-direction:column;align-items:flex-start;margin-bottom:0}.dl-top{width:100%}.dl .chips{margin-top:auto}.dl-top{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}.dl-top .mx-tag{margin-left:auto}.dl-p{font-size:28px;font-weight:700;line-height:1.15}.dl-t{display:block;margin:4px 0 2px}.dl-w{font-size:15px;margin-bottom:10px}.dl .mx-url{margin-top:8px}.dl .mx-url a{color:inherit;text-decoration:underline}.dl-c{margin:8px 0 12px}.dl-c .chip[aria-pressed=true]{background:var(--fg,#1c1c1e);color:var(--bg,#fff)}.dl-m{margin-bottom:12px}.dl-m summary{font-weight:650;cursor:pointer;min-height:28px}.mx-tag{display:inline-block;font-size:12px;font-weight:650;padding:2px 9px;border-radius:999px;background:var(--acs,#e0e7ff);color:var(--ac,#4f46e5)}' +
       '.mx-row{display:flex;gap:10px;align-items:flex-start;justify-content:space-between;padding:10px 0;border-top:1px solid var(--ln)}.mx-row:first-of-type{border-top:0}' +
       '.mx-row>div{min-width:0;flex:1}.mx-url{font-size:13px;color:var(--mu);overflow-wrap:anywhere}.mx-big{font-size:28px;font-weight:700;line-height:1.1}' +
       '.mx-f textarea,.mx-f input,.mx-f select{width:100%;box-sizing:border-box;border:1px solid var(--ln);border-radius:12px;padding:10px 12px;background:var(--soft);margin:4px 0 10px;font-size:16px}' +
@@ -246,7 +246,7 @@
       E('div', 'dx-price', E('span', x.p ? 'dx-p' : 'dx-p sm', x.p ? usd(x.p) : x.off), sv ? E('s', 'mu', usd(x.was)) : null, sv ? E('span', 'dx-save', sv + '% off') : null),
       x.note ? E('div', 'dx-n', x.note) : null, x.code ? E('div', 'dx-use', 'Price needs this code', codeBtn(x.code)) : null,
       E('div', 'dx-act', M.out(x.u, 'Open deal', 'btn'), x.dir ? M.out(mapTo(x.dir), 'Directions', 'chip') : null),
-      E('div', 'dx-n', 'Price read ' + readOn(x.read, t0), x.via ? ' by ' + x.via : '', x.s && check(x.s).ok ? [' \u00b7 ', M.out(x.s, 'source', '')] : null));
+      E('div', 'dx-n', 'Price read ' + readOn(x.read, t0), x.via ? ' by ' + x.via : '', x.s && check(x.s).ok ? [' \u00b7 ', M.out(x.s, 'source', 'dx-src')] : null));
   }
   function grid(L, t0, key, n) {
     if (!L.length) return null; var all = OPEN[key] || L.length <= n + 1, S = all ? L : L.slice(0, n), G = E('div', 'dx-grid', S.map(function (x) { return card(x, t0); }));
