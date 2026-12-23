@@ -1,8 +1,8 @@
 /* Mana Illu add-on: Food plan (Duet optimize, 2026-12-21).
    Opens the food page of this site (food/index.html) inside Mana Illu: breakfast and lunch from VamFit,
    supper from the restaurant dish library, a Change button on every meal. Meals are picked by date in the browser,
-   with fixed rules: no Claude, no server, no timer. Changes stay in this browser only (same storage as the food page).
-   Wide screens: a Food tab in the top bar. Phones: the first card in Health, so the bottom bar keeps its 8 buttons. */
+   with fixed rules: no Claude, no server, no timer. Changes are kept in this browser and in his own Mana Illu data, so every device shows the same menu.
+   Wide screens: a Food tab in the top bar. Phones: Food in the bottom bar, and a row on Home. */
 (function () {
   'use strict';
   var VER = 'food-2.0 (2026-12-22)';
@@ -28,9 +28,56 @@
       E('div', 'chips', M.on(E('button', 'btn', 'Open food plan'), function () { M.go('food'); })));
   }
 
+  // Home's day list: the dish that was chosen or made final for that day, instead of a general line
+  window.MANA_DISH = function (d, slot, old) {
+    try { var c = JSON.parse(localStorage.getItem('mp.ch.' + d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2) + slot) || 'null'), n = c && (c.own || c.n);
+      return typeof n === 'string' && n ? n.slice(0, 80) + (slot === 's' ? '. Kitchen closed after' : '') : old; } catch (e) { return old; }
+  };
+  window.MANA_OPT = (window.MANA_OPT || []).concat([
+    { id: 'food-b', re: /'Breakfast', 'Today\\'s dish is in VamFit'/g, to: function () { return "'Breakfast', window.MANA_DISH(d, 'b', 'See the Food plan')"; } },
+    { id: 'food-l', re: /'Lunch', 'Today\\'s dish is in VamFit'/g, to: function () { return "'Lunch', window.MANA_DISH(d, 'l', 'See the Food plan')"; } },
+    { id: 'food-s', re: /'Early dinner', din \+ '\. Kitchen closed after'/g, to: function () { return "'Early dinner', window.MANA_DISH(d, 's', din + '. Kitchen closed after')"; } }]);
+
   function homeRow() {
     var b = E('button', 'card pad im-card', E('i', '', M.ico('food')), E('span', '', E('b', '', 'Food plan'), E('small', '', 'What to cook, and send the week to the family')));
     b.type = 'button'; b.style.order = '-1'; return M.on(b, function () { M.go('food'); });
+  }
+
+  // The menu follows him: changes and final weeks (mp.ch.*, mp.fin.*) are kept in his own Mana Illu data (S.edits.food), newest change wins, last 14 days and later only.
+  function sync(M) {
+    var S = M.S, E0 = S.edits, busy = false, tm = 0, LOG = 'mp.sync';
+    function ls(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
+    function obj(t) { try { var v = JSON.parse(t || 'null'); return v && typeof v === 'object' && !Array.isArray(v) ? v : {}; } catch (e) { return {}; } }
+    function ok(k) { var m = /^mp\.(?:ch|fin)\.(\d{4}-\d\d-\d\d)[bls]?$/.exec(k); return m && Date.parse(m[1]) > Date.now() - 14 * 864e5; }
+    function ready() { return S.edits && S.edits !== E0 && typeof S.edits === 'object'; } // never save before his real data has loaded
+    function mine() { // what this device holds, with the time each thing last changed here
+      var L = obj(ls(LOG)), now = Date.now(), k, i;
+      try { for (i = 0; i < localStorage.length; i++) { k = localStorage.key(i); if (ok(k) && (!L[k] || L[k].v !== ls(k))) L[k] = { v: ls(k), at: now }; } } catch (e) {}
+      for (k in L) { if (!ok(k)) delete L[k]; else if (L[k].v !== null && ls(k) === null) L[k] = { v: null, at: now }; }
+      return L;
+    }
+    function join(far) { // returns true when this device has something newer
+      var L = mine(), up = false, hit = false, k; far = far && typeof far === 'object' && !Array.isArray(far) ? far : {};
+      for (k in far) if (ok(k) && far[k] && typeof far[k].at === 'number' && (far[k].v === null || typeof far[k].v === 'string' && far[k].v.length < 300) && (!L[k] || L[k].at < far[k].at)) {
+        hit = true; L[k] = { v: far[k].v, at: far[k].at }; try { if (far[k].v === null) localStorage.removeItem(k); else localStorage.setItem(k, far[k].v); } catch (e) {} }
+      for (k in L) if (!far[k] || far[k].at < L[k].at) up = true;
+      try { localStorage.setItem(LOG, JSON.stringify(L)); } catch (e) {}
+      S.edits.food = L; if (hit && M.view() === 'home') { var y = scrollY; M.draw(); scrollTo(0, y); } return up;
+    }
+    function go() {
+      if (busy || !ready()) return; busy = true;
+      var end = function (far) { busy = false; try { if (join(far)) M.save(); } catch (e) { console.log('Mana food sync', e); } };
+      if (!M.cloud) return end(S.edits.food);
+      var was = JSON.stringify(S.edits);
+      M.api('load', undefined, function (r) {
+        var far = obj(r && r.edits), k; if (!far.done && !far.add) { busy = false; return; } // not a real answer: touch nothing
+        if (JSON.stringify(S.edits) === was) for (k in far) if (far[k] != null) S.edits[k] = far[k]; // start from what his other device saved last, so nothing of it is lost
+        end(far.food);
+      }, function () { busy = false; });
+    }
+    var n = 0, t = setInterval(function () { if (ready()) { clearInterval(t); go(); } else if (++n > 240) clearInterval(t); }, 250);
+    addEventListener('storage', function (e) { if (e.key && ok(e.key)) { clearTimeout(tm); tm = setTimeout(go, 1200); } });
+    document.addEventListener('visibilitychange', function () { if (!document.hidden) go(); });
   }
 
   window.MANA_ADDONS = window.MANA_ADDONS || [];
@@ -43,7 +90,7 @@
       out.splice(at < 0 ? out.length : at + 1, 0, ['food', 'Food']); return out;
     },
     init: function (m) {
-      M = m;
+      M = m; try { sync(M); } catch (e) { console.log('Mana food sync', e); }
       if (M.P && !M.P.food) M.P.food = 'M4 11h16a8 8 0 0 1-16 0zM7 7c0-1.5 1-2 1-3.5M12 7c0-1.5 1-2 1-3.5M17 7c0-1.5 1-2 1-3.5';
       var oldHealth = M.V.health;
       if (oldHealth) M.V.health = function () {
