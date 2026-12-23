@@ -8,7 +8,7 @@
    No Apps Script deploy, no network calls, no personal data in this file. */
 (function () {
   'use strict';
-  var VER = 'polish-1.3 (2026-12-22)', DAY = 864e5, W1 = Date.UTC(2026, 9, 26), FROM = 10;
+  var VER = 'polish-1.4 (2026-12-22)', DAY = 864e5, W1 = Date.UTC(2026, 9, 26), FROM = 10;
   // ---- 1. gym text ----
   var N = { A: 'Upper A', B: 'Lower A', C: 'Upper B', D: 'Lower B', E: 'Push + glutes', F: 'Back + quads', G: 'Back + legs', H: 'Chest + hamstrings', I: 'Legs: hamstrings + glutes', J: 'Push + arms', K: 'Legs: quads + calves', L: 'Pull + arms' };
   var WEEKS = ['EFGH', 'IJKL', 'ABCD', 'DCBA'];
@@ -67,7 +67,7 @@
   }
 
   // ---- 4. layout ----
-  var CSS = ':root:not([data-theme=dark]){--g:#15703a;--r:#b91c1c}#nowcard{margin-bottom:12px}.shr{width:44px!important;height:44px!important;top:0!important;right:0!important;background:none!important;border:0!important}@media(max-width:899px){nav button[data-v=notes]{display:none!important}}.px-one{margin:0 0 12px}.px-one>summary{min-height:44px;display:flex;align-items:center;cursor:pointer;color:var(--mu);font-weight:600}.px-one>summary b{color:var(--fg,inherit);margin-right:6px}.jym .jy1{margin:4px 0}@media(max-width:599px){nav button{font-size:10.5px!important;white-space:nowrap;letter-spacing:-.02em}}' + '.btn:not([hidden]):not(.fft){display:inline-flex;align-items:center;justify-content:center;gap:6px}.btn svg.i{width:18px;height:18px}.btn.more{display:flex}' +
+  var CSS = ':root:not([data-theme=dark]){--g:#15703a;--r:#b91c1c}#nowcard{margin-bottom:12px}.px-tight{padding-block:10px!important}.px-tight .aghd .mu{display:none}.px-tight .aghd h2{font-size:17px;margin:0}.px-tight>.mu{margin:0}.shr{width:44px!important;height:44px!important;top:0!important;right:0!important;background:none!important;border:0!important}@media(max-width:899px){nav button[data-v=notes]{display:none!important}}.px-one{margin:0 0 12px}.px-one>summary{min-height:44px;display:flex;align-items:center;cursor:pointer;color:var(--mu);font-weight:600}.px-one>summary b{color:var(--fg,inherit);margin-right:6px}.jym .jy1{margin:4px 0}@media(max-width:599px){nav button{font-size:11px!important;white-space:nowrap;letter-spacing:-.02em}}' + '.btn:not([hidden]):not(.fft){display:inline-flex;align-items:center;justify-content:center;gap:6px}.btn svg.i{width:18px;height:18px}.btn.more{display:flex}' +
     'summary.btn::after{display:none!important}' +
     '#main .card a.btn,#main .card .btn{max-width:100%}#main .card a.btn{white-space:normal;text-align:center}#main .card a.btn svg{flex:none}' +
     '#main>.card+.card,#main>.card+details,#main>details+.card,#main>.tiles+.card,#main>.tiles+details,.cols>div>.card+.card,.cols>div>.card+details,.cols>div>.tiles+.card,.cols>div>.tiles+details{margin-top:12px}' +
@@ -100,8 +100,14 @@
       try { var o = stale(M); if (o) { r = Array.isArray(r) ? r.slice() : [r]; r.unshift(o); } } catch (e) { console.log('Mana polish', e); }
       try { // what to do first: next up, needs you now, apps, then the horoscope
         r = Array.isArray(r) ? r.slice() : [r]; var top = [];
-        ['px-old', '#nowcard', 'ff', 'apptop', 'jym'].forEach(function (k) { var i = r.findIndex(function (x) { return x && x.nodeType === 1 && (k[0] === '#' ? x.id === k.slice(1) : x.classList.contains(k)); }); if (i >= 0) top.push(r.splice(i, 1)[0]); });
+        ['px-old', '#nowcard', 'ff', 'apptop', 'cols', 'jym'].forEach(function (k) { var i = r.findIndex(function (x) { return x && x.nodeType === 1 && (k[0] === '#' ? x.id === k.slice(1) : x.classList.contains(k)); }); if (i >= 0) top.push(r.splice(i, 1)[0]); });
         r = top.concat(r);
+        r.forEach(function (x) { // Today: now and the next 3, the rest one tap away
+          var T = x && x.nodeType === 1 && x.querySelector('.today'); if (!T || T.dataset.px) return; T.dataset.px = 1;
+          var R = Array.prototype.filter.call(T.querySelectorAll('.trow'), function (y) { return !y.hidden && !/^Logged/.test(y.textContent); }), i = R.reduce(function (n, y, j) { return y.classList.contains('past') ? j + 1 : n; }, 0), c = R.findIndex(function (y) { return y.classList.contains('cur'); });
+          var L = R.slice((c >= 0 ? c : i) + 4); if (L.length < 2) return; L.forEach(function (y) { y.hidden = true; });
+          L[0].before(M.on(M.el('button', 'btn ghost', 'Show the rest of today (' + L.length + ')'), function () { L.forEach(function (y) { y.hidden = false; }); this.remove(); })); });
+        r.forEach(function (x) { if (x && x.nodeType === 1 && x.classList.contains('ff') && !x.querySelector('.ffr')) x.classList.add('px-tight'); });
         r = r.map(function (x) { // an empty Ideas card is one line; the question box is one tap away
           if (!x || x.nodeType !== 1 || !x.classList.contains('agent') || x.classList.contains('kids') || x.querySelector('.agc,.agwait') || !/Nothing to suggest/.test(x.textContent)) return x;
           var d = M.el('details', 'px-one', M.el('summary', '', M.el('b', '', 'Ideas'), 'nothing new today. Ask anything ›')); d.append(x); return d; });

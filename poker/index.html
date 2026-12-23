@@ -10,7 +10,7 @@ header.top{position:sticky;top:0;z-index:20;background:var(--bg);background:colo
 .hrow h1{font-size:19px;margin:0;flex:1;letter-spacing:-.2px}.badge{font-size:12px;padding:3px 8px;border-radius:99px;background:var(--acs);color:var(--ac);white-space:nowrap}
 nav.tabs{display:flex;gap:6px;overflow-x:auto;max-width:760px;margin:0 auto;padding:4px 12px 8px;scrollbar-width:none}nav.tabs::-webkit-scrollbar{display:none}
 nav.tabs button{border:0;background:var(--card);border:1px solid var(--line);border-radius:99px;padding:7px 13px;font-size:14px;white-space:nowrap;min-height:44px}@media(min-width:900px){nav.tabs,.hrow{max-width:1100px}}
-nav.tabs button.on{background:#0066cc;border-color:#0066cc;color:#fff}
+nav.tabs .mo{display:none}@media(max-width:699px){nav.tabs{flex-wrap:wrap;gap:6px 5px}nav.tabs button{padding:7px 10px}nav.tabs .mo{display:block}nav.tabs:not(.all) .xt{display:none}}nav.tabs button.on{background:#0066cc;border-color:#0066cc;color:#fff}
 h2{font-size:18px;margin:18px 0 8px}h3{font-size:16px;margin:12px 0 6px}
 .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;margin:10px 0}
 .muted{color:var(--ink2);font-size:14px}.small{font-size:13px}
@@ -59,7 +59,7 @@ input[type=range]{width:100%}
 </style></head><body>
 <header class="top"><div class="hrow"><a id="bk" href="../" hidden style="text-decoration:none;color:var(--ac);font-weight:600;padding:10px 4px;margin:-6px 0">‹ Mana Illu</a><h1>Poker Coach</h1><span class="badge" id="rank">Rookie</span></div><nav class="tabs" id="tabs" aria-label="Sections"></nav></header>
 <main class="wrap" id="main"></main><div class="toast hide" id="toast" role="status"></div>
-<script src="table.js?v=20261222d"></script>
+<script src="table.js?v=20261222e"></script>
 <script>/* Poker Coach engine: cards, 7-card evaluator, equity, ranges, side pots. No network, no libraries. */
 var PE = (function () {
   var RANKS = '23456789TJQKA', SUITS = 'shdc', SUITSYM = ['♠', '♥', '♦', '♣'];
@@ -688,8 +688,8 @@ if (typeof module !== 'undefined') module.exports = PK;
   var tt; function toast(t, ms) { var el = $('#toast'); el.innerHTML = t; el.classList.remove('hide'); clearTimeout(tt); tt = setTimeout(function () { el.classList.add('hide'); }, ms || 2600); }
   var main = $('#main'), view = 'table', sub = null;
   var TABS = [['table', 'Guided table'], ['home', 'Home'], ['learn', 'Learn'], ['drills', 'Drills'], ['play', 'Play'], ['legends', 'Legends'], ['tips', 'Coach tips'], ['real', 'Real games'], ['me', 'Progress']];
-  function nav() { $('#tabs').innerHTML = TABS.map(function (t) { return '<button data-v="' + t[0] + '" class="' + (view === t[0] ? 'on' : '') + '">' + t[1] + '</button>'; }).join(''); }
-  $('#tabs').addEventListener('click', function (e) { var b = e.target.closest('button'); if (b) go(b.dataset.v); });
+  function nav() { $('#tabs').innerHTML = TABS.map(function (t, i) { return '<button' + (i > 3 && view !== t[0] ? ' class="xt"' : '') + ' data-v="' + t[0] + '" ' + (view === t[0] ? 'class="on"' : '') + '>' + t[1] + '</button>'; }).join('') + '<button class="mo" data-more aria-expanded="false">More</button>'; }
+  $('#tabs').addEventListener('click', function (e) { var b = e.target.closest('button'); if (!b) return; if ('more' in b.dataset) { var o = this.classList.toggle('all'); b.setAttribute('aria-expanded', o); b.textContent = o ? 'Less' : 'More'; return; } this.classList.remove('all'); go(b.dataset.v); });
   function go(v, s) { view = v; sub = s || null; nav(); draw(); window.scrollTo(0, 0); try { localStorage.setItem(KEY + '.tab', v); } catch (e) {} }
   function paintBadge() { $('#rank').textContent = rankOf(S.xp).name; }
   function table() { PT.mount(main); }
