@@ -81,7 +81,7 @@
     '@media(prefers-reduced-motion:no-preference){.btn,.chip,.ib,.tile,nav button{transition:transform .16s ease,background-color .16s ease}.btn:active,.chip:active,.ib:active,.tile:active,nav button:active{transform:scale(.96)}' +
     '#main.px-in>*{animation:pxin .32s cubic-bezier(.2,.7,.3,1) both}#main.px-in>*:nth-child(2){animation-delay:.03s}#main.px-in>*:nth-child(3){animation-delay:.06s}#main.px-in>*:nth-child(n+4){animation-delay:.09s}@keyframes pxin{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}}';
   // Phone: on the long pages every section after the first is one line; tap its title or the button at the top to open it
-  var KEEP = { jy: /^Today/, tools: /^Use now/, health: /^(Blood pressure|Labs to watch)/ }, OPEN = {};
+  var KEEP = { tools: /^Use now/, health: /^(Blood pressure|Labs to watch)/ }, OPEN = {};
   function body(h) { var L = [], n = h.nextElementSibling; while (n && n.tagName !== 'H2' && !(n.classList.contains('hrow') && n.querySelector('h2'))) { L.push(n); n = n.nextElementSibling; } return L; }
   function setFold(h, k, open) { OPEN[k] = open; h.classList.toggle('px-shut', !open); h.setAttribute('aria-expanded', open); body(h).forEach(function (x) { x.classList.toggle('px-hide', !open); }); }
   function folds(M, main) {

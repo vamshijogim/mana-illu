@@ -4,7 +4,7 @@
    so phone and laptop see the same list. Change a list below and nothing else needs to change. */
 (function () {
   'use strict';
-  var VER = 'deals-links-3.0 (2026-12-22)';
+  var VER = 'deals-links-4.0 (2026-12-22)';
 
   // ---- 1. Apps a link can be for. New app = one row. ----
   var APPS = [['auto', 'Let Mana decide'], ['tools', 'Tools and ideas'], ['home', 'Home'], ['jobs', 'To do'], ['coming', 'Coming up'], ['health', 'Health'], ['vamfit', 'VamFit (exercise)'],
@@ -107,7 +107,7 @@
       '.dx-t{line-height:1.3;overflow-wrap:anywhere}.dx-price{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}.dx-p{font-size:26px;font-weight:700;line-height:1.1}.dx-p.sm{font-size:19px}.dx-save{font-size:14px;font-weight:650;color:var(--g,#15803d)}.dx-n{font-size:13px;line-height:1.45;color:var(--mu)}.dx-n a{color:inherit;text-decoration:underline}.dx-act{display:flex;gap:8px;flex-wrap:wrap;margin-top:auto;padding-top:4px}.dx-end{margin-top:auto}.dx-tag{flex:none;font-size:12px;font-weight:650;padding:3px 9px;border-radius:999px;border:1px solid var(--ln);color:var(--mu);white-space:nowrap}.dx-tag.hot,.dx-tag.ok{border-color:transparent}.dx-tag.hot{background:#fef3c7;color:#92400e}.dx-tag.ok{background:#dcfce7;color:#166534}' +
       '.dx-code{display:inline-flex;gap:12px;align-items:center;border:1.5px dashed var(--ac,#4f46e5);border-radius:10px;background:none;color:inherit;padding:9px 13px;font:inherit;cursor:pointer;min-height:44px;max-width:100%}.dx-code b{font-size:15px;min-width:0;font-family:ui-monospace,Menlo,monospace;letter-spacing:.04em;overflow-wrap:anywhere}.dx-code span{flex:none;font-size:13px;font-weight:650;color:var(--ac,#4f46e5)}.dx-use{display:flex;flex-direction:column;gap:5px;font-size:13px;color:var(--mu)}.dx-on{display:flex;flex-direction:column;gap:1px;font-size:14px;line-height:1.35;padding:3px 0}.dx-on a{color:inherit;text-decoration:underline;text-underline-offset:2px}' +
       '.dx-gas{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.35fr);gap:26px;padding:20px;margin:0 0 8px}.dx-hero{display:flex;flex-direction:column;align-items:flex-start;gap:6px}.dx-hero p{margin:0}.dx-big{font-size:46px;font-weight:750;line-height:1;letter-spacing:-.02em}.dx-row{display:flex;gap:12px;align-items:center;padding:10px 0;border-top:1px solid var(--ln)}.dx-list>.dx-row:first-child{border-top:0;padding-top:0}.dx-row>div:not(.dx-when){flex:1;min-width:0;overflow-wrap:anywhere}.dx-rp{font-size:20px;font-weight:700;font-variant-numeric:tabular-nums}.dx-when{flex:0 0 104px;font-size:13px;font-weight:650}.dx-more{margin-top:10px}.dx-place{display:flex;gap:14px;justify-content:space-between;align-items:center;flex-wrap:wrap;margin-bottom:12px}.dx-old{border-left:4px solid #d97706;margin-bottom:10px}.dx-try{margin-top:12px}' +
-      '#main:has(.dx-bar) .jump,body:has(.dx-bar) .find{display:none}.dx-act{align-items:center}.dx-body>.dx-list{margin-bottom:0}' +
+      '.dx-near{display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap;margin:0 0 8px;font-size:15px}.dx-near span{min-width:0;overflow-wrap:anywhere}.dx-nf{margin-bottom:12px}.dx-nr{display:flex;gap:8px;flex-wrap:wrap;margin:6px 0 10px}.dx-nr .dx-q{flex:1 1 200px}.dx-row .dx-act{margin:0;padding:0;flex:0 1 auto!important}@media(min-width:721px){.dx-near{justify-content:flex-start}}#main:has(.dx-bar) .jump,body:has(.dx-bar) .find{display:none}.dx-act{align-items:center}.dx-body>.dx-list{margin-bottom:0}' +
       '@media(max-width:720px){.dx-sw{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}.dx-sw .chip{flex:none}.dx-grid.dx-strip{display:flex;overflow-x:auto;scroll-snap-type:x proximity;scrollbar-width:none;margin:0 -16px;padding:2px 16px 8px;scroll-padding:16px}.dx-strip .dx-card{flex:0 0 74%;scroll-snap-align:start}.dx-strip .dx-card:only-child{flex-basis:100%}.dx-gas{grid-template-columns:minmax(0,1fr);gap:16px;padding:16px}.dx-grid{grid-template-columns:minmax(0,1fr);gap:10px}.dx-when{flex-basis:78px}.dx-big{font-size:40px}}';
     document.head.appendChild(s);
   }
@@ -215,7 +215,7 @@
   // ---- The Deals page (3.0). live.json is written by tools/update_live.py from public pages; deals.json holds the grocery and family list.
   // Rule: nothing old is shown. Gas older than 3 days, a code not re-checked for 4 days, a sale past its last day: all leave by themselves.
   var LIVE_URL = 'https://vamshijogim.github.io/mana-illu/live.json', LV = null, LTRY = 0, TAB = 'today', Q = '', CALW = 'now', CALK = 'All', OPEN = {};
-  var TABS = [['today', 'Today'], ['gas', 'Gas'], ['coupons', 'Coupons'], ['food', 'Food'], ['sport', 'Sports'], ['goruck', 'GORUCK'], ['clothes', 'Clothes'], ['home', 'Home'], ['tech', 'Tech'], ['outlet', 'Allen outlets'], ['local', 'Local sales'], ['dates', 'Sale dates'], ['tools', 'My list']];
+  var TABS = [['today', 'Today'], ['stores', 'My stores'], ['gas', 'Gas'], ['coupons', 'Coupons'], ['food', 'Food'], ['sport', 'Sports'], ['goruck', 'GORUCK'], ['clothes', 'Clothes'], ['home', 'Home'], ['tech', 'Tech'], ['outlet', 'Allen outlets'], ['local', 'Local sales'], ['returns', 'Returns'], ['dates', 'Sale dates'], ['tools', 'My list']];
   function mapTo(q) { return 'https://www.google.com/maps/dir/?api=1&destination=' + encodeURIComponent(q); }
   function shortD(d) { return d.toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric' }); }
   function span(b, e) { return !e || +b === +e ? shortD(b) : b.toLocaleDateString('en-US', { month: 'short', day: 'numeric' }) + ' to ' + e.toLocaleDateString('en-US', { month: 'short', day: 'numeric' }); }
@@ -237,26 +237,98 @@
     var h = part('hot', 3, t0), g = part('goruck', 8, t0);
     if (h) h.L.forEach(function (x) { if ((!x.e || dayOf(x.e) >= t0) && check(x.u).ok) L.push({ c: x.c, shop: x.st, t: x.t, p: x.p, was: x.was, off: x.off, e: x.e, u: x.u, read: x.d, code: x.code, via: 'DealNews' }); });
     if (g) g.L.forEach(function (x) { if (check(x.u).ok) L.push({ c: 'goruck', shop: 'GORUCK', g: x.g, t: x.t, p: x.p, was: x.was, note: x.n === 1 ? 'One size or color left on sale' : x.n + ' sizes and colors on sale', u: x.u, read: g.d }); });
-    return L.sort(function (a, b) { return pct(b) - pct(a); });
+    storeItems(t0).forEach(function (x) { if (!L.some(function (y) { return y.u === x.u; })) L.push(x); });
+    var fv = function (x) { return x.c === 'clothes' && FAV.indexOf(x.shop) >= 0 ? 1 : 0; };
+    return L.sort(function (a, b) { return fv(b) - fv(a) || pct(b) - pct(a); });
   }
   function card(x, t0) {
-    var sv = pct(x);
-    return E('section', 'card dx-card', E('div', 'dx-top', E('span', 'dx-shop', x.shop), endTag(x.e, t0)),
+    var sv = pct(x), y = x.si ? why(x.t)[1] : '';
+    return E('section', 'card dx-card', E('div', 'dx-top', E('span', 'dx-shop', x.shop + (y ? ' \u00b7 ' + y : '')), endTag(x.e, t0)),
       E('b', 'dx-t', x.t),
       E('div', 'dx-price', E('span', x.p ? 'dx-p' : 'dx-p sm', x.p ? usd(x.p) : x.off), sv ? E('s', 'mu', usd(x.was)) : null, sv ? E('span', 'dx-save', sv + '% off') : null),
       x.note ? E('div', 'dx-n', x.note) : null, x.code ? E('div', 'dx-use', 'Price needs this code', codeBtn(x.code)) : null,
-      E('div', 'dx-act', M.out(x.u, 'Open deal', 'btn'), x.dir ? M.out(mapTo(x.dir), 'Directions', 'chip') : null),
-      E('div', 'dx-n', 'Price read ' + readOn(x.read, t0), x.via ? ' by ' + x.via : '', x.s && check(x.s).ok ? [' \u00b7 ', M.out(x.s, 'source', 'dx-src')] : null));
+      E('div', 'dx-act', M.out(x.u, 'Open deal', 'btn'), x.dir ? (place().home ? M.out(mapTo(x.dir), 'Directions', 'chip') : M.out(mapNear(x.shop), 'Find one near', 'chip')) : null),
+      E('div', 'dx-n', (x.via === 'Slickdeals' ? 'Posted ' : 'Price read ') + readOn(x.read, t0), x.via ? (x.via === 'Slickdeals' ? ' on ' : ' by ') + x.via : '', x.s && check(x.s).ok ? [' \u00b7 ', M.out(x.s, 'source', 'dx-src')] : null));
   }
   function grid(L, t0, key, n) {
     if (!L.length) return null; var all = OPEN[key] || L.length <= n + 1, S = all ? L : L.slice(0, n), G = E('div', 'dx-grid', S.map(function (x) { return card(x, t0); }));
     return all ? G : E('div', '', G, E('div', 'chips dx-more', M.on(E('button', 'chip', 'Show all ' + L.length), function () { OPEN[key] = 1; M.draw(); })));
   }
   function head(t, sub, to) { return E('div', 'dx-head', E('div', '', E('h2', '', t), sub ? E('p', 'mu', sub) : null), to ? M.on(E('button', 'chip', 'See all'), function () { tab(to); }) : null); }
+  window.MANA_DEALS = { open: function (k) { TAB = k || 'today'; Q = ''; M.go('deals'); } };
   function tab(k) { TAB = k; Q = ''; M.draw(); var n = document.querySelector('.dx-tabs'); if (n && n.getBoundingClientRect().top < 0) n.scrollIntoView({ block: 'start' }); }
   function cols() { var m = M.q('main'), w = m ? m.clientWidth : 1000; return w < 700 ? 6 : Math.max(3, Math.floor((w - 20) / 260)); }
   function strip(L) { return E('div', 'dx-grid dx-strip', L); }
   function none(t) { return E('div', 'card pad', E('p', 'mu', t)); }
+
+  // ---- Where am I? Home by default; a ZIP, city or address for trips. Kept only on this device; a store or map link gets it only when tapped.
+  var HOME = 'Plano 75025', FAV = ['Costco', 'eBay', 'Target', 'Walmart', 'Kroger', 'Ross', 'Amazon'], NEAR_OPEN = false, SHOP = 'All';
+  var Z3 = 'AL350-369,AK995-999,AZ850-865,AR716-729,CA900-961,CO800-816,CT060-069,DE197-199,DC200-200,VA201-201,DC202-205,FL320-349,GA300-319,GA398-399,HI967-968,ID832-838,IL600-629,IN460-479,IA500-528,KS660-679,KY400-427,LA700-714,ME039-049,MD206-219,MA010-027,MA055-055,MI480-499,MN550-567,MS386-397,MO630-658,MT590-599,NE680-693,NV889-898,NH030-038,NJ070-089,NM870-884,NY005-005,NY100-149,NC270-289,ND580-588,OH430-458,TX733-733,OK730-749,OR970-979,PA150-196,RI028-029,SC290-299,SD570-577,TN370-385,TX750-799,TX885-885,UT840-847,VT050-059,VA220-246,WA980-994,WV247-268,WI530-549,WY820-831'.split(',');
+  var TXZ = [[750, 750, 'Home'], [752, 753, 'Dallas'], [751, 751, 'Dallas'], [760, 760, 'Arlington'], [761, 761, 'Fort Worth'], [762, 762, 'Denton'], [765, 765, 'Temple'], [766, 767, 'Waco'], [770, 774, 'Houston'], [775, 775, 'Galveston'], [776, 777, 'Beaumont'], [778, 778, 'College Station'], [780, 782, 'San Antonio'], [783, 784, 'Corpus Christi'], [785, 785, 'McAllen'], [786, 787, 'Austin'], [733, 733, 'Austin'], [790, 791, 'Amarillo'], [793, 794, 'Lubbock'], [797, 797, 'Midland'], [798, 799, 'El Paso'], [756, 757, 'Tyler']];
+  var SN = 'AL Alabama,AK Alaska,AZ Arizona,AR Arkansas,CA California,CO Colorado,CT Connecticut,DE Delaware,DC Washington DC,FL Florida,GA Georgia,HI Hawaii,ID Idaho,IL Illinois,IN Indiana,IA Iowa,KS Kansas,KY Kentucky,LA Louisiana,ME Maine,MD Maryland,MA Massachusetts,MI Michigan,MN Minnesota,MS Mississippi,MO Missouri,MT Montana,NE Nebraska,NV Nevada,NH New Hampshire,NJ New Jersey,NM New Mexico,NY New York,NC North Carolina,ND North Dakota,OH Ohio,OK Oklahoma,OR Oregon,PA Pennsylvania,RI Rhode Island,SC South Carolina,SD South Dakota,TN Tennessee,TX Texas,UT Utah,VT Vermont,VA Virginia,WA Washington,WV West Virginia,WI Wisconsin,WY Wyoming'.split(',').reduce(function (o, x) { o[x.slice(0, 2)] = x.slice(3); return o; }, {});
+  function where() { var v = ''; try { v = localStorage.getItem('mana.near') || ''; } catch (e) {} v = v.trim().slice(0, 90); return v; }
+  function setWhere(v) { try { v ? localStorage.setItem('mana.near', v) : localStorage.removeItem('mana.near'); } catch (e) {} NEAR_OPEN = false; M.draw(); }
+  function place() { // {home, me, txt, zip, st, city, tx: city name in our own Texas gas list}
+    var v = where(); if (!v) return { home: true, txt: HOME, zip: '75025', st: 'TX', city: 'Plano' }; if (v === '@me') return { me: true, txt: 'where I am now' };
+    var z = v.match(/\b(\d{5})(?:-\d{4})?\s*$/) || v.match(/^\s*(\d{5})\s*$/), o = { txt: v, zip: z ? z[1] : '' }, cs, up = v.toLowerCase();
+    if (o.zip) { var n = +o.zip.slice(0, 3); Z3.forEach(function (r) { if (!o.st && n >= +r.slice(2, 5) && n <= +r.slice(6)) o.st = r.slice(0, 2); }); if (o.st === 'TX') TXZ.forEach(function (r) { if (!o.tx && n >= r[0] && n <= r[1]) o.tx = r[2]; }); }
+    cs = v.replace(/[\s,]*\d{5}(-\d{4})?\s*$/, '').match(/(?:^|,)\s*([A-Za-z .'-]{3,40}?)[\s,]+([A-Za-z]{2})\s*$/); if (cs && SN[cs[2].toUpperCase()]) { o.st = cs[2].toUpperCase(); o.city = cs[1].trim(); }
+    if (!o.st) Object.keys(SN).forEach(function (k) { if (new RegExp('\\b' + SN[k] + '\\s*$', 'i').test(v)) { o.st = k; var c = v.replace(new RegExp('[\\s,]*' + SN[k] + '\\s*$', 'i'), '').split(',').pop().trim(); if (/^[A-Za-z .'-]{3,40}$/.test(c)) o.city = c; } });
+    var g = LV && LV.gasaway && LV.gasaway.tx || {}; Object.keys(g).concat((LV && LV.gas && LV.gas.areas || []).map(function (a) { return a.c; })).forEach(function (c) { if ((!o.st || o.st === 'TX') && up.indexOf(c.toLowerCase()) >= 0) { o.st = 'TX'; o.tx = c; if (!o.city) o.city = c; } });
+    return o; }
+  function mapNear(q) { var w = place(); return 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(q + (w.me ? ' near me' : ' near ' + (w.home ? 'Plano TX 75025' : w.txt))); }
+  function saleUrls() { var w = place(), sl = function (s) { return s.trim().replace(/[^A-Za-z ]/g, '').replace(/\s+/g, '-'); }; if (w.home) return ['https://www.estatesales.net/TX/Plano/75025', 'https://garagesalefinder.com/yard-sales/plano-tx/'];
+    return [w.city && w.st ? 'https://www.estatesales.net/' + w.st + '/' + sl(w.city) : 'https://www.estatesales.net/', w.zip ? 'https://garagesalefinder.com/yard-sales/' + w.zip + '/' : w.city && w.st ? 'https://garagesalefinder.com/yard-sales/' + sl(w.city).toLowerCase() + '-' + w.st.toLowerCase() + '/' : 'https://garagesalefinder.com/']; }
+  function nearBar() {
+    var w = place(), b = E('div', 'dx-near', E('span', '', 'Near: ', E('b', '', w.txt)), M.on(E('button', 'chip', NEAR_OPEN ? 'Close' : 'Change place'), function () { NEAR_OPEN = !NEAR_OPEN; M.draw(); var i = document.getElementById('dxnear'); if (i) i.focus(); }));
+    if (!NEAR_OPEN) return b;
+    var i = E('input', 'dx-q'), m = E('p', 'dx-n', 'ZIP works best. The place stays on this device; a map or store site sees it only when you tap its button.'); i.id = 'dxnear'; i.placeholder = 'ZIP, city and state, or address'; i.autocomplete = 'postal-code'; i.setAttribute('aria-label', 'ZIP, city or address'); if (!w.home && !w.me) i.value = w.txt;
+    var use = function () { var v = i.value.replace(/[<>"]/g, '').trim(); if (v.length < 3) { m.textContent = 'Type a ZIP, or a city and state such as Denver, CO.'; return; } setWhere(v); }; i.onkeydown = function (e) { if (e.key === 'Enter') use(); };
+    return E('div', 'card pad dx-nf', b, E('div', 'dx-nr', i, M.on(E('button', 'btn', 'Use this place'), use)), E('div', 'chips', M.on(E('button', 'chip', 'Near me now'), function () { setWhere('@me'); }), M.on(E('button', 'chip', 'Home, ' + HOME), function () { setWhere(''); })), m); }
+  function awayGas(t0, full) { // gas when not at home: the state's AAA average, our own Texas city list, and live pump prices one tap away
+    var w = place(), g = part('gasaway', 4, t0), av = g && w.st && g.st[w.st], L = g && w.tx && g.tx[w.tx], u = 'https://www.gasbuddy.com/home?search=' + encodeURIComponent(w.zip || w.txt) + '&fuel=1&method=all'; L = L ? L.slice().sort(function (a, b) { return a[1] - b[1]; }) : null;
+    var here = w.me ? 'near you' : 'near ' + w.txt, sm = L || !av;
+    return [E('section', 'card dx-gas', E('div', 'dx-hero', E('span', 'dx-shop', L ? 'Cheapest regular in ' + w.tx : av ? 'Average regular in ' + SN[w.st] : 'Gas ' + here), L || av ? E('div', 'dx-big', '$' + (L ? L[0][1] : av).toFixed(2)) : null, L ? E('b', '', L[0][0]) : null,
+        av && L ? E('p', 'mu', SN[w.st] + ' average: $' + av.toFixed(2)) : !L ? E('p', 'mu', 'Tap for today\u2019s price at each station ' + here + ', cheapest first.') : null,
+        E('div', 'chips', w.me ? M.out(mapNear('gas stations'), 'Gas prices near me', 'btn') : M.out(u, 'Cheapest pumps ' + here, 'btn'))),
+      E('div', 'dx-list', (L || []).slice(0, full ? 9 : 5).map(function (r) { return E('div', 'dx-row', E('div', '', E('b', '', r[0]), E('div', 'dx-n', w.tx)), E('span', 'dx-rp', '$' + r[1].toFixed(2)), M.out(mapNear(r[0] + ' gas station'), 'Go', 'chip')); }), E('div', 'dx-row', E('div', '', E('b', '', 'Costco gas'), E('div', 'dx-n', 'Usually the lowest. Needs your card.')), M.out(mapNear('Costco gas station'), 'Find', 'chip')), E('div', 'dx-row', E('div', '', E('b', '', 'All stations on the map'), E('div', 'dx-n', 'Google Maps shows prices on the pins')), M.out(mapNear('gas stations'), 'Map', 'chip')))),
+      E('p', 'dx-n', (av ? 'Averages from AAA, ' + readOn(g.d, t0) + '. ' : '') + (L ? 'Texas city prices are one per chain. ' : '') + 'Station prices open on GasBuddy or Google Maps, live for that place.')]; }
+  function nearStores() { var w = place(); return E('div', 'chips dx-sw dl-c', ['Costco', 'Walmart', 'Target', 'Ross Dress for Less', 'Kroger', 'Indian grocery store', 'Great Clips', 'Outlet mall'].map(function (s) { return M.out(mapNear(s), s, 'chip'); })); }
+
+  // ---- My stores: single items with a price at the stores the family uses. "Picked" = matches the kind of thing you buy.
+  var WHY = [[/women|girl|venus|lotion|wreath/i, 'For the family', 1], [/kettlebell|dumbbell|\bbench\b|\brack\b|yoga|exercise|massag|compression|recovery|resistance|pull.?up|treadmill|foam roll|sauna/i, 'Gym and recovery', 6], [/running|sneaker|\bshoes?\b|\bboots?\b(?! leg)/i, 'Shoes', 5], [/\bmen.?s?\b|jacket|hoodie|tee\b|t.?shirt|pants|shorts|jogger|socks/i, 'Clothes for you', 5], [/laptop|monitor|keyboard|headphone|earbud|\bssd\b|tablet|ipad|iphone|router|charger|power bank|desktop|thinkcentre|omnibook/i, 'Tech', 4], [/backpack|luggage|suitcase/i, 'Bags', 3], [/cook|\bpan\b|blender|fryer|crock|kettle|mixer|instant pot|filter/i, 'Kitchen', 3], [/clean|scrub|storage|tote|vacuum|purifier|curtain|toothbrush/i, 'Home', 2]];
+  function why(t) { for (var i = 0; i < WHY.length; i++) if (WHY[i][0].test(t)) return WHY[i]; return [0, '', 0]; }
+  function catOf(t) { var y = why(t)[1]; return y === 'Gym and recovery' ? 'sport' : y === 'Shoes' || y === 'Clothes for you' || (y === 'For the family' && /shirt|shoe|dress|pants|legging/i.test(t)) ? 'clothes' : y === 'Tech' ? 'tech' : y === 'Kitchen' || y === 'Home' ? 'home' : ''; }
+  function storeItems(t0) {
+    var s = part('stores', 4, t0), L = [], seen = {};
+    if (s) s.L.forEach(function (x) { if (check(x.u).ok && ago(x.d, t0) <= 5 && (!x.e || dayOf(x.e) >= t0)) L.push({ c: catOf(x.t), shop: x.st, t: x.t, p: x.p, was: x.was, e: x.e, u: x.u, read: x.d, code: x.code, via: x.v, si: 1 }); });
+    return L.filter(function (x) { var k = x.shop + x.t.slice(0, 24); if (seen[k]) return false; seen[k] = 1; return true; }); }
+  function krogerFood(t0) { var o = []; (FOUND && FOUND.groceries || []).forEach(function (g) { g.o.forEach(function (x) { if (x.st === 'kroger' && (x.e ? dayOf(x.e) >= t0 : ago(x.c, t0) <= 7)) o.push({ g: g.g, x: x }); }); }); return o; }
+  function score(x) { return why(x.t)[2] + pct(x) / 18; }
+  function myStores(t0) {
+    if (!LV || !FOUND) return [none('Loading store prices\u2026')];
+    var A = allDeals(t0).filter(function (x) { return FAV.indexOf(x.shop) >= 0 && x.p && x.c !== 'list'; }), K = krogerFood(t0), F = FAV.slice(0, 6), n = function (s) { return A.filter(function (x) { return x.shop === s; }).length + (s === 'Kroger' ? K.length : 0); };
+    var out = [E('p', 'mu', 'Single items with a price, read this week. Gym, shoes, men\u2019s clothes and tech come first.'), E('div', 'chips dl-c dx-sw', ['All'].concat(F).map(function (s) { var b = E('button', 'chip', s === 'All' ? 'All' : s + ' (' + n(s) + ')'); b.setAttribute('aria-pressed', String(SHOP === s)); return M.on(b, function () { SHOP = s; M.draw(); }); }))];
+    var S = A.filter(function (x) { return SHOP === 'All' || x.shop === SHOP; }).sort(function (a, b) { return score(b) - score(a); }), P = S.filter(function (x) { return why(x.t)[2] >= 3; }), R = S.filter(function (x) { return P.indexOf(x) < 0; });
+    if (P.length) out.push(head('Picked for you', P.length + ' items'), grid(P, t0, 'mp' + SHOP, 24)); if (R.length) out.push(head(P.length ? 'More items' : 'Items'), grid(R, t0, 'mr' + SHOP, 9));
+    if ((SHOP === 'All' || SHOP === 'Kroger') && K.length) out.push(head('Kroger food prices', 'For your grocery list'), E('section', 'card dx-list pad', K.map(function (k) { return E('div', 'dx-row', E('div', '', E('b', '', k.g), E('div', 'dx-n', k.x.u + (k.x.e ? ' \u00b7 to ' + shortD(dayOf(k.x.e)) : '') + ' \u00b7 read ' + readOn(k.x.c, t0))), E('span', 'dx-rp', usd(k.x.p))); })));
+    if (SHOP === 'Ross' || SHOP === 'All') out.push(E('section', 'card pad', E('b', '', 'Ross'), E('p', '', 'Ross does not publish any item or price online, so no app can list them. Go early on a weekday, and look for clearance stickers. The January markdown is under Sale dates.'), E('div', 'chips', M.out(mapNear('Ross Dress for Less'), 'Nearest Ross', 'chip'))));
+    if (!S.length && SHOP !== 'Ross' && !(SHOP === 'Kroger' && K.length)) out.push(none('No item price from ' + SHOP + ' was found in the last few days.'));
+    out.push(E('p', 'dx-n', 'From DealNews and Slickdeals. A price can end early, and an online price can differ in the store.')); return out; }
+
+  // ---- Returned and overstock goods. Shops were found in public listings on 2026-12-22, not visited: call or check the map first.
+  var RET = [['Crazy Deals', 'McKinney', '803 N McDonald St, McKinney TX 75069', 'Amazon returns in bins. One price for everything: about $8 on restock day (Thursday or Friday), lower each day, down to $1. Listed 9 AM to 8 PM daily.', 'https://www.facebook.com/p/Crazy-Deals-Mckinney-Tx-61558015421036/'],
+    ['Only Deals', 'Richardson', '1425 E Belt Line Rd 130, Richardson TX', 'Bin store with returns and overstock. Check price and hours first.', ''], ['Deal Grabber', 'Plano', '3031 W 15th St, Plano TX 75075', 'Returns and overstock. Hours not confirmed.', ''], ['Daily Deals', 'Carrollton', 'Daily Deals bin store Carrollton TX', 'Overstock and returns from Amazon, Kohl\u2019s, Walmart and Target. Was $10 an item on its first day (2024 news).', ''],
+    ['Best Buy Outlet', 'Farmers Branch', '4245 Lyndon B Johnson Fwy, Farmers Branch TX 75244', 'Open-box and clearance tech and appliances from Best Buy.', ''], ['Nellis Auction', 'Dallas', '2832 Anode Ln, Dallas TX 75220', 'Bid online on returns and overstock, pick up in person within 7 days. A fee of about 15% is added to your bid.', 'https://www.nellisauction.com/']];
+  function returnsTab(t0) {
+    var w = place(), s = part('stores', 5, t0), O = s && s.outs || [];
+    var on = [['Amazon Resale', 'Amazon\u2019s own returned and open-box items, sorted by condition. 30-day returns.', 'https://www.amazon.com/Warehouse-Deals/b?node=10158976011']].concat(O.filter(function (o) { return check(o.u).ok; }).map(function (o) { return [o.t, o.o, o.u]; }), [['eBay Refurbished', 'Tested items with a warranty.', 'https://www.ebay.com/b/eBay-Refurbished/bn_7040708936']]);
+    var row = function (n, x, L) { return E('div', 'dx-row', E('div', '', E('b', '', n), E('div', 'dx-n', x)), L); };
+    return [E('p', 'mu', 'Shops that sell what people returned to Amazon, Target, Walmart and Best Buy.'), head(w.home ? 'Near home' : 'Near ' + w.txt, w.home ? 'Call or check the map before you drive. These shops open, move and close often.' : ''),
+      w.home ? E('section', 'card dx-list pad', RET.map(function (r) { return row(r[0] + ', ' + r[1], r[3], E('div', 'dx-act', r[4] ? M.out(r[4], 'Page', 'chip') : null, M.out(mapTo(r[0] + ' ' + r[2]), 'Go', 'chip'))); })) : E('div', 'chips', ['Bin store Amazon returns', 'Liquidation store', 'Best Buy Outlet', 'Goodwill outlet'].map(function (q) { return M.out(mapNear(q), q, 'chip'); })),
+      head('Online'), E('section', 'card dx-list pad', on.map(function (r) { return row(r[0], r[1], M.out(r[2], 'Open', 'chip')); })),
+      E('section', 'card pad', E('b', '', 'Costco returns'), E('p', '', 'Costco has no shop for returned items. It sells them by the pallet or truck to dealers. Inside a warehouse, shoppers say a price ending in .97 is a markdown, and an odd ending such as .00 or .88 is often a manager\u2019s price on a returned or last item. Costco does not confirm this.')),
+      E('section', 'card pad', E('b', '', 'Before you pay'), E('ul', '', ['Open the box and count the parts', 'Plug it in: most bin stores have a test outlet', 'Ask about returns; most of these shops say all sales are final', 'Skip car seats, helmets, medicine, food and beauty items'].map(function (t) { return E('li', '', t); })))]; }
 
   // Gas: cheapest first. Costco prices are Costco's own; the others are one price per chain and city.
   function gasRows(g) {
@@ -265,6 +337,7 @@
     return R.sort(function (a, b) { return a.p - b.p || (b.own || 0) - (a.own || 0); });
   }
   function gasBlock(t0, full) {
+    if (!place().home) return awayGas(t0, full);
     var g = part('gas', 3, t0); if (!LV) return [none('Loading gas prices\u2026')]; if (!g) return [none('Gas prices could not be read in the last 3 days, so none are shown.')];
     var R = gasRows(g), a = g.aaa, best = R[0], md = t0.getMonth() * 100 + t0.getDate(), shut = md === 1125 || md === 1, S = full ? R : R.slice(0, 5), d = a && Math.round((a.now - a.week) * 100), y = a && Math.round((a.now - a.yday) * 100), tm = String(g.at).slice(11, 16).split(':');
     var mv = function (n, w) { return n === 0 ? 'same as ' + w : Math.abs(n) + '\u00a2 ' + (n > 0 ? 'more' : 'less') + ' than ' + w; };
@@ -305,11 +378,21 @@
   }
   var ALLEN = ['Nike', 'Adidas', 'ASICS', 'New Balance', 'Columbia', 'Under Armour', 'Polo Ralph Lauren', 'Ralph Lauren', 'Coach', 'Coach Outlet', 'Michael Kors', 'Kate Spade', 'Tory Burch', 'Aerie', 'American Eagle', 'Ann Taylor', 'Banana Republic', 'Brooks Brothers', 'Crocs', 'Clarks', 'Carter\'s', 'Bath & Body Works', 'Le Creuset'];
   var ALLEN_H = ['11 AM to 6 PM', '10 AM to 8 PM', '10 AM to 8 PM', '10 AM to 8 PM', '10 AM to 8 PM', '10 AM to 9 PM', '10 AM to 9 PM'];
+  function localTab(t0) {
+    var w = place(), u = saleUrls();
+    return [E('p', 'mu', w.home ? 'Garage, estate, moving and auction sales in person, near Plano. Tap Address for the street, photos and hours; some give the address only on the morning of the sale.' : 'Live lists for ' + w.txt + '. The list with dates in this app is for home only.'), w.home ? localRows(t0) : null, head(w.home ? 'More places to look' : 'Look here'),
+      E('section', 'card dx-list pad', [['GarageSaleFinder', 'Garage and yard sales by day', u[1]], ['EstateSales.net', 'Whole-house sales with photos', u[0]], ['Facebook Marketplace', 'People near you; free items too', 'https://www.facebook.com/marketplace/'], ['Craigslist garage sales', w.home ? 'Dallas area, within 15 miles' : 'Pick the nearest city', w.home ? 'https://dallas.craigslist.org/search/gms?postal=75025&search_distance=15' : 'https://geo.craigslist.org/iso/us' + (w.st ? '/' + w.st.toLowerCase() : '')], ['HiBid auctions', 'Bid online, pick up near you', 'https://www.hibid.com/'], ['ShopGoodwill', 'Goodwill\u2019s own online auctions', 'https://shopgoodwill.com/']].map(function (r) { return E('div', 'dx-row', E('div', '', E('b', '', r[0]), E('div', 'dx-n', r[1])), M.out(r[2], 'Open', 'chip')); })),
+      E('div', 'chips dx-more', M.on(E('button', 'chip', 'Returned goods from Amazon, Target and others'), function () { tab('returns'); }))]; }
   function outlet(t0) {
-    var c = calRows(t0).filter(function (x) { return ALLEN.indexOf(x.n) >= 0 && x.b <= new Date(+t0 + 14 * 864e5); }), md = t0.getMonth() * 100 + t0.getDate(), h = md === 1125 ? 'Closed today (Christmas)' : md === 1124 || md === 1131 ? 'Holiday hours today, about 10 AM to 6 PM' : 'Usually ' + ALLEN_H[t0.getDay()] + ' today';
+    var md = t0.getMonth() * 100 + t0.getDate(), h = md === 1125 ? 'Closed today (Christmas)' : md === 1124 || md === 1131 ? 'Holiday hours today, about 10 AM to 6 PM' : 'Usually ' + ALLEN_H[t0.getDay()] + ' today';
     return [E('section', 'card pad dx-place', E('div', '', E('b', '', 'Allen Premium Outlets'), E('div', 'mu', '820 W Stacy Rd, Allen'), E('div', 'dx-n', h + '. Holiday hours can change; check before you drive.')), E('div', 'chips', M.out(mapTo('Allen Premium Outlets 820 W Stacy Rd Allen TX'), 'Directions', 'btn'), M.out('https://www.premiumoutlets.com/outlet/allen', 'Mall website', 'chip'))),
-      head('Brands there with a sale', 'These are each brand\u2019s own sale dates. The outlet store can run a different sale.'), c.length ? E('section', 'card dx-list pad', c.map(function (x) { return dateRow(x, t0); })) : none('No sale dates for these brands in the next two weeks.')];
+      head('Items on sale from brands with a store there')].concat(brandItems(t0));
   }
+  function brandItems(t0) { // single items; the outlet shops themselves publish no item prices
+    var b = part('brands', 6, t0), L = b ? b.L.filter(function (x) { return x.st && check(x.u).ok && ago(x.d, t0) <= 6 && (!x.e || dayOf(x.e) >= t0); }).map(function (x) { return { c: 'clothes', shop: x.st, t: x.t, p: x.p, was: x.was, e: x.e, u: x.u, read: x.d, code: x.code, via: x.v, si: 1, note: x.at && x.at.replace(/\W/g, '').toLowerCase().indexOf(x.st.replace(/\W/g, '').toLowerCase()) < 0 ? 'Sold at ' + x.at : '' }; }) : [], seen = {};
+    allDeals(t0).forEach(function (x) { if (x.p && ALLEN.some(function (a) { return x.shop === a || new RegExp('\\b' + a.replace(/[^\w ]/g, '.') + '\\b', 'i').test(x.t); })) L.push(x); });
+    L = L.filter(function (x) { var k = x.t.toLowerCase().replace(/\W/g, '').slice(0, 24); if (seen[k]) return false; seen[k] = 1; return true; }).sort(function (a, b) { return score(b) - score(a); });
+    return [E('p', 'mu', 'These are online prices. The outlet shops do not publish their own item prices, so use these to judge a tag in the store: if the outlet asks more, buy online.'), L.length ? grid(L, t0, 'allen', 24) : none(LV ? 'No single item from these brands is on sale today.' : 'Loading\u2026')]; }
   function calRows(t0) {
     var c = part('cal', 45, t0), L = c ? c.L.map(function (x) { return { n: x.n, k: x.k, b: dayOf(x.b), e: dayOf(x.e), t: x.t, s: x.s }; }) : [];
     events(t0).forEach(function (v) { if (/^Texas/.test(v.n) || !c) L.push({ n: v.n, k: 'Tax-free', b: v.s, e: v.e, t: v.note, s: /^Texas/.test(v.n) ? 'A' : 'E', u: v.lu }); });
@@ -338,16 +421,18 @@
   function dealTab(k, t0) {
     var L = allDeals(t0).filter(function (x) { return x.c === k; }), nm = TABS.filter(function (t) { return t[0] === k; })[0][1];
     if (!L.length) return [none(LV && FOUND ? 'No current ' + nm + ' deals. Old prices are never shown.' : 'Loading\u2026')];
+    if (k === 'clothes') { var A1 = L.filter(function (x) { return FAV.indexOf(x.shop) >= 0; }), B1 = L.filter(function (x) { return FAV.indexOf(x.shop) < 0; }), dt = E('details', 'card pad', E('summary', '', 'Other clothing stores (' + B1.length + ')'), grid(B1, t0, 'c2', 60)); return [head('At your stores', 'Costco, eBay, Target, Walmart and Amazon'), A1.length ? grid(A1, t0, k, 60) : none('No clothes price at your stores today.'), B1.length ? dt : null]; }
     if (k !== 'goruck') return [grid(L, t0, k, 60)];
     return [E('p', 'mu', 'From GORUCK\u2019s own sale list, sizes in stock only. ' + LV.goruck.all + ' items are on sale; the best savings are here.'), E('div', 'chips dl-c', M.out('https://www.goruck.com/collections/deals', 'See the full GORUCK sale', 'chip'))].concat(['Rucks and gear', 'Shoes', 'Clothes'].reduce(function (o, g) { var G = L.filter(function (x) { return x.g === g; }); return G.length ? o.concat([head(g), grid(G, t0, 'g' + g, 60)]) : o; }, []));
   }
   function todayTab(t0) {
     var A = allDeals(t0), out = [head('Gas', '')].concat(gasBlock(t0)), mineL = A.filter(function (x) { return x.c === 'list'; });
+    var MS = A.filter(function (x) { return FAV.indexOf(x.shop) >= 0 && x.shop !== 'Amazon' && x.p && x.c !== 'list' && x.c !== 'food'; }).sort(function (a, b) { return score(b) - score(a); }), sn = {}, MT = MS.filter(function (x) { sn[x.shop] = (sn[x.shop] || 0) + 1; return sn[x.shop] <= 2; }).slice(0, Math.max(cols(), 6)); if (MT.length) out.push(head('At your stores', MS.length + ' items', 'stores'), strip(MT.map(function (x) { return card(x, t0); })));
     if (mineL.length) out.push(head('For your list'), strip(mineL.map(function (x) { return card(x, t0); })));
     var G = codeGroups(t0), C = clipsNow(t0).slice(0, 1), s = {}, P = G.filter(function (g) { if (s[g.st]) return false; s[g.st] = 1; return true; }).slice(0, cols() - C.length);
     if (P.length || C.length) out.push(head('Coupons', (G.length + clipsNow(t0).length) + ' checked', 'coupons'), strip(C.map(function (x) { return clipCard(x, t0, LV.clips.d); }).concat(P.map(function (g) { return codeCard({ st: g.st, code: g.code, d: g.d, e: g.e, L: g.L.slice(0, 1) }, t0); }))));
     [['sport', 'Sports'], ['goruck', 'GORUCK'], ['clothes', 'Clothes and shoes'], ['food', 'Food'], ['home', 'Home'], ['tech', 'Tech']].forEach(function (c) { var L = A.filter(function (x) { return x.c === c[0]; }), seen = {}, T = L.filter(function (x) { return x.p; }).filter(function (x) { if (c[0] === 'goruck') { if (seen[x.g] > 1) return false; seen[x.g] = (seen[x.g] || 0) + 1; } return true; }).slice(0, cols()); if (T.length) out.push(head(c[1], L.length + ' deals', c[0]), strip(T.map(function (x) { return card(x, t0); }))); });
-    out.push(head('Local sales this week', 'Estate and moving sales near Plano', 'local'), localRows(t0, 4));
+    if (place().home) out.push(head('Local sales this week', 'Garage, estate and moving sales near Plano', 'local'), localRows(t0, 4)); else out.push(head('Sales near ' + place().txt, '', 'local'), E('div', 'chips', M.out(saleUrls()[1], 'Garage sales', 'chip'), M.out(saleUrls()[0], 'Estate sales', 'chip')));
     var big = calRows(t0).filter(function (x) { return x.b > t0 && x.b <= add(t0, 14); }).slice(0, 6); if (big.length) out.push(head('Starting soon', '', 'dates'), E('section', 'card dx-list pad', big.map(function (x) { return dateRow(x, t0); })));
     return out;
   }
@@ -361,11 +446,12 @@
   }
   function dealsView() {
     var t0 = today(), box = E('div', 'dx-body'), old = LV && !LV.bad && ago(LV.updated, t0); loadDeals(); loadLive();
-    var fill = function () { var B = Q.trim().length > 1 ? found(Q.trim(), t0) : TAB === 'today' ? todayTab(t0) : TAB === 'gas' ? gasBlock(t0, true) : TAB === 'coupons' ? coupons(t0) : TAB === 'local' ? [E('p', 'mu', 'Estate and moving sales in person, near Plano. Tap Address for the street, photos and hours; some give the address only on the morning of the sale.'), localRows(t0), E('div', 'chips dx-more', M.out('https://www.estatesales.net/TX/Plano/75025', 'EstateSales.net near Plano', 'chip'), M.out('https://garagesalefinder.com/yard-sales/plano-tx/', 'Garage sales in Plano', 'chip'))] : TAB === 'outlet' ? outlet(t0) : TAB === 'dates' ? dates(t0) : TAB === 'tools' ? [amazonBox(), E('section', 'card pad', E('b', '', 'Save a deal link'), linkForm('deals')), linkList('deals', 20)] : dealTab(TAB, t0); if (TAB === 'food' && Q.trim().length < 2) B = groceries().concat(B); box.replaceChildren.apply(box, B.filter(Boolean)); };
+    var fill = function () { var B = Q.trim().length > 1 ? found(Q.trim(), t0) : TAB === 'today' ? todayTab(t0) : TAB === 'gas' ? gasBlock(t0, true) : TAB === 'coupons' ? coupons(t0) : TAB === 'local' ? localTab(t0) : TAB === 'stores' ? myStores(t0) : TAB === 'returns' ? returnsTab(t0) : TAB === 'outlet' ? outlet(t0) : TAB === 'dates' ? dates(t0) : TAB === 'tools' ? [amazonBox(), E('section', 'card pad', E('b', '', 'Save a deal link'), linkForm('deals')), linkList('deals', 20)] : dealTab(TAB, t0); if (TAB === 'food' && Q.trim().length < 2) B = groceries().concat(B); box.replaceChildren.apply(box, B.filter(Boolean)); };
     var q = E('input', 'dx-q'); q.type = 'search'; q.placeholder = 'Search a store or item'; q.setAttribute('aria-label', 'Search deals'); q.value = Q; q.oninput = function () { Q = q.value; fill(); };
     var nav = E('div', 'dx-tabs', TABS.map(function (x) { var b = E('button', 'chip', x[1]); b.setAttribute('aria-pressed', String(TAB === x[0] && !Q)); return M.on(b, function () { tab(x[0]); }); })); fill();
     setTimeout(function () { var on = nav.querySelector('[aria-pressed=true]'); if (on) nav.scrollLeft = on.offsetLeft - nav.offsetLeft - 40; }, 0);
-    return [E('div', 'dx-bar', q, E('span', 'dx-n', !LV ? 'Loading\u2026' : LV.bad ? 'Could not load. Check the internet.' : 'Updated ' + readOn(LV.updated, t0))), nav, old > 1 ? E('div', 'card pad dx-old', 'The daily update has not run since ' + shortD(dayOf(LV.updated.slice(0, 10))) + '. Prices too old to trust are hidden.') : null, box].filter(Boolean);
+    if (Q.trim().length < 2 && !place().home && /^(today|gas|food|local|returns|stores|outlet)$/.test(TAB)) box.prepend(nearStores());
+    return [nearBar(), E('div', 'dx-bar', q, E('span', 'dx-n', !LV ? 'Loading\u2026' : LV.bad ? 'Could not load. Check the internet.' : 'Updated ' + readOn(LV.updated, t0))), nav, old > 1 ? E('div', 'card pad dx-old', 'The daily update has not run since ' + shortD(dayOf(LV.updated.slice(0, 10))) + '. Prices too old to trust are hidden.') : null, box].filter(Boolean);
   }
 
   window.MANA_ADDONS = window.MANA_ADDONS || [];

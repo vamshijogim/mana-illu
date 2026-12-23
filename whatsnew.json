@@ -1,0 +1,54 @@
+{
+ "app": "Mana Illu",
+ "items": [
+  {
+   "id": "mi-horo",
+   "d": "2026-12-22",
+   "t": "Horoscope: best time to…",
+   "w": "Pick a subject, such as talk to my boss. See the day and time, what to do and what not to do, by day, week, month and year.",
+   "go": "jy"
+  },
+  {
+   "id": "mi-stores",
+   "d": "2026-12-22",
+   "t": "Deals: My stores",
+   "w": "Single items with prices from Costco, eBay, Target, Walmart and Kroger.",
+   "go": "deals:stores"
+  },
+  {
+   "id": "mi-near",
+   "d": "2026-12-22",
+   "t": "Deals: any place",
+   "w": "Type a ZIP or city when you travel. Gas, stores and sales follow it.",
+   "go": "deals:gas"
+  },
+  {
+   "id": "mi-returns",
+   "d": "2026-12-22",
+   "t": "Deals: Returns",
+   "w": "Shops that sell what people returned to Amazon, Target and Walmart.",
+   "go": "deals:returns"
+  },
+  {
+   "id": "mi-outlet",
+   "d": "2026-12-22",
+   "t": "Deals: Allen outlets by item",
+   "w": "Items on sale from brands with a store there, not store names.",
+   "go": "deals:outlet"
+  },
+  {
+   "id": "mi-money",
+   "d": "2026-12-22",
+   "t": "Money: Money right now",
+   "w": "Bills due next and your monthly plan, read from your notes. Bank balances show their age and you can update them in one tap.",
+   "go": "money"
+  },
+  {
+   "id": "mi-ask",
+   "d": "2026-12-22",
+   "t": "Ask Claude buttons check the answer",
+   "w": "Every Ask Claude button now asks Claude to repeat your goal first and finish with yes or no checks.",
+   "go": "tools"
+  }
+ ]
+}

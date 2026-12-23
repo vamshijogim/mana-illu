@@ -1,0 +1,31 @@
+/* Mana Illu add-on: the "New" signal (Vamshi 12/22: "some signal saying new feature, so I know").
+   Each app keeps its own whatsnew.json. This shows a New button at the top with a count, a dot on the section, and one list for all apps.
+   An item stops being new after it is opened. What was opened is kept on this device only, shared by the apps on the same address. */
+(function () {
+  'use strict';
+  var VER = 'whatsnew-1.0 (2026-12-22)', B = 'https://vamshijogim.github.io/', APPS = [['mana-illu', ''], ['learn-hub', 'learn-hub/'], ['vamfit', 'vamfit/']], ALL = [], M;
+  function seen() { try { return JSON.parse(localStorage.getItem('wn.seen')) || {}; } catch (e) { return {}; } }
+  function mark(L) { var s = seen(); L.forEach(function (x) { s[x.id] = 1; }); try { localStorage.setItem('wn.seen', JSON.stringify(s)); } catch (e) {} show(); }
+  function fresh() { var s = seen(), lim = Date.now() - 45 * 864e5; return ALL.filter(function (x) { return !s[x.id] && new Date(x.d + 'T12:00').getTime() > lim; }); }
+  function open(x) {
+    mark([x]); var d = document.getElementById('dlg'); if (d.open) d.close();
+    if (x.repo !== 'mana-illu') { try { sessionStorage.setItem('fromMana', '1'); } catch (e) {} location.href = B + x.repo + '/#new-' + x.go; return; }
+    var p = x.go.split(':'); if (p[0] === 'deals' && window.MANA_DEALS) window.MANA_DEALS.open(p[1]); else M.go(p[0]); }
+  function list() {
+    var E = M.el, d = document.getElementById('dlg'), F = fresh(), f = F.map(function (x) { return x.id; }), L = F.concat(ALL.filter(function (x) { return f.indexOf(x.id) < 0; })).slice(0, 20), h = E('h3', '', F.length ? 'New in your apps' : 'Added lately'); h.tabIndex = -1;
+    d.replaceChildren(h, E('div', 'wn-l', L.map(function (x) { var b = E('button', 'wn-i', E('div', '', f.indexOf(x.id) >= 0 ? E('i', 'wn-t', 'New') : null, E('b', '', x.t)), E('span', '', x.w), E('small', '', x.app + ' \u00b7 ' + new Date(x.d + 'T12:00').toLocaleDateString('en-US', { month: 'short', day: 'numeric' }))); return M.on(b, function () { open(x); }); })),
+      E('div', 'chips', F.length ? M.on(E('button', 'btn', 'Mark all as seen'), function () { mark(F); d.close(); }) : null, M.on(E('button', 'btn s', 'Close'), function () { d.close(); }))); d.showModal(); h.focus(); }
+  function show() {
+    var F = fresh(), top = document.querySelector('.top'), b = document.getElementById('wnb'); if (!top) return;
+    if (!b) { b = document.createElement('button'); b.id = 'wnb'; b.type = 'button'; b.onclick = list; top.insertBefore(b, document.getElementById('thm')); }
+    if (matchMedia('(max-width:599px)').matches) { if (b.parentNode === top) top.after(b); } else if (b.parentNode !== top) top.insertBefore(b, document.getElementById('thm'));
+    b.hidden = !F.length; b.textContent = b.parentNode === top ? 'New ' + F.length : F.length + ' new feature' + (F.length > 1 ? 's' : '') + '. See what changed'; b.setAttribute('aria-label', F.length + ' new features. Show them');
+    var v = {}; F.forEach(function (x) { v[x.repo === 'mana-illu' ? x.go.split(':')[0] : x.repo === 'learn-hub' ? 'notes' : 'health'] = 1; });
+    [].forEach.call(document.querySelectorAll('#nav button'), function (n) { n.classList.toggle('wn-d', !!v[n.dataset.v]); }); }
+  window.MANA_NEW = { list: list, all: function () { return ALL; } };
+  (window.MANA_ADDONS = window.MANA_ADDONS || []).push({ id: 'whatsnew', ver: VER, init: function (m) {
+    M = m; var s = document.createElement('style'); s.textContent = '#wnb{font:600 14px/1 inherit;font-family:inherit;background:#c2410c;color:#fff;border:0;border-radius:99px;min-height:36px;padding:0 13px;cursor:pointer;white-space:nowrap;flex:none}#wnb[hidden]{display:none}@media(max-width:599px){#wnb{display:block;width:calc(100% - 32px);margin:4px 16px 10px;min-height:44px;font-size:15px}}#nav button{position:relative}#nav button.wn-d:after{content:"";position:absolute;top:5px;left:calc(50% + 9px);width:9px;height:9px;border-radius:50%;background:#ea580c}@media(min-width:900px){#nav button.wn-d:after{left:auto;right:5px;top:5px}}.wn-l{display:grid;gap:8px;margin:12px 0}.wn-i{font:inherit;color:inherit;text-align:left;background:var(--soft);border:1px solid var(--ln);border-radius:14px;padding:12px 14px;cursor:pointer;display:grid;gap:3px}.wn-i span{font-size:15px;line-height:1.4}.wn-i small{color:var(--mu);font-size:13px}.wn-t{font-style:normal;font-size:12px;font-weight:700;background:#c2410c;color:#fff;border-radius:99px;padding:2px 8px;margin-right:7px;vertical-align:1px}'; document.head.appendChild(s);
+    APPS.forEach(function (a) { fetch(B + (a[1] || 'mana-illu/') + 'whatsnew.json?' + Math.floor(Date.now() / 6e5), { cache: 'no-store' }).then(function (r) { return r.ok ? r.json() : null; }).then(function (j) { if (!j) return; j.items.forEach(function (x) { if (/^[\w-]+$/.test(x.id) && /^\d{4}-\d\d-\d\d$/.test(x.d)) ALL.push({ id: x.id, d: x.d, t: String(x.t), w: String(x.w), go: String(x.go), app: j.app, repo: a[0] }); }); ALL.sort(function (p, q) { return p.d < q.d ? 1 : p.d > q.d ? -1 : 0; }); show(); }).catch(function () {}); });
+    var o = M.go; setTimeout(show, 0); document.addEventListener('click', function () { setTimeout(function () { var v = M.view(), F = fresh().filter(function (x) { return x.repo === 'mana-illu' && x.go === v; }); if (F.length) mark(F); }, 1500); });
+  } });
+})();
