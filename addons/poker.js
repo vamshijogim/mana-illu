@@ -19,7 +19,7 @@
   function frame() {
     if (!F) {
       F = document.createElement('iframe'); F.id = 'mxpoker'; F.title = 'Poker Coach';
-      F.src = PAGE + '?theme=' + (dark() ? 'dark' : 'light');
+      F.src = PAGE + '?t=' + Date.now() + '&theme=' + (dark() ? 'dark' : 'light');
       F.setAttribute('allow', 'clipboard-write');
       F.style.cssText = 'border:0;width:100%;height:calc(100dvh - 160px);min-height:520px;display:block;border-radius:16px;background:transparent';
       addEventListener('resize', fit);

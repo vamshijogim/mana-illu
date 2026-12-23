@@ -12,7 +12,7 @@
   function E(t, c, k) { return M.el.apply(null, arguments); }
   function frame() {
     if (!F) {
-      F = document.createElement('iframe'); F.id = 'mxfood'; F.title = 'Food plan'; F.src = PAGE;
+      F = document.createElement('iframe'); F.id = 'mxfood'; F.title = 'Food plan'; F.src = PAGE + '?t=' + Date.now(); /* always the newest page, never a stored one */
       F.style.cssText = 'border:0;width:100%;height:1400px;display:block;background:transparent'; F.scrolling = 'no';
     }
     return F;
