@@ -27,3 +27,13 @@ Written so a person or any AI coding tool can take over. Nothing here depends on
 - Free services only. Send no personal data to outside companies.
 - The kids' apps never link to the family hub.
 - Show nothing instead of guessing: a price or date that could not be read is hidden, never estimated.
+
+## Tools that a person must refresh now and then (nothing breaks if they do not)
+- Health check "What should I do?": edit `vamfit/build_help.py` (problems, sources, prices, doctors), run it, publish `docs/help.json`. Every tip needs a source or the label "Common sense". Read ratings, insurance listings and prices again about every 3 months; a price older than 45 days hides itself.
+- Cooking playlists: `vamfit/read_lists.py` (runs by itself weekly).
+- Item prices for the Deals search: `tools/item_deals.py`, word list `Q`. Costco gas: `tools/costco_gas.py`. Both run in the morning job on GitHub.
+- Lessons with moving pictures: `learn-hub/concepts.js` and `tools/`; a nightly job on GitHub makes new ones and the kids' news (needs GEMINI_API_KEY). `tools/cx_voice.py` records the voice.
+- The kids' apps show a way back to the hub only when they were opened from the hub in the same tab (`#hub`).
+
+## Before you publish
+Click every button and play every animation at 390 px and 1440 px, light and dark, and look at the pictures. No sideways scroll, no error in the console, no dead button, no study topic that sends a kid to an outside site.
