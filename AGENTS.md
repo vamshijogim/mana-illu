@@ -34,7 +34,8 @@ Written so a person or any AI coding tool can take over. Nothing here depends on
 
 ## Tools that a person must refresh now and then (nothing breaks if they do not)
 - Health check "What should I do?": edit `vamfit/build_help.py` (problems, sources, prices, doctors), run it, publish `docs/help.json`. Every tip needs a source or the label "Common sense". Read ratings, insurance listings and prices again about every 3 months; a price older than 45 days hides itself.
-- Cooking playlists: `vamfit/read_lists.py` (runs by itself weekly).
+- Cooking playlists: `vamfit/read_lists.py` (runs by itself weekly). The breakfast and lunch menu takes its dishes from `MINE` in `vamfit/food_library.py` (first in line), with each dish's shopping items in `BUY`. After a change there, put the same data in `vamfit/docs/index.html` (`"food":{`) and `food/index.html` (`const VF=`): both pages must show the same dish.
+- Sharing: anything sent to the family goes as a PDF with links (`sheet()` in `food/index.html`: day, week, shopping). Fix all send buttons together, never only one.
 - Immigration page: `addons/immig.js` (page), `addons/immig-data.js` (general steps, questions, lawyers and prices; raise `checked` after a hand check), `tools/immig_news.py` writes `immig.json` in the morning job, `tools/immig_voice.py` records changed lines. Never write family facts in these files.
 - Item prices for the Deals search: `tools/item_deals.py`, word list `Q`. Costco gas: `tools/costco_gas.py`. Both run in the morning job on GitHub.
 - Lessons with moving pictures: `learn-hub/concepts.js` and `tools/`; a nightly job on GitHub makes new ones and the kids' news (needs GEMINI_API_KEY). `tools/cx_voice.py` records the voice.
