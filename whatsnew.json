@@ -2,6 +2,13 @@
  "app": "Mana Illu",
  "items": [
   {
+   "id": "mi-search",
+   "d": "2026-12-23",
+   "t": "Deals search picks the best buy",
+   "w": "Type any item. It names one best buy with the price, the store and why, then ranks the rest by value, price, saving or rating.",
+   "go": "deals"
+  },
+  {
    "id": "mi-kalam2",
    "d": "2026-12-23",
    "t": "Horoscope: every kalam explained in its own row",

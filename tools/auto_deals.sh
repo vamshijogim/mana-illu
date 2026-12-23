@@ -13,7 +13,8 @@ json.dump({'deals': {'at': d['updated'], 'of': 14, 'old': bad}}, open('auto.json
 P
 git config user.name "github-actions[bot]"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
 python3 tools/costco_gas.py || true
-git add live.json auto.json costco.json; git diff --cached --quiet || git commit -qm "Deals: daily refresh by GitHub"
+timeout 240 python3 tools/item_deals.py || true
+git add live.json auto.json costco.json items.json; git diff --cached --quiet || git commit -qm "Deals: daily refresh by GitHub"
 for i in 1 2 3; do git push -q origin HEAD:main && ok=1 && break; sleep 5; git pull -q --rebase -X theirs origin main; done
 [ "$ok" = 1 ] || { echo "Could not publish"; exit 1; }
 # more than half the parts unread = show the run as failed, so GitHub emails the owner

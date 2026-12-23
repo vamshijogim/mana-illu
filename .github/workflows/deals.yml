@@ -5,7 +5,7 @@ on:
   workflow_dispatch:
   push:
     branches: [main]
-    paths: ["tools/auto_deals.sh", "tools/update_live_v2.py", "tools/costco_gas.py", ".github/workflows/deals.yml"]
+    paths: ["tools/auto_deals.sh", "tools/update_live_v2.py", "tools/costco_gas.py", "tools/item_deals.py", ".github/workflows/deals.yml"]
 permissions:
   contents: write
 concurrency: deals
