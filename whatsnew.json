@@ -2,6 +2,13 @@
  "app": "Mana Illu",
  "items": [
   {
+   "id": "mi-help",
+   "d": "2026-12-23",
+   "t": "What should I do?",
+   "w": "Type any health problem. Get tested remedies with their source, food to eat and skip, what to buy, and the best rated doctors nearby if you want one.",
+   "go": "health"
+  },
+  {
    "id": "mi-search",
    "d": "2026-12-23",
    "t": "Deals search picks the best buy",
