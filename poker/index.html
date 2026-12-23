@@ -60,7 +60,7 @@ input[type=range]{width:100%}
 </style></head><body>
 <header class="top"><div class="hrow"><a id="bk" href="../" hidden style="text-decoration:none;color:var(--ac);font-weight:600;padding:10px 4px;margin:-6px 0">‹ Mana Illu</a><h1>Poker Coach</h1><span class="badge" id="rank">Rookie</span></div><nav class="tabs" id="tabs" aria-label="Sections"></nav></header>
 <main class="wrap" id="main"></main><div class="toast hide" id="toast" role="status"></div>
-<script src="hands.js?v=20261223r"></script><script src="odds.js?v=20261223r"></script><script src="table.js?v=20261223r"></script><script src="guide.js?v=20261223r"></script>
+<script src="hands.js?v=20261223r"></script><script src="odds.js?v=20261223r"></script><script src="table.js?v=20261223s"></script><script src="school.js?v=20261223s"></script><script src="guide.js?v=20261223s"></script>
 <script>/* Poker Coach engine: cards, 7-card evaluator, equity, ranges, side pots. No network, no libraries. */
 var PE = (function () {
   var RANKS = '23456789TJQKA', SUITS = 'shdc', SUITSYM = ['♠', '♥', '♦', '♣'];
@@ -658,7 +658,7 @@ if (typeof module !== 'undefined') module.exports = PK;
   function table() { var w = want; want = null; var real = sub && window.PH.some(function (h) { return h.id === sub; }) ? sub : null; PT.mount(main, w ? { cards: w } : real ? { real: real } : null); }
   function start() { PG.start(); } function cards() { PG.cards(); } function read() { PG.read(); }
   function draw() { PG.quiet(); main.onclick = null; main.classList.remove('gw'); document.body.classList.toggle('vt', view === 'table'); PT.unmount(main); var f = { start: start, cards: cards, read: read, table: table, home: home, learn: learn, drills: drills, play: play, tips: tips, real: real, me: me }[view] || start; f(); }
-  var PG = window.PG({ main: main, esc: esc, S: function () { return S; }, quiz: function (q, box) { runQuiz(q, box, function () {}); }, sit: function (id) { go('table', id); }, playCards: function (h) { want = h; go('table'); } });
+  var PG = window.PG({ main: main, esc: esc, S: function () { return S; }, quiz: function (q, box) { runQuiz(q, box, function () {}); }, home: function () { go('start'); }, sit: function (id) { go('table', id); }, playCards: function (h) { want = h; go('table'); } });
   PT.onDone = function (id) { if (!S.legends[id]) { S.legends[id] = 1; save(); addXP(25); } }; PT.onMenu = function () { go('start'); }; PT.onPlay = function () { go('table'); };
   main.addEventListener('click', function (e) { var b = e.target.closest('[data-go]'); if (b) { var p = b.dataset.go.split(':'); go(p[0], p[1]); } });
   function allLessons() { var L = []; PK.levels.forEach(function (lv) { lv.lessons.forEach(function (x) { L.push({ lv: lv, l: x }); }); }); return L; }

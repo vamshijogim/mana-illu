@@ -5,7 +5,7 @@
    Wide screens: a Poker tab after Study Notes. Phones: a Poker Coach card at the top of Tools, so the bottom bar keeps its 8 buttons. */
 (function () {
   'use strict';
-  var VER = 'poker-3.0 (2026-12-23)';
+  var VER = 'poker-4.0 (2026-12-23)';
   var PAGE = 'poker/';
   var M = null, F = null;
   function wide() { try { return matchMedia('(min-width: 600px)').matches; } catch (e) { return innerWidth >= 600; } }
@@ -30,8 +30,8 @@
   }
   function full() { location.href = PAGE + '?from=mana&theme=' + (dark() ? 'dark' : 'light'); }
   function pokerView() {
-    if (!wide()) return [E('div', 'card pad', E('b', '', '\u2660 Poker Coach'), E('p', 'mu', 'Sit in a real champion\u2019s seat. After every move the game stops and tells you what each player did, why, and what you should do.'), M.on(E('button', 'btn', 'Start here'), full))];
-    var bar = E('div', 'snbar', E('span', 'mu', 'Real hands step by step, your cards explained, how to read players. Practice chips only.'),
+    if (!wide()) return [E('div', 'card pad', E('b', '', '\u2660 Poker Coach'), E('p', 'mu', 'Twelve short lessons that talk. You tap the cards and choose the moves. Then two quick games and real hands.'), M.on(E('button', 'btn', 'Start here'), full))];
+    var bar = E('div', 'snbar', E('span', 'mu', 'Short talking lessons you play, two quick games, then real hands. Practice chips only.'),
       M.out(new URL(PAGE, location.href).href, 'Open full screen', 'chip', 'share'));
     var f = frame();
     requestAnimationFrame(fit); setTimeout(fit, 300);
@@ -39,7 +39,7 @@
   }
   function toolsCard() {
     return E('div', 'card pad mxpokercard', E('b', '', '\u2660 Poker Coach'),
-      E('div', 'mu', 'Real hands step by step: what each player did, why, and what you should do. Pick your cards and see how to play them.'),
+      E('div', 'mu', 'Short talking lessons you play, two quick games, then real hands step by step.'),
       E('div', 'chips', M.on(E('button', 'btn', 'Open Poker Coach'), full)));
   }
 

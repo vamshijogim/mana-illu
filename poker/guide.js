@@ -14,9 +14,11 @@ window.PG = function (x) {
   function gc(c, k) { if (c === 'b') return '<i class="gc bk ' + (k || '') + '" aria-label="hidden card"></i>'; if (c == null) return '<i class="gc no" aria-hidden="true"></i>'; var r = PE.RANKS[PE.rank(c)], s = PE.suit(c); return '<i class="gc' + (s === 1 || s === 2 ? ' r' : '') + ' ' + (k || '') + '" style="font-style:normal" role="img" aria-label="' + PE.rankName(PE.rank(c)) + ' of ' + ['spades', 'hearts', 'diamonds', 'clubs'][s] + '">' + (r === 'T' ? '10' : r) + '<br>' + PE.SUITSYM[s] + '</i>'; }
 
   /* ---------- voice: recorded lines only ---------- */
+  var SC = null;
   var VI = null, AU = null, tok = 0;
   function say4(html) { return String(html).replace(/\[([2-9TJQKA][shdc](?: [2-9TJQKA][shdc])*)\]/g, function (m, g) { return cs(g).map(function (c) { return PE.rankName(PE.rank(c)) + ' of ' + ['spades', 'hearts', 'diamonds', 'clubs'][PE.suit(c)]; }).join(', '); }).replace(/<[^>]+>/g, '').replace(/&amp;/g, '&').replace(/\s+/g, ' ').trim(); }
-  function quiet() { tok++; if (AU) AU.pause(); document.querySelectorAll('[data-listen]').forEach(function (b) { b.textContent = '🎧 Listen'; b.dataset.on = ''; }); document.querySelectorAll('.gr.now,.lesson .now').forEach(function (e) { e.classList.remove('now'); }); }
+  function quiet() { if (SC) SC.stop(); hush0(); }
+  function hush0() { tok++; if (AU) AU.pause(); document.querySelectorAll('[data-listen]').forEach(function (b) { b.textContent = '🎧 Listen'; b.dataset.on = ''; }); document.querySelectorAll('.gr.now,.lesson .now').forEach(function (e) { e.classList.remove('now'); }); }
   function play(L, mark, done) { quiet(); var my = tok, i = 0, step = function () { if (my !== tok) return; if (i >= L.length) return done && done(); var k = PT._.vkey(say4(L[i])), n = i++; if (!VI[k]) return step(); if (mark) mark(n); AU = AU || new Audio(); AU.src = 'voice/' + k + '.mp3'; AU.onended = step; AU.onerror = step; AU.play().catch(function () { if (my === tok) { quiet(); } }); };
     if (VI) return step(); fetch('voice/index.json').then(function (r) { return r.json(); }).then(function (j) { VI = {}; j.k.forEach(function (q) { VI[q] = 1; }); step(); }).catch(function () { VI = {}; }); }
   /* a Listen button: get() gives the lines, sel the elements to mark */
@@ -24,30 +26,19 @@ window.PG = function (x) {
   var LB = '<button class="btn ghost" data-listen>🎧 Listen</button>';
 
   /* ---------- START HERE ---------- */
-  var ME = cs('As 9s'), OT = cs('5h 4s'), BD = cs('9h 4c Kd 2s 7d');
-  var W = [
-    ['You get two cards', 'Everybody gets two cards. Only you can see yours. Two players must first put in a little money, called the blinds, so there is something to win.', 0],
-    ['Choose: pay or quit', 'Now everybody chooses. Call means pay the same and stay. Raise means ask for more. Fold means quit. You lose only what you already put in.', 0],
-    ['The flop: three shared cards', 'Three cards come face up. They belong to everybody. You have a nine, and a nine came, so you now have a pair of nines.', 3],
-    ['Choose again', 'If nobody has bet, you can check. That means stay for free. Or you bet, and the others must pay to stay. Most hands end here, because somebody quits.', 3],
-    ['The turn: one more card', 'A fourth shared card, and everybody chooses again. The 2 helps nobody.', 4],
-    ['The river: the last card', 'The fifth shared card, and the last chance to bet. After this nobody can improve.', 5],
-    ['Show the cards', 'Take the best five of your two cards and the five shared cards. You have a pair of nines. The other player has a pair of fours. Nines are higher, so you win the pot.', 6],
-    ['There are two ways to win', 'You win when you have the best cards at the end, or when everybody else quits before that. So poker is two questions, again and again: are my cards good, and what are they telling me?', 7]];
-  var wi = 0;
+  SC = window.PSchool({ gc: gc, cs: cs, esc: esc, vkey: PT._.vkey, best5: function (h) { return PT.best5(h); }, first: function (h) { var p = plan(two(h)); return p.a === 'raise' || p.a === 'call'; }, firstWhy: function (h) { return plan(two(h)).why; }, quiet: hush0, list: function () { return main.querySelector('#pslist'); }, sit: function () { var b = main.querySelector('[data-sit]'); if (b) b.click(); }, show: function (f) { if (!main.querySelector('#school')) x.home(); setTimeout(f, 60); } });
+  SC.watch(main);
+  function two(h) { var a = PE.rank(h[0]), b = PE.rank(h[1]); return { a: Math.max(a, b), b: Math.min(a, b), s: PE.suit(h[0]) === PE.suit(h[1]), seat: 'HJ', bf: 0, small: false }; }
   function start(first) { main.classList.add('gw');
     var S = x.S(), done = window.PH.filter(function (h) { return S.legends[h.id]; }).length, nx = window.PH.find(function (h) { return !S.legends[h.id]; }) || window.PH[0];
-    main.innerHTML = '<div class="g2"><div><h2>1. How one hand works</h2><div class="card" id="gw"></div></div><div><h2>2. Sit at a real table</h2><div class="muted">Real hands from big games. You take one seat and see everybody’s cards. After every move the game stops and tells you what they did, why, and what to do. ' + (done ? done + ' of ' + window.PH.length + ' done.' : '') + '</div><div class="list">' +
+    main.innerHTML = '<h2>1. Learn it: 12 short lessons</h2><div class="muted" style="margin-bottom:10px">Press play. It talks, you tap the cards and choose the moves. One idea at a time. ' + (SC.done() ? SC.done() + ' of 12 done.' : 'No poker knowledge needed.') + '</div><div id="school"></div>' + SC.games() + '<div id="pslist"></div>' +
+      '<details class="card" style="margin-top:14px"><summary style="font-weight:700;font-size:17px;min-height:44px;display:flex;align-items:center;cursor:pointer">Poker words: tap one to hear what it means</summary><div style="margin-top:8px">' + SC.words() + '</div></details>' +
+      '<h2>2. Then sit at a real table</h2><div class="muted">Real hands from big games. You take one seat and see everybody’s cards. After every move the game stops and tells you what they did, why, and what to do. Tap any dotted word to hear what it means. ' + (done ? done + ' of ' + window.PH.length + ' done.' : '') + '</div><div><div><div class="list">' +
       window.PH.map(function (h) { return '<button class="item" data-sit="' + h.id + '"><span class="dot ' + (S.legends[h.id] ? 'done' : '') + '">' + (S.legends[h.id] ? '✓' : '') + '</span><span class="t"><b>' + esc(h.t) + ', ' + h.y + '</b><span>' + esc(h.sub) + '</span></span></button>'; }).join('') + '</div><button class="btn wide" data-sit="' + nx.id + '">' + (done ? 'Continue: ' : 'Sit down: ') + esc(nx.t) + '</button></div></div>' +
       '<h2>3. Then</h2><div class="g2"><button class="item" data-go="cards" style="' + IT + '"><span class="t"><b>I have these cards. What do I do?</b><span>Pick any two cards, for example A and 9.</span></span></button><button class="item" data-go="read" style="' + IT + '"><span class="t"><b>How do I read the others?</b><span>What they do, what it means, when to quit.</span></span></button></div>';
-    main.onclick = function (e) { var b = e.target.closest('[data-sit]'); if (b) { main.onclick = null; x.sit(b.dataset.sit); } };
-    walk(); }
+    main.onclick = function (e) { var q = e.target.closest('[data-gs]'); if (q) return SC.start(q.dataset.gs); var b = e.target.closest('[data-sit]'); if (b) { main.onclick = null; x.sit(b.dataset.sit); } };
+    SC.mount(main.querySelector('#school')); }
   var IT = 'display:flex;width:100%;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px;margin:6px 0;min-height:64px;align-items:center';
-  function walk(voice) { var s = W[wi], k = s[2], n = Math.min(k, 5), prev = wi ? Math.min(W[wi - 1][2], 5) : 0, show = k >= 6, best = [ME[0], ME[1], BD[0], BD[2], BD[4]], hi = function (c) { return show ? (best.indexOf(c) >= 0 ? 'hi' : 'lo') : ''; }, box = main.querySelector('#gw');
-    box.innerHTML = '<div class="gs"><div class="two"><div><small>Other player</small>' + OT.map(function (c) { return show ? gc(c, 'nw' + (k === 6 ? '' : '')) : gc('b', wi ? '' : 'nw'); }).join('') + (show ? '<small>a pair of fours</small>' : '<small>you cannot see these</small>') + '</div><div><small>You</small>' + ME.map(function (c) { return gc(c, (wi ? '' : 'nw ') + hi(c)); }).join('') + '<small>' + (n >= 3 ? 'a pair of nines' : 'ace and nine') + '</small></div></div><div class="bd">' + [0, 1, 2, 3, 4].map(function (i) { return i < n ? gc(BD[i], (i >= prev ? 'nw ' : '') + hi(BD[i])) : gc(null); }).join('') + '</div><small>' + (n ? 'shared by everybody' : 'five shared cards will come here') + '</small></div><div class="gt" aria-hidden="true">' + W.map(function (_, i) { return '<i class="' + (i <= wi ? 'on' : '') + '"></i>'; }).join('') + '</div><h3>' + s[0] + '</h3><p style="margin:0;font-size:16px">' + s[1] + '</p><div class="gn">' + (wi ? '<button class="btn ghost" data-w="-1">‹ Back</button>' : '') + LB + '<button class="btn" data-w="1">' + (wi < W.length - 1 ? 'Next' : 'Start again') + '</button></div>' + (k >= 6 ? '<button class="btn ghost wide" data-sheet style="margin-top:8px">Which hand beats which</button>' : '');
-    box.querySelectorAll('.bd .nw').forEach(function (e, i) { e.style.animationDelay = i * 140 + 'ms'; });
-    var lb = box.querySelector('[data-listen]'), f = function () { return [s[1]]; }; listen(lb, f); box.onclick = function (e) { if (e.target.closest('[data-sheet]')) return PT.sheet(); var b = e.target.closest('[data-w]'); if (!b) return; var on = !!lb.dataset.on || walk.v; walk.v = on; wi = (wi + +b.dataset.w + W.length) % W.length; walk(on); };
-    if (lb) { var o = lb.onclick; lb.onclick = function () { walk.v = !lb.dataset.on; o(); }; } if (voice) lb.click(); }
 
   /* ---------- MY CARDS ---------- */
   var C = { a: 12, b: 7, s: false, seat: 'UTG', bf: 0, small: false };
@@ -108,8 +99,8 @@ window.PG = function (x) {
       '</div><h3>What they do and what it usually means</h3><div class="g2">' + SIG.map(function (s) { return '<div class="gr"><b>' + s[0] + '</b>' + s[1] + '<div style="color:var(--ac);font-weight:600">You: ' + s[2] + '</div></div>'; }).join('') + '</div><h3>When to quit</h3><div class="g2">' + QUIT.map(function (q) { return '<div class="gr"><b>' + q[0] + '</b>' + q[1] + '</div>'; }).join('') + '</div><h2>Your turn: what do you do?</h2><div id="quiz"></div><button class="btn wide" data-go="table" style="margin-top:12px">Practice against these four</button>';
     main.onclick = null; listen(main.querySelector('[data-listen]'), readL, '.gr'); x.quiz(RQ.map(mix), main.querySelector('#quiz')); }
 
-  function lines(PK) { var o = [], add = function (t) { t = say4(t || ''); if (t && o.indexOf(t) < 0) o.push(t); }; window.PH.forEach(function (h) { add(h.intro); h.steps.forEach(function (s) { add(s.why); add(s.so); add(s.after); add(s.note); add(s.end); }); }); W.forEach(function (s) { add(s[1]); }); readL().forEach(add);
+  function lines(PK) { var o = [], add = function (t) { t = say4(t || ''); if (t && o.indexOf(t) < 0) o.push(t); }; window.PH.forEach(function (h) { add(h.intro); h.steps.forEach(function (s) { add(s.why); add(s.so); add(s.after); add(s.note); add(s.end); }); }); SC.lines().forEach(add); readL().forEach(add);
     for (var a = 12; a >= 0; a--) for (var b = a; b >= 0; b--) [false, true].forEach(function (su) { if (a === b && su) return; [false, true].forEach(function (sm) { (sm ? ['BTN'] : SEAT.map(function (s) { return s[0]; })).forEach(function (seat) { [0, 1, 2].forEach(function (bf) { var p = plan({ a: a, b: b, s: su, seat: seat, bf: bf, small: sm }); add(p.say); add(p.why); add(p.K.like); add(p.K.fear); add(p.K.quit); }); }); }); });
     PK.levels.forEach(function (l) { l.lessons.forEach(function (q) { q.cards.forEach(add); }); }); PK.playbook.forEach(function (p) { add(p[0] + '. ' + p[1]); }); PK.tips.forEach(add); return o; }
-  return { start: start, cards: cards, read: read, quiet: quiet, listen: listen, LB: LB, lines: lines, plan: plan, say4: say4, C: C, SEAT: SEAT, flops: flops };
+  return { start: start, cards: cards, read: read, quiet: quiet, listen: listen, LB: LB, school: SC, lines: lines, plan: plan, say4: say4, C: C, SEAT: SEAT, flops: flops };
 };

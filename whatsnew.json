@@ -2,6 +2,20 @@
  "app": "Mana Illu",
  "items": [
   {
+   "id": "mi-poker4",
+   "d": "2026-12-23",
+   "t": "Poker: learn it by playing",
+   "w": "Twelve short lessons that talk. You tap the cards and choose the moves, and win practice chips. Two quick games, and every poker word explains itself when you tap it.",
+   "go": "poker"
+  },
+  {
+   "id": "mi-deals5",
+   "d": "2026-12-23",
+   "t": "Deals: links checked every morning",
+   "w": "Dead links and ended deals are hidden. Returns shops now show ratings, best on top, with the price of each day.",
+   "go": "deals"
+  },
+  {
    "id": "mi-approve",
    "d": "2026-12-23",
    "t": "Approve a device",
