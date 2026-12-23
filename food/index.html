@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Food plan</title><meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Food plan"><link rel="apple-touch-icon" href="../icon-180.png">
+<title>Food plan</title><meta property="og:title" content="Food plan for the week"><meta property="og:description" content="Tap here, then tap any dish for its video."><meta property="og:type" content="website"><meta property="og:image" content="https://vamshijogim.github.io/mana-illu/food/card.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Food plan"><link rel="apple-touch-icon" href="../icon-180.png">
 
 <style>
 :root{color-scheme:light;--bg:#f5f5f7;--ink:#1d1d1f;--mu:#6e6e73;--card:#fff;--ln:#e3e3e8;--soft:#f2f2f5;--ac:#0b7a45;--acs:#e5f4ec;--pill:#e8e8ed;--sh:0 1px 2px rgba(0,0,0,.04),0 6px 18px rgba(0,0,0,.05)}
@@ -24,7 +24,7 @@ button{font:inherit;cursor:pointer}
 .need{display:flex;flex-wrap:wrap;gap:6px}.need span{background:var(--soft);border-radius:999px;padding:3px 11px;font-size:14px}
 .meal .acts{margin-top:auto;padding-top:2px}.changed{color:var(--ac);font-weight:600}
 .card{background:var(--card);border-radius:18px;box-shadow:var(--sh);padding:6px 18px}
-table{width:100%;border-collapse:collapse}.shared .w>*:not(.solo):not(.card):not(.wkh),.shared .wkh .acts{display:none!important}.shared .solo{display:block!important}.shared .solo p{display:none}.shared #wk tr.day{cursor:default}#wk .dn{color:var(--ac);text-decoration:underline;text-underline-offset:3px;display:inline-block;padding:6px 0}.shared #wk th,.shared #wk td{vertical-align:middle}#wks img{display:block;width:100%;max-height:max(260px,min(560px,calc(var(--vh,88vh) - 250px)));object-fit:contain;border-radius:12px;border:1px solid var(--ln);background:#fff;box-sizing:border-box;margin:0}#wks .acts .b{flex:1;min-height:48px}#wks .db>.mu{margin:10px 0 12px}#wk th,#wk td{text-align:left;padding:11px 14px 11px 0;border-top:1px solid var(--ln);vertical-align:top}#wk thead th{border-top:0;color:var(--mu);font-size:13px;font-weight:650}#wk tbody th{white-space:nowrap;font-weight:600;width:96px}#wk tr.on th,#wk tr.on td{color:var(--ac);font-weight:650}#wk tr.day{cursor:pointer}#wk .yl{display:inline-flex;align-items:center;justify-content:center;width:32px;height:32px;margin:-8px 0 -8px 2px;border-radius:50%;color:var(--ac);vertical-align:middle}#wk .yl:hover{background:var(--ln)}@media print{#wk .yl{display:none}}
+table{width:100%;border-collapse:collapse}.shared .w>*:not(.solo):not(.card):not(.wkh),.shared .wkh .acts{display:none!important}.shared .solo{display:block!important}.shared .solo p{display:none}.shared #wk tr.day{cursor:default}#wk .dn{color:var(--ac);text-decoration:underline;text-underline-offset:3px;display:inline-block;padding:6px 0}.shared #wk th,.shared #wk td{vertical-align:middle}#wks img{display:block;width:100%;max-height:max(260px,min(560px,calc(var(--vh,88vh) - 250px)));object-fit:contain;border-radius:12px;border:1px solid var(--ln);background:#fff;box-sizing:border-box;margin:0}#wks .acts .b{flex:1 1 30%;min-height:48px;padding-left:10px;padding-right:10px}#wks ol{margin:0 0 12px;padding-left:22px;font-size:16px;line-height:1.5}#wks [hidden]{display:none}#wks .db>.mu{margin:10px 0 12px}#wk th,#wk td{text-align:left;padding:11px 14px 11px 0;border-top:1px solid var(--ln);vertical-align:top}#wk thead th{border-top:0;color:var(--mu);font-size:13px;font-weight:650}#wk tbody th{white-space:nowrap;font-weight:600;width:96px}#wk tr.on th,#wk tr.on td{color:var(--ac);font-weight:650}#wk tr.day{cursor:pointer}#wk .yl{display:inline-flex;align-items:center;justify-content:center;width:32px;height:32px;margin:-8px 0 -8px 2px;border-radius:50%;color:var(--ac);vertical-align:middle}#wk .yl:hover{background:var(--ln)}@media print{#wk .yl{display:none}}
 .buy{columns:340px 4;column-gap:14px}.store{background:var(--card);border-radius:18px;box-shadow:var(--sh);padding:14px 16px 6px;margin:0 0 14px;break-inside:avoid}
 .store .t{display:flex;justify-content:space-between;gap:10px;font-weight:650;font-size:17px;color:var(--ac)}.store>.mu{padding-bottom:8px}
 .it{display:grid;grid-template-columns:24px 1fr auto;gap:0 11px;align-items:center;padding:9px 0;border-top:1px solid var(--ln);cursor:pointer}.it input{width:22px;height:22px;margin:0;accent-color:var(--ac)}.it b{font-variant-numeric:tabular-nums}.it.got{opacity:.45}.it.got span{text-decoration:line-through}.it small{display:block;color:var(--mu);font-size:13px}
@@ -52,8 +52,8 @@ input[type=search],input[type=text]{width:100%;font:inherit;font-size:16px;min-h
 <div class="hd" id="shoph"><div><h2>What to buy</h2><p class="mu" id="shopn"></p></div><div class="acts"><button class="b go" id="sendS" type="button">Send shopping list</button></div></div>
 <div class="buy" id="buy"></div>
 <p class="mu foot">Breakfast and lunch follow the VamFit plan. Dinner is a home version of restaurant dishes. Your changes and ticks stay on this phone or laptop.</p></div>
-<dialog id="wks"><div class="dh"><div><h2>Send the week</h2><p class="mu" id="wkhow"></p></div><button class="x" id="wkx" type="button" aria-label="Close">×</button></div>
-<div class="db"><div class="acts"><button class="b go" id="wkp" type="button"></button><button class="b go" id="wkl" type="button"></button></div><p class="mu">The link opens this same table, where every dish can be tapped for its video.</p><img id="wkpic" alt="The week's food plan as a table"></div></dialog>
+<dialog id="wks"><div class="dh"><div><h2>Send the week</h2></div><button class="x" id="wkx" type="button" aria-label="Close">×</button></div>
+<div class="db"><ol id="wkst"></ol><div class="acts"><button class="b go" id="wkp" type="button"></button><button class="b" id="wkl" type="button"></button><button class="b" id="wkc" type="button">Copy the table only</button></div><p class="mu">WhatsApp cannot make a picture tappable. The link opens this same table, and there every dish can be tapped.</p><img id="wkpic" alt="The week's food plan as a table"></div></dialog>
 <dialog id="dlg"><div class="dh"><div><h2 id="dt">Change</h2><p class="mu" id="dsub"></p></div><button class="x" id="dx" type="button" aria-label="Close">×</button></div>
 <div class="db"><input type="search" id="q" aria-label="Search dishes" placeholder="Search: idli, chapati, paneer, chicken…" autocomplete="off">
 <div class="seg" id="scope"><button type="button" data-s="slot" aria-pressed="true">This meal's dishes</button><button type="button" data-s="all" aria-pressed="false">All dishes</button></div>
@@ -137,23 +137,29 @@ const weekText=()=>'Food plan '+range()+'\n'+[0,1,2,3,4,5,6].map(i=>'\n'+fmt(mon
 // the week as a short address: only dishes that differ from the standard plan are listed in it
 function weekLink(){const ch=[];for(let i=0;i<7;i++)for(const [sl] of SLOTS){const t=mon+i*DAY,m=meal(t,sl);CLEAN=true;const p=planned(t,sl);CLEAN=!!SH;if(m.own)ch.push(i+sl+'='+encodeURIComponent(m.name).replace(/[()'!*]/g,c=>'%'+c.charCodeAt(0).toString(16)));else if(m.k!==p.k)ch.push(i+sl+encodeURIComponent(m.k))}
   return'https://vamshijogim.github.io/mana-illu/food/#w='+key(mon)+(ch.length?'&c='+ch.join(','):'')}
-const weekCap=()=>'Food plan '+range()+'\nTap any dish for its video:\n'+weekLink();
+const weekCap=()=>'Food plan '+range()+'\nTap this link, then tap any dish for its video:\n'+weekLink();
 // the table as a picture: WhatsApp has no tables, a picture keeps the rows and columns
 function weekPic(){const W=1080,X=[36,206,494,782],CW=[160,270,270,262],F='-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif',c=document.createElement('canvas'),g=c.getContext('2d'),LH=38;
   const wrap=(tx,w)=>{const o=[];let l='';for(const x of tx.split(' ')){const n=l?l+' '+x:x;if(l&&g.measureText(n).width>w){o.push(l);l=x}else l=n}o.push(l);return o};
   g.font='500 29px '+F;const rows=[0,1,2,3,4,5,6].map(i=>{const t=mon+i*DAY,C=SLOTS.map((x,n)=>wrap(meal(t,x[0]).name,CW[n+1]));return{t,C,h:Math.max(2,...C.map(z=>z.length))*LH+36}});
-  c.width=W;c.height=212+rows.reduce((n,z)=>n+z.h,0)+24;g.textBaseline='alphabetic';g.fillStyle='#fff';g.fillRect(0,0,W,c.height);
+  c.width=W;c.height=212+rows.reduce((n,z)=>n+z.h,0)+76;g.textBaseline='alphabetic';g.fillStyle='#fff';g.fillRect(0,0,W,c.height);
   g.fillStyle='#1d1d1f';g.font='700 50px '+F;g.fillText('Food plan',X[0],70);g.fillStyle='#515154';g.font='400 30px '+F;g.fillText(range(),X[0],114);
   let y=140;g.fillStyle='#2f6b45';g.fillRect(0,y,W,64);g.fillStyle='#fff';g.font='700 29px '+F;['Day',...SLOTS.map(x=>x[1])].forEach((x,n)=>g.fillText(x,X[n],y+42));y+=64;
   rows.forEach((z,i)=>{if(i%2){g.fillStyle='#f0f5f1';g.fillRect(0,y,W,z.h)}g.fillStyle='#1d1d1f';g.font='700 31px '+F;g.fillText(fmt(z.t,{weekday:'short'}),X[0],y+46);g.fillStyle='#515154';g.font='400 27px '+F;g.fillText(fmt(z.t,{month:'numeric',day:'numeric'}),X[0],y+82);
     g.fillStyle='#1d1d1f';g.font='500 29px '+F;z.C.forEach((L,n)=>L.forEach((l,k)=>g.fillText(l,X[n+1],y+46+k*LH)));y+=z.h;g.fillStyle='#d5dbd6';g.fillRect(0,y-1,W,1)});
+  g.fillStyle='#0b57d0';g.font='600 29px '+F;g.fillText('To open a dish, tap the link sent with this picture.',X[0],y+48);
   return new Promise(ok=>c.toBlob(ok,'image/png'))}
 let PIC=null;
 async function weekSheet(){PIC=await weekPic();const f=new File([PIC],'food-plan-'+key(mon)+'.png',{type:'image/png'}),touch=matchMedia('(pointer:coarse)').matches,can=touch&&navigator.canShare&&navigator.canShare({files:[f]});
-  $('wkpic').src=URL.createObjectURL(PIC);$('wkhow').textContent=can?'Send the picture first, then the link.':'Copy the picture and paste it in WhatsApp. Then do the same with the link.';
-  const p=$('wkp'),l=$('wkl');p.dataset.o=p.textContent=can?'1. Send the table':'1. Copy the table';l.dataset.o=l.textContent=can?'2. Send the link':'2. Copy the link';
-  p.onclick=async()=>{if(can){try{await navigator.share({files:[f]});tell(p,'Sent')}catch(e){if(e&&e.name!=='AbortError')save()}return}
-    try{await navigator.clipboard.write([new ClipboardItem({'image/png':PIC})]);tell(p,'Copied. Paste in WhatsApp')}catch(e){save()}};
+  $('wkpic').src=URL.createObjectURL(PIC);const p=$('wkp'),l=$('wkl'),c=$('wkc'),paste=/Mac/.test(navigator.platform)?'\u2318V':'Ctrl + V',nm=(b,x)=>{clearTimeout(b.tm);b.dataset.o=b.textContent=x},steps=a=>$('wkst').innerHTML=a.map(x=>'<li>'+x+'</li>').join('');
+  p.classList.add('go');l.classList.remove('go');c.hidden=can;
+  if(can){steps(['Send the table to WhatsApp.','Then send the link to the same person. <b>Without it, no dish can be tapped.</b>']);nm(p,'1. Send the table');nm(l,'2. Send the link')}
+  else{steps(['Click <b>Send on WhatsApp</b>. WhatsApp opens with the link already typed.','Choose the person.','Press <b>'+paste+'</b>. The table comes in. Press <b>Enter</b>.','If the link is still in the message box, press <b>Enter</b> once more.']);nm(p,'Send on WhatsApp');nm(l,'Copy the link only');nm(c,'Copy the table only')}
+  const copy=()=>navigator.clipboard.write([new ClipboardItem({'image/png':PIC})]);
+  c.onclick=async()=>{try{await copy();tell(c,'Copied. It has no links')}catch(e){save()}};
+  p.onclick=async()=>{if(can){try{await navigator.share({files:[f]});nm(p,'✓ Table sent');p.classList.remove('go');l.classList.add('go');nm(l,'Now send the link');$('msg').textContent='Now send the link'}catch(e){if(e&&e.name!=='AbortError')save()}return}
+    let ok=true;try{await copy()}catch(e){ok=false;save()}
+    const w=window.open('https://api.whatsapp.com/send?text='+encodeURIComponent(weekCap()),'_blank');if(w){try{w.opener=null}catch(e){}if(ok)tell(p,'Table copied. Paste it there')}else tell(p,'Allow pop-ups, then try again')};
   const save=()=>{const a=document.createElement('a');a.href=$('wkpic').src;a.download=f.name;document.body.append(a);a.click();a.remove();tell(p,'Saved to Downloads. Attach it')};
   l.onclick=()=>send(l,weekCap());place($('wks'));$('wks').showModal()}
 const shopTxt=()=>{const g=got();return'Shopping '+range()+'\n'+shopping().map(x=>({st:x.st,L:x.L.filter(r=>!g[r.item])})).filter(x=>x.L.length).map(x=>'\n'+x.st.toUpperCase()+'\n'+x.L.map(r=>'☐ '+r.item+(r.p?': $'+r.p.toFixed(2)+(r.u?', '+r.u:''):'')).join('\n')).join('\n')};
