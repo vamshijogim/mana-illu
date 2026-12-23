@@ -226,12 +226,13 @@
   function loadLive() {
     if (LV && !LV.bad ? Date.now() - LTRY < 6e5 : Date.now() - LTRY < 20000) return; LTRY = Date.now();
     fetch(LIVE_URL, { cache: 'no-cache' }).then(function (r) { if (!r.ok) throw 0; return r.json(); }).then(function (j) { // the Costco list has its own small file, so a warehouse can be added without touching the daily reader
-      return fetch(LIVE_URL.replace('live.json', 'costco.json'), { cache: 'no-cache' }).then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; }).then(function (c) { if (c && c.L && j && j.gas) { var own = j.gas.costco || (j.gas.costco = []), nm = {}; own.forEach(function (x) { nm[x.n] = x; }); c.L.forEach(function (x) { if (!nm[x.n]) own.push({ n: x.n, a: x.a, r: x.r, p: x.p, d: c.at }); else if (c.at > j.gas.at) { nm[x.n].r = x.r; nm[x.n].p = x.p; } }); } return j; }); }).then(function (j) { return loadLinks().then(function () { LV = prune(j || {}); if (IT) prune(IT); redraw(); }); }).catch(function () { LV = LV || { bad: true }; redraw(); });
+      return fetch(LIVE_URL.replace('live.json', 'costco.json'), { cache: 'no-cache' }).then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; }).then(function (c) { if (c && c.L && j && j.gas) { var own = j.gas.costco || (j.gas.costco = []), nm = {}; own.forEach(function (x) { nm[x.n] = x; }); c.L.forEach(function (x) { if (!nm[x.n]) own.push({ n: x.n, a: x.a, r: x.r, p: x.p, d: c.at }); else if (c.at > j.gas.at) { nm[x.n].r = x.r; nm[x.n].p = x.p; } }); } return j; }); }).then(function (j) { return Promise.all([loadLinks(), loadSites()]).then(function () { LV = prune(j || {}); if (IT) prune(IT); redraw(); }); }).catch(function () { LV = LV || { bad: true }; redraw(); });
   }
   // Links are opened every day by tools/check_links.py. One that is dead, or a deal that has ended, is not shown.
   var BAD = {}, LK = null;
   function OUT(u, t, c) { return BAD[u] ? null : M.out(u, t, c); }
   function prune(o) { if (Array.isArray(o)) { for (var i = o.length - 1; i >= 0; i--) { if (o[i] && typeof o[i] === 'object' && BAD[o[i].u]) o.splice(i, 1); else prune(o[i]); } } else if (o && typeof o === 'object') Object.keys(o).forEach(function (k) { prune(o[k]); }); return o; }
+  var SITES = null; function loadSites() { return fetch(LIVE_URL.replace('live.json', 'shops.json'), { cache: 'no-cache' }).then(function (r) { return r.ok ? r.json() : null; }).then(function (j) { SITES = j; }).catch(function () {}); }
   function loadLinks() { return fetch(LIVE_URL.replace('live.json', 'links.json'), { cache: 'no-cache' }).then(function (r) { return r.ok ? r.json() : null; }).then(function (j) { if (!j || !j.dead) return; LK = j; BAD = {}; j.dead.concat(j.ended || []).forEach(function (u) { BAD[u] = 1; }); }).catch(function () {}); }
   function part(k, days, t0) { var p = LV && LV[k]; return p && ago(p.d || p.at, t0) <= days ? p : null; }
   function endTag(e, t0) { if (!e) return null; var n = Math.round((dayOf(e) - t0) / 864e5); return E('span', 'dx-tag' + (n <= 1 ? ' hot' : ''), n <= 0 ? 'Ends today' : n === 1 ? 'Ends tomorrow' : 'Ends ' + dayOf(e).toLocaleDateString('en-US', { month: 'short', day: 'numeric' })); }
@@ -319,7 +320,7 @@
     var out = [E('p', 'mu', 'Single items with a price, read this week. Gym, shoes, men\u2019s clothes and tech come first.'), E('div', 'chips dl-c dx-sw', ['All'].concat(F).map(function (s) { var b = E('button', 'chip', s === 'All' ? 'All' : s + ' (' + n(s) + ')'); b.setAttribute('aria-pressed', String(SHOP === s)); return M.on(b, function () { SHOP = s; M.draw(); }); }))];
     var S = A.filter(function (x) { return SHOP === 'All' || x.shop === SHOP; }).sort(function (a, b) { return score(b) - score(a); }), P = S.filter(function (x) { return why(x.t)[2] >= 3; }), R = S.filter(function (x) { return P.indexOf(x) < 0; });
     if (P.length) out.push(head('Picked for you', P.length + ' items'), grid(P, t0, 'mp' + SHOP, 24)); if (R.length) out.push(head(P.length ? 'More items' : 'Items'), grid(R, t0, 'mr' + SHOP, 9));
-    if ((SHOP === 'All' || SHOP === 'Kroger') && K.length) out.push(head('Kroger food prices', 'For your grocery list'), E('section', 'card dx-list pad', K.map(function (k) { return E('div', 'dx-row', E('div', '', E('b', '', k.g), E('div', 'dx-n', k.x.u + (k.x.e ? ' \u00b7 to ' + shortD(dayOf(k.x.e)) : '') + ' \u00b7 read ' + readOn(k.x.c, t0))), E('span', 'dx-rp', usd(k.x.p))); })));
+    if ((SHOP === 'All' || SHOP === 'Kroger') && K.length) out.push(head('Kroger food prices', 'For your grocery list'), E('section', 'card dx-list pad', K.map(function (k) { return E('div', 'dx-row', E('div', '', E('b', '', k.g), E('div', 'dx-n', k.x.u + (k.x.e ? ' \u00b7 to ' + shortD(dayOf(k.x.e)) : '') + ' \u00b7 read ' + readOn(k.x.c, t0))), E('span', 'dx-rp', usd(k.x.p)), OUT('https://www.kroger.com/search?query=' + encodeURIComponent(k.g.toLowerCase()), 'Kroger', 'chip')); })));
     if (SHOP === 'Ross' || SHOP === 'All') out.push(E('section', 'card pad', E('b', '', 'Ross'), E('p', '', 'Ross does not publish any item or price online, so no app can list them. Go early on a weekday, and look for clearance stickers. The January markdown is under Sale dates.'), E('div', 'chips', OUT(mapNear('Ross Dress for Less'), 'Nearest Ross', 'chip'))));
     if (!S.length && SHOP !== 'Ross' && !(SHOP === 'Kroger' && K.length)) out.push(none('No item price from ' + SHOP + ' was found in the last few days.'));
     out.push(E('p', 'dx-n', 'From DealNews and Slickdeals. A price can end early, and an online price can differ in the store.')); return out; }
@@ -424,9 +425,17 @@
     events(t0).forEach(function (v) { if (/^Texas/.test(v.n) || !c) L.push({ n: v.n, k: 'Tax-free', b: v.s, e: v.e, t: v.note, s: /^Texas/.test(v.n) ? 'A' : 'E', u: v.lu }); });
     return L.filter(function (x) { return x.b && (x.e || (x.b > t0 ? x.b : add(x.b, 14))) >= t0; }).sort(function (a, b) { return a.b - b.b; });
   }
+  // every sale row opens a page: the store's sale page when it was seen to open today, else its front page, else a web search (shops.json, links.json)
+  function saleUrl(x, on) {
+    if (x.u) return [x.u, 'Open'];
+    var s = SITES && SITES[x.n], k = LK && LK.sale && LK.sale[x.n];
+    if (s && k === 'sale') return [s[0], on ? 'See sale' : 'Sale page'];
+    if (s && k !== 'no') return [s[1], 'Open store'];
+    return ['https://www.google.com/search?q=' + encodeURIComponent(x.n + ' sale'), 'Search'];
+  }
   function dateRow(x, t0) {
-    var on = x.b <= t0, n = Math.round((x.b - t0) / 864e5);
-    return E('div', 'dx-row', E('div', 'dx-when', on ? (x.e ? 'To ' + x.e.toLocaleDateString('en-US', { month: 'short', day: 'numeric' }) : 'On now') : span(x.b, x.e)), E('div', '', E('b', '', x.n), E('div', 'dx-n', x.t)), x.s === 'E' ? E('span', 'dx-tag q', 'Expected') : on ? null : E('span', 'dx-tag ok', n === 1 ? 'Tomorrow' : 'Announced'));
+    var on = x.b <= t0, n = Math.round((x.b - t0) / 864e5), go = saleUrl(x, on);
+    return E('div', 'dx-row', E('div', 'dx-when', on ? (x.e ? 'To ' + x.e.toLocaleDateString('en-US', { month: 'short', day: 'numeric' }) : 'On now') : span(x.b, x.e)), E('div', '', E('b', '', x.n), E('div', 'dx-n', x.t)), x.s === 'E' ? E('span', 'dx-tag q', 'Expected') : on ? null : E('span', 'dx-tag ok', n === 1 ? 'Tomorrow' : 'Announced'), M.out(go[0], go[1], 'chip'));
   }
   function dates(t0) {
     if (!LV) return [none('Loading sale dates\u2026')];
@@ -466,7 +475,7 @@
     var a = funPart('av', 8, t0), s = aveloSale(t0); if (!a) return [none(LV ? 'The McKinney list could not be read in the last days.' : 'Loading…')];
     var F = (a.f || []).filter(function (x) { return ago(x.d, t0) <= 14; });
     return [s || none('No Avelo sale for McKinney right now. It is checked every morning.'), F.length ? E('section', 'card dx-list pad', F.map(function (x) { return funRow(x.t, 'Posted ' + readOn(x.d, t0), null, x.u); })) : null,
-      a.r.length ? E('details', 'card pad dx-list', E('summary', '', 'Nonstop cities and days (' + a.r.length + ')'), a.r.map(function (r) { return funRow(r.n, r.d); })) : null,
+      a.r.length ? E('details', 'card pad dx-list', E('summary', '', 'Nonstop cities and days (' + a.r.length + ')'), a.r.map(function (r) { return funRow(r.n, r.d, null, 'https://www.aveloair.com/', 'Fares'); })) : null,
       E('div', 'card pad', E('div', 'dx-n', 'Avelo shows today’s fare only in its own search. A small bag under the seat is free; a carry-on, a checked bag and seat choice cost extra, so compare the total.'), E('div', 'chips', OUT('https://www.aveloair.com/', 'Avelo fares', 'chip'), OUT(mapTo('McKinney National Airport 1910 FM 546 McKinney TX 75069'), 'Directions', 'chip')))]; }
   function funTab(t0) {
     var w = place(), T = (funPart('tr', 8, t0) || []).filter(function (x) { return ago(x.d, t0) <= 9; }), k = function (n) { return T.filter(function (x) { return x.k === n; }); }, card2 = function (L) { return E('section', 'card dx-list pad', L); }, ev = evRows(t0), ab = k('abroad'), us = k('us');

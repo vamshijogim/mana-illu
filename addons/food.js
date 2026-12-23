@@ -38,7 +38,7 @@
     id: 'food', ver: VER, titles: { food: 'Food plan' },
     views: { food: foodView },
     nav: function (list) {
-      if (!wide() || list.some(function (x) { return x[0] === 'food'; })) return list;
+      if (list.some(function (x) { return x[0] === 'food'; })) return list; // on the phone too: Vamshi looked for it in the bottom bar
       var out = list.slice(), at = out.map(function (x) { return x[0]; }).indexOf('health');
       out.splice(at < 0 ? out.length : at + 1, 0, ['food', 'Food']); return out;
     },
