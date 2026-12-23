@@ -30,3 +30,9 @@
     var o = M.go; setTimeout(show, 0); document.addEventListener('click', function () { setTimeout(function () { var v = M.view(), F = fresh().filter(function (x) { return x.repo === 'mana-illu' && x.go === v; }); if (F.length) mark(F); }, 1500); });
   } });
 })();
+// The girls' apps, opened from here, get a "‹ Mana Illu" way back. The mark (#hub) lives only in this tab; on the girls' own devices nothing shows.
+(function () {
+  var mark = function (u) { try { var x = new URL(u, location.href); return x.host === 'vamshijogim.github.io' && /^\/(vibha|jeevika)\/(index\.html)?$/.test(x.pathname) && !x.hash ? x.href + '#hub' : u; } catch (e) { return u; } };
+  document.addEventListener('click', function (e) { var a = e.target.closest && e.target.closest('a[href]'); if (a) { var h = mark(a.href); if (h !== a.href) a.href = h; } }, true);
+  var o = window.open; window.open = function (u, t, f) { return o.call(window, u ? mark(String(u)) : u, t, f); };
+})();
