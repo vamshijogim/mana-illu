@@ -114,12 +114,29 @@
       E('section', 'card pad', E('h3', 'im-t', a.n), E('p', '', a.y), E('p', 'im-no', a.no), E('p', 'im-you', E('b', '', 'Who to ask: '), a.who), E('div', 'chips', listen(askSay(a))),
         E('b', 'im-s', 'Questions to ask'), E('ol', '', a.q.map(function (q) { return E('li', '', q); })), E('b', 'im-s', 'Bring or send'), E('ul', '', a.b.map(function (q) { return E('li', '', q); })), E('div', 'im-nx', c, M.on(E('button', 'btn s', 'See lawyers'), function () { keep(function () { tab = 'law'; }); scrollTo(0, 0); })))];
   }
+  function score(x) { // 100 points, the same rule for everyone; what was not found counts zero
+    var r = x.st ? 30 * Math.max(0, Math.min(1, (x.st - 3.5) / 1.5)) * (x.nr ? Math.min(1, Math.log(x.nr + 1) / Math.log(200)) : 0.4) * (x.own ? 0.5 : 1) : 0;
+    return Math.round(r + x.rp + 20 * Math.min(1, x.yr / 30) + x.fit + x.pp);
+  }
+  function fact(k, v, no) { return E('div', 'im-fr' + (no ? ' no' : ''), E('span', '', k), E('div', '', v)); }
   function law(x, i) {
-    var our = txt(M.S.jobs && M.S.jobs.snap).indexOf(x.n.split(/[ ,]/)[0]) >= 0; // named in the owner's notes
-    return E('article', 'card pad im-l', E('div', 'im-lh', i >= 0 ? E('span', 'im-no1', String(i + 1)) : null, E('div', '', E('b', 'im-ln1', x.n), E('span', 'im-k', our ? 'In your notes' : x.tag))),
-      E('p', 'im-pr', x.price), E('p', 'mu', 'Per hour: ' + x.ph + '.' + (x.src ? ' Seen ' + x.src + ', ' + nice(dt(X.checked)) + '.' : '')), E('p', '', x.good), x.ok ? E('p', 'im-ok', x.ok) : null, x.rev ? E('p', 'mu', x.rev) : null, x.note ? E('p', 'im-you', x.note) : null,
-      E('p', 'mu', x.a), E('div', 'chips', M.out('tel:+1' + x.tel.replace(/\D/g, ''), 'Call ' + x.tel, 'btn im-call'), M.out(x.w, 'Website', 'chip', 'share'), x.book !== x.w ? M.out(x.book, 'Book or contact', 'chip', 'share') : null, /^\d/.test(x.a) ? M.out('https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(x.n + ' ' + x.a), 'Map', 'chip', 'share') : null, x.cert ? M.out(x.cert, /our-fees/.test(x.cert) ? 'Fee page' : 'Check the license', 'chip', 'share') : null)); }
-  function lawTab() { return [E('section', 'card pad', E('b', 'im-h', 'How to choose'), X.how.map(function (t) { return E('p', '', t); }), E('div', 'chips', listen(X.how.join(' ')))), M.h2('Near you'), E('div', 'im-g', X.near.map(law)), M.h2('By phone or video'), E('div', 'im-g', X.phone.map(law))]; }
+    var our = txt(M.S.jobs && M.S.jobs.snap).indexOf(x.n.split(/[ ,]/)[0]) >= 0, n = x.fit ? score(x) : 0, r = null, bar; // named in the owner's notes
+    if (x.fit) { r = E('div', 'im-sc', E('b', '', n + ' of 100'), bar = E('span', 'im-sb', E('i'))); bar.firstChild.style.width = n + '%'; }
+    return E('article', 'card pad im-l', E('div', 'im-lh', x.fit ? E('span', 'im-no1', String(i + 1)) : null, E('div', '', E('b', 'im-ln1', x.n), E('span', 'im-k', our ? 'In your notes' : x.tag))), r,
+      fact('Price', x.price + (x.src ? ' Seen ' + x.src + ', ' + nice(dt(X.checked)) + '.' : '')),
+      x.fit ? fact('Rating', x.st ? x.st.toFixed(1) + ' stars' + (x.nr ? ', ' + (x.nr >= 1000 ? 'about ' : '') + x.nr.toLocaleString('en-US') + ' reviews' : '') + ' (' + x.rs + ')' : 'No client rating found', !x.st) : null,
+      x.fit ? fact('Years', x.yt || (x.yr ? x.yr + ' years' : 'Years not found'), !x.yr) : null,
+      x.fit ? fact('Proof', x.rt || 'No ranking or board certification found', !x.rt) : null,
+      fact('Good for', x.good), fact('Address', x.a), x.ok ? E('p', 'im-ok', x.ok) : null, x.note ? E('p', 'im-you', x.note) : null,
+      E('div', 'chips', M.out('tel:+1' + x.tel.replace(/\D/g, ''), 'Call ' + x.tel, 'btn im-call'), M.out(x.w, /chambers|bestlawyers/.test(x.w) ? 'Profile' : 'Website', 'chip', 'share'), x.book !== x.w ? M.out(x.book, 'Book or contact', 'chip', 'share') : null, x.rl && x.rl !== x.w ? M.out(x.rl, /chambers/.test(x.rl) ? 'See the ranking' : 'Read reviews', 'chip', 'share') : null, /^\d|^One /.test(x.a) ? M.out('https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(x.n + ' ' + x.a.replace(/\. Phone.*/, '')), 'Map', 'chip', 'share') : null, x.cert ? M.out(x.cert, /our-fees/.test(x.cert) ? 'Fee page' : 'Check the license', 'chip', 'share') : null)); }
+  var LW = 'all';
+  function lawTab() {
+    var all = X.law.slice().sort(function (a, b) { return score(b) - score(a); });
+    var F = [['all', 'All', function () { return true; }], ['near', 'Near you', function (x) { return x.near; }], ['far', 'By phone or video', function (x) { return !x.near; }], ['price', 'Price known', function (x) { return x.pp; }]];
+    var pick = F.filter(function (f) { return f[0] === LW; })[0];
+    return [E('section', 'card pad', E('b', 'im-h', 'How the order is made'), X.how.map(function (t) { return E('p', '', t); }), E('div', 'chips', listen(X.how.join(' ')))),
+      E('div', 'im-f', F.map(function (f) { var b = E('button', 'chip' + (f[0] === LW ? ' on' : ''), f[1] + ' (' + all.filter(f[2]).length + ')'); b.type = 'button'; b.setAttribute('aria-pressed', f[0] === LW); return M.on(b, function () { hush(); LW = f[0]; keep(function () {}); }); })),
+      E('div', 'im-g', all.map(function (x, i) { return pick[2](x) ? law(x, i) : null; })), LW === 'all' ? M.h2('The company\u2019s own firm') : null, LW === 'all' ? E('div', 'im-g', X.firm.map(law)) : null]; }
 
   function view() {
     hush(); if (!M.S.jobs && M.cloud && !asked) { asked = true; M.api('jobs', undefined, function (j) { if (j && !j.err) { M.S.jobs = j; if (M.view() === 'immig') again(); } }, function () {}); }
@@ -135,7 +152,7 @@
   }
   function again() { var a = document.activeElement; if (a && a.id === 'imq' && a.value) return; keep(function () {}); }
   function card() { var n = (Array.isArray(M.S.imm) ? M.S.imm : [])[0], b = E('button', 'card pad im-card', E('i', '', M.ico('immig')), E('span', '', E('b', '', 'Immigration'), E('small', '', n ? String(n.t) : 'News, H-1B steps, lawyers and your dates'))); b.type = 'button'; return M.on(b, function () { M.go('immig'); }); }
-  var CSS = '.im-lead{margin:0 0 10px}.im-tabs{display:flex;gap:8px;overflow-x:auto;margin:0 0 14px;padding:2px;scrollbar-width:none}.im-tabs::-webkit-scrollbar{display:none}.im-tabs button{flex:none;min-height:44px;padding:0 16px;border:0;border-radius:99px;background:var(--pill);color:var(--ink2);font:600 15px/1 inherit;font-family:inherit;cursor:pointer}.im-tabs .on{background:var(--ac);color:#fff}[data-theme=dark] .im-tabs .on,[data-theme=dark] .im-dots .on{color:#000}' +
+  var CSS = '.im-sc{display:flex;gap:10px;align-items:center;margin:10px 0 4px}.im-sc b{white-space:nowrap}.im-sb{flex:1;height:8px;border-radius:9px;background:var(--pill);overflow:hidden}.im-sb i{display:block;height:100%;border-radius:9px;background:var(--ac)}.im-fr{display:grid;grid-template-columns:88px minmax(0,1fr);gap:10px;padding:8px 0;border-top:1px solid var(--ln);line-height:1.4;overflow-wrap:anywhere}.im-fr span,.im-fr.no div{color:var(--ink2)}' + '.im-lead{margin:0 0 10px}.im-tabs{display:flex;gap:8px;overflow-x:auto;margin:0 0 14px;padding:2px;scrollbar-width:none}.im-tabs::-webkit-scrollbar{display:none}.im-tabs button{flex:none;min-height:44px;padding:0 16px;border:0;border-radius:99px;background:var(--pill);color:var(--ink2);font:600 15px/1 inherit;font-family:inherit;cursor:pointer}.im-tabs .on{background:var(--ac);color:#fff}[data-theme=dark] .im-tabs .on,[data-theme=dark] .im-dots .on{color:#000}' +
     '.im-2{display:grid;grid-template-columns:minmax(0,1fr);gap:0 18px;align-items:start}.im-2>div{display:grid;grid-template-columns:minmax(0,1fr)}.im-2 .card,.im-w{margin:0 0 14px!important}.im-h{display:block;font-size:18px;margin-bottom:6px}.im-t{font-size:22px;margin:0 0 6px}.im-s{display:block;margin:16px 0 4px}.im-big{font-size:17px;font-weight:650;margin:10px 0 4px}' +
     '.im-pic svg{display:block;width:100%;height:auto;max-height:300px}.im-u{border-top:1px solid var(--ln);padding:12px 0 6px;margin-top:12px;overflow-wrap:anywhere}.im-u>b,.im-u>span{display:block}.im-u summary,.im-d summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-weight:600;color:var(--ac)}.im-you{background:var(--acs);border-radius:12px;padding:10px 12px;margin:8px 0;line-height:1.45}.im-no{border-left:4px solid var(--r);padding:4px 0 4px 12px;font-weight:600}.im-ok{color:var(--g);font-weight:600}' +
     '.im-f{display:flex;gap:8px;overflow-x:auto;margin:10px 0;padding:2px;scrollbar-width:none}.im-f.w{flex-wrap:wrap;overflow:visible;margin-bottom:0}.im-f .chip{min-height:44px;flex:none}.im-f .chip.on{background:var(--ac);border-color:var(--ac);color:#fff}[data-theme=dark] .im-f .chip.on{color:#000}' +

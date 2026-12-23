@@ -57,6 +57,9 @@ def main():
     # Sale dates: every store has its sale page and its front page in shops.json
     SH = json.load(open(os.path.join(R, 'shops.json'), encoding='utf-8'))
     for a, b in SH.values(): S[a] = S[b] = 1
+    # Immigration: every lawyer's site, booking page and rating page
+    LAW = sorted(set(re.findall(r"https://[^'\"\\ ]+", open(os.path.join(R, 'addons', 'immig-data.js'), encoding='utf-8').read())))
+    for u in LAW: S[u] = 1
     # the search list is long: a quarter of it each day, after the links people see first
     I = sorted({x['u'] for x in json.load(open(os.path.join(R, 'items.json'), encoding='utf-8'))['L']} - set(S)); day = dt.date.today().toordinal() % 4; shown = len(S)
     for u in I[day::4]: S[u] = 1
@@ -83,5 +86,5 @@ def main():
         try: shops[k] = shop(k)
         except Exception as e: print('  shop not read:', k, type(e).__name__)
     shops = {**old.get('shops', {}), **{k: v for k, v in shops.items() if v}}
-    json.dump({'at': dt.datetime.now(dt.timezone.utc).strftime('%Y-%m-%dT%H:%MZ'), 'n': n['ok'], 'dead': sorted(u for u, s in got.items() if s == 'dead'), 'ended': sorted(u for u, s in got.items() if s == 'ended'), 'unsure': sorted({urlparse(u).netloc for u, s in got.items() if s == 'unsure'}), 'shops': shops, 'sale': said, 'sites': sites, 'nolink': nolink}, open(OUT, 'w', encoding='utf-8'), indent=0)
+    json.dump({'at': dt.datetime.now(dt.timezone.utc).strftime('%Y-%m-%dT%H:%MZ'), 'n': n['ok'], 'dead': sorted(u for u, s in got.items() if s == 'dead'), 'ended': sorted(u for u, s in got.items() if s == 'ended'), 'unsure': sorted({urlparse(u).netloc for u, s in got.items() if s == 'unsure'}), 'shops': shops, 'sale': said, 'sites': sites, 'nolink': nolink, 'law': {u: got.get(u) for u in LAW}}, open(OUT, 'w', encoding='utf-8'), indent=0)
 if __name__ == '__main__': main()
