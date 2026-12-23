@@ -223,7 +223,8 @@
   function readOn(s, t0) { var n = ago(s, t0); return n <= 0 ? 'today' : n === 1 ? 'yesterday' : shortD(dayOf(String(s).slice(0, 10))); }
   function loadLive() {
     if (LV && !LV.bad ? Date.now() - LTRY < 6e5 : Date.now() - LTRY < 20000) return; LTRY = Date.now();
-    fetch(LIVE_URL, { cache: 'no-cache' }).then(function (r) { if (!r.ok) throw 0; return r.json(); }).then(function (j) { LV = j || {}; if (M.view() === 'deals') M.draw(); }).catch(function () { LV = LV || { bad: true }; if (M.view() === 'deals') M.draw(); });
+    fetch(LIVE_URL, { cache: 'no-cache' }).then(function (r) { if (!r.ok) throw 0; return r.json(); }).then(function (j) { // the Costco list has its own small file, so a warehouse can be added without touching the daily reader
+      return fetch(LIVE_URL.replace('live.json', 'costco.json'), { cache: 'no-cache' }).then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; }).then(function (c) { if (c && c.L && j && j.gas) { var own = j.gas.costco || (j.gas.costco = []), nm = {}; own.forEach(function (x) { nm[x.n] = x; }); c.L.forEach(function (x) { if (!nm[x.n]) own.push({ n: x.n, a: x.a, r: x.r, p: x.p, d: c.at }); else if (c.at > j.gas.at) { nm[x.n].r = x.r; nm[x.n].p = x.p; } }); } return j; }); }).then(function (j) { LV = j || {}; if (M.view() === 'deals') M.draw(); }).catch(function () { LV = LV || { bad: true }; if (M.view() === 'deals') M.draw(); });
   }
   function part(k, days, t0) { var p = LV && LV[k]; return p && ago(p.d || p.at, t0) <= days ? p : null; }
   function endTag(e, t0) { if (!e) return null; var n = Math.round((dayOf(e) - t0) / 864e5); return E('span', 'dx-tag' + (n <= 1 ? ' hot' : ''), n <= 0 ? 'Ends today' : n === 1 ? 'Ends tomorrow' : 'Ends ' + dayOf(e).toLocaleDateString('en-US', { month: 'short', day: 'numeric' })); }
@@ -332,16 +333,16 @@
 
   // Gas: cheapest first. Costco prices are Costco's own; the others are one price per chain and city.
   function gasRows(g) {
-    var R = (g.costco || []).map(function (c) { return { n: c.n, w: c.a, p: c.r, prem: c.p, own: 1, dir: 'Costco Gas ' + c.a }; });
+    var R = (g.costco || []).map(function (c) { return { n: c.n, w: c.a, p: c.r, prem: c.p, own: 1, d: c.d, dir: 'Costco Gas ' + c.a }; });
     (g.areas || []).forEach(function (a) { a.L.forEach(function (x) { var n = x[0] === 'HEB Gas' ? 'H-E-B' : x[0]; R.push({ n: n, w: a.c, p: x[1], dir: n + ' gas station ' + a.c + ' TX' }); }); });
     return R.sort(function (a, b) { return a.p - b.p || (b.own || 0) - (a.own || 0); });
   }
   function gasBlock(t0, full) {
     if (!place().home) return awayGas(t0, full);
     var g = part('gas', 3, t0); if (!LV) return [none('Loading gas prices\u2026')]; if (!g) return [none('Gas prices could not be read in the last 3 days, so none are shown.')];
-    var R = gasRows(g), a = g.aaa, best = R[0], md = t0.getMonth() * 100 + t0.getDate(), shut = md === 1125 || md === 1, S = full ? R : R.slice(0, 5), d = a && Math.round((a.now - a.week) * 100), y = a && Math.round((a.now - a.yday) * 100), tm = String(g.at).slice(11, 16).split(':');
+    var R = gasRows(g).filter(function (r) { return !r.d || ago(r.d, t0) <= 3; }), a = g.aaa, best = R[0], al = R.filter(function (r) { return r.n === 'Costco Allen'; })[0], md = t0.getMonth() * 100 + t0.getDate(), shut = md === 1125 || md === 1, S = full ? R : R.slice(0, 5).concat(al && R.indexOf(al) > 4 ? [al] : []), d = a && Math.round((a.now - a.week) * 100), y = a && Math.round((a.now - a.yday) * 100), tm = String(g.at).slice(11, 16).split(':');
     var mv = function (n, w) { return n === 0 ? 'same as ' + w : Math.abs(n) + '\u00a2 ' + (n > 0 ? 'more' : 'less') + ' than ' + w; };
-    return [E('section', 'card dx-gas', E('div', 'dx-hero', E('span', 'dx-shop', 'Cheapest regular near home'), E('div', 'dx-big', '$' + best.p.toFixed(2)), E('b', '', best.n + ', ' + best.w), a ? E('p', 'mu', 'A 15-gallon fill is $' + (best.p * 15).toFixed(2) + '. That is $' + ((a.now - best.p) * 15).toFixed(2) + ' less than at the Dallas average.') : null, E('div', 'chips', M.out(mapTo(best.dir), 'Directions', 'btn')),
+    return [E('section', 'card dx-gas', E('div', 'dx-hero', E('span', 'dx-shop', 'Cheapest regular near home'), E('div', 'dx-big', '$' + best.p.toFixed(2)), E('b', '', best.n + ', ' + best.w), a ? E('p', 'mu', 'A 15-gallon fill is $' + (best.p * 15).toFixed(2) + '. That is $' + ((a.now - best.p) * 15).toFixed(2) + ' less than at the Dallas average.') : null, al && al !== best ? E('p', '', E('b', '', 'Costco Allen: $' + al.p.toFixed(2)), al.p - best.p < .005 ? ', the same price.' : ', ' + Math.round((al.p - best.p) * 100) + '\u00a2 more a gallon, so $' + ((al.p - best.p) * 15).toFixed(2) + ' more on a 15-gallon fill.') : null, E('div', 'chips', M.out(mapTo(best.dir), 'Directions', 'btn')),
       a ? E('p', 'dx-n', 'Dallas average (AAA): $' + a.now.toFixed(2) + ' regular, $' + a.prem.toFixed(2) + ' premium. ' + mv(y, 'yesterday') + ', ' + mv(d, 'a week ago') + '.') : null),
       E('div', 'dx-list', S.map(function (r) { return E('div', 'dx-row', E('div', '', E('b', '', r.n), E('div', 'dx-n', r.w + (r.prem ? ' \u00b7 premium $' + r.prem.toFixed(2) : ''))), E('span', 'dx-rp', '$' + r.p.toFixed(2)), M.out(mapTo(r.dir), 'Go', 'chip')); }),
         full ? null : E('div', 'chips dx-more', M.on(E('button', 'chip', 'All ' + R.length + ' prices'), function () { tab('gas'); })))),

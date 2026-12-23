@@ -2,6 +2,20 @@
  "app": "Mana Illu",
  "items": [
   {
+   "id": "mi-kalam2",
+   "d": "2026-12-23",
+   "t": "Horoscope: every kalam explained in its own row",
+   "w": "Next to each time of the day: what it means, what not to start, and what is fine.",
+   "go": "jy"
+  },
+  {
+   "id": "mi-costco",
+   "d": "2026-12-23",
+   "t": "Deals: Costco Allen gas",
+   "w": "Costco Allen is in the gas list every morning, with the difference to the cheapest pump.",
+   "go": "deals:gas"
+  },
+  {
    "id": "mi-auto",
    "d": "2026-12-23",
    "t": "What runs by itself",
