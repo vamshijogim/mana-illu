@@ -2,6 +2,13 @@
  "app": "Mana Illu",
  "items": [
   {
+   "id": "mi-approve",
+   "d": "2026-12-23",
+   "t": "Approve a device",
+   "w": "The girls' apps now open only on a phone or laptop you approve. There is no link or PIN to pass on.",
+   "go": "approve"
+  },
+  {
    "id": "mi-immig",
    "d": "2026-12-23",
    "t": "Immigration: its own page",

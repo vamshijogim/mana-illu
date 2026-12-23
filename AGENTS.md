@@ -40,3 +40,10 @@ Written so a person or any AI coding tool can take over. Nothing here depends on
 
 ## Before you publish
 Click every button and play every animation at 390 px and 1440 px, light and dark, and look at the pictures. No sideways scroll, no error in the console, no dead button, no study topic that sends a kid to an outside site.
+
+## Device approval (kids' apps)
+- Code: `learn-hub/gate.js` (lock page and sealing), `addons/approve.js` (Tools, Approve a device). No server, no AI.
+- A child's device makes a key pair the browser will not export. "Ask Dad" sends the public half. The hub seals the app key to that device. The reply opens that device only.
+- `approve.enc.json` holds both app keys, encrypted with the hub's own key, so a parent's devices need no approval. If the hub key ever changes, make this file again.
+- To cut off a lost device: make new app keys (new `vibha/key.enc.json`, `pub.json`, `status.enc.json`, `approve.enc.json`, and the `check` value in the app's GATE.init), then approve the remaining devices again. Never keep the plain keys in a file.
+- `vibha/pub.json` is what the daily status update encrypts with; nothing to change in that job.
