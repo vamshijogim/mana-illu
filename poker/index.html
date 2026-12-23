@@ -1089,7 +1089,7 @@ if (typeof module !== 'undefined') module.exports = PK;
   addEventListener('message', function (e) { if (e.data && e.data.miTheme) theme(e.data.miTheme); });
   try { var t0 = localStorage.getItem(KEY + '.tab'); if (t0 && localStorage.getItem('pokerTable.v1') && TABS.some(function (t) { return t[0] === t0; })) view = t0; } catch (e) {}
   if (location.hash && TABS.some(function (t) { return '#' + t[0] === location.hash; })) view = location.hash.slice(1);
-  try { if (/from=mana/.test(location.search) || sessionStorage.getItem('pkMana')) { sessionStorage.setItem('pkMana', '1'); $('#bk').hidden = false; document.body.classList.add('fm'); } } catch (e) {}
+  try { if (window.top === window.self && (/from=mana/.test(location.search) || sessionStorage.getItem('pkMana') || localStorage.getItem('mana.k'))) { sessionStorage.setItem('pkMana', '1'); $('#bk').hidden = false; document.body.classList.add('fm'); } } catch (e) {}
   paintBadge(); nav(); draw();
   window.PokerCoach = { go: go, state: function () { return S; }, game: function () { return G; }, heroAct: heroAct, newGame: newGame };
 })();

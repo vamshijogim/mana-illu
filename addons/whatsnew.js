@@ -9,7 +9,7 @@
   function fresh() { var s = seen(), lim = Date.now() - 45 * 864e5; return ALL.filter(function (x) { return !s[x.id] && new Date(x.d + 'T12:00').getTime() > lim; }); }
   function open(x) {
     mark([x]); var d = document.getElementById('dlg'); if (d.open) d.close();
-    if (/^https:\/\/vamshijogim\.github\.io\/(vibha|jeevika)\/$/.test(x.go)) { window.open(x.go, '_blank', 'noopener'); return; }
+    if (/^https:\/\/vamshijogim\.github\.io\/(vibha|jeevika)\/$/.test(x.go)) { window.open(x.go); return; }
     if (x.repo !== 'mana-illu') { try { sessionStorage.setItem('fromMana', '1'); } catch (e) {} location.href = B + x.repo + '/#new-' + x.go; return; }
     var p = x.go.split(':'); if (p[0] === 'deals' && window.MANA_DEALS) window.MANA_DEALS.open(p[1]); else M.go(p[0]); }
   function list() {
@@ -30,9 +30,11 @@
     var o = M.go; setTimeout(show, 0); document.addEventListener('click', function () { setTimeout(function () { var v = M.view(), F = fresh().filter(function (x) { return x.repo === 'mana-illu' && x.go === v; }); if (F.length) mark(F); }, 1500); });
   } });
 })();
-// The girls' apps, opened from here, get a "‹ Mana Illu" way back. The mark (#hub) lives only in this tab; on the girls' own devices nothing shows.
+// Our own apps open in the same window, and each one shows "‹ Mana Illu" to come back (Vamshi 12/23). Outside sites still open in a new tab.
+// The girls' apps get #hub; on the girls' own devices nothing shows.
 (function () {
-  var mark = function (u) { try { var x = new URL(u, location.href); return x.host === 'vamshijogim.github.io' && /^\/(vibha|jeevika)\/(index\.html)?$/.test(x.pathname) && !x.hash ? x.href + '#hub' : u; } catch (e) { return u; } };
-  document.addEventListener('click', function (e) { var a = e.target.closest && e.target.closest('a[href]'); if (a) { var h = mark(a.href); if (h !== a.href) a.href = h; } }, true);
-  var o = window.open; window.open = function (u, t, f) { return o.call(window, u ? mark(String(u)) : u, t, f); };
+  var own = function (u) { try { var x = new URL(u, location.href); if (x.host !== location.host || !/^\/(vibha|jeevika|learn-hub|vamfit|mana-illu\/(food|poker))\//.test(x.pathname)) return ''; if (/^\/(vibha|jeevika)\/(index\.html)?$/.test(x.pathname) && !x.hash) x.hash = 'hub'; return x.href; } catch (e) { return ''; } };
+  var note = function () { try { sessionStorage.setItem('fromMana', '1'); } catch (e) {} };
+  document.addEventListener('click', function (e) { var a = e.target.closest && e.target.closest('a[href]'), h = a && !a.hasAttribute('download') && own(a.href); if (h) { note(); a.href = h; a.target = '_self'; } }, true);
+  var o = window.open; window.open = function (u, t, f) { var h = u ? own(String(u)) : ''; if (h) { note(); location.href = h; return window; } return o.call(window, u, t, f); };
 })();

@@ -42,7 +42,7 @@ input[type=search],input[type=text]{width:100%;font:inherit;font-size:16px;min-h
 @media(min-width:900px){.meals{grid-template-columns:repeat(3,1fr)}}
 @page{margin:10mm}@media print{:root,:root[data-theme=dark]{--bg:#fff;--card:#fff;--ink:#111;--mu:#555;--ln:#ddd;--ac:#0b7a45}body{background:#fff}.in .solo{display:block}.store{break-inside:auto!important}.it{break-inside:avoid}.it small{font-size:10px;display:inline;margin-left:4px}.week,.acts,.meals,#dayh,#msg,.foot{display:none!important}.card,.store{box-shadow:none;border:1px solid #ddd}.w{padding:0;max-width:none}#shoph{break-before:page;break-after:avoid;margin-top:0}.buy{columns:4;column-gap:10px;font-size:12px}.it{padding:4px 0}.store{padding:8px 10px 2px}}
 .vhp,.vhn{color:var(--a,#0a6b5d)}</style></head><body>
-<div class="w"><div class="solo"><h1>Food plan</h1><p class="mu">What to cook, how to make it and what to buy.</p></div>
+<div class="w"><a id="bk" href="../" hidden style="color:var(--ac);font-weight:600;text-decoration:none;min-height:44px">‹ Mana Illu</a><div class="solo"><h1>Food plan</h1><p class="mu">What to cook, how to make it and what to buy.</p></div>
 <div class="week" id="days" aria-label="Days of the week"></div>
 <div class="hd" id="dayh"><div><h2 id="hd">Today</h2><p class="mu" id="tot"></p></div><div class="acts"><button class="b" id="sendD" type="button">Send this day to family</button></div></div>
 <div class="meals" id="meals"></div>
@@ -162,6 +162,7 @@ $('dx').onclick=()=>$('dlg').close();
 // ---- inside Mana Illu: same light or dark look, and as tall as its content (one scrollbar)
 let IN=false;try{IN=window.top!==window.self&&!!window.frameElement}catch(e){}
 function look(){let th=null;try{th=IN?(parent.document.documentElement.dataset.theme||'light'):JSON.parse('"'+(localStorage.getItem('fdTheme')||'')+'"')}catch(e){}if(!th)th=matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light';document.documentElement.dataset.theme=th}
+if(window.top===window.self){const b=document.getElementById('bk');b.hidden=false;b.style.display='inline-flex';b.style.alignItems='center'}
 look();if(IN){document.documentElement.classList.add('in');try{new MutationObserver(look).observe(parent.document.documentElement,{attributes:true,attributeFilter:['data-theme']})}catch(e){}
   new ResizeObserver(()=>{const h=Math.ceil(document.querySelector('.w').getBoundingClientRect().height)+8;window.frameElement.style.height=Math.max(500,h)+'px'}).observe(document.querySelector('.w'))}
 draw();
