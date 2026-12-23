@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-22",
+ "updated": "2026-12-23",
  "deals": [
   {
    "cat": "food",
@@ -57,24 +57,14 @@
    "off": 80
   },
   {
-   "cat": "home",
-   "t": "Stanley Quencher tumbler, 30 oz",
-   "st": "amazon",
-   "p": 20,
-   "was": 40,
-   "u": "https://www.amazon.com/s?k=Stanley+Quencher+H2.0+30+oz",
-   "s": "https://shopping.yahoo.com/deals/article/amazon-super-saturday-sale-last-minute-gifts-that-still-arrive-by-christmas-picked-by-a-gifting-expert-181807246.html",
-   "c": "2026-12-19"
-  },
-  {
    "cat": "tech",
    "t": "MacBook Air 13-inch M5, 16GB, 512GB",
    "st": "amazon",
    "p": 999,
    "was": 1299,
    "u": "https://www.amazon.com/s?k=MacBook+Air+13+M5+16GB+512GB",
-   "s": "https://9to5toys.com/guides/apple/",
-   "c": "2026-12-22",
+   "s": "https://9to5toys.com/2026/12/23/most-affordable-m5-macbook-air-deal-holiday-delivery",
+   "c": "2026-12-23",
    "k": "laptop college macbook"
   },
   {
@@ -83,9 +73,9 @@
    "st": "bestbuy",
    "p": 399.99,
    "u": "https://www.bestbuy.com/site/searchpage.jsp?st=HP+OmniBook+3+16",
-   "s": "https://www.techradar.com/seasonal-sales/best-buy-has-launched-a-last-minute-savings-sale-airpods-tvs-cheap-laptops-and-more-that-arrive-before-christmas",
+   "s": "https://9to5toys.com/2026/12/23/best-buy-last-minute-flash-sale-deals-christmas-delivery",
    "e": "2026-12-24",
-   "c": "2026-12-22",
+   "c": "2026-12-23",
    "k": "laptop college"
   },
   {
@@ -220,17 +210,6 @@
    "st": "kroger",
    "p": 3.77,
    "u": "https://www.kroger.com/search?query=halos+mandarins",
-   "s": "https://www.weeklyad.io/kroger",
-   "e": "2026-12-29",
-   "c": "2026-12-22",
-   "n": "With Kroger card"
-  },
-  {
-   "cat": "food",
-   "t": "Raspberries or blackberries, 6 oz",
-   "st": "kroger",
-   "p": 2.99,
-   "u": "https://www.kroger.com/search?query=raspberries",
    "s": "https://www.weeklyad.io/kroger",
    "e": "2026-12-29",
    "c": "2026-12-22",
@@ -380,6 +359,99 @@
    "e": "2026-12-29",
    "c": "2026-12-22",
    "n": "While they last"
+  },
+  {
+   "cat": "food",
+   "t": "Chicken breasts, family pack",
+   "st": "aldi",
+   "p": 1.99,
+   "u": "https://www.aldi.us/",
+   "s": "https://www.weeklyad.io/aldi",
+   "b": "2026-12-23",
+   "e": "2026-12-29",
+   "c": "2026-12-23",
+   "n": "Per lb"
+  },
+  {
+   "cat": "food",
+   "t": "California mandarins, 3 lb bag",
+   "st": "aldi",
+   "p": 2.69,
+   "u": "https://www.aldi.us/",
+   "s": "https://www.weeklyad.io/aldi",
+   "b": "2026-12-23",
+   "e": "2026-12-29",
+   "c": "2026-12-23",
+   "n": "Price drop this week"
+  },
+  {
+   "cat": "home",
+   "t": "Down alternative comforter, full/queen or king",
+   "st": "aldi",
+   "p": 19.99,
+   "u": "https://www.aldi.us/",
+   "s": "https://www.weeklyad.io/aldi",
+   "b": "2026-12-23",
+   "e": "2026-12-29",
+   "c": "2026-12-23",
+   "n": "While they last"
+  },
+  {
+   "cat": "home",
+   "t": "4-tier resin shelving",
+   "st": "aldi",
+   "p": 24.99,
+   "u": "https://www.aldi.us/",
+   "s": "https://www.weeklyad.io/aldi",
+   "b": "2026-12-23",
+   "e": "2026-12-29",
+   "c": "2026-12-23",
+   "n": "While they last"
+  },
+  {
+   "cat": "food",
+   "t": "Lucerne butter, 2 lb",
+   "st": "tomthumb",
+   "p": 6.99,
+   "u": "https://www.tomthumb.com/shop/search-results.html?q=lucerne%20butter",
+   "s": "https://www.weeklyad.io/tom-thumb",
+   "b": "2026-12-23",
+   "e": "2027-01-05",
+   "c": "2026-12-23",
+   "n": "Member price"
+  },
+  {
+   "cat": "tech",
+   "t": "55-inch QLED 4K Fire TV",
+   "st": "bestbuy",
+   "p": 170,
+   "u": "https://www.bestbuy.com/site/searchpage.jsp?st=55+QLED+Fire+TV",
+   "s": "https://9to5toys.com/2026/12/23/best-buy-day-23-deals-daily-electronics-home-deals/",
+   "e": "2026-12-23",
+   "c": "2026-12-23",
+   "n": "One-day deal, 12/23 only"
+  },
+  {
+   "cat": "tech",
+   "t": "HyperX OMEN gaming laptop, RTX 5060",
+   "st": "bestbuy",
+   "p": 1350,
+   "was": 2100,
+   "u": "https://www.bestbuy.com/site/searchpage.jsp?st=HyperX+OMEN+RTX+5060",
+   "s": "https://9to5toys.com/2026/12/23/best-buy-day-23-deals-daily-electronics-home-deals/",
+   "e": "2026-12-23",
+   "c": "2026-12-23",
+   "n": "One-day deal, 12/23 only",
+   "k": "laptop college"
+  },
+  {
+   "cat": "tech",
+   "t": "TCL 50-inch mini-LED 4K TV",
+   "st": "bestbuy",
+   "p": 269.99,
+   "u": "https://www.bestbuy.com/site/searchpage.jsp?st=TCL+50+mini-LED",
+   "s": "https://9to5toys.com/2026/12/23/best-buy-last-minute-flash-sale-deals-christmas-delivery",
+   "c": "2026-12-23"
   }
  ],
  "stores": {
@@ -434,7 +506,7 @@
      "st": "heb",
      "p": 2.52,
      "u": "3 lb bag",
-     "c": "2026-12-22"
+     "c": "2026-12-23"
     }
    ]
   },
@@ -474,6 +546,14 @@
      "p": 0.65,
      "u": "each",
      "c": "2026-12-22"
+    },
+    {
+     "st": "aldi",
+     "p": 0.69,
+     "u": "each",
+     "b": "2026-12-23",
+     "e": "2026-12-29",
+     "c": "2026-12-23"
     }
    ]
   },
@@ -571,7 +651,7 @@
      "st": "heb",
      "p": 3.48,
      "u": "each",
-     "c": "2026-12-22"
+     "c": "2026-12-23"
     }
    ]
   },
@@ -607,6 +687,14 @@
      "c": "2026-12-22"
     },
     {
+     "st": "aldi",
+     "p": 0.98,
+     "u": "12 oz frozen",
+     "b": "2026-12-23",
+     "e": "2026-12-29",
+     "c": "2026-12-23"
+    },
+    {
      "st": "kroger",
      "p": 1.5,
      "u": "10 to 12 oz frozen",
@@ -627,6 +715,14 @@
      "c": "2026-12-22"
     },
     {
+     "st": "aldi",
+     "p": 2.69,
+     "u": "3 lb mandarins",
+     "b": "2026-12-23",
+     "e": "2026-12-29",
+     "c": "2026-12-23"
+    },
+    {
      "st": "heb",
      "p": 0.97,
      "u": "per lb, apples",
@@ -644,6 +740,14 @@
   {
    "g": "Chicken breast",
    "o": [
+    {
+     "st": "aldi",
+     "p": 1.99,
+     "u": "per lb, family pack",
+     "b": "2026-12-23",
+     "e": "2026-12-29",
+     "c": "2026-12-23"
+    },
     {
      "st": "kroger",
      "p": 2.29,
@@ -757,6 +861,14 @@
      "p": 1.66,
      "u": "1 lb dry",
      "c": "2026-12-22"
+    },
+    {
+     "st": "tomthumb",
+     "p": 2.29,
+     "u": "16 oz dry, member price",
+     "b": "2026-12-23",
+     "e": "2027-01-05",
+     "c": "2026-12-23"
     }
    ]
   },
@@ -767,7 +879,7 @@
      "st": "bazaar",
      "p": 1.99,
      "u": "400 g",
-     "c": "2026-12-22"
+     "c": "2026-12-23"
     },
     {
      "st": "patel",
@@ -784,7 +896,7 @@
      "st": "bazaar",
      "p": 1.99,
      "u": "400 g",
-     "c": "2026-12-22"
+     "c": "2026-12-23"
     },
     {
      "st": "patel",
@@ -818,7 +930,7 @@
      "st": "bazaar",
      "p": 1.49,
      "u": "400 g",
-     "c": "2026-12-22"
+     "c": "2026-12-23"
     }
    ]
   },
@@ -829,7 +941,7 @@
      "st": "bazaar",
      "p": 6.99,
      "u": "4 lb",
-     "c": "2026-12-22"
+     "c": "2026-12-23"
     }
    ]
   },
