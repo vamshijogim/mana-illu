@@ -7,7 +7,7 @@ import check_deals
 def merge(old, fl, T):
     new = copy.deepcopy(old); new['updated'] = T; n = 0; R = {g['g']: g for g in new['groceries']}
     for g in new['groceries']: g['o'] = [o for o in g['o'] if not o.get('e') or o['e'] >= T]
-    if fl.get('v') != 2: return new, 0
+    if fl.get('v') != 3: return new, 0
     for s in fl['S'].values():
         if s['e'] < T or s['st'] not in new['stores']: continue
         for x in s['L']:
