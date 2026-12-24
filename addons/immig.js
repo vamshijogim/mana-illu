@@ -54,7 +54,7 @@
     var ch = J && J.chart, mo = ch ? dt(ch.m + '-01').toLocaleDateString('en-US', { month: 'long', year: 'numeric' }) : '', cur = mine && ((ch && ch.use === 'filing' ? fil : fin) || fin) > mine;
     return E('section', 'card pad im-q', E('b', 'im-h', 'Green card line: EB-' + cat.slice(2) + ' India'), svg('<svg viewBox="0 0 320 140" role="img" aria-label="Line of dates">' + s + '</svg>'),
       mine ? E('p', 'im-big', cur ? 'Your date is current. Call the lawyer today.' : 'Your date is not current yet. Nothing to file this month.') : null,
-      E('p', 'mu', (ch ? 'For ' + mo + ', USCIS uses the ' + (ch.use === 'filing' ? '\u201cDates for Filing\u201d chart (orange).' : '\u201cFinal Action\u201d chart (green).') : '') + (mine && !cur ? ' The line can jump, stop or go back, so nobody can promise a year.' : '')),
+      E('p', 'mu', (ch ? 'For ' + mo + ', USCIS uses the ' + (ch.use === 'filing' ? '\u201cDates for Filing\u201d chart' + (fil ? ' (orange).' : '. Its date for India is on the bulletin page.') : '\u201cFinal Action\u201d chart (green).') : '') + (mine && !cur ? ' The line can jump, stop or go back, so nobody can promise a year.' : '')),
       E('div', 'chips', M.out(page('chart').u || 'https://www.uscis.gov/', 'USCIS chart page', 'chip', 'share'), e && e.u ? M.out(e.u, 'This month\u2019s bulletin', 'chip', 'share') : null));
   }
   function page(i) { return (J && J.pages || []).filter(function (p) { return p.id === i; })[0] || {}; }
@@ -71,10 +71,14 @@
     if (!J) return E('section', 'card pad', E('b', 'im-h', 'Law and rule updates'), E('p', 'mu', J === false ? 'The updates could not load. Check the internet and open this page again.' : 'Loading\u2026'));
     var K = []; J.news.forEach(function (x) { if (K.indexOf(x.k) < 0) K.push(x.k); }); if (filt && K.indexOf(filt) < 0) filt = '';
     var S = J.news.filter(function (x) { return !filt || x.k === filt; }), N = more ? S : S.slice(0, 5), h = Math.round((Date.now() - new Date(J.at)) / 36e5);
-    return E('section', 'card pad', E('b', 'im-h', 'Law and rule updates'), E('p', 'mu', 'Read from USCIS and Murthy Law Firm ' + (h < 1 ? 'just now' : h < 30 ? h + (h === 1 ? ' hour ago' : ' hours ago') : nice(new Date(J.at))) + '. Refreshed every morning.' + (h > 50 ? ' This is older than it should be.' : '') + (J.old && J.old.length ? ' Not read today: ' + J.old.join(', ') + '.' : '')),
+    return E('section', 'card pad', E('b', 'im-h', 'Law and rule updates'), E('p', 'mu', fresh(h)),
       E('div', 'im-f', [''].concat(K).map(function (k) { var b = E('button', 'chip' + (filt === k ? ' on' : ''), k || 'All'); b.type = 'button'; b.setAttribute('aria-pressed', filt === k); return M.on(b, function () { keep(function () { filt = k; more = false; }); }); })),
       N.map(function (x) { var a = M.out(x.u, '', 'im-n'); a.append(E('span', 'im-k', x.k), E('b', '', x.t), E('span', 'mu', nice(dt(x.d)) + ' \u00b7 ' + x.s)); return a; }),
       S.length > 5 ? M.on(E('button', 'btn s', more ? 'Show less' : 'Show all ' + S.length), function () { keep(function () { more = !more; }); }) : null);
+  }
+  function fresh(h) { // says for each source when it was really read
+    var bad = J.old || [], us = bad.filter(function (n) { return n !== 'Murthy' && n !== 'India dates'; }).length, mu = bad.indexOf('Murthy') >= 0, when = h < 1 ? 'just now' : h < 30 ? h + (h === 1 ? ' hour ago' : ' hours ago') : 'on ' + nice(new Date(J.at)), u = J.uscis ? 'on ' + nice(dt(J.uscis)) : '';
+    return (us ? (mu ? '' : 'Murthy Law Firm read ' + when + '. ') + (u ? 'USCIS last read ' + u + (us > 7 ? '; its site did not answer the last check.' : '; some of its pages did not answer the last check.') : 'USCIS did not answer the last check.') + ' For anything urgent, open the official page.' : 'Read from USCIS' + (mu ? ' ' : ' and Murthy Law Firm ') + when + '.') + (mu ? ' Murthy Law Firm did not answer the last check.' : '') + ' Checked every morning.' + (h > 50 ? ' This is older than it should be.' : '');
   }
   function check() { // his own questions: kept in his own Google account (MANA AGENT draft)
     var A = M.S.agent || {}, mine = (A.asks || []).filter(function (a) { return String(a.q || '').indexOf(PRE) === 0; }).slice().reverse(), ans = (A.cards || []).filter(function (c) { return c.kind === 'answer' && c.a && String(c.q || '').indexOf(PRE) === 0; });
@@ -88,7 +92,7 @@
   function dates() {
     var t = new Date(); t.setHours(0, 0, 0, 0); var src = []; Object.keys(M.D || {}).forEach(function (k) { if (Array.isArray(M.D[k])) M.D[k].forEach(function (x) { if (x && x.g === 'Immigration' && /^\d{4}-/.test(x.d || '')) src.push(x); }); });
     src = src.filter(function (x) { return dt(x.d) >= t; }).sort(function (a, b) { return a.d < b.d ? -1 : 1; }); if (!src.length) return null;
-    return E('section', 'card pad', E('b', 'im-h', 'Your dates'), E('div', 'im-tl', src.slice(0, 9).map(function (x) { var n = Math.round((dt(x.d) - t) / 864e5); return E('div', '', E('i'), E('b', '', nice(dt(x.d))), E('span', 'mu', n < 60 ? 'in ' + n + ' days' : n < 700 ? 'in ' + Math.round(n / 30.4) + ' months' : 'in ' + (n / 365).toFixed(1) + ' years'), E('p', '', x.t)); })));
+    return E('section', 'card pad', E('b', 'im-h', 'Your dates'), E('div', 'im-tl', src.slice(0, 9).map(function (x) { var n = Math.floor((dt(x.d) - t) / 864e5); /* dt() is noon, t is midnight */ return E('div', '', E('i'), E('b', '', nice(dt(x.d))), E('span', 'mu', n < 1 ? 'today' : n === 1 ? 'tomorrow' : n < 60 ? 'in ' + n + ' days' : n < 700 ? 'in ' + Math.round(n / 30.4) + ' months' : 'in ' + (n / 365).toFixed(1) + ' years'), E('p', '', x.t)); })));
   }
   function mine() { var N = notes(); if (!N) return M.cloud ? E('section', 'card pad', E('b', 'im-h', 'Your notes'), E('p', 'mu', 'Reading your notes\u2026')) : null;
     return E('details', 'card pad im-d', E('summary', '', 'Your own notes' + (N.d ? ' (updated ' + nice(dt(N.d)) + ')' : '')), N.L.map(function (l) { return E('p', '', l); })); }

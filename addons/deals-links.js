@@ -68,6 +68,7 @@
   function check(raw) {
     var s = String(raw || '').trim().replace(/^<|>$/g, ''), u;
     if (!s) return { ok: false, why: '' };
+    if (BAD && BAD[s]) return { ok: false, why: 'This deal has ended' };
     if (/^www\./i.test(s)) s = 'https://' + s;
     try { u = new URL(s); } catch (e) { return { ok: false, why: 'Not a link' }; }
     if (u.protocol !== 'https:') return { ok: false, why: 'Use the https link' };
@@ -234,10 +235,10 @@
   function OUT(u, t, c) { return BAD[u] ? null : M.out(u, t, c); }
   function prune(o) { if (Array.isArray(o)) { for (var i = o.length - 1; i >= 0; i--) { if (o[i] && typeof o[i] === 'object' && BAD[o[i].u]) o.splice(i, 1); else prune(o[i]); } } else if (o && typeof o === 'object') Object.keys(o).forEach(function (k) { prune(o[k]); }); return o; }
   // detail.json (tools/details.py, daily on GitHub): photos and the seller's words for local sales, single items for the stores in Sale dates
-  var DT = null, DTRY = 0; function loadDetail() { if (DT || Date.now() - DTRY < 15000) return; DTRY = Date.now(); fetch(LIVE_URL.replace('live.json', 'detail.json'), { cache: 'no-cache' }).then(function (r) { if (!r.ok) throw 0; return r.json(); }).then(function (j) { DT = j || {}; redraw(); }).catch(function () { DTRY = Date.now(); }); }
+  var DT = null, DTRY = 0; function loadDetail() { if (DT || Date.now() - DTRY < 15000) return; DTRY = Date.now(); fetch(LIVE_URL.replace('live.json', 'detail.json'), { cache: 'no-cache' }).then(function (r) { if (!r.ok) throw 0; return r.json(); }).then(function (j) { DT = prune(j || {}); redraw(); }).catch(function () { DTRY = Date.now(); }); }
   function pic(u, c) { if (!check(u).ok) return null; var i = document.createElement('img'); i.src = u; i.alt = ''; i.loading = 'lazy'; i.referrerPolicy = 'no-referrer'; i.className = c; i.onerror = function () { i.remove(); }; return i; }
   var SITES = null; function loadSites() { return fetch(LIVE_URL.replace('live.json', 'shops.json'), { cache: 'no-cache' }).then(function (r) { return r.ok ? r.json() : null; }).then(function (j) { SITES = j; }).catch(function () {}); }
-  function loadLinks() { return fetch(LIVE_URL.replace('live.json', 'links.json'), { cache: 'no-cache' }).then(function (r) { return r.ok ? r.json() : null; }).then(function (j) { if (!j || !j.dead) return; LK = j; BAD = {}; j.dead.concat(j.ended || []).forEach(function (u) { BAD[u] = 1; }); }).catch(function () {}); }
+  function loadLinks() { return fetch(LIVE_URL.replace('live.json', 'links.json'), { cache: 'no-cache' }).then(function (r) { return r.ok ? r.json() : null; }).then(function (j) { if (!j || !j.dead) return; LK = j; BAD = {}; j.dead.concat(j.ended || []).forEach(function (u) { BAD[u] = 1; }); [LV, DT, IT, FOUND].forEach(prune); /* lists that came first lose their dead rows too */ }).catch(function () {}); }
   function part(k, days, t0) { var p = LV && LV[k]; return p && ago(p.d || p.at, t0) <= days ? p : null; }
   function endTag(e, t0) { if (!e) return null; var n = Math.round((dayOf(e) - t0) / 864e5); return E('span', 'dx-tag' + (n <= 1 ? ' hot' : ''), n <= 0 ? 'Ends today' : n === 1 ? 'Ends tomorrow' : 'Ends ' + dayOf(e).toLocaleDateString('en-US', { month: 'short', day: 'numeric' })); }
   function codeBtn(code) {
@@ -500,7 +501,7 @@
       E('div', 'dx-n', 'Checked ' + readOn(c.d, t0) + (h.length > 2 ? '. Lowest in ' + h.length + ' checks: ' + usd(lo) : '. The price is checked every morning') + '. Your warehouse may still have the cards.'),
       E('div', 'dx-act', OUT(c.u, 'Open at Costco', 'btn')),
       o.length ? E('div', 'dx-list', E('b', '', 'Also seen, newest first'), o.map(function (x) { return funRow(x.t, 'Posted ' + readOn(x.d, t0) + (ago(x.d, t0) > 7 ? '. May have ended; open it to check' : ''), null, x.u); })) : null); }
-  function tripRow(x, t0) { var t = x.t.replace(/ or Vice Versa/i, '').replace(/ Airfares? on /i, ' on ').replace(/ BE \(/, ', basic fare (').replace(/^Round ?Trip /i, ''), pr = x.p ? '$' + x.p + (x.per ? ' ' + x.per : '') : x.o || ''; return E('div', 'dx-row', E('div', '', E('b', '', t), pr ? E('div', 'dx-price', E('span', 'dx-p sm', pr), x.was ? E('s', 'mu', x.was) : null) : null, E('div', 'dx-n', [x.s, (x.v === 'Slickdeals' ? 'posted ' : 'price read ') + readOn(x.d, t0)].filter(Boolean).join(' · ').replace(/^./, function (c) { return c.toUpperCase(); }))), check(x.u).ok ? OUT(x.u, 'Open', 'chip') : null); }
+  function tripRow(x, t0) { var t = tidy(x.t).replace(/ or Vice Versa/i, '').replace(/ Airfares? on /i, ' on ').replace(/ BE \(/, ', basic fare (').replace(/^Round ?Trip /i, ''), pr = x.p ? '$' + x.p + (x.per ? ' ' + x.per : '') : x.o || ''; return E('div', 'dx-row', E('div', '', E('b', '', t), pr ? E('div', 'dx-price', E('span', 'dx-p sm', pr), x.was ? E('s', 'mu', x.was) : null) : null, E('div', 'dx-n', [x.s, (x.v === 'Slickdeals' ? 'posted ' : 'price read ') + readOn(x.d, t0)].filter(Boolean).join(' · ').replace(/^./, function (c) { return c.toUpperCase(); }))), check(x.u).ok ? OUT(x.u, 'Open', 'chip') : null); }
   function md(s) { return dayOf(s).toLocaleDateString('en-US', { month: 'short', day: 'numeric' }); }
   function aveloSale(t0) { // Avelo's own sale, only while it can still be booked and only if it covers McKinney
     var a = funPart('av', 4, t0), s = a && a.sale; if (!s || dayOf(s.e) < t0) return null;

@@ -2,7 +2,8 @@
 """Immigration page, daily refresh, run by GitHub itself (tools/auto_deals.sh). No AI, no keys, nothing personal.
 Reads public pages only: USCIS alerts, USCIS news, USCIS Policy Manual updates, USCIS filing-chart page, USCIS guide pages
 (only their "Last Reviewed/Updated" date), Murthy Law Firm news. Keeps employment visa, green card, child-age, travel and student topics.
-Writes immig.json. A source that cannot be read keeps its last good data and is named in "old". It never guesses a date."""
+Writes immig.json. A source that cannot be read keeps its last good data and is named in "old". It never guesses a date.
+USCIS does not answer GitHub's computers, so "uscis" keeps the day its pages were last really read (by the morning job or by hand)."""
 import datetime as D, email.utils, html, json, os, re, subprocess, sys
 OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'immig.json')
 U = 'https://www.uscis.gov'
@@ -110,6 +111,6 @@ def main():
         if k in seen or x['d'] < lim or x['d'] > (today + D.timedelta(days=1)).isoformat() or re.search(SKIP, x['t'], re.I): continue
         seen.add(k); L.append(x)
     assert L or not prev, 'no news left'
-    json.dump({'at': D.datetime.now(D.timezone.utc).strftime('%Y-%m-%dT%H:%MZ'), 'old': bad, 'chart': ch, 'india': ind, 'pages': pages, 'news': L[:40]}, open(OUT, 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
+    json.dump({'at': D.datetime.now(D.timezone.utc).strftime('%Y-%m-%dT%H:%MZ'), 'old': bad, 'uscis': str(today) if len([n for n in bad if n not in ('Murthy', 'India dates')]) < 8 else old.get('uscis'), 'chart': ch, 'india': ind, 'pages': pages, 'news': L[:40]}, open(OUT, 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
     print('Immigration:', len(L), 'items; not read:', ', '.join(bad) or 'none')
 if __name__ == '__main__': main()

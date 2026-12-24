@@ -8,11 +8,15 @@
 const { chromium, devices } = require('playwright'), http = require('http'), fs = require('fs'), path = require('path'), { spawn } = require('child_process');
 const ROOT = path.resolve(__dirname, '../..'), LIVE = 'https://vamshijogim.github.io';
 const APPS = { food: '/mana-illu/food/', poker: '/mana-illu/poker/', vamfit: '/vamfit/', notes: '/learn-hub/', vibha: '/vibha/', jeevika: '/jeevika/' };
-const SEED = { vibha: { 'vibha.v6': '{}' }, jeevika: { arc1: '{"name":"Test"}' } }; // a device already in use, so the app itself opens
+// The hub's own page is private and not in this folder. With a private copy: HUB_PAGE=/path/page.html VIEW=deals node tools/check_all.js hub phone (never put that file in a repository)
+// Big apps can be split: SHARD=1/4 takes every fourth button of the first screen and all that opens from it.
+if (process.env.HUB_PAGE) APPS.hub = '/mana-illu/index.html';
+const VIEW = process.env.VIEW || '', [PART, PARTS] = (process.env.SHARD || '1/1').split('/').map(Number);
+const SEED = { vibha: { 'vibha.v6': '{}' }, jeevika: { arc1: '{"name":"Test"}' }, hub: { 'mana.k': 'K'.repeat(43) } }; // a device already in use, so the app itself opens
 const [app, size] = process.argv.slice(2), SECS = +process.env.SECS || 50;
 
 if (!app || !size) { // start one process per app and size, a few at a time
-  const jobs = []; for (const a of Object.keys(APPS)) if (!app || a === app || app === 'phone' || app === 'laptop') for (const s of ['phone', 'laptop']) if (!(app === 'phone' || app === 'laptop') || s === app) jobs.push([a, s]);
+  const jobs = []; for (const a of Object.keys(APPS).filter(a => a !== "hub")) if (!app || a === app || app === 'phone' || app === 'laptop') for (const s of ['phone', 'laptop']) if (!(app === 'phone' || app === 'laptop') || s === app) jobs.push([a, s]);
   let bad = 0, run = 0; const next = () => { const j = jobs.shift(); if (!j) { if (!run) { console.log(bad ? `NOT READY: ${bad} of the checks failed` : 'no fault found ("part" means some buttons were not reached: give it more time with SECS=150)'); process.exit(bad ? 1 : 0); } return; }
     run++; const c = spawn(process.execPath, [__filename, ...j]); let o = ''; c.stdout.on('data', d => o += d); c.stderr.on('data', d => o += d); c.on('close', x => { run--; if (x) bad++; process.stdout.write(o); next(); }); };
   for (let i = 0; i < 6; i++) next(); return;
@@ -23,26 +27,29 @@ const file = p => { p = decodeURIComponent(p); if (p.endsWith('/')) p += 'index.
 const srv = http.createServer((q, r) => { const f = file(q.url.split('?')[0]); if (!f.startsWith(ROOT) || !fs.existsSync(f) || fs.statSync(f).isDirectory()) { r.statusCode = 404; return r.end(); } r.setHeader('content-type', TYPE[f.split('.').pop()] || 'application/octet-stream'); r.end(fs.readFileSync(f)); });
 
 srv.listen(0, async () => {
-  const U = 'http://localhost:' + srv.address().port, bad = new Map(), fail = (w, d) => { const k = w + ': ' + d; bad.set(k, (bad.get(k) || 0) + 1); }, end = Date.now() + SECS * 1000;
+  const U = app === 'hub' ? LIVE : 'http://localhost:' + srv.address().port, /* the hub page carries its own address */ bad = new Map(), fail = (w, d) => { const k = w + ': ' + d; bad.set(k, (bad.get(k) || 0) + 1); }, end = Date.now() + SECS * 1000;
   const b = await chromium.launch(); let pressed = 0, all = 0, lost = 0;
   const o = size === 'phone' ? { ...devices['iPhone 13'], defaultBrowserType: undefined } : { viewport: { width: 1440, height: 800 } };
   const c = await b.newContext({ ...o, serviceWorkers: 'block', timezoneId: 'America/Chicago' }); c.setDefaultTimeout(1500);
-  await c.route('**/*', async r => { const u = new URL(r.request().url()); if (u.origin === U) return r.continue();
-    if (u.origin === LIVE) { const f = file(u.pathname); if (!fs.existsSync(f)) { fail('missing file', u.pathname); return r.fulfill({ status: 404 }); } return r.fulfill({ path: f, contentType: TYPE[f.split('.').pop()] || 'application/octet-stream', headers: { 'access-control-allow-origin': '*' } }); } r.abort(); });
+  await c.route('**/*', async r => { const u = new URL(r.request().url()); if (u.origin === U && app !== 'hub') return r.continue();
+    if (u.origin === LIVE) { const f = file(u.pathname); if (!fs.existsSync(f)) { if (!/jeevika-opps\.json/.test(f)) fail('missing file', u.pathname); return r.fulfill({ status: 404 }); } return r.fulfill({ path: f, contentType: TYPE[f.split('.').pop()] || 'application/octet-stream', headers: { 'access-control-allow-origin': '*' } }); }
+    if (app === 'hub' && u.host === 'script.google.com') { const q = JSON.parse(r.request().postData() || '{}'), E = JSON.stringify({ done: {}, add: [] }); return r.fulfill({ json: q.fn === 'page' ? { ok: fs.readFileSync(process.env.HUB_PAGE, 'utf8') } : q.fn === 'boot' ? { ok: { load: { edits: E }, jobs: {}, agent: {} } } : q.fn === 'load' ? { ok: { edits: E } } : q.fn === 'saveEdits' ? { ok: null } : { err: 'Unknown action' }, headers: { 'access-control-allow-origin': '*' } }); }
+    r.abort(); });
   await c.addInitScript(l => { for (const k in l) if (localStorage.getItem(k) == null) localStorage.setItem(k, l[k]);
     window.__out = []; window.open = u => { __out.push(String(u || '')); return null; }; window.print = () => {}; window.alert = () => {}; window.confirm = () => false; window.prompt = () => null;
     try { Object.defineProperty(navigator, 'share', { value: d => { __out.push('share ' + (d.text || '') + (d.url || '')); return Promise.resolve(); } }); navigator.clipboard.writeText = t => { __out.push('copy ' + t); return Promise.resolve(); }; } catch (e) {} }, SEED[app] || {});
   const p = await c.newPage(); let at = 'start';
   p.on('pageerror', e => fail('script error', e.message.slice(0, 140) + ' (after ' + at + ')'));
   p.on('response', r => { if (r.status() === 404 && r.url().startsWith(U) && !/jeevika-opps\.json/.test(r.url()))/* optional extra, the app does without it */ fail('missing file', r.url().slice(U.length).split('?')[0]); });
-  const open = async () => { await p.goto(U + APPS[app], { waitUntil: 'load' }); await p.waitForTimeout(1500); };
-  const look = async () => { for (const t of await p.evaluate(() => (window.__out || []).splice(0))) if (/github\.io/.test(t) && /^(share|copy)|wa\.me|whatsapp/.test(t)) fail('our web address in something shared', t.slice(0, 80) + ' (after ' + at + ')');
+  const open = async () => { await p.goto(U + APPS[app], { waitUntil: 'load' }); await p.waitForTimeout(1500); if (VIEW) { await p.waitForFunction(() => window.MANA_M && window.MANA_GO, null, { timeout: 9000 }); await p.evaluate(v => MANA_GO(v), VIEW); await p.waitForTimeout(700); } };
+  const look = async () => { for (const t of await p.evaluate(() => (window.__out || []).splice(0))) if (/github\.io/.test(t) && /^(share|copy)|wa\.me|whatsapp/.test(t) && !/^copy \S+(deals\.ics|\/vibha\/|\/jeevika\/)$/.test(t)/* the owner's own calendar feed; a girl's own app, which opens only after approval */) fail('our web address in something shared', t.slice(0, 80) + ' (after ' + at + ')');
     for (const [w, d] of await p.evaluate(([phone]) => { const out = [], see = e => { const r = e.getBoundingClientRect(), s = getComputedStyle(e); return r.width > 1 && r.height > 1 && s.visibility !== 'hidden' && s.opacity !== '0' && (!e.checkVisibility || e.checkVisibility()); };
       if (document.documentElement.scrollWidth > innerWidth + 1) out.push(['sideways scroll', document.documentElement.scrollWidth + ' on ' + innerWidth]);
       document.querySelectorAll('button,[role=button]').forEach(e => { if (!see(e)) return; const r = e.getBoundingClientRect(); if (phone && (r.height < 32 || r.width < 24)) out.push(['small button', (e.innerText || e.getAttribute('aria-label') || e.className).trim().slice(0, 40) + ' ' + Math.round(r.width) + 'x' + Math.round(r.height)]); if (!(e.innerText || '').trim() && !e.getAttribute('aria-label') && !e.title && !e.querySelector('img[alt]')) out.push(['button without a name', String(e.className || e.id)]); });
       document.querySelectorAll('a').forEach(e => { if (see(e) && !/^(https?:|mailto:|tel:|blob:|data:|sms:|#.|\.|\/|[a-z])/i.test(e.getAttribute('href') || '')) out.push(['link that goes nowhere', (e.innerText || '').trim().slice(0, 50)]); });
       document.querySelectorAll('#wk .day').forEach(r => { if (r.querySelectorAll('a[href*="youtu"]').length < 3) out.push(['menu day without 3 video links', r.innerText.slice(0, 40)]); });
-      return out; }, [size === 'phone'])) fail(w, d); };
+      document.querySelectorAll('#main .dx-card,#main .dx-row').forEach(c => { if (see(c) && !c.querySelector('a[href]') && c.querySelector('.dx-p,.dx-t')) out.push(['deal without a link', c.innerText.replace(/\s+/g, ' ').slice(0, 60)]); });
+      return out; }, [size === 'phone'])) fail(w, d + (VIEW ? ' (after ' + at + ')' : '')); };
 
   const list = async () => p.$$eval('button,[role=button],summary', E => E.filter(e => e.offsetParent && !e.disabled).map(x => ((x.innerText || x.getAttribute('aria-label') || x.title || x.id || '').trim().replace(/\s+/g, ' ').slice(0, 50)) + '|' + (x.closest('dialog,nav,section')?.id || '')));
   const press = async k => { at = '"' + k.split('|')[0] + '"'; const ok = await p.evaluate(k => { const e = [...document.querySelectorAll('button,[role=button],summary')].find(x => x.offsetParent && !x.disabled && (((x.innerText || x.getAttribute('aria-label') || x.title || x.id || '').trim().replace(/\s+/g, ' ').slice(0, 50)) + '|' + (x.closest('dialog,nav,section')?.id || '')) === k); if (!e) return false; e.click(); return true; }, k).catch(() => false); if (ok) { pressed++; await p.waitForTimeout(120); if (!p.url().startsWith(U + APPS[app])) await open(); await look(); } return ok; };
@@ -50,18 +57,19 @@ srv.listen(0, async () => {
     await open(); await look(); const text = await p.evaluate(() => document.body.innerText.trim().length); if (text < 60) fail('empty page', 'only ' + text + ' letters');
     if (await p.evaluate(() => !!document.querySelector('.gate,#gate') && !document.querySelector('nav button'))) fail('lock page', 'the app itself did not open');
     // press whatever is on the screen and not pressed yet; when a screen is done, take the known way to a button that is still open
-    const seen = new Set(), way = new Map(), first = await list(); first.forEach(k => way.set(k, [])); let here = [], tries = 0;
+    const seen = new Set(), way = new Map(), first = await list(); first.forEach((k, i) => { way.set(k, []); if (i % PARTS !== PART - 1 || (VIEW && /\|(nav|tabs|side|bar)|^(Home|Horoscope|Health|Food|Money|Tax|Immigration|Tools|Deals|Study Notes|Poker|More)\|/.test(k))) seen.add(k); }); let here = [], tries = 0;
     while (Date.now() < end) {
       const now = await list(); now.forEach(k => { if (!way.has(k)) way.set(k, here); });
       const k = now.find(k => !seen.has(k) && !/\|nav|\|tabs/.test(k)) || now.find(k => !seen.has(k));
-      if (k) { seen.add(k); if (await press(k)) here = [...(way.get(k) || []), k].slice(-5); continue; }
+      if (k) { seen.add(k); if (await press(k)) here = [...(way.get(k) || []), k].slice(-5);
+        if (VIEW && await p.evaluate(v => localStorage.getItem('hub_tab') !== v, VIEW).catch(() => true)) { await p.evaluate(v => { document.querySelectorAll('dialog[open]').forEach(d => d.close()); MANA_GO(v); }, VIEW).catch(open); await p.waitForTimeout(250); here = []; } continue; }
       const left = [...way.keys()].filter(k => !seen.has(k)); if (!left.length) break;
       await open(); here = []; const go = left[tries++ % left.length]; for (const w of way.get(go)) if (await press(w)) here.push(w);
       if (!(await list()).includes(go)) { seen.add(go); lost++; }
     }
     all = [...way.keys()].filter(k => !seen.has(k)).length;
   } catch (e) { fail('check stopped', e.message.split('\n')[0].slice(0, 160)); }
-  console.log(`${bad.size ? 'FAIL' : all || lost ? 'part' : 'ok  '} ${app} ${size}: ${pressed} buttons pressed${all ? ', ' + all + ' more not reached in ' + SECS + ' s' : lost ? '' : ', all reached'}${lost ? ', ' + lost + ' seen but not pressed' : ''}`);
+  console.log(`${bad.size ? 'FAIL' : all || lost ? 'part' : 'ok  '} ${app}${VIEW ? ' ' + VIEW : ''}${PARTS > 1 ? ' part ' + PART + '/' + PARTS : ''} ${size}: ${pressed} buttons pressed${all ? ', ' + all + ' more not reached in ' + SECS + ' s' : lost ? '' : ', all reached'}${lost ? ', ' + lost + ' seen but not pressed' : ''}`);
   for (const [k, n] of [...bad].slice(0, 25)) console.log('       ' + k + (n > 1 ? ' (' + n + ' times)' : '')); if (bad.size > 25) console.log('       and ' + (bad.size - 25) + ' more');
   await b.close(); process.exit(bad.size ? 1 : 0);
 });
