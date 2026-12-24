@@ -1,5 +1,5 @@
 {
- "at": "2026-12-24T21:11Z",
+ "at": "2026-12-24T21:29Z",
  "future": [],
  "apps": [
   {
@@ -17,19 +17,19 @@
   {
    "app": "jeevika",
    "size": "laptop",
-   "pressed": 373,
+   "pressed": 368,
    "faults": []
   },
   {
    "app": "jeevika",
    "size": "phone",
-   "pressed": 377,
+   "pressed": 402,
    "faults": []
   },
   {
    "app": "notes",
    "size": "laptop",
-   "pressed": 1042,
+   "pressed": 1036,
    "faults": [
     "missing file: /learn-hub/audio/maps/panel-sop-third-party.json",
     "missing file: /learn-hub/audio/maps/panel-sop-returnable-packaging.json"
@@ -38,7 +38,7 @@
   {
    "app": "notes",
    "size": "phone",
-   "pressed": 984,
+   "pressed": 988,
    "faults": [
     "missing file: /learn-hub/audio/maps/panel-sop-third-party.json",
     "missing file: /learn-hub/audio/maps/panel-sop-returnable-packaging.json"
@@ -47,13 +47,13 @@
   {
    "app": "poker",
    "size": "laptop",
-   "pressed": 322,
+   "pressed": 341,
    "faults": []
   },
   {
    "app": "poker",
    "size": "phone",
-   "pressed": 371,
+   "pressed": 364,
    "faults": [
     "small button: bet 22x35 (126 times)",
     "small button: pot 22x35 (64 times)"
@@ -62,13 +62,13 @@
   {
    "app": "vamfit",
    "size": "laptop",
-   "pressed": 433,
+   "pressed": 386,
    "faults": []
   },
   {
    "app": "vamfit",
    "size": "phone",
-   "pressed": 426,
+   "pressed": 381,
    "faults": []
   },
   {
