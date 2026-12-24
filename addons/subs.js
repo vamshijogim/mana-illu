@@ -19,7 +19,7 @@
     while ((m = re.exec(s))) { var d = m[4] + '-' + pad(m[2]) + '-' + pad(m[3]); if (d >= today) o.push([m[1].trim(), d, m[5].replace(/[()]/g, '').trim()]); } return o; }
   function when(d, today) { var n = gap(today, d); return day(d).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: n > 300 ? 'numeric' : undefined }) + ', ' + (n < 0 ? 'ended' : n === 0 ? 'today' : n === 1 ? 'tomorrow' : 'in ' + n + ' days'); }
   function form(x) {
-    var E = M.el, P = x ? x.per : 'm', a = M.field('What is it?', {}), b = M.field('Price ($)', { num: 1 }), c = M.field('Next charge, or the day the trial ends', { type: 'date' }), msg = E('p', 'mu'), row = E('div', 'chips');
+    var E = M.el, P = x ? x.per : 'm', a = M.field('What is it?', {}), b = M.field('Price ($)', { num: 1 }), c = M.field('Next charge, or the day the trial ends', { type: 'date' }), msg = E('p', 'mu'), row = E('div', 'chips'); row.style.margin = '12px 0';
     a.i.maxLength = 50; a.i.placeholder = 'e.g. Music app'; c.i.type = 'date'; if (x) { a.i.value = x.t; b.i.value = x.amt; c.i.value = x.n; } msg.setAttribute('role', 'status');
     function chips() { row.textContent = ''; Object.keys(PER).forEach(function (k) { var e = E('button', 'chip' + (P === k ? ' on' : ''), PER[k][0]); e.type = 'button'; e.setAttribute('aria-pressed', String(P === k)); M.on(e, function () { P = k; chips(); }); row.append(e); }); } chips();
     M.sheet(x ? 'Change ' + x.t : 'Add a subscription', [a, b, row, c, msg], function () {
