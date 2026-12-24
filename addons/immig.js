@@ -146,7 +146,7 @@
     hush(); if (!M.S.jobs && M.cloud && !asked) { asked = true; M.api('jobs', undefined, function (j) { if (j && !j.err) { M.S.jobs = j; if (M.view() === 'immig') again(); } }, function () {}); }
     var T0 = [['now', 'Today'], ['h1b', 'Change to H-1B'], ['ask', 'Ask first'], ['law', 'Lawyers'], ['off', 'Official pages']];
     var bar = E('div', 'im-tabs', T0.map(function (x) { var b = E('button', tab === x[0] ? 'on' : '', x[1]); b.type = 'button'; b.setAttribute('aria-pressed', tab === x[0]); return M.on(b, function () { hush(); tab = x[0]; M.draw(); scrollTo(0, 0); }); })), k;
-    if (tab === 'now') k = [E('div', 'im-2', E('div', '', queue(), forUs(), news()), E('div', '', check(), dates(), mine()))];
+    if (tab === 'now') k = [window.MANA_STAGE ? MANA_STAGE.immBlock(page) : null, E('div', 'im-2', E('div', '', queue(), forUs(), news()), E('div', '', check(), dates(), mine()))];
     else if (tab === 'h1b') { var h = h1b(); k = [h[0], E('div', 'im-2', E('div', '', h[1], h[2]), E('div', '', h[3], h[4]))]; }
     else if (tab === 'ask') k = [E('div', 'im-2 a', askTab())];
     else if (tab === 'law') k = lawTab();

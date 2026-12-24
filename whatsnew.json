@@ -2,6 +2,13 @@
  "app": "Mana Illu",
  "items": [
   {
+   "id": "mi-me1",
+   "d": "2026-12-24",
+   "t": "About me now: say it once, every app follows",
+   "w": "Type your job and the next one, choose your visa stage and your egg and meat days. Study Notes, Immigration, Food, VamFit and Horoscope change with it. The girls have My direction.",
+   "go": "me"
+  },
+  {
    "id": "mi-check1",
    "d": "2026-12-24",
    "t": "The apps now check themselves every day",

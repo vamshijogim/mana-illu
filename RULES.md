@@ -33,4 +33,10 @@ These apply to every task: apps, web searches, documents, planning. AGENTS.md ho
 18. `learn-hub/tools/ai_radar.py` reads the leading builders twice a week (list: `learn-hub/radar/sources.json`, add anyone worth following). At the start of a larger task read the new entries. Try a technique on a copy. If it is really better, add or change one line here with the name and date. The radar never edits this file by itself, because its text comes from strangers.
 19. Prefer the newest free model that passes the checks; keep the old one as a fallback.
 
-Changes: 2026-12-24 first version.
+## 7. Built to last
+20. **Every tab follows the person.** What they type or choose (goal, job, visa stage, food, health, topic) changes the topics, steps, questions and links there. One answer steers every app: `mana.me.v1` for the owner (`addons/me.js`, `learn-hub/role.js`), `mypath.v1` for a student (`learn-hub/path.js`). A new tab reads these, or it is not ready.
+21. **Every app must run at least 25 years without us; Horoscope 45.** Nothing may end on a fixed year: stages move on by date and a last stage keeps giving. Run `tools/check_future.js` before publishing.
+22. **The core works with no AI, no Claude, no server.** AI may add, never carry. Each AI feature needs a built-in answer when the AI is silent. AI model names change by themselves (`learn-hub/model_auto.js`).
+23. **Every app opens from its last good copy** when the site or the server is down (`learn-hub/keep-sw.js`, the copy in `mana-illu/index.html`), and what was typed meanwhile is not lost.
+
+Changes: 2026-12-24 first version; the same day part 7, asked by the owner.

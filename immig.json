@@ -73,6 +73,54 @@
    "t": "Change of address (AR-11)",
    "u": "https://www.uscis.gov/addresschange",
    "d": "2026-11-23"
+  },
+  {
+   "id": "aos",
+   "t": "Green card form I-485",
+   "u": "https://www.uscis.gov/i-485",
+   "d": null
+  },
+  {
+   "id": "trip",
+   "t": "Travel papers and re-entry permit",
+   "u": "https://www.uscis.gov/i-131",
+   "d": null
+  },
+  {
+   "id": "ead",
+   "t": "Work card",
+   "u": "https://www.uscis.gov/i-765",
+   "d": null
+  },
+  {
+   "id": "card",
+   "t": "Renew or replace a green card",
+   "u": "https://www.uscis.gov/i-90",
+   "d": null
+  },
+  {
+   "id": "gcr",
+   "t": "Rights and duties of a green card holder",
+   "u": "https://www.uscis.gov/green-card/after-we-grant-your-green-card",
+   "d": null
+  },
+  {
+   "id": "cit",
+   "t": "How to become a US citizen",
+   "u": "https://www.uscis.gov/citizenship",
+   "d": null
+  },
+  {
+   "id": "n400",
+   "t": "Citizenship form N-400",
+   "u": "https://www.uscis.gov/n-400",
+   "d": null
+  },
+  {
+   "id": "rel",
+   "t": "Bring a relative (I-130)",
+   "u": "https://www.uscis.gov/i-130",
+   "d": null
   }
  ],
  "news": [

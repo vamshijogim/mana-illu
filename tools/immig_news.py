@@ -17,7 +17,16 @@ PAGES = [ # id, name, address
     ['cspa', 'Children turning 21 (CSPA)', U + '/green-card/green-card-processes-and-procedures/child-status-protection-act-cspa'],
     ['eb1', 'EB-1 green card', U + '/working-in-the-united-states/permanent-workers/employment-based-immigration-first-preference-eb-1'],
     ['chart', 'Which visa bulletin chart to use this month', U + '/green-card/green-card-processes-and-procedures/visa-availability-priority-dates/adjustment-of-status-filing-charts-from-the-visa-bulletin'],
-    ['addr', 'Change of address (AR-11)', U + '/addresschange']]
+    ['addr', 'Change of address (AR-11)', U + '/addresschange'],
+    # for the steps that change with "Where I am now" (addons/me.js)
+    ['aos', 'Green card form I-485', U + '/i-485'],
+    ['trip', 'Travel papers and re-entry permit', U + '/i-131'],
+    ['ead', 'Work card', U + '/i-765'],
+    ['card', 'Renew or replace a green card', U + '/i-90'],
+    ['gcr', 'Rights and duties of a green card holder', U + '/green-card/after-we-grant-your-green-card'],
+    ['cit', 'How to become a US citizen', U + '/citizenship'],
+    ['n400', 'Citizenship form N-400', U + '/n-400'],
+    ['rel', 'Bring a relative (I-130)', U + '/i-130']]
 TOPICS = [ # first match wins
     ['Bulletin', r'visa bulletin|priority date|filing chart'],
     ['Child turning 21', r'\bcspa\b|child status|aging out|age.?out'],
