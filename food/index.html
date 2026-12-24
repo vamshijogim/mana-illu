@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Food plan</title><script src="../fresh.js?v=1" data-build="ba8971f0bc" defer></script><meta property="og:title" content="Food plan for the week"><meta property="og:description" content="Tap here, then tap any dish for its video."><meta property="og:type" content="website"><meta property="og:image" content="https://vamshijogim.github.io/mana-illu/food/card.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Food plan"><link rel="apple-touch-icon" href="../icon-180.png">
+<title>Food plan</title><script src="../fresh.js?v=1" data-build="7dbe84a72c" defer></script><meta property="og:title" content="Food plan for the week"><meta property="og:description" content="Tap here, then tap any dish for its video."><meta property="og:type" content="website"><meta property="og:image" content="https://vamshijogim.github.io/mana-illu/food/card.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Food plan"><link rel="apple-touch-icon" href="../icon-180.png">
 
 <style>
 :root{color-scheme:light;--bg:#f5f5f7;--ink:#1d1d1f;--mu:#6e6e73;--card:#fff;--ln:#e3e3e8;--soft:#f2f2f5;--ac:#0b7a45;--acs:#e5f4ec;--pill:#e8e8ed;--sh:0 1px 2px rgba(0,0,0,.04),0 6px 18px rgba(0,0,0,.05)}
@@ -264,7 +264,7 @@ function openCopy(n){const from=n>1?mon:sel,box=$('cpl'),d=t=>fmt(t,{month:'shor
     const w=(t-monOf(TODAY))/DAY/7;x.append(el('b',n>1?(w===0?'This week: ':w===1?'Next week: ':'')+d(t)+' to '+d(t+6*DAY):(t===TODAY?'Today, ':t===TODAY+DAY?'Tomorrow, ':'')+fmt(t,{weekday:'long',month:'short',day:'numeric'})));
     const note=[f?'This week is final.':'',own?(n>1?own+' of 21 dishes there are your own picks.':'You already picked dishes there.'):'',mt&&![2,4,6].includes(dow(t))?'A veg day for you; this menu has '+mt+'.':''].filter(Boolean).join(' ');if(note)x.append(el('span',note,'mu'));
     b.onclick=()=>{if((own||f)&&!b.dataset.ok){b.dataset.ok=1;b.textContent='Yes, replace';return}copyDays(from,t,n)};r.append(x,b);box.append(r)});
-  $('cpd').showModal();$('cpd').scrollTop=0}
+  place($('cpd'));$('cpd').showModal();$('cpd').scrollTop=0}
 $('cpW').onclick=()=>openCopy(7);$('cpD').onclick=()=>openCopy(1);$('cpx').onclick=()=>$('cpd').close();
 $('dx').onclick=()=>$('dlg').close();
 
