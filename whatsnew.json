@@ -2,6 +2,13 @@
  "app": "Mana Illu",
  "items": [
   {
+   "id": "mi-subs1",
+   "d": "2026-12-24",
+   "t": "Subscriptions and renewals",
+   "w": "Money, below Balances. Type each one once: you see the next charge, the cost of a year, free trials that end soon, and price rises.",
+   "go": "money"
+  },
+  {
    "id": "mi-follow1",
    "d": "2026-12-24",
    "t": "Follow a YouTube host",
