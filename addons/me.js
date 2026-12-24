@@ -3,7 +3,7 @@
    The answers are private: this device (mana.me.v1) and the family's own private save (edits.me). This file holds none of them. General information, not legal advice. */
 (function () {
   'use strict';
-  var VER = 'me-1.0 (2026-12-24)', M = null, KEY = 'mana.me.v1';
+  var VER = 'me-1.1 (2026-12-24)', M = null, KEY = 'mana.me.v1';
   // Visa stages. s: steps [title, why], q: questions for a lawyer, p: official pages (ids in immig.json)
   var ST = [
     { id: 'l1', n: 'L-1, green card step 1 (I-140) waiting', s: [['Keep the job and the duties the same as in the petition', 'A new title, city or employer can matter. Ask the lawyer before you say yes.'], ['Keep every approval paper and pay slip', 'The next steps ask for them again.'], ['Watch the bulletin each month', 'It tells when the last step may be filed.'], ['Ask for a plan B before L-1 ends', 'L-1A stops at seven years.']], q: ['When does my L-1 time end, to the day?', 'What is our plan B, and when must it start?', 'What happens to my children at 21?'], p: ['l1a', 'eb1', 'chart', 'cspa'] },
@@ -21,7 +21,9 @@
   function get() { var a = local(), b = own(M && M.S.edits && M.S.edits.me); return (b.at || 0) > (a.at || 0) ? b : a; }
   function sync() { var g = get(); if (!g.at) return; if ((local().at || 0) < g.at) put(g); if (M.S.edits && (own(M.S.edits.me).at || 0) < g.at) { M.S.edits.me = g; M.save(); } }
   function set(p) { var o = Object.assign({}, get(), p); if (o.next !== get().next) delete o.ai; o.at = Date.now(); put(o); if (M.S.edits) { M.S.edits.me = o; M.save(); } try { document.dispatchEvent(new CustomEvent('mana-me', { detail: o })); } catch (e) {} return o; }
-  function stage() { var id = get().imm; return ST.filter(function (x) { return x.id === id; })[0] || null; }
+  // Nothing typed yet: start from what the family's own private page already says. Read here on the device, never written into this file.
+  function known() { var t = ''; try { t = JSON.stringify(M.D || {}); } catch (e) {} return /\bL-?1A?\b/i.test(t) && !/I-485 (was )?(filed|receipt)/i.test(t) ? 'l1' : ''; }
+  function stage() { var id = get().imm || known(); return ST.filter(function (x) { return x.id === id; })[0] || null; }
   function clean(s) { return String(s || '').replace(/[<>`{}]/g, '').replace(/\s+/g, ' ').trim().slice(0, 160); }
   function chips(E, list, on, tap) { return E('div', 'chips', list.map(function (x) { var b = E('button', 'chip' + (on(x) ? ' on' : ''), x[1] === undefined ? x[0] : x[2] || x[1]); b.type = 'button'; b.setAttribute('aria-pressed', !!on(x)); return M.on(b, function () { tap(x); }); })); }
   function view() {
@@ -29,20 +31,20 @@
     function again(msg) { var y = scrollY; M.draw(); scrollTo(0, y); if (msg) M.say(msg); }
     function field(id, label, val, ph, list) { var i = E('input', 'inp'); i.id = id; i.type = 'text'; i.maxLength = 160; i.value = val || ''; i.placeholder = ph; if (list) i.setAttribute('list', list); var l = E('label', 'me-l', label); l.htmlFor = id; return E('div', '', l, i); }
     var dl = E('datalist'); dl.id = 'meDL'; ((R && R.names) || []).forEach(function (n) { var x = E('option'); x.value = n; dl.append(x); });
-    var job = E('section', 'card pad', E('b', 'me-h', 'My job'), E('p', 'mu', 'Study Notes builds your weekly plan, lessons and questions from this.'), field('meNow', 'I am now', o.now, 'e.g. Director', 'meDL'), field('meNext', 'I want next', o.next, 'e.g. Vice president', 'meDL'), dl,
+    var job = E('section', 'card pad', E('b', 'me-h', 'My job'), E('p', 'mu', 'Study Notes builds your weekly plan, lessons and questions from this.'), field('meNow', 'I am now', o.now || (R && R.now0) || '', 'e.g. Director', 'meDL'), field('meNext', 'I want next', o.next || (R && R.next0) || '', 'e.g. Vice president', 'meDL'), dl,
       E('div', 'me-b', M.on(E('button', 'btn', 'Save my job'), function () { var a = clean(document.getElementById('meNow').value).slice(0, 60), b = clean(document.getElementById('meNext').value).slice(0, 60); if (!a && !b) return M.say('Type your job first.'); set({ now: a, next: b }); again('Saved. Study Notes now fits: ' + (b || a)); })));
-    if (R && (o.now || o.next)) { var P = R.plan(); job.append(E('div', 'me-o', E('b', '', 'Next: ' + (o.next || R.step().n)), E('p', '', P.north_star), E('ul', '', P.this_week.map(function (t) { return E('li', '', t.t); })), M.on(E('button', 'btn s', 'Open my plan'), function () { location.href = 'https://vamshijogim.github.io/learn-hub/#roadmap'; }))); }
-    var im = E('section', 'card pad', E('b', 'me-h', 'My visa stage'), E('p', 'mu', 'The Immigration tab shows the steps, questions and pages for this stage.'), chips(E, ST.map(function (x) { return [x.id, x.n]; }), function (x) { return o.imm === x[0]; }, function (x) { set({ imm: x[0] }); again('Saved. Immigration now fits this stage.'); }));
+    if (R) { var P = R.plan(); job.append(E('div', 'me-o', E('b', '', 'Next: ' + (o.next || R.step().n)), E('p', '', P.north_star), E('ul', '', P.this_week.map(function (t) { return E('li', '', t.t); })), M.on(E('button', 'btn s', 'Open my plan'), function () { location.href = 'https://vamshijogim.github.io/learn-hub/#roadmap'; }))); }
+    var im = E('section', 'card pad', E('b', 'me-h', 'My visa stage'), E('p', 'mu', 'The Immigration tab shows the steps, questions and pages for this stage.'), chips(E, ST.map(function (x) { return [x.id, x.n]; }), function (x) { return (o.imm || known()) === x[0]; }, function (x) { set({ imm: x[0] }); again('Saved. Immigration now fits this stage.'); }));
     if (st) im.append(M.on(E('button', 'btn s', 'Open my steps'), function () { M.go('immig'); }));
     var nv = Array.isArray(o.nv) ? o.nv : STD, fd = E('section', 'card pad', E('b', 'me-h', 'My food'), E('p', 'mu', 'Days with egg, chicken or fish. Every other day is veg. Food and VamFit both follow.'),
       chips(E, DAY.map(function (x) { return [x[1], x[0]]; }), function (x) { return nv.indexOf(x[0]) >= 0; }, function (x) { var n = nv.slice(), i = n.indexOf(x[0]); if (i < 0) n.push(x[0]); else n.splice(i, 1); set({ nv: n }); again('Saved. Dinners follow these days.'); }),
       field('meNo', 'Never show dishes with', o.no, 'e.g. noodles, mushroom, peanut'), E('div', 'me-b', M.on(E('button', 'btn', 'Save my food'), function () { set({ no: clean(document.getElementById('meNo').value) }); again('Saved. Dishes with those words are left out.'); }), M.on(E('button', 'btn s', 'Open the week'), function () { location.href = 'https://vamshijogim.github.io/mana-illu/food/'; })));
     var fo = E('section', 'card pad', E('b', 'me-h', 'What matters most now'), E('p', 'mu', 'Horoscope opens on this topic.'), chips(E, FOC, function (x) { return (o.foc || '') === x[0]; }, function (x) { set({ foc: x[0] }); again('Saved.'); }), M.on(E('button', 'btn s', 'Open Horoscope'), function () { M.go('jy'); }));
-    return [E('p', 'mu', 'When life changes, change it here once.'), E('div', 'me-g', E('div', '', job, fo), E('div', '', im, fd))];
+    return [E('p', 'mu', 'Already filled in from what Mana Illu knows. Nothing to do. Change it only when life changes.'), E('div', 'me-g', E('div', '', job, fo), E('div', '', im, fd))];
   }
   // the block on top of the Immigration tab
   function immBlock(page) {
-    var E = M.el, st = stage(), sel = E('select', 'inp'); sel.id = 'meImm'; [['', 'Choose your stage']].concat(ST.map(function (x) { return [x.id, x.n]; })).forEach(function (x) { var p = E('option', '', x[1]); p.value = x[0]; if ((get().imm || '') === x[0]) p.selected = true; sel.append(p); });
+    var E = M.el, st = stage(), sel = E('select', 'inp'); sel.id = 'meImm'; [['', 'Choose your stage']].concat(ST.map(function (x) { return [x.id, x.n]; })).forEach(function (x) { var p = E('option', '', x[1]); p.value = x[0]; if ((get().imm || known()) === x[0]) p.selected = true; sel.append(p); });
     sel.onchange = function () { set({ imm: sel.value }); M.draw(); }; var l = E('label', 'me-l', 'Where I am now'); l.htmlFor = 'meImm';
     var box = E('section', 'card pad', l, sel); if (!st) { box.append(E('p', 'mu', 'Pick it once. The steps and questions below change with it.')); return box; }
     var pg = st.p.map(page).filter(function (p) { return p && p.u; });
@@ -52,9 +54,9 @@
   var CSS = '.me-g{display:grid;gap:14px;margin-top:10px}@media(min-width:900px){.me-g{grid-template-columns:1fr 1fr;align-items:start}}.me-g>div>section+section{margin-top:14px}.me-h{display:block;font-size:18px;margin:4px 0}.me-l{display:block;font-weight:600;margin:12px 0 4px}.me-g .inp,#meImm{width:100%;min-height:46px;font-size:16px;box-sizing:border-box}.me-b{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}.me-g .btn,.me-g .chip{min-height:44px}.me-g section>.btn{margin-top:12px}.me-o{margin-top:14px;padding-top:12px;border-top:1px solid rgba(128,128,128,.25)}.me-o ul,.me-q{padding-left:20px;margin:6px 0 12px}.me-s{padding-left:22px;margin:6px 0 12px}.me-s li{margin:8px 0}.me-s span{display:block;opacity:.8}.me-g .chips{flex-wrap:wrap;display:flex;gap:8px;overflow:visible}.me-g .chip{white-space:normal;text-align:left}';
   (window.MANA_ADDONS = window.MANA_ADDONS || []).push({ id: 'me', ver: VER, titles: { me: 'About me now' }, views: { me: view }, init: function (m) {
     M = m; M.P.me = 'M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM4 20c1.2-3.6 4.2-5 8-5s6.8 1.4 8 5'; var s = document.createElement('style'); s.textContent = CSS; document.head.append(s); sync();
-    if (!window.MANA_ME) { var j = document.createElement('script'); j.src = '/learn-hub/role.js?v=1'; j.onload = function () { if (M.view() === 'me') M.draw(); }; document.head.append(j); }
+    if (!window.MANA_ME) { var j = document.createElement('script'); j.src = '/learn-hub/role.js?v=2'; j.onload = function () { if (M.view() === 'me') M.draw(); }; document.head.append(j); }
     var o = M.V.home; if (typeof o === 'function') M.V.home = function () { var r = o.apply(this, arguments); try { // phone and laptop: a row above the app tiles
-      var g = get(), E = M.el, b = E('button', 'card pad im-card', E('i', '', M.ico('me')), E('span', '', E('b', '', 'About me now'), E('small', '', g.next ? 'Next: ' + g.next + '. Tap when something changes' : 'Job, visa stage, food days. The apps follow it'))), ap = r.filter(function (x) { return x && x.classList && x.classList.contains('apptop'); })[0]; b.type = 'button'; M.on(b, function () { M.go('me'); }); if (ap) ap.prepend(b); else r.splice(1, 0, b); } catch (e) { console.log('Mana me', e); } return r; };
+      var g = get(), E = M.el, b = E('button', 'card pad im-card', E('i', '', M.ico('me')), E('span', '', E('b', '', 'About me now'), E('small', '', g.next ? 'Next: ' + g.next + '. Tap when something changes' : 'Filled in. Tap only when something changes'))), ap = r.filter(function (x) { return x && x.classList && x.classList.contains('apptop'); })[0]; b.type = 'button'; M.on(b, function () { M.go('me'); }); if (ap) ap.prepend(b); else r.splice(1, 0, b); } catch (e) { console.log('Mana me', e); } return r; };
     if (M.BUILT) M.BUILT.splice(Math.max(0, M.BUILT.length - 1), 0, ['About me now: say it once, every app follows', 'Home, above your apps', 'me']);
   } });
 })();
