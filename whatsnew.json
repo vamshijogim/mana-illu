@@ -2,6 +2,13 @@
  "app": "Mana Illu",
  "items": [
   {
+   "id": "mi-food9",
+   "d": "2026-12-23",
+   "t": "Food: copy a week or a day",
+   "w": "Copy this week puts the same menu in another week, Copy this day in another day, with Undo. Dishes you add to your playlists now reach the menu by themselves.",
+   "go": "food"
+  },
+  {
    "id": "mi-food8",
    "d": "2026-12-23",
    "t": "Food: many more dishes, no quick repeats",
