@@ -2,6 +2,20 @@
  "app": "Mana Illu",
  "items": [
   {
+   "id": "mi-food8",
+   "d": "2026-12-23",
+   "t": "Food: many more dishes, no quick repeats",
+   "w": "377 more dishes from your playlists, for breakfast, lunch and dinner. Foods you add under What should I do? now show here, in the week and in the shopping list.",
+   "go": "food"
+  },
+  {
+   "id": "mi-deals6",
+   "d": "2026-12-23",
+   "t": "Deals: single items with prices",
+   "w": "Sale dates list the items on sale. Local sales show photos and what is there. Returns start with the shops closest to home.",
+   "go": "deals"
+  },
+  {
    "id": "mi-poker4",
    "d": "2026-12-23",
    "t": "Poker: learn it by playing",
