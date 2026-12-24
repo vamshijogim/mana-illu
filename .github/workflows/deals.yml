@@ -1,7 +1,12 @@
 name: Daily deals refresh
 on:
   schedule:
-    - cron: "43 9 * * *"   # 3:43 AM Central in winter, 4:43 AM in summer
+    # GitHub skips or delays clock times when it is busy, so there are five. The first one that runs does the work; the others see today's date and stop.
+    - cron: "43 8 * * *"
+    - cron: "13 10 * * *"
+    - cron: "27 12 * * *"
+    - cron: "51 15 * * *"
+    - cron: "19 20 * * *"
   workflow_dispatch:
   push:
     branches: [main]
@@ -20,4 +25,5 @@ jobs:
         run: |
           git clone --depth 1 "https://x-access-token:${TOKEN}@github.com/${GITHUB_REPOSITORY}.git" app
           cd app
+          if [ "${{ github.event_name }}" = "schedule" ] && python3 tools/done_today.py; then exit 0; fi
           bash tools/auto_deals.sh

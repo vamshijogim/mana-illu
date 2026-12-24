@@ -18,6 +18,11 @@ Written so a person or any AI coding tool can take over. Nothing here depends on
 - Food and Poker pages: run `python tools/stamp.py` before publishing. Without it an open tab keeps the old page (this happened on 2026-12-23).
 - Poker lessons: `poker/school.js` (scenes, questions, quick games, word list). After changing a spoken line, save `PokerCoach.guide.lines(PokerCoach.PK)` as lines.json and run `tools/poker_voice.py`; only new lines are recorded.
 - Food list: `vamfit/.github/workflows/food.yml`. Study Notes: `learn-hub/.github/workflows/` (needs the repository secret GEMINI_API_KEY).
+- Clock times on GitHub are often late or skipped, so deals, food, lessons and fliers each have several. `tools/done_today.py` (deals) and `vamfit/docs/ran.txt` (food) stop the second run of a day.
+- Lessons: `learn-hub/tools/autolessons.mjs` writes missing class lessons (`lessons-src/todo.json`) and SAP lessons (`lessons-src/sap.json`) with three free models in turn. `lessons-src/status.json` says how many were really made and what each model answered. SAP lessons have their own list, `concepts/sap.json`, so the kids' apps never show them.
+- Fliers: `learn-hub/tools/fliers.py` reads grocery fliers twice with the free Google AI and writes `learn-hub/fliers.json`; `tools/merge_fliers.py` puts them into `deals.json` after `check_deals.py` agrees.
+- Exercise and dinner videos: `vamfit/pick_videos.py` writes `vamfit/docs/videos.js` (all apps read it). `python3 pick_videos.py list` shows every choice, `SAY` in the file gives a clearer search name, `--test` checks the rules.
+- Work mentor: text in `learn-hub/tools/lead_lessons.py`, page `learn-hub/lead.js`. After a change run lead_lessons.py, cx_voice.py, lead_audio.py in that order.
 - GitHub switches scheduled jobs off after 60 days without repository activity. The daily commits count as activity.
 
 ## How to make a change

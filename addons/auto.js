@@ -5,8 +5,9 @@
   'use strict';
   var B = 'https://vamshijogim.github.io/', T = { free: ['Runs without Claude', '#15803d'], next: ['Needs Claude today, free version ready or planned', '#b45309'], claude: ['Needs Claude or another AI', '#b91c1c'] }, C = null, D = {};
   function get(p) { return fetch(B + p + '?' + Math.floor(Date.now() / 3e5), { cache: 'no-store' }).then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; }); }
-  function load(M, done) { Promise.all([get('mana-illu/runs.json'), get('mana-illu/auto.json'), get('vamfit/food.json'), get('learn-hub/ideas/ideas.json')]).then(function (r) {
+  function load(M, done) { Promise.all([get('mana-illu/runs.json'), get('mana-illu/auto.json'), get('vamfit/food.json'), get('learn-hub/ideas/ideas.json'), get('learn-hub/lessons-src/status.json'), get('learn-hub/library/news.json')]).then(function (r) {
     C = r[0]; if (r[1] && r[1].deals) { D.deals = r[1].deals.at; D.old = r[1].deals.old || []; D.of = r[1].deals.of; } if (r[2]) D.food = r[2].checked; if (r[3]) D.notes = r[3].updated || r[3].date || r[3].at || '';
+    if (r[4]) { D.lessons = r[4].day; D.made = r[4]; } if (r[5]) D.news = r[5].updated;
     var j = M.S && M.S.jobs, s = j && j.snap && String(j.snap.text || '').match(/cloud-merged (\d{4}-\d\d-\d\d)/); if (s) D.memory = s[1]; done(); }); }
   function when(v) { // "Today", "Yesterday" or the date, and whether it is late
     if (!v) return null; var d = new Date(String(v).slice(0, 10) + 'T12:00'), n = new Date(); n.setHours(12, 0, 0, 0); if (isNaN(d)) return null; var a = Math.round((n - d) / 864e5);
@@ -18,8 +19,8 @@
       var out = [E('p', 'mu', 'If Claude stopped today, the first group carries on.')];
       ['free', 'next', 'claude'].forEach(function (k) { var L = C.items.filter(function (x) { return x.s === k; }); if (!L.length) return;
         var h = E('b', 'aut-h', T[k][0] + ' \u00b7 ' + L.length); h.style.borderColor = T[k][1];
-        out.push(E('section', 'card pad', h, L.map(function (x) { var w = x.date && when(D[x.date]), late = w && w.a > 2;
-          var extra = x.date === 'deals' && D.old && D.old.length ? (D.of - D.old.length) + ' of ' + D.of + ' parts were read; the rest kept their last good copy.' : '';
+        out.push(E('section', 'card pad', h, L.map(function (x) { var w = x.date && when(D[x.date]), late = w && w.a > (x.max || 2);
+          var extra = x.date === 'deals' && D.old && D.old.length ? (D.of - D.old.length) + ' of ' + D.of + ' parts were read; the rest kept their last good copy.' : x.date === 'lessons' && D.made ? D.made.made + ' made in the last run, ' + (D.made.missing + D.made.sapMissing) + ' still to come.' : '';
           return E('div', 'aut-r', E('b', '', x.t), E('span', 'mu', x.by), x.w ? E('span', '', x.w) : null, extra ? E('span', '', extra) : null,
             w ? E('span', late ? 'aut-l' : 'aut-k', (late ? 'Late: last ran ' : 'Last ran ') + w.t) : x.date ? E('span', 'mu', 'No run seen yet') : null); }))); });
       out.push(E('section', 'card pad', E('b', '', 'Track what you approve'), E('p', 'mu', 'Tap Build this on an idea. It moves to Waiting, then to Built with a button that opens it.'), M.on(E('button', 'btn', 'Open your approved ideas'), function () { M.go('tools'); })));

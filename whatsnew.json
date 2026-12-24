@@ -2,6 +2,13 @@
  "app": "Mana Illu",
  "items": [
   {
+   "id": "mi-lead1",
+   "d": "2026-12-24",
+   "t": "Work mentor, and a real video for every exercise",
+   "w": "Study Notes, Program Manager: 17 leadership lessons to watch or just listen to. Exercises and dinners now open one chosen video instead of a search page.",
+   "go": "notes"
+  },
+  {
    "id": "mi-check1",
    "d": "2026-12-23",
    "t": "Full check of every screen",

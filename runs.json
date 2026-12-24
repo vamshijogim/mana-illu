@@ -1,5 +1,5 @@
 {
- "checked": "2026-12-23",
+ "checked": "2026-12-24",
  "items": [
   {
    "t": "Mana Illu, VamFit, Poker and Study Notes",
@@ -30,6 +30,31 @@
    "s": "free",
    "by": "GitHub and free Google AI",
    "date": "notes"
+  },
+  {
+   "t": "New moving lessons (school classes and SAP)",
+   "s": "free",
+   "by": "GitHub and free Google AI, every night",
+   "date": "lessons"
+  },
+  {
+   "t": "SAP and tech news in Study Notes",
+   "s": "free",
+   "by": "GitHub and free Google AI, twice a week",
+   "date": "news",
+   "max": 6
+  },
+  {
+   "t": "Work mentor lessons",
+   "s": "free",
+   "by": "Saved in the app",
+   "w": "Pictures, voice and the listen-only file are all stored. Nothing has to run."
+  },
+  {
+   "t": "Videos for exercises and dinners",
+   "s": "free",
+   "by": "GitHub, every day",
+   "w": "New dishes get a video, and 25 older choices are checked each day. A video that was taken down is replaced."
   },
   {
    "t": "Vibha's app",
@@ -76,9 +101,9 @@
   },
   {
    "t": "Grocery prices from store fliers",
-   "s": "claude",
-   "by": "Claude, weekly",
-   "w": "Fliers are pictures. Without an AI, sale prices go blank and usual prices stay."
+   "s": "free",
+   "by": "GitHub and free Google AI, each new flier",
+   "w": "Each page is read twice and a price shows only when both readings agree. Otherwise it stays blank. Claude still adds the Costco and Indian store lists."
   },
   {
    "t": "New features and fixes",

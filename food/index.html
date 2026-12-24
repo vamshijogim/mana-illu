@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Food plan</title><script src="../fresh.js?v=1" data-build="7dbe84a72c" defer></script><meta property="og:title" content="Food plan for the week"><meta property="og:description" content="Tap here, then tap any dish for its video."><meta property="og:type" content="website"><meta property="og:image" content="https://vamshijogim.github.io/mana-illu/food/card.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Food plan"><link rel="apple-touch-icon" href="../icon-180.png">
+<title>Food plan</title><script src="../fresh.js?v=1" data-build="0f851de780" defer></script><meta property="og:title" content="Food plan for the week"><meta property="og:description" content="Tap here, then tap any dish for its video."><meta property="og:type" content="website"><meta property="og:image" content="https://vamshijogim.github.io/mana-illu/food/card.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Food plan"><link rel="apple-touch-icon" href="../icon-180.png">
 
 <style>
 :root{color-scheme:light;--bg:#f5f5f7;--ink:#1d1d1f;--mu:#6e6e73;--card:#fff;--ln:#e3e3e8;--soft:#f2f2f5;--ac:#0b7a45;--acs:#e5f4ec;--pill:#e8e8ed;--sh:0 1px 2px rgba(0,0,0,.04),0 6px 18px rgba(0,0,0,.05)}
@@ -64,7 +64,7 @@ input[type=search],input[type=text]{width:100%;font:inherit;font-size:16px;min-h
 <div class="res" id="res"></div><div id="online"></div>
 <div class="mu">Or type your own dish</div><div class="own"><input type="text" id="ownv" aria-label="Your own dish" placeholder="Chapati with dal and paneer"><button class="b" id="ownb" type="button">Use</button></div>
 <div class="acts"><button class="b" id="reset" type="button">Back to the plan</button><button class="b" id="hide" type="button">Don't suggest again</button></div></div></dialog>
-<script src="/vamfit/help.js?v=3"></script>
+<script src="/vamfit/videos.js"></script><script src="/vamfit/help.js?v=3"></script>
 <script src="/vamfit/cook.js?v=5"></script>
 <script>
 {
@@ -78,7 +78,7 @@ const SH=(()=>{const m=/#w=(\d{4})-(\d\d)-(\d\d)(?:&c=([^&]*))?/.exec(location.h
 let CLEAN=!!SH;
 const LS={get(k,d){if(CLEAN)return d;try{const v=localStorage.getItem(k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){if(!SH)try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}},del(k){try{localStorage.removeItem(k)}catch(e){}}};
 const hidden=()=>LS.get('mp.hide',[]);
-const yt=q=>'https://www.youtube.com/results?search_query='+encodeURIComponent(q.replace(/\s*\(.*?\)/g,'')+' recipe').replace(/%20/g,'+').replace(/[()']/g,c=>'%'+c.charCodeAt(0).toString(16));
+const yt=q=>{const u='https://www.youtube.com/results?search_query='+encodeURIComponent(q.replace(/\s*\(.*?\)/g,'')+' recipe').replace(/%20/g,'+').replace(/[()']/g,c=>'%'+c.charCodeAt(0).toString(16));return window.VFVID?VFVID(u):u}; // the chosen video (vamfit/videos.js), else the search page
 // ---- library: every dish as one record
 const LIB={};
 for(const slot of ['breakfast','lunch'])for(const [ix,[id,ch,name,kind]] of VF.pools[slot].entries()){const K=VF.kind[kind];LIB['v:'+id]={k:'v:'+id,kind2:kind,slot:slot==='breakfast'?'b':'l',name,src:VF.ch[ch]+(ix<VF.mine[slot]?' · from your list':''),plate:K.plate,kcal:Math.round(K.n[0]),p:Math.round(K.n[1]),buy:VF.buy[id]||K.buy,how:VF.note[id]||VF.note1,url:'https://www.youtube.com/watch?v='+id,exact:1}}
