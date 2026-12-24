@@ -1,6 +1,6 @@
 {
-"at": "2026-12-24T22:12Z",
-"n": 971,
+"at": "2026-12-24T22:26Z",
+"n": 963,
 "dead": [
 "https://www.barnesandnoble.com/b/bargain-books/_/N-2vw",
 "https://www.binfever.com/store/",
@@ -231,6 +231,7 @@
 "https://slickdeals.net/f/20576202-15-wm-cash-lego-creator-3-in-1-sea-animals-beautiful-dolphins-31385-40",
 "https://slickdeals.net/f/20576523-adidas-men-s-zenboost-running-shoes-core-black-core-black-grey-six-8-10-10-5-11-5-12-5-35-free-shipping",
 "https://slickdeals.net/f/20576856-vanguard-veo-3x-235cbp-carbon-fiber-travel-tripod-ball-head-119-95-at-b-h-259-95",
+"https://slickdeals.net/f/20577342-bella-pro-barista-elite-espresso-drink-station-machine-stainless-steel-50-free-pickup",
 "https://slickdeals.net/f/20577504-eubootree-barista-towels-12-pack-extra-thick-microfiber-coffee-cleaning-cloths-12-x12-2-59",
 "https://slickdeals.net/f/20577516-nintendo-animal-crossing-kids-insulated-lunch-box-2-04",
 "https://slickdeals.net/f/20577681-mr-coffee-espresso-and-cappuccino-machine-54-99",
@@ -250,6 +251,7 @@
 "https://slickdeals.net/f/20578878-c2g-usb-c-9-in-1-dual-display-laptop-docking-station-with-dual-hdmi-gigabit-ethernet-five-usb-a-ports-3-5mm-audio-60w-power-delivery-free-shipping-12-88",
 "https://slickdeals.net/f/20579034-target-30-off-personal-fragrance-candles-various-from-28-more-free-shipping-w-target-360-circle-card-or-on-35",
 "https://slickdeals.net/f/20579073-8x10-hugear-non-slip-soft-floral-large-area-rug-39-99-free-shipping",
+"https://slickdeals.net/f/20579253-anker-prime-3-in-1-magsafe-compatible-charging-station-qi2-25w-certified-wireless-charger-stand-refurbished-72",
 "https://slickdeals.net/f/20579289-fanatics-pittsburg-steelers-office-chair-40-84",
 "https://slickdeals.net/f/20579688-workpro-3302-multi-purpose-workbench-w-work-light-68-08-free-shipping",
 "https://slickdeals.net/f/20579850-60-lowes-craftsman-plastic-16-gallon-6-hp-corded-shop-vacuum-with-accessories-included",
@@ -260,13 +262,17 @@
 "https://slickdeals.net/f/20581194-gosports-range-cage-10-ft-x-8-ft-golf-hitting-net-59-99-at-woot",
 "https://slickdeals.net/f/20581389-32-oz-nate-s-organic-raw-unfiltered-honey-squeeze-bottle-9-89-w-s-s-free-shipping-w-prime-or-on-35",
 "https://slickdeals.net/f/20581611-belle-poque-womens-cable-knit-sweaters-long-sleeve-polo-tops-7-5",
+"https://slickdeals.net/f/20582325-bose-quietcomfort-wireless-bluetooth-over-ear-anc-headphones-moonlight-grey-124-90-free-s-h",
 "https://slickdeals.net/f/20582370-269-99-bose-quietcomfort-ultra-bluetooth-wireless-headphones-black-at-amazon",
+"https://slickdeals.net/f/20582388-ac-18-27-apple-iphone-18-pro-silicone-case-w-magsafe-olive-at-amazon",
 "https://slickdeals.net/f/20582424-kobalt-13-in-1-dual-position-ratcheting-impact-screwdriver-in-blue-56669-14-98",
 "https://slickdeals.net/f/20582433-kobalt-74-in-1-precision-screwdriver-in-blue-56567-14-98",
 "https://slickdeals.net/f/20582649-casio-a158-digital-watch-silver-gold-a158wea-9cf-22-00",
 "https://slickdeals.net/f/20582787-new-17-49-taylormade-speedsoft-ink-golf-ball-at-amazon",
 "https://slickdeals.net/f/20582886-hanes-men-s-ecosmart-fleece-pullover-hoodie-deep-forest-gold-6-71-free-shipping-w-prime-or-on-35",
+"https://slickdeals.net/f/20582952-64-pc-lego-city-rides-gaming-race-car-building-toy-5-99-free-shipping-w-prime-or-on-35",
 "https://slickdeals.net/f/20583228-holiday-living-100-count-led-c9-christmas-string-lights-7-5",
+"https://slickdeals.net/f/20583519-59-99-100-qt-coleman-classic-series-insulated-portable-rolling-cooler-with-wheels-at-amazon",
 "https://slickdeals.net/f/20584287-apple-macbook-pro-16-inch-m5-pro-24gb-ram-1tb-ssd-space-black-open-box-1849",
 "https://slickdeals.net/f/20584794-3-pack-under-armour-performance-cotton-no-show-socks-large-black-white-3-83"
 ],
@@ -275,11 +281,13 @@
 "budgetbuzz.deals",
 "camelcamelcamel.com",
 "shop.lululemon.com",
+"slickdeals.net",
 "tjmaxx.tjx.com",
 "usa.tommy.com",
 "www.acehardware.com",
 "www.adidas.com",
 "www.ae.com",
+"www.amazon.com",
 "www.ashleyfurniture.com",
 "www.asics.com",
 "www.avvo.com",
@@ -292,10 +300,10 @@
 "www.coach.com",
 "www.coachoutlet.com",
 "www.converse.com",
+"www.costco.com",
 "www.costcotravel.com",
 "www.crateandbarrel.com",
 "www.dealnews.com",
-"www.dell.com",
 "www.dickssportinggoods.com",
 "www.ebay.com",
 "www.fabletics.com",
@@ -324,6 +332,7 @@
 "www.potterybarn.com",
 "www.ralphlauren.com",
 "www.rei.com",
+"www.rnlawgroup.com",
 "www.sephora.com",
 "www.thenorthface.com",
 "www.underarmour.com",
@@ -469,7 +478,7 @@
 "Crate & Barrel": "front",
 "Crocs": "sale",
 "DSW": "sale",
-"Dell": "front",
+"Dell": "sale",
 "Dick's Sporting Goods": "front",
 "Dillard's": "sale",
 "Discount Tire": "sale",
@@ -560,7 +569,7 @@
 ],
 "Amazon Big Spring Sale": [
 "ok",
-"ok"
+"unsure"
 ],
 "American Eagle": [
 "unsure",
@@ -643,7 +652,7 @@
 "ok"
 ],
 "Dell": [
-"unsure",
+"ok",
 "ok"
 ],
 "Dick's Sporting Goods": [
@@ -804,11 +813,11 @@
 ],
 "Prime Big Deal Days": [
 "ok",
-"ok"
+"unsure"
 ],
 "Prime Day": [
 "ok",
-"ok"
+"unsure"
 ],
 "REI": [
 "unsure",
@@ -944,7 +953,7 @@
 "https://www.murthy.com/consultations/": "ok",
 "https://www.pollakimmigration.com/": "ok",
 "https://www.rnlawgroup.com/": "ok",
-"https://www.rnlawgroup.com/resources/conference-call-schedule/": "ok",
+"https://www.rnlawgroup.com/resources/conference-call-schedule/": "unsure",
 "https://www.tbls.org/": "ok",
 "https://www.texasbar.com/": "ok",
 "https://www.verdinlaw.com/": "ok",
