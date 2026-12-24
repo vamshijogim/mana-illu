@@ -78,3 +78,6 @@ Click every button and play every animation at 390 px and 1440 px, light and dar
 - `tools/check_future.js` opens every app in later years. `tools/daily_check.mjs` runs it every day for 25 years ahead.
 - Down or gone: `learn-hub/keep-sw.js` keeps each app's public files on the device. `index.html` keeps the last private page and data, locked with the device's key. `tools/make_offline.py` makes one file that opens the hub and Horoscope with no site at all (private, OneDrive only).
 - To move to another host: copy the five app folders side by side to any web host that serves plain files, then replace the old address in the files (`grep -rl vamshijogim.github.io`). The family server is one Google Apps Script; its code is in the backup.
+
+## Before you start (every Claude)
+Read RULES.md, then the Gmail draft WORK REGISTER, then `git log -15` here. If it exists, improve it; do not rebuild it. Claim, work, close.
