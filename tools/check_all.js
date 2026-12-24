@@ -61,7 +61,7 @@ srv.listen(0, async () => {
     }
     all = [...way.keys()].filter(k => !seen.has(k)).length;
   } catch (e) { fail('check stopped', e.message.split('\n')[0].slice(0, 160)); }
-  console.log(`${bad.size ? 'FAIL' : all ? 'part' : 'ok  '} ${app} ${size}: ${pressed} buttons pressed${all ? ', ' + all + ' more not reached in ' + SECS + ' s' : ', all reached'}${lost ? ', ' + lost + ' could not be found again' : ''}`);
+  console.log(`${bad.size ? 'FAIL' : all || lost ? 'part' : 'ok  '} ${app} ${size}: ${pressed} buttons pressed${all ? ', ' + all + ' more not reached in ' + SECS + ' s' : lost ? '' : ', all reached'}${lost ? ', ' + lost + ' seen but not pressed' : ''}`);
   for (const [k, n] of [...bad].slice(0, 25)) console.log('       ' + k + (n > 1 ? ' (' + n + ' times)' : '')); if (bad.size > 25) console.log('       and ' + (bad.size - 25) + ' more');
   await b.close(); process.exit(bad.size ? 1 : 0);
 });
