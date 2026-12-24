@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-23",
+ "updated": "2026-12-24",
  "deals": [
   {
    "cat": "food",
@@ -496,6 +496,15 @@
    "g": "Onions",
    "o": [
     {
+     "st": "tomthumb",
+     "p": 1.49,
+     "u": "per lb",
+     "b": "2026-12-16",
+     "e": "2026-12-24",
+     "c": "2026-12-24",
+     "n": "Flier, read by AI."
+    },
+    {
      "st": "heb",
      "p": 1.47,
      "u": "3 lb bag",
@@ -740,6 +749,15 @@
   {
    "g": "Chicken breast",
    "o": [
+    {
+     "st": "tomthumb",
+     "p": 1.67,
+     "u": "per lb",
+     "b": "2026-12-16",
+     "e": "2026-12-24",
+     "c": "2026-12-24",
+     "n": "Flier, read by AI. Digital coupon"
+    },
     {
      "st": "aldi",
      "p": 1.99,
