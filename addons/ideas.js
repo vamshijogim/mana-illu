@@ -41,6 +41,7 @@
     if (/Ask anything|Mana Shield|brief|MANA TODO|to-do list|routine/i.test(t)) return ['Go to Home', 'home'];
     if (/\b(labs?|blood pressure|BP log|Health)\b/i.test(t)) return ['Go to Health', 'health'];
     return null; }
+  function own(a) { if (a.href.indexOf(G) === 0) a.target = '_top'; return a; } // our own pages stay in this window
   var ORDER = [['wait', 'Waiting', 'Not built yet. The morning run or a Claude chat takes these next.'], ['built', 'Built', 'These work today. Tap the button to open one.'], ['tip', 'How to use it', 'Nothing to build: a habit, or something to ask Claude for.'], ['needs', 'On hold', 'These need your go-ahead or something from you first.'], ['cant', 'Can\u2019t be built', 'Left out, with the reason.']];
   window.MANA_IDEAS = { top: null, sort: function (C) {
     var B = { wait: [], built: [], tip: [], needs: [], cant: [] }, fresh = [];
@@ -54,7 +55,7 @@
     var card = E('section', 'card pad ia'), body = E('div', '');
     function row(o) { var p = o.mk && o.mk.s === 'built' ? place(o.x, o.mk) : null;
       return E('div', 'ia-r', E('b', '', o.x.title), E('div', 'mu', (o.x.app || 'All apps') + (o.yes ? ' \u00b7 you approved it' + (o.d ? ' ' + new Date(o.d + 'T12:00').toLocaleDateString('en-US', { month: 'short', day: 'numeric' }) : '') : '')), E('div', '', o.mk ? String(o.mk.note || '').slice(0, 400) : o.x.what),
-        p ? E('div', 'chips', /^https/.test(p[1]) ? M.out(p[1], p[0], 'chip') : M.on(E('button', 'chip', p[0]), function () { C.go(p[1]); })) : null); }
+        p ? E('div', 'chips', /^https/.test(p[1]) ? own(M.out(p[1], p[0], 'chip')) : M.on(E('button', 'chip', p[0]), function () { C.go(p[1]); })) : null); }
     function show() { body.textContent = ''; var o = ORDER.filter(function (z) { return z[0] === open; })[0]; if (!o) return;
       var all = B[open], apps = {}; all.forEach(function (z) { apps[z.x.app || 'All apps'] = 1; }); var ks = Object.keys(apps).sort(); if (app && !apps[app]) app = '';
       var L = all.filter(function (z) { return !app || (z.x.app || 'All apps') === app; });
