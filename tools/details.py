@@ -69,6 +69,7 @@ def main():
         elif k: seen[k] = u
     now = U.D; soon = (U.TODAY + dt.timedelta(days=2)).isoformat()
     names = list(dict.fromkeys(x['n'] for x in D['cal']['L'] if x['b'] <= soon and (x.get('e') or '9') >= now)); paths = {}
+    names += [n for n in dict.fromkeys(x.get('st') for x in D.get('hot', {}).get('L', []) if not x.get('p')) if n and n not in names and n != 'Amazon']   # a store-wide sale in the other tabs shows its items too
     try:
         for p in set(re.findall(r'/(s\d+/[^/"]+)/', U.get('https://www.dealnews.com/online-stores/', 1))): paths[flat(ALIAS.get(p.split('/')[1], p.split('/')[1].replace('-', ' ')))] = p
     except Exception as e: print('store list', repr(e)[:80])

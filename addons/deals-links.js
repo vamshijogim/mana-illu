@@ -489,7 +489,8 @@
   }
   // Fun: movies, free weekend events, trips. live.json "fun" is read every morning; each part hides itself when it is old.
   function funPart(k, days, t0) { var f = LV && LV.fun; return f && f[k] && ago(f[k + 'D'], t0) <= days ? f[k] : null; }
-  function funRow(a, b, tag, u, lab) { return E('div', 'dx-row', E('div', '', E('b', '', a), b ? E('div', 'dx-n', b) : null), tag || null, check(u).ok ? OUT(u, lab || 'Open', 'chip') : null); }
+  function tidy(t) { return String(t).replace(/\*+/g, '').replace(/\[Email Delivery\)?\]?/i, '(by email)').replace(/^\$20, Cinemark \$25 eGift Card/, 'Cinemark $25 eGift card for $20').replace(/\bwyb\b/i, 'when you buy a').replace(/\bGC\b/g, 'gift card').replace(/\bTix\b/g, 'tickets').trim(); }
+  function funRow(a, b, tag, u, lab) { return E('div', 'dx-row', E('div', '', E('b', '', tidy(a)), b ? E('div', 'dx-n', b) : null), tag || null, check(u).ok ? OUT(u, lab || 'Open', 'chip') : null); }
   function evRows(t0, n) { var L = (funPart('ev', 8, t0) || []).filter(function (x) { return dayOf(x.e) >= t0; }), nr = /^(Plano|Allen|Frisco|Richardson|McKinney)$/; L = L.filter(function (x) { return nr.test(x.c); }).concat(L.filter(function (x) { return !nr.test(x.c); })); return { n: L.length, el: L.slice(0, n || 40).map(function (x) { return funRow(x.t, x.h + ' · ' + x.w, E('span', 'dx-tag ok', 'Free'), x.u, 'Details'); }) }; }
   function cineBox(t0) {
     var c = funPart('cine', 4, t0); if (!c) return none(LV ? 'The Costco price could not be read in the last days.' : 'Loading…');
@@ -524,11 +525,20 @@
       us.length ? head('Trips in the US') : null, us.length ? card2(us.map(function (x) { return tripRow(x, t0); })) : null,
       ab.length ? E('details', 'card pad dx-list', E('summary', '', 'Trips abroad and cruises (' + ab.length + ')'), E('p', 'dx-n', 'These leave the US. On a work or family visa, ask your immigration lawyer before you book.'), ab.map(function (x) { return tripRow(x, t0); })) : null,
       card2([funRow('Costco Travel', 'Hotels, cars and packages for members', null, 'https://www.costcotravel.com/'), funRow('Google Flights', 'All dates for one route', null, 'https://www.google.com/travel/flights'), funRow('Hotels ' + (w.home || w.me ? 'near me' : 'in ' + w.txt), 'Prices by date', null, 'https://www.google.com/travel/search?q=hotels+' + q)])]).filter(Boolean).map(function (n) { if (n.style && !n.classList.contains('dx-head')) n.style.marginBottom = '12px'; return n; }); }
+  // a store-wide "up to 75% off" is not an item (Vamshi 12/23): the store's single items with a price take its place, and the sale page goes to the end
+  function split(L, k, t0) {
+    loadDetail(); var W = L.filter(function (x) { return !x.p && /%|sitewide/i.test(x.off || ''); }), I = L.filter(function (x) { return W.indexOf(x) < 0; }), done = {};
+    W.forEach(function (x) { if (done[x.shop]) return; done[x.shop] = 1; saleItems(x.shop, t0).forEach(function (y) { if (!I.some(function (z) { return z.u === y.u; }) && FIT(y.t, k)) I.push({ c: k, shop: x.shop, t: cut(y.t), p: y.p, was: y.was, e: y.e, u: y.u, read: y.d, code: y.code, via: y.v }); }); });
+    return { I: I, W: W };
+  }
+  var FITR = { sport: /ball|bike|cycl|fitness|gym|dumb|weight|yoga|golf|tennis|pickle|camp|hik|run|sport|ski|swim|kayak|tent|bottle|goal|helmet|basket|treadmill|trainer|training/i, clothes: /shirt|jacket|pant|short|shoe|boot|sock|hoodie|coat|polo|jean|sneaker|fleece|legging|sweat|vest|glove|hat|cap\b|dress|clog|jogger|tee\b/i, tech: /tv|monitor|laptop|phone|tablet|headphone|earbud|speaker|ssd|camera|watch|console|controller|router|printer|charger|keyboard|mouse|pc\b|gb\b|tb\b/i };
+  function FIT(t, k) { return FITR[k] ? FITR[k].test(t) : k === 'home' ? !FITR.clothes.test(t) && !FITR.tech.test(t) : false; }
+  function wide2(W, t0) { return W.length ? [head('Whole-store sales', 'No single price here; these open the sale page.'), E('section', 'card dx-list pad', W.map(function (x) { return E('div', 'dx-row', E('div', '', E('b', '', x.t), E('div', 'dx-n', x.off)), endTag(x.e, t0), OUT(x.u, 'Open sale', 'chip')); }))] : []; }
   function dealTab(k, t0) {
-    var L = allDeals(t0).filter(function (x) { return x.c === k; }), nm = TABS.filter(function (t) { return t[0] === k; })[0][1];
-    if (!L.length) return [none(LV && FOUND ? 'No current ' + nm + ' deals. Old prices are never shown.' : 'Loading\u2026')];
-    if (k === 'clothes') { var A1 = L.filter(function (x) { return FAV.indexOf(x.shop) >= 0; }), B1 = L.filter(function (x) { return FAV.indexOf(x.shop) < 0; }), dt = E('details', 'card pad', E('summary', '', 'Other clothing stores (' + B1.length + ')'), grid(B1, t0, 'c2', 60)); return [head('At your stores', 'Costco, eBay, Target, Walmart and Amazon'), A1.length ? grid(A1, t0, k, 60) : none('No clothes price at your stores today.'), B1.length ? dt : null]; }
-    if (k !== 'goruck') return [grid(L, t0, k, 60)];
+    var SP = split(allDeals(t0).filter(function (x) { return x.c === k; }), k, t0), W = SP.W, L = SP.I, nm = TABS.filter(function (t) { return t[0] === k; })[0][1];
+    if (!L.length && !W.length) return [none(LV && FOUND ? 'No current ' + nm + ' deals. Old prices are never shown.' : 'Loading\u2026')];
+    if (k === 'clothes') { var A1 = L.filter(function (x) { return FAV.indexOf(x.shop) >= 0; }), B1 = L.filter(function (x) { return FAV.indexOf(x.shop) < 0; }), dt = E('details', 'card pad', E('summary', '', 'Other clothing stores (' + B1.length + ')'), grid(B1, t0, 'c2', 60)); return [head('At your stores', 'Costco, eBay, Target, Walmart and Amazon'), A1.length ? grid(A1, t0, k, 60) : none('No clothes price at your stores today.'), B1.length ? dt : null].concat(wide2(W, t0)); }
+    if (k !== 'goruck') return [L.length ? grid(L, t0, k, 60) : none('No single item with a price today.')].concat(wide2(W, t0));
     return [E('p', 'mu', 'From GORUCK\u2019s own sale list, sizes in stock only. ' + LV.goruck.all + ' items are on sale; the best savings are here.'), E('div', 'chips dl-c', OUT('https://www.goruck.com/collections/deals', 'See the full GORUCK sale', 'chip'))].concat(['Rucks and gear', 'Shoes', 'Clothes'].reduce(function (o, g) { var G = L.filter(function (x) { return x.g === g; }); return G.length ? o.concat([head(g), grid(G, t0, 'g' + g, 60)]) : o; }, []));
   }
   function todayTab(t0) {
