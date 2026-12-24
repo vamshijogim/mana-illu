@@ -1,76 +1,85 @@
 {
- "at": "2026-12-24T17:45Z",
+ "at": "2026-12-24T17:48Z",
  "apps": [
   {
    "app": "food",
    "size": "laptop",
-   "pressed": 52,
+   "pressed": 63,
    "faults": []
   },
   {
    "app": "food",
    "size": "phone",
-   "pressed": 50,
+   "pressed": 62,
    "faults": []
   },
   {
    "app": "jeevika",
    "size": "laptop",
-   "pressed": 114,
+   "pressed": 432,
    "faults": []
   },
   {
    "app": "jeevika",
    "size": "phone",
-   "pressed": 116,
+   "pressed": 446,
    "faults": []
   },
   {
    "app": "notes",
    "size": "laptop",
-   "pressed": 69,
+   "pressed": 992,
    "faults": []
   },
   {
    "app": "notes",
    "size": "phone",
-   "pressed": 68,
+   "pressed": 988,
    "faults": []
   },
   {
    "app": "poker",
    "size": "laptop",
-   "pressed": 139,
+   "pressed": 337,
    "faults": []
   },
   {
    "app": "poker",
    "size": "phone",
-   "pressed": 129,
-   "faults": []
+   "pressed": 341,
+   "faults": [
+    "small button: raises 43x31 (55 times)",
+    "small button: raise 35x31 (51 times)",
+    "small button: flop 26x31 (49 times)",
+    "small button: pair 26x31 (121 times)",
+    "small button: folded 44x31 (2 times)",
+    "small button: pair 27x31 (57 times)",
+    "small button: small blind 76x31 (6 times)",
+    "small button: folds 34x31 (34 times)"
+   ]
   },
   {
    "app": "vamfit",
    "size": "laptop",
-   "pressed": 121,
+   "pressed": 433,
    "faults": []
   },
   {
    "app": "vamfit",
    "size": "phone",
-   "pressed": 119,
+   "pressed": 426,
    "faults": []
   },
   {
    "app": "vibha",
    "size": "laptop",
-   "pressed": 114,
+   "pressed": 264,
    "faults": []
   },
   {
    "app": "vibha",
    "size": "phone",
-   "pressed": 90,
+   "pressed": 262,
    "faults": []
   }
  ],
@@ -120,10 +129,10 @@
   },
   {
    "n": "AI radar",
-   "d": "",
+   "d": "2026-12-24",
    "max": 6,
-   "ok": false
+   "ok": true
   }
  ],
- "faults": 1
+ "faults": 8
 }
