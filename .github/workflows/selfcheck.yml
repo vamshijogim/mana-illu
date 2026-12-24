@@ -7,7 +7,7 @@ on:
     - cron: "17 18 * * *"
   push:
     branches: [main]
-    paths: ["tools/daily_check.mjs", "tools/check_all.js", "tools/check_future.js", ".github/workflows/selfcheck.yml"]
+    paths: ["tools/daily_check.mjs", "tools/check_all.js", "tools/check_future.js", "poker/**", "addons/**", ".github/workflows/selfcheck.yml"]
 permissions:
   contents: write
 concurrency: selfcheck
