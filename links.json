@@ -1,6 +1,6 @@
 {
-"at": "2026-12-24T01:21Z",
-"n": 891,
+"at": "2026-12-24T02:55Z",
+"n": 887,
 "dead": [
 "https://www.barnesandnoble.com/b/bargain-books/_/N-2vw",
 "https://www.binfever.com/store/",
@@ -63,6 +63,7 @@
 "https://slickdeals.net/f/20540250-get-trend-south-park-kids-teens-foldable-travel-umbrella-7-99-free-shipping-w-prime-or-on-35",
 "https://slickdeals.net/f/20540772-8-pack-nuun-immunity-electrolyte-tablets-80-servings-orange-citrus-20-18-2-52-each-w-s-s-free-shipping-w-prime-or-on-35",
 "https://slickdeals.net/f/20541894-6-pack-16-oz-burt-s-bees-natural-oatmeal-dog-shampoo-w-colloidal-oat-flour-honey-15-17-w-s-s-free-shipping-w-prime-or-on-35",
+"https://slickdeals.net/f/20542221-candle-warmer-lamp-with-timer-dimmable-height-adjustable-14",
 "https://slickdeals.net/f/20542302-53-99-lego-editions-ayrton-senna-helmet-43024-931-piece-building-set-ages-14-at-macy-s",
 "https://slickdeals.net/f/20542629-heavy-duty-1-inch-adjustable-curtain-rods-32-84-inch-black-w-promo-code-9-39-w-prime",
 "https://slickdeals.net/f/20542884-curved-shower-curtain-rod-40-72-inches-adjustable-w-promo-code-14-81-w-prime",
@@ -192,6 +193,7 @@
 "https://slickdeals.net/f/20578515-7-5-home-accents-holiday-festive-pine-flocked-pre-lit-artificial-christmas-tree-w-led-lights-32-25-free-shipping",
 "https://slickdeals.net/f/20578878-c2g-usb-c-9-in-1-dual-display-laptop-docking-station-with-dual-hdmi-gigabit-ethernet-five-usb-a-ports-3-5mm-audio-60w-power-delivery-free-shipping-12-88",
 "https://slickdeals.net/f/20579013-apple-airtag-2nd-generation-bluetooth-item-tracker-17-48-free-s-h",
+"https://slickdeals.net/f/20579073-8x10-hugear-non-slip-soft-floral-large-area-rug-39-99-free-shipping",
 "https://slickdeals.net/f/20579289-fanatics-pittsburg-steelers-office-chair-40-84",
 "https://slickdeals.net/f/20579850-60-lowes-craftsman-plastic-16-gallon-6-hp-corded-shop-vacuum-with-accessories-included",
 "https://slickdeals.net/f/20579880-vera-bradley-women-s-outlet-ultralight-weekender-travel-bag-various-from-8-70",
@@ -208,7 +210,6 @@
 "www.acehardware.com",
 "www.adidas.com",
 "www.ae.com",
-"www.amazon.com",
 "www.ashleyfurniture.com",
 "www.asics.com",
 "www.avvo.com",
@@ -224,7 +225,6 @@
 "www.costcotravel.com",
 "www.crateandbarrel.com",
 "www.dealnews.com",
-"www.dell.com",
 "www.dickssportinggoods.com",
 "www.ebay.com",
 "www.fabletics.com",
@@ -294,44 +294,7 @@
 "crazy-deals-mckinney-tx": {
 "shut": false,
 "r": 3.9,
-"k": 18,
-"w": [
-[
-"9 AM",
-"8 PM",
-4.0
-],
-[
-"9 AM",
-"8 PM",
-3.0
-],
-[
-"9 AM",
-"8 PM",
-2.0
-],
-[
-"9 AM",
-"8 PM",
-1.0
-],
-[
-"9 AM",
-"8 PM",
-8.0
-],
-[
-"9 AM",
-"8 PM",
-6.5
-],
-[
-"9 AM",
-"8 PM",
-5.0
-]
-]
+"k": 18
 }
 },
 "sale": {
@@ -362,7 +325,7 @@
 "Crate & Barrel": "front",
 "Crocs": "sale",
 "DSW": "sale",
-"Dell": "front",
+"Dell": "sale",
 "Dick's Sporting Goods": "front",
 "Dillard's": "sale",
 "Discount Tire": "sale",
@@ -536,7 +499,7 @@
 "ok"
 ],
 "Dell": [
-"unsure",
+"ok",
 "ok"
 ],
 "Dick's Sporting Goods": [
