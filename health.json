@@ -1,5 +1,6 @@
 {
- "at": "2026-12-24T17:48Z",
+ "at": "2026-12-24T18:13Z",
+ "future": [],
  "apps": [
   {
    "app": "food",
@@ -16,75 +17,81 @@
   {
    "app": "jeevika",
    "size": "laptop",
-   "pressed": 432,
+   "pressed": 393,
    "faults": []
   },
   {
    "app": "jeevika",
    "size": "phone",
-   "pressed": 446,
+   "pressed": 388,
    "faults": []
   },
   {
    "app": "notes",
    "size": "laptop",
-   "pressed": 992,
+   "pressed": 994,
    "faults": []
   },
   {
    "app": "notes",
    "size": "phone",
-   "pressed": 988,
+   "pressed": 962,
    "faults": []
   },
   {
    "app": "poker",
    "size": "laptop",
-   "pressed": 337,
+   "pressed": 325,
    "faults": []
   },
   {
    "app": "poker",
    "size": "phone",
-   "pressed": 341,
+   "pressed": 397,
    "faults": [
-    "small button: raises 43x31 (55 times)",
+    "small button: raises 43x31 (54 times)",
     "small button: raise 35x31 (51 times)",
-    "small button: flop 26x31 (49 times)",
-    "small button: pair 26x31 (121 times)",
+    "small button: flop 26x31 (52 times)",
+    "small button: pair 26x31 (123 times)",
     "small button: folded 44x31 (2 times)",
     "small button: pair 27x31 (57 times)",
-    "small button: small blind 76x31 (6 times)",
-    "small button: folds 34x31 (34 times)"
+    "small button: small blind 76x31 (8 times)",
+    "small button: bets 30x31 (79 times)"
    ]
   },
   {
    "app": "vamfit",
    "size": "laptop",
-   "pressed": 433,
+   "pressed": 428,
    "faults": []
   },
   {
    "app": "vamfit",
    "size": "phone",
-   "pressed": 426,
+   "pressed": 424,
    "faults": []
   },
   {
    "app": "vibha",
    "size": "laptop",
-   "pressed": 264,
+   "pressed": 270,
    "faults": []
   },
   {
    "app": "vibha",
    "size": "phone",
-   "pressed": 262,
+   "pressed": 264,
    "faults": []
   }
  ],
  "pages": [],
  "feeds": [
+  {
+   "n": "Weekly mentor plan",
+   "d": "2026-12-14",
+   "max": 10,
+   "ok": true
+  },
   {
    "n": "Deals",
    "d": "2026-12-24",
