@@ -65,7 +65,7 @@ srv.listen(0, async () => {
         if (VIEW && await p.evaluate(v => localStorage.getItem('hub_tab') !== v, VIEW).catch(() => true)) { await p.evaluate(v => { document.querySelectorAll('dialog[open]').forEach(d => d.close()); MANA_GO(v); }, VIEW).catch(open); await p.waitForTimeout(250); here = []; } continue; }
       const left = [...way.keys()].filter(k => !seen.has(k)); if (!left.length) break;
       await open(); here = []; const go = left[tries++ % left.length]; for (const w of way.get(go)) if (await press(w)) here.push(w);
-      if (!(await list()).includes(go)) { seen.add(go); lost++; }
+      if (!(await list()).includes(go)) { seen.add(go); lost++; if (process.env.LOST) console.log('       not pressed: ' + way.get(go).concat(go).map(k => k.split('|')[0]).join(' > ')); }
     }
     all = [...way.keys()].filter(k => !seen.has(k)).length;
   } catch (e) { fail('check stopped', e.message.split('\n')[0].slice(0, 160)); }

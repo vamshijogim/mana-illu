@@ -111,7 +111,9 @@
   window.MANA_ADDONS = window.MANA_ADDONS || [];
   window.MANA_ADDONS.push({ id: 'polish', ver: VER, views: {}, init: function (M) {
     if (!window.PX_SHR) { window.PX_SHR = 1; document.addEventListener('click', function (e) { // a girl's own link: say what it really does
-      if (!e.target.closest || !e.target.closest('.shr')) return; setTimeout(function () { var m = document.querySelector('#dlg p.mu'); if (m) m.textContent = 'Only for her own phone or laptop. A new device shows a lock page until you approve it in Tools, Approve a device. The address shows your GitHub name, so do not send it to anyone else.'; }, 0); }, true); }
+      if (!e.target.closest || !e.target.closest('.shr')) return; setTimeout(function () { var m = document.querySelector('#dlg p.mu'); if (m) m.textContent = 'Only for her own phone or laptop. A new device shows a lock page until you approve it in Tools, Approve a device. The address shows your GitHub name, so do not send it to anyone else.';
+        var i = document.querySelector('#dlg input'), o = document.querySelector('#dlg .chips .btn'); if (!i || !o) return; i.value = i.value.split('#')[0]; // the old private link is retired: only the plain address
+        var b = o.cloneNode(true); o.replaceWith(b); b.addEventListener('click', function () { i.select(); var ok = false; try { ok = document.execCommand('copy'); } catch (e) {} if (navigator.clipboard) navigator.clipboard.writeText(i.value).catch(function () {}); b.textContent = ok ? 'Copied' : 'Select and copy'; }); }, 0); }, true); }
     if (!document.getElementById('px-css')) { var s = document.createElement('style'); s.id = 'px-css'; s.textContent = CSS; document.head.appendChild(s); }
     var home = M.V.home;
     if (home) M.V.home = function () {
