@@ -1,0 +1,38 @@
+{
+ "https://shop.indiabazaar.us/robots.txt": {
+  "code": "000",
+  "err": "curl: (6) Could not resolve host: shop.indiabazaar.us\n",
+  "len": 0,
+  "prices": 0,
+  "title": "",
+  "text": "",
+  "near": []
+ },
+ "https://shop.indiabazaar.us/catalog/category/lentilbeans.html": {
+  "code": "000",
+  "err": "curl: (6) Could not resolve host: shop.indiabazaar.us\n",
+  "len": 0,
+  "prices": 0,
+  "title": "",
+  "text": "",
+  "near": []
+ },
+ "https://store.patelbros.com/robots.txt": {
+  "code": "000",
+  "err": "curl: (6) Could not resolve host: store.patelbros.com\n",
+  "len": 0,
+  "prices": 0,
+  "title": "",
+  "text": "",
+  "near": []
+ },
+ "https://store.patelbros.com/flour": {
+  "code": "000",
+  "err": "curl: (6) Could not resolve host: store.patelbros.com\n",
+  "len": 0,
+  "prices": 0,
+  "title": "",
+  "text": "",
+  "near": []
+ }
+}
