@@ -1,0 +1,408 @@
+{
+"at": "2026-12-24",
+"b": "2026-12-21",
+"e": "2027-01-18",
+"src": "https://www.costco.com/warehouse-savings.html",
+"L": [
+{
+"t": "Mondetta Women's Active Pant",
+"z": "",
+"p": 9.99,
+"off": 5.0,
+"k": "Clothes",
+"u": "https://www.costco.com/p/-/mondetta-womens-active-pant/4000436121",
+"i": "2014371",
+"l": "Limit 10"
+},
+{
+"t": "Mondetta Women's Active Crewneck",
+"z": "",
+"p": 10.99,
+"off": 4.0,
+"k": "Clothes",
+"u": "https://www.costco.com/warehouse-savings.html",
+"i": "2023676",
+"l": "Limit 10"
+},
+{
+"t": "Jessica Simpson Women's Relaxed Straight Leg Jean",
+"z": "",
+"p": 13.99,
+"off": 4.0,
+"k": "Clothes",
+"u": "https://www.costco.com/p/-/jessica-simpson-womens-relaxed-straight-leg-jean/4000445091",
+"i": "2039306",
+"l": "Limit 10"
+},
+{
+"t": "Gloria Vanderbilt Women's Crewneck Sweater",
+"z": "",
+"p": 11.99,
+"off": 3.0,
+"k": "Clothes",
+"u": "https://www.costco.com/p/-/gloria-vanderbilt-womens-crewneck-sweater/4000446553",
+"i": "2031403",
+"l": "Limit 10"
+},
+{
+"t": "Eddie Bauer Women's Long Sleeve Waffle Top",
+"z": "",
+"p": 11.99,
+"off": 3.0,
+"k": "Clothes",
+"u": "https://www.costco.com/p/-/eddie-bauer-womens-long-sleeve-waffle-top/4000446568",
+"i": "2031221",
+"l": "Limit 10"
+},
+{
+"t": "Lee Youth Jogger",
+"z": "2 pk",
+"p": 9.99,
+"off": 3.0,
+"k": "Clothes",
+"u": "https://www.costco.com/p/-/lee-youth-2-pack-jogger/4000440846",
+"i": "1203848",
+"l": "Limit 10"
+},
+{
+"t": "Dickies Men's Utility Pant",
+"z": "",
+"p": 19.99,
+"off": 5.0,
+"k": "Clothes",
+"u": "https://www.costco.com/p/-/dickies-mens-utility-pant/4000435325",
+"i": "2029485",
+"l": "Limit 10"
+},
+{
+"t": "Spyder Men's Full Zip",
+"z": "",
+"p": 15.99,
+"off": 3.0,
+"k": "Clothes",
+"u": "https://www.costco.com/p/-/spyder-active-mens-full-zip-hoodie/4000440040",
+"i": "2014384",
+"l": "Limit 10"
+},
+{
+"t": "Spyder Men's Sweatpant",
+"z": "",
+"p": 13.99,
+"off": 3.0,
+"k": "Clothes",
+"u": "https://www.costco.com/p/-/spyder-active-mens-pant/4000440935",
+"i": "2014377",
+"l": "Limit 10"
+},
+{
+"t": "RICO Baby Wipes",
+"z": "720 ct",
+"p": 15.99,
+"off": 4.0,
+"k": "Home",
+"u": "https://www.costco.com/p/-/100811165",
+"i": "1692255",
+"l": "Limit 3"
+},
+{
+"t": "Cetaphil Moisturizing Cream Ultimate",
+"z": "20 oz + 16 oz",
+"p": 14.99,
+"off": 5.0,
+"k": "Health and beauty",
+"u": "https://www.costco.com/p/-/4000058742",
+"i": "1695155",
+"l": "Limit 5"
+},
+{
+"t": "Cetaphil Gentle Skin Cleanser",
+"z": "2/20 fl oz",
+"p": 14.99,
+"off": 5.0,
+"k": "Health and beauty",
+"u": "https://www.costco.com/p/-/4000062546",
+"i": "1695152",
+"l": "Limit 5"
+},
+{
+"t": "Cetaphil Moisturizing Lotion",
+"z": "2/20 fl oz",
+"p": 14.99,
+"off": 5.0,
+"k": "Health and beauty",
+"u": "https://www.costco.com/p/-/4000062580",
+"i": "1695130",
+"l": "Limit 5"
+},
+{
+"t": "RoC Advanced Hydration + Water Cream",
+"z": "2/1.7 oz",
+"p": 19.99,
+"off": 10.0,
+"k": "Health and beauty",
+"u": "https://www.costco.com/p/-/4000403916",
+"i": "1875033",
+"l": "Limit 5"
+},
+{
+"t": "Derry Fabric Sectional",
+"z": "",
+"p": 1399.99,
+"off": 500.0,
+"k": "Home",
+"u": "https://www.costco.com/p/-/4000405025",
+"i": "1862077",
+"l": "Limit 5"
+},
+{
+"t": "Sanders Leather Power Recliner with Power Headrest",
+"z": "",
+"p": 549.99,
+"off": 150.0,
+"k": "Home",
+"u": "https://www.costco.com/p/-/4000397135",
+"i": "1646063",
+"l": "Limit 5"
+},
+{
+"t": "Sanders Leather Power Reclining Sofa with Power Headrests",
+"z": "",
+"p": 999.99,
+"off": 500.0,
+"k": "Home",
+"u": "https://www.costco.com/p/-/4000398060",
+"i": "1783024",
+"l": "Limit 5"
+},
+{
+"t": "Chobani 20g Protein Lowfat Greek Yogurt",
+"z": "Variety pack, 16/6.7 oz",
+"p": 12.99,
+"off": 6.0,
+"k": "Food",
+"u": "https://www.costco.com/p/-/4000345017",
+"i": "1920008",
+"l": "Limit 8",
+"where": "warehouse only"
+},
+{
+"t": "SLAPP Organic Ginger Turmeric Wellness Shots",
+"z": "48/2 fl oz",
+"p": 69.99,
+"off": 30.0,
+"k": "Food",
+"u": "https://www.costco.com/p/-/slapp-organic-ginger---turmeric-daily-booster-shots-48-count/4000236836",
+"i": "1797212"
+},
+{
+"t": "Cooper Farms Antibiotic-Free Herb Roasted Turkey",
+"z": "2/1 lb",
+"p": 10.99,
+"off": 4.0,
+"k": "Food",
+"u": "https://www.costco.com/p/-/cooper-farms-herb-turkey-breast-with-seasonings--1-lb--2-count/4000353621",
+"i": "1930151",
+"l": "Limit 10",
+"where": "warehouse only"
+},
+{
+"t": "Pasta Prima Chicken & Mozzarella Ravioli",
+"z": "36 oz",
+"p": 8.69,
+"off": 3.8,
+"k": "Food",
+"u": "https://www.costco.com/p/-/100433548",
+"i": "1023095",
+"where": "warehouse only"
+},
+{
+"t": "Pulmuone Teriyaki Stir-Fry Udon",
+"z": "30.9 oz",
+"p": 5.99,
+"off": 2.7,
+"k": "Food",
+"u": "https://www.costco.com/p/-/pulmuone-teriyaki-stir-fry-udon--30-9-oz/4201009632",
+"i": "2062082",
+"where": "warehouse only"
+},
+{
+"t": "Vital Proteins Collagen Peptides",
+"z": "Unflavored, 1.5 lbs",
+"p": 23.99,
+"off": 6.0,
+"k": "Food",
+"u": "https://www.costco.com/p/-/100736527",
+"i": "1303463",
+"l": "Limit 3"
+},
+{
+"t": "Orgain Organic Protein + Superfoods Plant-Based Protein Powder",
+"z": "Vanilla Bean, 2.7 lbs AND/OR Creamy Chocolate Fudge, 2.64 lb",
+"p": 25.99,
+"off": 8.0,
+"k": "Food",
+"u": "https://www.costco.com/warehouse-savings.html",
+"l": "Limit 6"
+},
+{
+"t": "Orgain Organic Kids Nutritional Protein Shake",
+"z": "Chocolate, 24/8 fl oz",
+"p": 28.99,
+"off": 9.0,
+"k": "Food",
+"u": "https://www.costco.com/p/-/100485973",
+"i": "9022010",
+"l": "Limit 6"
+},
+{
+"t": "Orgain Micronized Creatine Monohydrate Powder",
+"z": "Unflavored, 1.48 lbs",
+"p": 14.99,
+"off": 5.0,
+"k": "Food",
+"u": "https://www.costco.com/p/-/4000373637",
+"i": "1927215",
+"l": "Limit 6"
+},
+{
+"t": "Orgain Ultra-Filtered A2 Milk 30g Protein Shake",
+"z": "Creamy Chocolate, 15/11 fl oz",
+"p": 21.99,
+"off": 6.0,
+"k": "Food",
+"u": "https://www.costco.com/p/-/4201004860",
+"i": "2027490",
+"l": "Limit 6"
+},
+{
+"t": "GreenPan 3-Piece Spectra Hybrid Frypan Set",
+"z": "",
+"p": 59.99,
+"off": 20.0,
+"k": "Home",
+"u": "https://www.costco.com/p/-/4201005563",
+"i": "1901845",
+"l": "Limit 5"
+},
+{
+"t": "Kohler Haku™ Dual Mount Workstation Kitchen Sink Kit",
+"z": "",
+"p": 299.99,
+"off": 100.0,
+"k": "Home",
+"u": "https://www.costco.com/p/-/kohler-haku-dual-mount-workstation-kitchen-sink-kit/4201007825",
+"i": "1938065",
+"l": "Limit 5"
+},
+{
+"t": "Kohler Rodean™ Kitchen Sink Faucet",
+"z": "",
+"p": 119.99,
+"off": 60.0,
+"k": "Home",
+"u": "https://www.costco.com/p/-/4000404952",
+"i": "1806289",
+"l": "Limit 5"
+},
+{
+"t": "Kohler 45 L Step Trash Can",
+"z": "",
+"p": 64.99,
+"off": 15.0,
+"k": "Home",
+"u": "https://www.costco.com/p/-/4201020402",
+"i": "1937930",
+"l": "Limit 5"
+},
+{
+"t": "Kohler Assert® Multifunction Handshower",
+"z": "",
+"p": 34.99,
+"off": 15.0,
+"k": "Home",
+"u": "https://www.costco.com/p/-/4000382105",
+"i": "1806317",
+"l": "Limit 5"
+},
+{
+"t": "Charmin Ultra Soft Bath Tissue",
+"z": "30/197 sheets",
+"p": 23.99,
+"off": 6.0,
+"k": "Home",
+"u": "https://www.costco.com/p/-/4201011264",
+"i": "2048748",
+"l": "Limit 2"
+},
+{
+"t": "Kleenex® Trusted Care® Facial Tissue",
+"z": "10/230 ct",
+"p": 15.99,
+"off": 4.0,
+"k": "Home",
+"u": "https://www.costco.com/p/-/100089150",
+"i": "723675",
+"l": "Limit 6"
+},
+{
+"t": "Clorox Disinfecting Wipes",
+"z": "Variety pack, 5/85 ct",
+"p": 14.99,
+"off": 4.0,
+"k": "Home",
+"u": "https://www.costco.com/p/-/100534416",
+"i": "2189436",
+"l": "Limit 5"
+},
+{
+"t": "Nellie's Laundry Soda",
+"z": "400 loads",
+"p": 42.99,
+"off": 12.0,
+"k": "Home",
+"u": "https://www.costco.com/p/-/100477949",
+"i": "1318367",
+"l": "Limit 5"
+},
+{
+"t": "Novaform 14\" ComfortGrande Advanced Gel Memory Foam Queen Mattress",
+"z": "",
+"p": 419.99,
+"off": 100.0,
+"k": "Home",
+"u": "https://www.costco.com/p/-/4000222494",
+"i": "1723203",
+"l": "Limit 10"
+},
+{
+"t": "Sealy Posturepedic Pro Lincoln Heights Firm 14\" Queen Mattress",
+"z": "",
+"p": 799.99,
+"off": 200.0,
+"k": "Home",
+"u": "https://www.costco.com/p/-/4000383457",
+"i": "1900569",
+"l": "Limit 10"
+},
+{
+"t": "Avocado Queen Organic Pillow",
+"z": "",
+"p": 47.99,
+"off": 12.0,
+"k": "Home",
+"u": "https://www.costco.com/p/-/4101000821",
+"i": "2071017",
+"l": "Limit 5"
+},
+{
+"t": "Jerky Treats Dog Snacks",
+"z": "Beef, 60 oz",
+"p": 7.49,
+"off": 5.0,
+"k": "Home",
+"u": "https://www.costco.com/p/-/jerky-treats-american-beef-dog-snacks-60-oz-2-count/100574966",
+"i": "1402908",
+"l": "Limit 10"
+}
+]
+}

@@ -1,0 +1,1 @@
+Reads text in a photo on the device itself. tesseract.js 7.0.0, tesseract.js-core and tesseract.js-data (Apache-2.0), https://github.com/naptha/tesseract.js. Copies kept here so nothing is loaded from another company.

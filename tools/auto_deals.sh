@@ -14,11 +14,13 @@ P
 git config user.name "github-actions[bot]"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
 python3 tools/merge_fliers.py || true   # grocery sale prices read from the weekly fliers on GitHub
 python3 tools/costco_gas.py || true
+python3 tools/costco_month.py || true   # Costco's own list of this month's warehouse prices
+python3 tools/store_prices.py || true   # Desi Mandi's own ad, Costco items on the grocery list, watch for a Patel Texas flier
 timeout 240 python3 tools/item_deals.py || true
 timeout 150 python3 tools/immig_news.py || git checkout -q -- immig.json
 timeout 200 python3 tools/details.py || true
 timeout 420 python3 tools/check_links.py || true
-git add links.json 2>/dev/null; git add deals.json detail.json live.json auto.json costco.json items.json immig.json; git diff --cached --quiet || git commit -qm "Deals: daily refresh by GitHub"
+git add links.json 2>/dev/null; git add deals.json detail.json live.json auto.json costco.json costco_month.json items.json immig.json; git diff --cached --quiet || git commit -qm "Deals: daily refresh by GitHub"
 for i in 1 2 3; do git push -q origin HEAD:main && ok=1 && break; sleep 5; git pull -q --rebase -X theirs origin main; done
 [ "$ok" = 1 ] || { echo "Could not publish"; exit 1; }
 # more than half the parts unread = show the run as failed, so GitHub emails the owner

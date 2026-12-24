@@ -2,6 +2,13 @@
  "app": "Mana Illu",
  "items": [
   {
+   "id": "mi-receipt1",
+   "d": "2026-12-24",
+   "t": "Costco and Indian store prices",
+   "w": "Deals, Food, on top: take a photo of a receipt and its prices fill your shopping table, read on your own device. Costco's own monthly price list is under Deals, My stores, Costco, and is read again every morning.",
+   "go": "deals"
+  },
+  {
    "id": "mi-subs1",
    "d": "2026-12-24",
    "t": "Subscriptions and renewals",

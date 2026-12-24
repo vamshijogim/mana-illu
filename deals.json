@@ -526,7 +526,8 @@
      "st": "bazaar",
      "p": 0.89,
      "u": "per lb",
-     "c": "2026-12-22"
+     "c": "2026-12-22",
+     "n": "Old online price, may differ"
     },
     {
      "st": "heb",
@@ -573,7 +574,8 @@
      "st": "bazaar",
      "p": 0.99,
      "u": "bunch",
-     "c": "2026-12-22"
+     "c": "2026-12-22",
+     "n": "Old online price, may differ"
     }
    ]
   },
@@ -584,7 +586,8 @@
      "st": "bazaar",
      "p": 6.99,
      "u": "per lb",
-     "c": "2026-12-22"
+     "c": "2026-12-22",
+     "n": "Old online price, may differ"
     }
    ]
   },
@@ -897,13 +900,15 @@
      "st": "bazaar",
      "p": 1.99,
      "u": "400 g",
-     "c": "2026-12-23"
+     "c": "2026-12-23",
+     "n": "Old online price, may differ"
     },
     {
      "st": "patel",
      "p": 4.99,
      "u": "2 lb",
-     "c": "2026-12-22"
+     "c": "2026-12-22",
+     "n": "Old online price, may differ"
     }
    ]
   },
@@ -914,13 +919,15 @@
      "st": "bazaar",
      "p": 1.99,
      "u": "400 g",
-     "c": "2026-12-23"
+     "c": "2026-12-23",
+     "n": "Old online price, may differ"
     },
     {
      "st": "patel",
      "p": 3.99,
      "u": "2 lb",
-     "c": "2026-12-22"
+     "c": "2026-12-22",
+     "n": "Old online price, may differ"
     }
    ]
   },
@@ -931,13 +938,15 @@
      "st": "bazaar",
      "p": 1.99,
      "u": "400 g",
-     "c": "2026-12-22"
+     "c": "2026-12-22",
+     "n": "Old online price, may differ"
     },
     {
      "st": "patel",
      "p": 6.99,
      "u": "4 lb",
-     "c": "2026-12-22"
+     "c": "2026-12-22",
+     "n": "Old online price, may differ"
     }
    ]
   },
@@ -948,7 +957,8 @@
      "st": "bazaar",
      "p": 1.49,
      "u": "400 g",
-     "c": "2026-12-23"
+     "c": "2026-12-23",
+     "n": "Old online price, may differ"
     }
    ]
   },
@@ -959,7 +969,8 @@
      "st": "bazaar",
      "p": 6.99,
      "u": "4 lb",
-     "c": "2026-12-23"
+     "c": "2026-12-23",
+     "n": "Old online price, may differ"
     }
    ]
   },
@@ -970,13 +981,15 @@
      "st": "bazaar",
      "p": 3.99,
      "u": "2 lb",
-     "c": "2026-12-22"
+     "c": "2026-12-22",
+     "n": "Old online price, may differ"
     },
     {
      "st": "patel",
      "p": 3.99,
      "u": "2 lb",
-     "c": "2026-12-22"
+     "c": "2026-12-22",
+     "n": "Old online price, may differ"
     }
    ]
   },
@@ -987,7 +1000,7 @@
      "st": "bazaar",
      "p": 1.49,
      "u": "400 g",
-     "n": "may be out of stock",
+     "n": "Out of stock then. Old online price, may differ",
      "c": "2026-12-22"
     }
    ]
@@ -999,13 +1012,15 @@
      "st": "bazaar",
      "p": 1.99,
      "u": "2 lb",
-     "c": "2026-12-22"
+     "c": "2026-12-22",
+     "n": "Old online price, may differ"
     },
     {
      "st": "patel",
      "p": 3.49,
      "u": "4 lb",
-     "c": "2026-12-22"
+     "c": "2026-12-22",
+     "n": "Old online price, may differ"
     }
    ]
   },
@@ -1016,7 +1031,8 @@
      "st": "bazaar",
      "p": 9.99,
      "u": "10 lb idli rice",
-     "c": "2026-12-22"
+     "c": "2026-12-22",
+     "n": "Old online price, may differ"
     }
    ]
   },
@@ -1027,13 +1043,15 @@
      "st": "bazaar",
      "p": 4.99,
      "u": "2 lb organic",
-     "c": "2026-12-22"
+     "c": "2026-12-22",
+     "n": "Old online price, may differ"
     },
     {
      "st": "patel",
      "p": 3.49,
      "u": "14 oz",
-     "c": "2026-12-22"
+     "c": "2026-12-22",
+     "n": "Old online price, may differ"
     }
    ]
   },
@@ -1044,7 +1062,8 @@
      "st": "patel",
      "p": 3.99,
      "u": "2 lb",
-     "c": "2026-12-22"
+     "c": "2026-12-22",
+     "n": "Old online price, may differ"
     }
    ]
   },
@@ -1055,7 +1074,8 @@
      "st": "bazaar",
      "p": 2.49,
      "u": "500 g",
-     "c": "2026-12-22"
+     "c": "2026-12-22",
+     "n": "Old online price, may differ"
     }
    ]
   },
@@ -1066,7 +1086,7 @@
      "st": "bazaar",
      "p": 4.49,
      "u": "500 g",
-     "n": "may be out of stock",
+     "n": "Out of stock then. Old online price, may differ",
      "c": "2026-12-22"
     }
    ]
@@ -1078,13 +1098,15 @@
      "st": "bazaar",
      "p": 2.49,
      "u": "800 g",
-     "c": "2026-12-22"
+     "c": "2026-12-22",
+     "n": "Old online price, may differ"
     },
     {
      "st": "patel",
      "p": 3.49,
      "u": "2 lb",
-     "c": "2026-12-22"
+     "c": "2026-12-22",
+     "n": "Old online price, may differ"
     }
    ]
   },
@@ -1095,7 +1117,8 @@
      "st": "bazaar",
      "p": 7.99,
      "u": "100 g",
-     "c": "2026-12-22"
+     "c": "2026-12-22",
+     "n": "Old online price, may differ"
     }
    ]
   },
@@ -1106,13 +1129,15 @@
      "st": "bazaar",
      "p": 1.99,
      "u": "200 g roasted",
-     "c": "2026-12-22"
+     "c": "2026-12-22",
+     "n": "Old online price, may differ"
     },
     {
      "st": "patel",
      "p": 3.29,
      "u": "pack",
-     "c": "2026-12-22"
+     "c": "2026-12-22",
+     "n": "Old online price, may differ"
     }
    ]
   },
@@ -1123,13 +1148,15 @@
      "st": "bazaar",
      "p": 1.79,
      "u": "220 g",
-     "c": "2026-12-22"
+     "c": "2026-12-22",
+     "n": "Old online price, may differ"
     },
     {
      "st": "patel",
      "p": 3.09,
      "u": "pack",
-     "c": "2026-12-22"
+     "c": "2026-12-22",
+     "n": "Old online price, may differ"
     }
    ]
   },
@@ -1140,7 +1167,8 @@
      "st": "bazaar",
      "p": 3.99,
      "u": "2 lb",
-     "c": "2026-12-22"
+     "c": "2026-12-22",
+     "n": "Old online price, may differ"
     }
    ]
   },
