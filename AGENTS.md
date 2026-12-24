@@ -44,6 +44,13 @@ Written so a person or any AI coding tool can take over. Nothing here depends on
 - The kids' apps show a way back to the hub only when they were opened from the hub in the same tab (`#hub`).
 
 ## Before you publish
+Work to a finish line, not to a feeling. For every change write down first: the task in one line, what must not change, and the proof that will show it is done. Then:
+1. Run `NODE_PATH=$(npm root -g) node tools/check_all.js` (all apps, both sizes). "FAIL" means do not publish. "part" means some buttons were not reached: run that app alone with `SECS=300`.
+2. Try the new thing the way the family uses it (tap, copy, paste, open the file), then look at the pictures of both sizes.
+3. After publishing, open the live page again, also with an old stored copy.
+4. Say what was checked and what could not be checked. A fault the owner had to point out becomes a new line in `check_all.js`, so it cannot come back unseen.
+
+Also, by hand:
 Click every button and play every animation at 390 px and 1440 px, light and dark, and look at the pictures. No sideways scroll, no error in the console, no dead button, no study topic that sends a kid to an outside site.
 
 ## Device approval (kids' apps)
