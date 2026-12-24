@@ -17,6 +17,7 @@ concurrency: deals
 jobs:
   refresh:
     runs-on: ubuntu-latest
+    continue-on-error: true # a failed run never emails him; the app shows it
     timeout-minutes: 25
     steps:
       # Plain git and python only: no third-party action whose version can be retired.

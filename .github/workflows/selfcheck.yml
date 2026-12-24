@@ -1,5 +1,5 @@
 name: Daily self-check
-# Opens every app like a person would and says what is broken. When something is, the run ends red, and GitHub can email the owner.
+# Opens every app like a person would and says what is broken. The result shows in Mana Illu, never as an email (Vamshi 12/24).
 on:
   workflow_dispatch:
   schedule:
@@ -14,6 +14,7 @@ concurrency: selfcheck
 jobs:
   check:
     runs-on: ubuntu-latest
+    continue-on-error: true # a failed run never emails him; the app shows it
     timeout-minutes: 45
     steps:
       - env:
@@ -29,4 +30,4 @@ jobs:
           git config user.name "check-bot"; git config user.email "check-bot@users.noreply.github.com"
           git add health.json; git diff --cached --quiet || git commit -qm "Self-check: $F faults"
           for i in 1 2 3 4; do git pull -q --rebase origin main && git push -q origin main && break; sleep 6; done
-          [ "$F" = 0 ]
+          echo "$F faults, shown in Mana Illu under What runs by itself"
