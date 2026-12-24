@@ -1,0 +1,25 @@
+name: Deals details
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ["tools/details.py", ".github/workflows/details.yml"]
+permissions:
+  contents: write
+concurrency: details
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      # Plain git and python only: no third-party action whose version can be retired.
+      - env:
+          TOKEN: ${{ github.token }}
+        run: |
+          git clone --depth 1 "https://x-access-token:${TOKEN}@github.com/${GITHUB_REPOSITORY}.git" app
+          cd app
+          git config user.name "github-actions[bot]"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          python3 tools/details.py > /tmp/log.txt 2>&1 || true
+          cat /tmp/log.txt; [ -f probe.json ] && git add probe.json
+          git add detail.json || true; git diff --cached --quiet || git commit -qm "Deals: details"
+          for i in 1 2 3; do git push -q origin HEAD:main && break; sleep 5; git pull -q --rebase -X theirs origin main; done
