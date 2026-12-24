@@ -1,7 +1,7 @@
 /* Mana Illu add-on: "What should I do?" on the Health page (Vamshi 12/23). The tool itself is VamFit's help.js, so both apps share one list and one food add-on. */
 (function () {
   'use strict';
-  var M, SRC = '/vamfit/help.js', P = null, TXT = '';
+  var M, SRC = '/vamfit/help.js?v=3', P = null, TXT = '';
   addEventListener('popstate', function (e) { if (window.VFHELP) window.VFHELP.pop(e); }); // set before Mana's own handler, which goes Home on every Back
   function tool() { return window.VFHELP ? Promise.resolve(window.VFHELP) : P || (P = new Promise(function (ok, no) { var s = document.createElement('script'); s.src = SRC; s.onload = function () { ok(window.VFHELP); }; s.onerror = function () { P = null; s.remove(); no(); }; document.head.appendChild(s); })); }
   function open(id, ask) { return tool().then(function (H) { H.open(id || '', ask); }, function () { var c = document.querySelector('#vhCard .mu'); if (c) c.textContent = 'It did not load. Check the internet and try again.'; }); }

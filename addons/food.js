@@ -31,15 +31,19 @@
   // Home's day list: the dish that was chosen or made final for that day, instead of a general line
   window.MANA_DISH = function (d, slot, old) {
     try { var c = JSON.parse(localStorage.getItem('mp.ch.' + d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2) + slot) || 'null'), n = c && (c.own || c.n);
-      return typeof n === 'string' && n ? n.slice(0, 80) + (slot === 's' ? '. Kitchen closed after' : '') : old; } catch (e) { return old; }
+      var h = JSON.parse(localStorage.getItem('vfHelp') || 'null'), ad = h && Array.isArray(h.add) && h.add.filter(function (a) { return a && a[0] === (slot === 's' ? 'd' : slot) && /^[\d½¼¾]|^(ginger|lemon)/i.test(a[1]); })[0], more = ad ? '. 🌿 Add ' + String(ad[1]).slice(0, 80) : '';
+      return typeof n === 'string' && n ? n.slice(0, 80) + more + (slot === 's' ? '. Kitchen closed after' : '') : slot === 's' && more ? old.replace(/(\. Kitchen closed after)?$/, more + '$1') : old + more; } catch (e) { return old; }
   };
   window.MANA_OPT = (window.MANA_OPT || []).concat([
     { id: 'food-b', re: /'Breakfast', 'Today\\'s dish is in VamFit'/g, to: function () { return "'Breakfast', window.MANA_DISH(d, 'b', 'See the Food plan')"; } },
     { id: 'food-l', re: /'Lunch', 'Today\\'s dish is in VamFit'/g, to: function () { return "'Lunch', window.MANA_DISH(d, 'l', 'See the Food plan')"; } },
     { id: 'food-s', re: /'Early dinner', din \+ '\. Kitchen closed after'/g, to: function () { return "'Early dinner', window.MANA_DISH(d, 's', din + '. Kitchen closed after')"; } }]);
 
+  function hairLine(E) { // the extra foods picked under What should I do?, so they are seen without opening anything
+    try { var h = JSON.parse(localStorage.getItem('vfHelp') || 'null'), L = h && h.w && Array.isArray(h.add) ? h.add.filter(function (a) { return /^[\d½¼¾]|^(ginger|lemon)/i.test(a[1]); }) : []; if (!L.length) return null;
+      var n = { b: 'Breakfast', l: 'Lunch', d: 'Dinner' }, s = E('small', '', '🌿 For ' + h.w + '. ' + L.map(function (a) { return n[a[0]] + ': add ' + a[1]; }).join('. ') + '.'); s.style.cssText = 'display:block;margin-top:6px;white-space:normal'; return s; } catch (e) { return null; } }
   function homeRow() {
-    var b = E('button', 'card pad im-card', E('i', '', M.ico('food')), E('span', '', E('b', '', 'Food plan'), E('small', '', 'What to cook, and send the week to the family')));
+    var b = E('button', 'card pad im-card', E('i', '', M.ico('food')), E('span', '', E('b', '', 'Food plan'), E('small', '', 'What to cook, and send the week to the family'), hairLine(E)));
     b.type = 'button'; b.style.order = '-1'; return M.on(b, function () { M.go('food'); });
   }
 
@@ -48,7 +52,7 @@
     var S = M.S, E0 = S.edits, busy = false, tm = 0, LOG = 'mp.sync';
     function ls(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
     function obj(t) { try { var v = JSON.parse(t || 'null'); return v && typeof v === 'object' && !Array.isArray(v) ? v : {}; } catch (e) { return {}; } }
-    function ok(k) { var m = /^mp\.(?:ch|fin)\.(\d{4}-\d\d-\d\d)[bls]?$/.exec(k); return m && Date.parse(m[1]) > Date.now() - 14 * 864e5; }
+    function ok(k) { if (k === 'vfHelp') return true; var m = /^mp\.(?:ch|fin)\.(\d{4}-\d\d-\d\d)[bls]?$/.exec(k); return m && Date.parse(m[1]) > Date.now() - 14 * 864e5; }
     function ready() { return S.edits && S.edits !== E0 && typeof S.edits === 'object'; } // never save before his real data has loaded
     function mine() { // what this device holds, with the time each thing last changed here
       var L = obj(ls(LOG)), now = Date.now(), k, i;
@@ -58,8 +62,8 @@
     }
     function join(far) { // returns true when this device has something newer
       var L = mine(), up = false, hit = false, k; far = far && typeof far === 'object' && !Array.isArray(far) ? far : {};
-      for (k in far) if (ok(k) && far[k] && typeof far[k].at === 'number' && (far[k].v === null || typeof far[k].v === 'string' && far[k].v.length < 300) && (!L[k] || L[k].at < far[k].at)) {
-        hit = true; L[k] = { v: far[k].v, at: far[k].at }; try { if (far[k].v === null) localStorage.removeItem(k); else localStorage.setItem(k, far[k].v); } catch (e) {} }
+      for (k in far) if (ok(k) && far[k] && typeof far[k].at === 'number' && (far[k].v === null || typeof far[k].v === 'string' && far[k].v.length < 900) && (!L[k] || L[k].at < far[k].at)) {
+        hit = true; L[k] = { v: far[k].v, at: far[k].at }; try { if (far[k].v === null) localStorage.removeItem(k); else localStorage.setItem(k, far[k].v); } catch (e) {} if (k === 'vfHelp') try { document.dispatchEvent(new Event('vfhelp')); } catch (e) {} }
       for (k in L) if (!far[k] || far[k].at < L[k].at) up = true;
       try { localStorage.setItem(LOG, JSON.stringify(L)); } catch (e) {}
       S.edits.food = L; if (hit && M.view() === 'home') { var y = scrollY; M.draw(); scrollTo(0, y); } return up;
@@ -78,6 +82,7 @@
     var n = 0, t = setInterval(function () { if (ready()) { clearInterval(t); go(); } else if (++n > 240) clearInterval(t); }, 250);
     addEventListener('storage', function (e) { if (e.key && ok(e.key)) { clearTimeout(tm); tm = setTimeout(go, 1200); } });
     document.addEventListener('visibilitychange', function () { if (!document.hidden) go(); });
+    document.addEventListener('vfhelp', function () { if (busy) return; clearTimeout(tm); tm = setTimeout(go, 1200); });
   }
 
   window.MANA_ADDONS = window.MANA_ADDONS || [];
@@ -102,7 +107,7 @@
       var oldHome = M.V.home;
       if (oldHome) M.V.home = function () {
         var r = oldHome.apply(this, arguments);
-        try { if (!wide()) { var ap = r.filter(function (x) { return x && x.classList && x.classList.contains('apptop'); })[0]; if (ap) ap.prepend(homeRow()); } } catch (e) { console.log('Mana food row', e); }
+        try { if (!wide() || hairLine(M.el)) { var ap = r.filter(function (x) { return x && x.classList && x.classList.contains('apptop'); })[0]; if (ap) ap.prepend(homeRow()); } } catch (e) { console.log('Mana food row', e); }
         return r;
       };
       if (M.BUILT) M.BUILT.splice(Math.max(0, M.BUILT.length - 1), 0, ['\ud83c\udf5b Food plan: what to cook, how to make it, what to buy; send it to the family', wide() ? 'Food' : 'Home, above your apps', 'food']);
