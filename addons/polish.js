@@ -144,7 +144,7 @@
       var b = e.target.closest && e.target.closest('.logbar .lrow .btn'); if (!b) return; var i = b.parentNode.querySelector('input'), p = b.parentNode.nextElementSibling; if (!i || i.value.trim()) return;
       if (!p || !p.classList.contains('px-say')) { p = M.el('p', 'mu px-say', 'Type what you did first.'); p.setAttribute('role', 'status'); b.parentNode.after(p); } i.focus(); }, true);
     var main = M.q('main'), last = '', tm = 0; if (!main) return;
-    var lay = function () { try { layout(M, main); } catch (e) { console.log('Mana polish', e); } }; lay(); addEventListener('resize', lay);
+    var lay = function () { document.querySelectorAll('a[target=_blank][href*="//vamshijogim.github.io/"]').forEach(function (x) { if (!/\.(pdf|ics)$/.test(x.pathname)) x.target = '_top'; }); /* our own pages stay in this window */ try { layout(M, main); } catch (e) { console.log('Mana polish', e); } }; lay(); addEventListener('resize', lay);
     new MutationObserver(function () { lay(); var v = M.view(); if (v === last) return; last = v; main.classList.add('px-in'); clearTimeout(tm); tm = setTimeout(function () { main.classList.remove('px-in'); }, 600); }).observe(main, { childList: true });
   } });
 })();

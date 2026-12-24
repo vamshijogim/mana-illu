@@ -17,7 +17,7 @@
     box.append(E('h3', 'jyh3', big ? 'Festival' + (isT ? ' today' : '') + ': ' + big.n : 'No festival ' + (isT ? 'today' : 'on this day')));
     if (big) { var st = big.steps.filter(function (s) { return !(hard && /start something|best in the afternoon|begin/i.test(s)); }); box.append(E('p', '', big.why), E('h3', 'hr-h', 'What to do'), E('ol', 'hr-ol', st.map(function (s) { return E('li', '', s); }))); if (hard) box.append(E('p', '', 'Prayer is fine on a careful day. Keep new starts for your next good day.')); if (big.id === 'krish') box.append(E('p', 'mu', 'Calendars differ by a day for this one. Your temple\u2019s date is the one to follow.'));
       L.filter(function (f) { return f !== big; }).forEach(function (f) { box.append(E('p', '', E('b', '', 'Also ' + f.n + ': '), f.why)); }); }
-    if (nx.length) box.append(E('p', 'hr-nx', 'Coming up'), E('div', 'hr-n', nx.map(function (f) { return H.btn('hx-l', [E('span', '', f.f.n), E('b', '', (f.in === 1 ? 'tomorrow' : 'in ' + f.in + ' days') + ', ' + H.name(f.a))], function () { C.JV.off += f.in; window.MANA_M.draw(); scrollTo(0, 0); }); })));
+    if (nx.length) box.append(E('p', 'hr-nx', 'Coming up'), E('div', 'hr-n', nx.map(function (f) { return H.btn('hx-l', [E('span', '', f.f.n), E('b', '', (isT ? f.in === 1 ? 'tomorrow' : 'in ' + f.in + ' days' : f.in === 1 ? 'the next day' : f.in + ' days later') + ', ' + H.name(f.a))], function () { C.JV.off += f.in; window.MANA_M.draw(); scrollTo(0, 0); }); })));
     return [box]; }
   // ---- his own reading ----
   // Moon counted from the birth sign: Phaladeepika 26.12 and Brihat Samhita 104.8-10
