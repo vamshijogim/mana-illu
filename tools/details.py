@@ -11,7 +11,7 @@ def page(u):
 def clean(s):
     s = U.txt(html.unescape(s or '')); keep = []
     for x in re.split(r'(?<=[.!?])\s+|\s*[•\n]\s*', s):
-        if re.search(r'\d{3}\W{0,2}\d{3}\W?\d{4}|\d{2,6} [\w. ]{2,30}\b(st|street|dr|drive|rd|road|ln|lane|ave|avenue|ct|court|way|trl|trail|blvd|pkwy|cir|pl)\b|@\w|https?:|www\.|reference code|this listing|sign ?up|sign-in|not responsible|parking|venmo|zelle|cash app', x, re.I): continue
+        if re.search(r'\d{3}\W{0,2}\d{3}\W?\d{4}|\d{2,6} [\w. ]{2,30}\b(st|street|dr|drive|rd|road|ln|lane|ave|avenue|ct|court|way|trl|trail|blvd|pkwy|cir|pl)\b|@\w|https?:|www\.|reference code|this listing|sign ?up|sign-in|not responsible|parking|venmo|zelle|cash app|surveillance|armed|police|valuables|pre-? ?sales?\b|visa\b|mastercard|carry-?out|security|alarm|please read|liab|cash only|credit card|sales tax|street numbers?|line up|final', x, re.I): continue
         if len(x) > 2: keep.append(x)
     s = ' '.join(keep); return s if len(s) < 420 else s[:420].rsplit(' ', 1)[0] + '…'
 def local(x):
@@ -77,7 +77,7 @@ def main():
             out, k0 = [], set()
             for x in sorted(L, key=lambda x: x['v'] != 'DealNews'):
                 k = re.sub(r'\W', '', x['t'].lower())[:28]
-                if k in k0 or len(out) >= 12: continue
+                if k in k0 or len(out) >= 12 or re.search(r'% ?off|\$\d+ off|gift card|cashback', x['t'], re.I): continue
                 k0.add(k); y = {a: x[a] for a in ('t', 'p', 'was', 'u', 'd', 'v', 'code', 'e') if a in x}
                 if IMG.get(x['u']): y['i'] = IMG[x['u']]
                 out.append(y)
