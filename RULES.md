@@ -44,3 +44,4 @@ These apply to every task: apps, web searches, documents, planning. AGENTS.md ho
 Changes: 2026-12-24 first version; the same day part 7, asked by the owner.
 26. **A link the owner shares is a standing order.** Read the video and follow its host for good: `python3 tools/follow.py add "<link>" ai|health|food|horoscope` in learn-hub. One list (`learn-hub/follow/list.json`) feeds every reader.
 27. **Never build twice.** Before any task read the Gmail draft WORK REGISTER (first block: what exists, who is working on what), then `git log` of the repository. Claim the task, continue what is there, and close it with one line. The same goes for every Claude: chat, Code, Duet and the daily job.
+28. **Rules that can be checked are checked by a program, not by memory.** `tools/precheck.sh` stops a commit that holds a typo or a broken file. (Boris Cherny, and Mansel Scheffel: enforce it in code.)
