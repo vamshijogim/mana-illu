@@ -7,12 +7,13 @@ import check_deals
 def merge(old, fl, T):
     new = copy.deepcopy(old); new['updated'] = T; n = 0; R = {g['g']: g for g in new['groceries']}
     for g in new['groceries']: g['o'] = [o for o in g['o'] if not o.get('e') or o['e'] >= T]
+    if fl.get('v') != 2: return new, 0
     for s in fl['S'].values():
         if s['e'] < T or s['st'] not in new['stores']: continue
         for x in s['L']:
             g = R.get(x['g'])
             if not g or len(g['o']) >= 9 or any(o['st'] == s['st'] and o.get('e') and o['e'] >= s['b'] and (o.get('b') or o['c']) <= s['e'] for o in g['o']): continue
-            g['o'].insert(0, {'st': s['st'], 'p': x['p'], 'u': x['u'], 'b': s['b'], 'e': s['e'], 'c': min(s['c'], T), 'n': 'from the flier, read by AI'}); n += 1
+            g['o'].insert(0, {'st': s['st'], 'p': x['p'], 'u': x['u'], 'b': s['b'], 'e': s['e'], 'c': min(s['c'], T), 'n': ('Flier, read by AI. ' + x.get('w', '').capitalize()).strip()}); n += 1
     return new, n
 if __name__ == '__main__':
     T = dt.datetime.now(ZoneInfo('America/Chicago')).date().isoformat(); old = json.load(open('deals.json', encoding='utf8'))
