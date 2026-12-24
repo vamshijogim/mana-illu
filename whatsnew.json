@@ -5,7 +5,7 @@
    "id": "mi-follow1",
    "d": "2026-12-24",
    "t": "Follow a YouTube host",
-   "w": "Paste any YouTube link and pick AI, health, cooking or horoscope. New videos of that host are read every night, without Claude. The list shows all hosts you follow.",
+   "w": "Tools, near the top. Paste one or more YouTube links and tap Follow this host. The topic is chosen for you, and the hosts and their new videos are read every night.",
    "go": "tools"
   },
   {
