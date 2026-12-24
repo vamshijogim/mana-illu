@@ -2,6 +2,13 @@
  "app": "Mana Illu",
  "items": [
   {
+   "id": "mi-fix1",
+   "d": "2026-12-24",
+   "t": "Fix a health problem, now on Home",
+   "w": "Tap Hair fall, Eyes, Back pain, Sleep, Stomach or Skin, or type your own. You get steps, food and warning signs. The FSA amount on Home and Money now always match.",
+   "go": "health"
+  },
+  {
    "id": "mi-me1",
    "d": "2026-12-24",
    "t": "About me now: say it once, every app follows",

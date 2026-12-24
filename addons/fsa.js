@@ -5,7 +5,7 @@
    No family figures are kept in this file. If no FSA figures are found, the page stays exactly as it was. */
 (function () {
   'use strict';
-  var VER = 'fsa-2026-12-22a';
+  var VER = 'fsa-2026-12-24a';
   var NUM = '\\$\\s?([\\d,]+(?:\\.\\d{1,2})?)';
   function n(s) { return Math.round(parseFloat(String(s).replace(/,/g, '')) * 100) / 100; }
   function money(v) { return '$' + v.toLocaleString('en-US', { minimumFractionDigits: v % 1 ? 2 : 0, maximumFractionDigits: 2 }); }
@@ -19,14 +19,14 @@
     snap.split('\n').forEach(function (l) { if (/\bFSA\b/.test(l)) out.push({ t: l, d: sd, src: 'MASTER SNAPSHOT' }); });
     return out;
   }
-  function clauses(t) { return t.split(/;\s|\.\s(?=[A-Z(])|\s\|\s/).filter(function (c) { return /\bFSA\b/.test(c); }); }
+  function clauses(t) { return t.split(/;\s|\.\s(?=[A-Z(])|\s\|\s/).filter(function (c, i, A) { return /\bFSA\b/.test(c) || i > 0 && /\bFSA\b/.test(A[i - 1]) && /^(?:used|left|spent|paid) \$/i.test(c.trim()); }); }
   function read(c) {
     if (/\bvs\.?\b|\?|UNCONFIRMED|ASK-FIRST/i.test(c)) return null;
     var f = {}, m;
     if ((m = c.match(new RegExp('election (?:of )?' + NUM, 'i')))) f.election = n(m[1]);
     if ((m = c.match(new RegExp('(?:used|paid|spent) ' + NUM, 'i')))) f.used = n(m[1]);
     if ((m = c.match(new RegExp('\\bleft ' + NUM, 'i'))) || (m = c.match(new RegExp(NUM + ' left\\b', 'i')))) f.left = n(m[1]);
-    if (f.used == null && /uses (?:up )?the whole\b[^.]*\belection/i.test(c)) f.whole = true;
+    if (f.used == null && (/uses (?:up )?the whole\b[^.]*\belection/i.test(c) || /\b(?:all|fully|completely) (?:used|spent|gone)\b|\bused up\b|\bnothing left\b/i.test(c) && !/\bnot (?:all|fully|yet)\b/i.test(c))) f.whole = true;
     return Object.keys(f).length ? f : null;
   }
   // Newest value of each figure wins; older lines only fill what is missing.
@@ -41,8 +41,9 @@
     if (R.used == null && R.whole && R.election != null) { R.used = R.election; when.used = when.whole; }
     if (R.left == null && R.election != null && R.used != null) R.left = Math.max(0, Math.round((R.election - R.used) * 100) / 100);
     if (R.used == null && R.election != null && R.left != null) R.used = Math.round((R.election - R.left) * 100) / 100;
+    if (R.election == null && R.whole) { R.election = 0; R.used = 0; R.left = 0; R.bare = 1; } // "used up" without an amount
     if (R.election == null || R.used == null || R.left == null) return null;
-    var w = when.used || when.left || when.election;
+    var w = when.used || when.left || when.election || when.whole;
     R.d = w.d; R.src = w.src;
     return R;
   }
@@ -59,7 +60,7 @@
       lab.textContent = 'Left in the FSA this plan year';
       amt.textContent = money(F.left);
       var s = document.createElement('p'); s.className = 'mu fsa-fig';
-      s.textContent = 'Election ' + money(F.election) + ' · used ' + money(F.used) + ' · left ' + money(F.left) + '. From ' + F.src + (F.d ? ' ' + nice(F.d) : '') + '.';
+      s.textContent = F.bare ? 'All used, says ' + F.src + (F.d ? ' ' + nice(F.d) : '') + '.' : 'Election ' + money(F.election) + ' · used ' + money(F.used) + ' · left ' + money(F.left) + '. From ' + F.src + (F.d ? ' ' + nice(F.d) : '') + '.';
       card.insertBefore(s, p);
       if (F.left <= 0) p.textContent = 'The election is used up, so the receipts below can\u2019t be paid back this plan year. They stay here as a record.';
     });
@@ -74,16 +75,21 @@
       });
     });
   }
+  /* No figure could be read: never show the old receipt list as money to claim (12/24, it said $593.94 while another tab said $0). */
+  function unsure(nodes) {
+    walk(nodes, function (box) { [].slice.call(box.querySelectorAll ? box.querySelectorAll('button.tile') : []).forEach(function (t) { var s = t.querySelector('span:last-child'), b = t.querySelector('b'); if (s && b && /FSA receipts ready to claim/.test(s.textContent)) { b.textContent = 'FSA'; s.textContent = 'balance not read yet. Check Inspira'; } });
+      var lab = box.classList.contains('card') && box.firstElementChild; if (lab && lab.tagName === 'SPAN' && lab.textContent === 'Ready to claim') { var a = box.querySelector('.amt.big'), p = box.querySelector('p.mu'); if (a && p) { lab.textContent = 'FSA balance not read yet'; a.textContent = 'Check Inspira'; p.textContent = 'The receipts below are a record. Claim only if Inspira shows money left.'; } } }); }
+  var LS = 'mana.fsa.last'; function keep(f) { try { if (f) localStorage.setItem(LS, JSON.stringify(f)); else return JSON.parse(localStorage.getItem(LS) || 'null'); } catch (e) {} return f; }
   window.MANA_FSA = { facts: facts, ver: VER };
   (window.MANA_ADDONS = window.MANA_ADDONS || []).push({ id: 'fsa', title: VER, init: function (M) {
     var asked = false;
     function F() {
       if (!M.S.jobs && M.cloud && !asked) { asked = true; M.api('jobs', undefined, function (j) { if (j && !j.err) { M.S.jobs = j; if (/^(home|money)$/.test(M.view())) { var y = scrollY; M.draw(); scrollTo(0, y); } } }, function () {}); }
-      try { return facts(M.S.jobs); } catch (e) { console.log('Mana FSA', e); return null; }
+      try { return keep(facts(M.S.jobs)); } catch (e) { console.log('Mana FSA', e); return keep(null); }
     }
     ['money', 'home'].forEach(function (k) {
       var o = M.V[k]; if (typeof o !== 'function') return;
-      M.V[k] = function () { var r = o.apply(this, arguments); try { var f = F(); if (f) (k === 'money' ? fixMoney : fixHome)(r, f); } catch (e) { console.log('Mana FSA ' + k, e); } return r; };
+      M.V[k] = function () { var r = o.apply(this, arguments); try { var f = F(); if (f) (k === 'money' ? fixMoney : fixHome)(r, f); else unsure(r); } catch (e) { console.log('Mana FSA ' + k, e); } return r; };
     });
   } });
 })();

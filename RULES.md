@@ -38,5 +38,7 @@ These apply to every task: apps, web searches, documents, planning. AGENTS.md ho
 21. **Every app must run at least 25 years without us; Horoscope 45.** Nothing may end on a fixed year: stages move on by date and a last stage keeps giving. Run `tools/check_future.js` before publishing.
 22. **The core works with no AI, no Claude, no server.** AI may add, never carry. Each AI feature needs a built-in answer when the AI is silent. AI model names change by themselves (`learn-hub/model_auto.js`).
 23. **Every app opens from its last good copy** when the site or the server is down (`learn-hub/keep-sw.js`, the copy in `mana-illu/index.html`), and what was typed meanwhile is not lost.
+24. **One fact, one source.** A number shown in two tabs is worked out in one place, and `tools/check_sync.js` compares the tabs before publishing. If the source can't be read, say so; never show an old list as money to claim.
+25. **A feature the owner can't find does not exist.** Every new tool gets a named row on Home or the first screen of its tab.
 
 Changes: 2026-12-24 first version; the same day part 7, asked by the owner.
