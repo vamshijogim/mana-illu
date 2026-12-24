@@ -2,6 +2,13 @@
  "app": "Mana Illu",
  "items": [
   {
+   "id": "mi-check1",
+   "d": "2026-12-24",
+   "t": "The apps now check themselves every day",
+   "w": "Every app is opened and tested on phone and laptop size without Claude. The result is on top of What runs by itself. The girls’ Study room also has Labs and games.",
+   "go": "auto"
+  },
+  {
    "id": "mi-lead1",
    "d": "2026-12-24",
    "t": "Work mentor, and a real video for every exercise",

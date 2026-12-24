@@ -1,3 +1,4 @@
-Read and follow the guide for these apps, above all "Before you publish":
+Read and follow both, above all "Before saying it is done":
 
+@RULES.md
 @AGENTS.md

@@ -1,0 +1,129 @@
+{
+ "at": "2026-12-24T17:45Z",
+ "apps": [
+  {
+   "app": "food",
+   "size": "laptop",
+   "pressed": 52,
+   "faults": []
+  },
+  {
+   "app": "food",
+   "size": "phone",
+   "pressed": 50,
+   "faults": []
+  },
+  {
+   "app": "jeevika",
+   "size": "laptop",
+   "pressed": 114,
+   "faults": []
+  },
+  {
+   "app": "jeevika",
+   "size": "phone",
+   "pressed": 116,
+   "faults": []
+  },
+  {
+   "app": "notes",
+   "size": "laptop",
+   "pressed": 69,
+   "faults": []
+  },
+  {
+   "app": "notes",
+   "size": "phone",
+   "pressed": 68,
+   "faults": []
+  },
+  {
+   "app": "poker",
+   "size": "laptop",
+   "pressed": 139,
+   "faults": []
+  },
+  {
+   "app": "poker",
+   "size": "phone",
+   "pressed": 129,
+   "faults": []
+  },
+  {
+   "app": "vamfit",
+   "size": "laptop",
+   "pressed": 121,
+   "faults": []
+  },
+  {
+   "app": "vamfit",
+   "size": "phone",
+   "pressed": 119,
+   "faults": []
+  },
+  {
+   "app": "vibha",
+   "size": "laptop",
+   "pressed": 114,
+   "faults": []
+  },
+  {
+   "app": "vibha",
+   "size": "phone",
+   "pressed": 90,
+   "faults": []
+  }
+ ],
+ "pages": [],
+ "feeds": [
+  {
+   "n": "Deals",
+   "d": "2026-12-24",
+   "max": 2,
+   "ok": true
+  },
+  {
+   "n": "Food list",
+   "d": "2026-12-24",
+   "max": 3,
+   "ok": true
+  },
+  {
+   "n": "Immigration news",
+   "d": "2026-12-24",
+   "max": 3,
+   "ok": true
+  },
+  {
+   "n": "Study Notes news",
+   "d": "2026-12-24",
+   "max": 6,
+   "ok": true
+  },
+  {
+   "n": "Ideas",
+   "d": "2026-12-24",
+   "max": 9,
+   "ok": true
+  },
+  {
+   "n": "New lessons",
+   "d": "2026-12-24",
+   "max": 3,
+   "ok": true
+  },
+  {
+   "n": "Grocery fliers",
+   "d": "2026-12-24",
+   "max": 3,
+   "ok": true
+  },
+  {
+   "n": "AI radar",
+   "d": "",
+   "max": 6,
+   "ok": false
+  }
+ ],
+ "faults": 1
+}

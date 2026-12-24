@@ -23,6 +23,10 @@ Written so a person or any AI coding tool can take over. Nothing here depends on
 - Fliers: `learn-hub/tools/fliers.py` reads grocery fliers twice with the free Google AI and writes `learn-hub/fliers.json`; `tools/merge_fliers.py` puts them into `deals.json` after `check_deals.py` agrees.
 - Exercise and dinner videos: `vamfit/pick_videos.py` writes `vamfit/docs/videos.js` (all apps read it). `python3 pick_videos.py list` shows every choice, `SAY` in the file gives a clearer search name, `--test` checks the rules.
 - Work mentor: text in `learn-hub/tools/lead_lessons.py`, page `learn-hub/lead.js`. After a change run lead_lessons.py, cx_voice.py, lead_audio.py in that order.
+- Self-check: `.github/workflows/selfcheck.yml` runs `tools/daily_check.mjs` daily (all apps, live pages, age of every list) and writes `health.json`. A fault counts when it comes twice. The run ends red on a fault. New automatic list: add it to `FEEDS` there.
+- Videos: put a public YouTube link in `learn-hub/videos/links.txt` and push; Google's Gemini watches it and writes `learn-hub/videos/<id>.json`. Never scrape YouTube pages.
+- AI radar: `learn-hub/tools/ai_radar.py`, see RULES.md point 18.
+- Labs and games: `learn-hub/labs.js` (Study Notes and both kids' apps). Spoken lines are recorded by `cx_voice.py`.
 - GitHub switches scheduled jobs off after 60 days without repository activity. The daily commits count as activity.
 
 ## How to make a change

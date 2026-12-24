@@ -8,6 +8,28 @@
    "w": "Opening them, using them and saving in them."
   },
   {
+   "t": "AI radar",
+   "s": "free",
+   "by": "GitHub and free Google AI, twice a week",
+   "w": "Reads what the leading AI builders publish. Useful methods are tested, then added to the working rules of these apps.",
+   "date": "radar",
+   "max": 6
+  },
+  {
+   "t": "Notes from YouTube videos",
+   "s": "free",
+   "by": "GitHub and Google AI",
+   "w": "Google watches a public video and writes notes. Paste a link in Study Notes, Learn."
+  },
+  {
+   "t": "All apps check themselves",
+   "s": "free",
+   "by": "GitHub, every day",
+   "w": "Opens every app as phone and laptop, presses the buttons, opens the live pages and looks whether every list is fresh.",
+   "date": "health",
+   "max": 2
+  },
+  {
    "t": "Deals, gas, coupons, flights and trips",
    "s": "free",
    "by": "GitHub, every morning",

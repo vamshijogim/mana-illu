@@ -5,9 +5,9 @@
   'use strict';
   var B = 'https://vamshijogim.github.io/', T = { free: ['Runs without Claude', '#15803d'], next: ['Needs Claude today, free version ready or planned', '#b45309'], claude: ['Needs Claude or another AI', '#b91c1c'] }, C = null, D = {};
   function get(p) { return fetch(B + p + '?' + Math.floor(Date.now() / 3e5), { cache: 'no-store' }).then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; }); }
-  function load(M, done) { Promise.all([get('mana-illu/runs.json'), get('mana-illu/auto.json'), get('vamfit/food.json'), get('learn-hub/ideas/ideas.json'), get('learn-hub/lessons-src/status.json'), get('learn-hub/library/news.json')]).then(function (r) {
+  function load(M, done) { Promise.all([get('mana-illu/runs.json'), get('mana-illu/auto.json'), get('vamfit/food.json'), get('learn-hub/ideas/ideas.json'), get('learn-hub/lessons-src/status.json'), get('learn-hub/library/news.json'), get('mana-illu/health.json'), get('learn-hub/radar/radar.json')]).then(function (r) {
     C = r[0]; if (r[1] && r[1].deals) { D.deals = r[1].deals.at; D.old = r[1].deals.old || []; D.of = r[1].deals.of; } if (r[2]) D.food = r[2].checked; if (r[3]) D.notes = r[3].updated || r[3].date || r[3].at || '';
-    if (r[4]) { D.lessons = r[4].day; D.made = r[4]; } if (r[5]) D.news = r[5].updated;
+    if (r[4]) { D.lessons = r[4].day; D.made = r[4]; } if (r[5]) D.news = r[5].updated; if (r[6]) { D.health = r[6].at; D.check = r[6]; } if (r[7]) D.radar = r[7].ok;
     var j = M.S && M.S.jobs, s = j && j.snap && String(j.snap.text || '').match(/cloud-merged (\d{4}-\d\d-\d\d)/); if (s) D.memory = s[1]; done(); }); }
   function when(v) { // "Today", "Yesterday" or the date, and whether it is late
     if (!v) return null; var d = new Date(String(v).slice(0, 10) + 'T12:00'), n = new Date(); n.setHours(12, 0, 0, 0); if (isNaN(d)) return null; var a = Math.round((n - d) / 864e5);
@@ -17,6 +17,9 @@
     load(M, function () {
       if (!C) { body.replaceChildren(E('p', 'mu', 'The list could not be read. Check the connection and open this page again.')); return; }
       var out = [E('p', 'mu', 'If Claude stopped today, the first group carries on.')];
+      if (D.check) { var K = D.check, P = K.apps.filter(function (a) { return a.faults.length; }), late = K.feeds.filter(function (f) { return !f.ok; }), w0 = when(K.at), n = K.apps.reduce(function (s, a) { return s + a.pressed; }, 0), NM = { food: 'Food', poker: 'Poker', vamfit: 'VamFit', notes: 'Study Notes', vibha: 'Vibha\u2019s app', jeevika: 'Jeevika\u2019s app' };
+        out.push(E('section', 'card pad', E('b', 'aut-h', K.faults ? 'Self-check: ' + K.faults + (K.faults === 1 ? ' thing needs a look' : ' things need a look') : 'Self-check: no fault found'), E('p', 'mu', 'Checked ' + (w0 ? w0.t : '') + '. ' + n.toLocaleString('en-US') + ' button presses on phone and laptop size, in six apps. It cannot open your private Mana Illu pages.'),
+          P.map(function (a) { return E('p', '', (NM[a.app] || a.app) + ', ' + a.size + ': ' + a.faults[0]); }), K.pages.map(function (u) { return E('p', '', 'Did not open: ' + u); }), late.map(function (f) { return E('p', '', 'Late: ' + f.n + (f.d ? ', last ' + f.d : '')); }))); }
       ['free', 'next', 'claude'].forEach(function (k) { var L = C.items.filter(function (x) { return x.s === k; }); if (!L.length) return;
         var h = E('b', 'aut-h', T[k][0] + ' \u00b7 ' + L.length); h.style.borderColor = T[k][1];
         out.push(E('section', 'card pad', h, L.map(function (x) { var w = x.date && when(D[x.date]), late = w && w.a > (x.max || 2);
@@ -27,7 +30,7 @@
       body.replaceChildren.apply(body, out); });
     return [root]; }
   function card(M) { var E = M.el; return E('section', 'card pad', E('b', '', 'What runs by itself'), E('p', 'mu', 'Which jobs need Claude, which do not, and when each one last ran.'), M.on(E('button', 'btn s', 'Show the list'), function () { M.go('auto'); })); }
-  (window.MANA_ADDONS = window.MANA_ADDONS || []).push({ id: 'auto', ver: 'auto-1.0 (2026-12-23)', titles: { auto: 'What runs by itself' }, views: { auto: view }, init: function (M) {
+  (window.MANA_ADDONS = window.MANA_ADDONS || []).push({ id: 'auto', ver: 'auto-1.1 (2026-12-24)', titles: { auto: 'What runs by itself' }, views: { auto: view }, init: function (M) {
     var s = document.createElement('style'); s.textContent = '.aut section{margin-bottom:14px}.aut-h{display:block;border-left:5px solid;padding-left:10px;margin-bottom:4px}.aut-r{display:grid;gap:2px;padding:12px 0;border-top:1px solid rgba(120,120,128,.25);font-size:15px;line-height:1.45}.aut-r:first-of-type{border-top:0}.aut-r span{font-size:14px}.aut-k,.aut-l{font-weight:600}.aut-l{color:#b91c1c}'; document.head.appendChild(s);
     var I = window.MANA_IDEAS; if (I && I.block) { var b = I.block; I.block = function () { return [card(M)].concat(b.apply(this, arguments)); }; } } });
 })();
