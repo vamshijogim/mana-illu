@@ -1,6 +1,21 @@
 {
- "at": "2026-12-23T21:22Z",
- "old": [],
+ "at": "2026-12-24T01:18Z",
+ "old": [
+  "USCIS alerts",
+  "USCIS news",
+  "USCIS rule book",
+  "filing chart",
+  "guide h1b",
+  "guide h1breg",
+  "guide h1bfaq",
+  "guide cos",
+  "guide h4ead",
+  "guide l1a",
+  "guide cspa",
+  "guide eb1",
+  "guide chart",
+  "guide addr"
+ ],
  "chart": {
   "m": "2027-01",
   "use": "filing"
@@ -120,16 +135,16 @@
   {
    "d": "2026-12-18",
    "k": "Rules",
-   "t": "USCIS rule book update: Unlawful Presence Grounds of Inadmissibility",
-   "u": "https://www.uscis.gov/policy-manual/updates",
-   "s": "USCIS"
+   "t": "USCIS Issues Policy Manual Guidance on Unlawful Presence Inadmissibility",
+   "u": "https://www.murthy.com/2026/12/18/newsflash-uscis-issues-policy-manual-guidance-on-unlawful-presence-inadmissibility/",
+   "s": "Murthy Law Firm"
   },
   {
    "d": "2026-12-18",
    "k": "Rules",
-   "t": "USCIS Issues Policy Manual Guidance on Unlawful Presence Inadmissibility",
-   "u": "https://www.murthy.com/2026/12/18/newsflash-uscis-issues-policy-manual-guidance-on-unlawful-presence-inadmissibility/",
-   "s": "Murthy Law Firm"
+   "t": "USCIS rule book update: Unlawful Presence Grounds of Inadmissibility",
+   "u": "https://www.uscis.gov/policy-manual/updates",
+   "s": "USCIS"
   },
   {
    "d": "2026-12-16",
