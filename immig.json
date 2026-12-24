@@ -1,6 +1,8 @@
 {
- "at": "2026-12-24T16:45Z",
- "old": [],
+ "at": "2026-12-24T18:16Z",
+ "old": [
+  "guide cit"
+ ],
  "uscis": "2026-12-24",
  "chart": {
   "m": "2027-01",
@@ -78,31 +80,31 @@
    "id": "aos",
    "t": "Green card form I-485",
    "u": "https://www.uscis.gov/i-485",
-   "d": null
+   "d": "2026-12-01"
   },
   {
    "id": "trip",
    "t": "Travel papers and re-entry permit",
    "u": "https://www.uscis.gov/i-131",
-   "d": null
+   "d": "2026-12-21"
   },
   {
    "id": "ead",
    "t": "Work card",
    "u": "https://www.uscis.gov/i-765",
-   "d": null
+   "d": "2026-12-01"
   },
   {
    "id": "card",
    "t": "Renew or replace a green card",
    "u": "https://www.uscis.gov/i-90",
-   "d": null
+   "d": "2026-10-07"
   },
   {
    "id": "gcr",
    "t": "Rights and duties of a green card holder",
    "u": "https://www.uscis.gov/green-card/after-we-grant-your-green-card",
-   "d": null
+   "d": "2024-10-11"
   },
   {
    "id": "cit",
@@ -114,13 +116,13 @@
    "id": "n400",
    "t": "Citizenship form N-400",
    "u": "https://www.uscis.gov/n-400",
-   "d": null
+   "d": "2026-12-17"
   },
   {
    "id": "rel",
    "t": "Bring a relative (I-130)",
    "u": "https://www.uscis.gov/i-130",
-   "d": null
+   "d": "2026-12-01"
   }
  ],
  "news": [
