@@ -1,5 +1,5 @@
 {
- "at": "2026-12-24T22:21Z",
+ "at": "2026-12-25T19:27Z",
  "future": [],
  "apps": [
   {
@@ -17,55 +17,49 @@
   {
    "app": "jeevika",
    "size": "laptop",
-   "pressed": 366,
+   "pressed": 370,
    "faults": []
   },
   {
    "app": "jeevika",
    "size": "phone",
-   "pressed": 380,
+   "pressed": 375,
    "faults": []
   },
   {
    "app": "notes",
    "size": "laptop",
-   "pressed": 1065,
-   "faults": [
-    "missing file: /learn-hub/audio/maps/panel-sop-third-party.json",
-    "missing file: /learn-hub/audio/maps/panel-sop-returnable-packaging.json"
-   ]
+   "pressed": 992,
+   "faults": []
   },
   {
    "app": "notes",
    "size": "phone",
-   "pressed": 1030,
-   "faults": [
-    "missing file: /learn-hub/audio/maps/panel-sop-third-party.json",
-    "missing file: /learn-hub/audio/maps/panel-sop-returnable-packaging.json"
-   ]
+   "pressed": 947,
+   "faults": []
   },
   {
    "app": "poker",
    "size": "laptop",
-   "pressed": 331,
+   "pressed": 311,
    "faults": []
   },
   {
    "app": "poker",
    "size": "phone",
-   "pressed": 352,
+   "pressed": 387,
    "faults": []
   },
   {
    "app": "vamfit",
    "size": "laptop",
-   "pressed": 392,
+   "pressed": 339,
    "faults": []
   },
   {
    "app": "vamfit",
    "size": "phone",
-   "pressed": 388,
+   "pressed": 332,
    "faults": []
   },
   {
@@ -77,7 +71,7 @@
   {
    "app": "vibha",
    "size": "phone",
-   "pressed": 268,
+   "pressed": 264,
    "faults": []
   }
  ],
@@ -91,19 +85,19 @@
   },
   {
    "n": "Deals",
-   "d": "2026-12-24",
+   "d": "2026-12-25",
    "max": 2,
    "ok": true
   },
   {
    "n": "Food list",
-   "d": "2026-12-24",
+   "d": "2026-12-25",
    "max": 3,
    "ok": true
   },
   {
    "n": "Immigration news",
-   "d": "2026-12-24",
+   "d": "2026-12-25",
    "max": 3,
    "ok": true
   },
@@ -115,19 +109,19 @@
   },
   {
    "n": "Ideas",
-   "d": "2026-12-24",
+   "d": "2026-12-25",
    "max": 9,
    "ok": true
   },
   {
    "n": "New lessons",
-   "d": "2026-12-24",
+   "d": "2026-12-25",
    "max": 3,
    "ok": true
   },
   {
    "n": "Grocery fliers",
-   "d": "2026-12-24",
+   "d": "2026-12-25",
    "max": 3,
    "ok": true
   },
@@ -138,5 +132,5 @@
    "ok": true
   }
  ],
- "faults": 4
+ "faults": 0
 }
