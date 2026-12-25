@@ -1,101 +1,141 @@
 {
-"at": "2026-12-24T22:26Z",
-"n": 963,
+"at": "2026-12-25T16:04Z",
+"n": 983,
 "dead": [
 "https://www.barnesandnoble.com/b/bargain-books/_/N-2vw",
 "https://www.binfever.com/store/",
-"https://www.clarks.com/en-us/sale",
 "https://www.gymshark.com/collections/all-sale",
 "https://www.samsclub.com/instant-savings"
 ],
 "ended": [
 "https://slickdeals.net/f/20177286-100-cinemark-gift-card-80-200-160-best-buy",
-"https://slickdeals.net/f/20507514-139-asus-chromebook-cm15-laptop-15-6-fhd-display-mediatek-kompanio-540-processor-64gb-storage-4gb-ram-chromeos-pure-grey-cm1505cm4a-ws44g",
-"https://slickdeals.net/f/20508081-tymo-curlpro-plus-automatic-rotating-curling-iron-1-with-clips-and-comb-59-99-free-shipping-costco-com",
-"https://slickdeals.net/f/20508300-behoomi-3d-blackout-contoured-sleep-mask-various-colors-4-49-more-free-shipping-w-prime-or-on-35",
-"https://slickdeals.net/f/20508510-72-x72-clear-eva-shower-curtain-liner-w-magnets-rustproof-grommets-3-42-free-shipping-w-prime-or-on-35",
-"https://slickdeals.net/f/20508693-big-red-heavy-duty-atv-trailer-steel-dump-cart-yard-garden-trailer-for-lawn-mower-tractor-garden-waste-1-500lbs-15-cu-ft-capacity-246-28",
-"https://slickdeals.net/f/20509140-sole-f50-incline-treadmill-679-99-free-pickup-at-dick-s",
-"https://slickdeals.net/f/20510778-amazon-bookshelf-10",
 "https://slickdeals.net/f/20512602-meronte-mr7566-wf-hepa-air-purifier-for-large-room-home-3600-ft-with-3-modes-59-99",
 "https://slickdeals.net/f/20513046-brother-ce1155-computerized-sewing-machine-w-110-built-in-stitches-lcd-display-137-99-free-shipping",
 "https://slickdeals.net/f/20513460-cap-rubber-hex-dumbbell-set-550lb-450-300lb-240-walmart",
+"https://slickdeals.net/f/20513475-oho-elite-open-ear-smart-glasses-z87-1-lightweight-bluetooth-sunglasses-9-99",
+"https://slickdeals.net/f/20513907-lg-55-class-b6e-oled-ai-4k-smart-webos-tv-with-perfect-black-and-vivid-color-2026-699-99",
 "https://slickdeals.net/f/20514030-6-pack-19-oz-seventh-generation-dish-liquid-soap-clementine-zest-lemongrass-9-94-w-s-s-free-shipping-w-prime-or-on-35",
 "https://slickdeals.net/f/20514840-kohler-purewash-e875-bidet-toilet-seat-with-remote-control-round-or-elongated-349-99-free-shipping-costco-com",
+"https://slickdeals.net/f/20514864-kohler-purewash-e805-bidet-toilet-seat-with-remote-control-219-99-elongated-or-round-219-99-free-shipping-costco-com",
 "https://slickdeals.net/f/20514882-toto-drake-two-piece-elongated-toilet-with-electronic-bidet-seat-499-99-free-shipping-costco-com",
+"https://slickdeals.net/f/20515116-superun-2-5hp-300lb-walking-pad-treadmill-w-lcd-display-84-29-free-s-h",
+"https://slickdeals.net/f/20515908-tt-nature-solar-powered-squirrel-resistant-metal-bird-feeder-w-2k-camera-24-99-free-shipping-w-prime-or-on-35",
 "https://slickdeals.net/f/20516442-16-piece-arch-studio-glass-food-storage-container-set-w-lids-red-indigo-19-99-free-store-pickup-at-macy-s-or-free-shipping-on-25",
+"https://slickdeals.net/f/20517300-garmin-instinct-3-tactical-black-solar-smart-watch-50mm-299-99",
 "https://slickdeals.net/f/20517744-110-count-13-gallon-glad-tall-kitchen-drawstring-trash-bags-odorshield-febreze-fresh-clean-8-24-w-s-s",
 "https://slickdeals.net/f/20517906-10-88-12-24-s-s-10-off-q-hefty-ultra-strong-110-count-13-gallon-trash-bags-tall-kitchen-trash-bags-13-gallon-white-fabuloso-amz",
+"https://slickdeals.net/f/20518461-keenstone-heated-blanket-50-inch-x-60-inch-luxury-faux-fur-electric-blanket-with-bubble-texture-and-9-heat-settings-29-99",
 "https://slickdeals.net/f/20520501-jolydale-10-x-10-double-roof-outdoor-gazebo-w-netting-curtains-gray-142-99-free-shipping",
 "https://slickdeals.net/f/20520846-amazon-fire-hd-10-kids-pro-or-kids-tablet-32gb-104-99",
 "https://slickdeals.net/f/20521395-14-piece-nulas-stainless-steel-kitchen-knife-set-w-blade-covers-kitchen-shears-built-in-sharpener-multicolor-or-greenstone-11-39-free-shipping-w-prime-or-on-35",
 "https://slickdeals.net/f/20521815-blue-diamond-20-xl-electric-griddle-graphite-22",
 "https://slickdeals.net/f/20522001-147-53-garmin-v-voactive-5-gps-smartwatch-orchid",
+"https://slickdeals.net/f/20522361-chefman-12-qt-air-fryer-5-functions-w-integrated-smart-thermometer-28-presets-black-45",
+"https://slickdeals.net/f/20523525-8-count-pedialyte-fast-hydration-electrolyte-powder-packets-2-22-w-coupon-s-s",
+"https://slickdeals.net/f/20523891-yesoul-exercise-bike-g1m-max-w-21-5-hd-screen-360-rotation-30w-speakers-immersive-audio-multimedia-casting-black-449-99",
+"https://slickdeals.net/f/20524578-instant-pot-rio-6-qt-7-in-1-electric-pressure-cooker-black-74-99",
+"https://slickdeals.net/f/20524971-14-77-or-less-s-s-20-off-q-amz-sensodyne-pronamel-intensive-enamel-repair-extra-fresh-toothpaste-3-4-oz-x4-for-sensitive-teeth",
 "https://slickdeals.net/f/20525235-solo-stove-19-5-bonfire-2-0-smokeless-fire-pit-w-removable-ash-pan-stainless-220-free-s-h-w-amazon-prime",
+"https://slickdeals.net/f/20525361-govee-smart-light-bulbs-a19-color-changing-light-bulb-800-lm-e26-base-works-with-matter-alexa-and-google-assistant-rgbww-wifi-bluetooth-led-light-bulbs-4-pack-28-98",
 "https://slickdeals.net/f/20525379-14-g11-foldable-commuter-ebike-500w-motor-removable-battery-max-19-9mph-disc-brake-with-4-shock-absorption-mini-electric-bicycle-for-adults-122",
+"https://slickdeals.net/f/20526774-rubbermaid-easystore-containers-26-piece-set-food-storage-container-set-food-storage-containers-with-lids-red-8",
 "https://slickdeals.net/f/20526816-lisen-phone-holder-travel-mount-w-led-light-1-4-threaded-hole-for-tripod-7",
 "https://slickdeals.net/f/20526963-90-x-84-sunbeam-microplush-heated-blanket-w-12-heat-settings-auto-shut-off-queen-burgundy-33-28-free-shipping-w-prime-or-on-35",
+"https://slickdeals.net/f/20528373-dewalt-dcw210b-20v-max-orbital-sander-tool-only-77-39",
 "https://slickdeals.net/f/20528415-8-in-1-instant-pot-dual-action-multi-cooker-w-4-qt-2-qt-pots-sea-salt-69-99-or-less-free-shipping",
 "https://slickdeals.net/f/20528451-80-1-ryobi-one-18v-cordless-2-tool-combo-kit-with-compact-fixed-base-router-and-5-in-random-orbit-sander-tools-only-at-home-depot",
+"https://slickdeals.net/f/20528526-milwaukee-m18-18-volt-lithium-ion-cordless-1-4-in-sheet-sander-with-one-5-0-ah-battery-and-charger-149-homedepot",
 "https://slickdeals.net/f/20528751-bodyarmor-sports-drink-strawberry-banana-electrolyte-drink-16-oz-12-pk-coconut-water-hydration-drink-flavored-water-sport-beverage-790mg-electrolytes-10-11",
 "https://slickdeals.net/f/20528997-42-60-iliving-12-wall-mounted-exhaust-fan-w-thermostat-3-speeds-960-cfm-for-attic-garage-shed-ventilation-at-amazon",
 "https://slickdeals.net/f/20529387-32-count-propel-zero-sugar-electrolyte-powder-drink-mix-berry-10-40-w-s-s-free-shipping-w-prime-or-on-35",
 "https://slickdeals.net/f/20529489-sunbeam-royal-luxe-microplush-electric-heated-throw-blanket-50-x-60-dove-grey-20-70-free-shipping-w-prime-or-on-35",
 "https://slickdeals.net/f/20529621-letter-size-rocketbook-core-reusable-smart-notebook-navy-blue-14-69-w-coupon-s-s",
 "https://slickdeals.net/f/20529708-solo-stove-27-yukon-2-0-smokeless-fire-pit-w-removable-ash-pan-3-colorway-350-free-s-h-w-amazon-prime",
+"https://slickdeals.net/f/20529918-open-box-lg-oled83c6hup-83-inch-oled-4k-smart-tv-c6-hdr-webos-thinq-2240-04",
 "https://slickdeals.net/f/20530119-324-capacity-procase-9-pocket-top-loader-leather-look-binder-black-24-83-free-shipping-w-prime-or-on-35",
 "https://slickdeals.net/f/20530326-lifechill-metal-trigger-point-deep-tissue-massage-gua-sha-tool-silver-8-49-free-shipping-w-prime-or-on-35",
 "https://slickdeals.net/f/20530575-sony-sa-sw3-wireless-subwoofer-for-soundbars-199-99-free-shipping",
+"https://slickdeals.net/f/20530611-milwaukee-m18-brushless-18v-cordless-leaf-blower-120-mph-450-cfm-tool-only-w-safety-glasses-99-free-shipping",
+"https://slickdeals.net/f/20530914-refurb-gooloo-a3-3000a-jump-starter-w-air-compressor-js-506-32-free-shipping",
 "https://slickdeals.net/f/20531172-supbri-christmas-flameless-white-candles-with-santa-claus-snowman-decals-set-of-4-battery-operated-christmas-themed-led-pillar-candles-for-festival-christmas-decorations-8-49",
+"https://slickdeals.net/f/20531679-refurb-redtiger-f7n-plus-4k-front-rear-dual-dash-cam-w-wifi-gps-32gb-sd-card-55-99-free-shipping",
 "https://slickdeals.net/f/20531826-cinemark-theaters-40-for-50-plastic-gc-at-amazon",
+"https://slickdeals.net/f/20531835-disney-stitch-mini-backpack-stitch-6-72",
 "https://slickdeals.net/f/20533152-crocs-adult-bayaband-flip-flop-sandals-15-99-fs",
 "https://slickdeals.net/f/20534469-fibogollo-end-grain-bamboo-cutting-board-w-juice-groove-4-99-free-shipping-w-prime-or-on-35",
+"https://slickdeals.net/f/20534589-philips-norelco-shaver-5000x-rechargeable-wet-dry-shaver-with-precision-trimmer-silver-black-39-99",
+"https://slickdeals.net/f/20534745-6250a-jump-starter-for-all-gas-engines-and-up-to-6-5l-diesel-portable-car-battery-jump-starter-39-99",
 "https://slickdeals.net/f/20534754-49-99-bella-pro-perfect-grind-programmable-single-serve-coffee-maker-with-integrated-burr-grinder-stainless-steel",
 "https://slickdeals.net/f/20534838-amazon-basics-500w-mini-ceramic-space-heater-black-8-60",
 "https://slickdeals.net/f/20534919-24-pack-airtight-plastic-food-storage-containers-set-w-lids-marker-labels-18-99-free-shipping-w-prime",
+"https://slickdeals.net/f/20535024-59-99-lowe-s-project-source-1800-psi-1-2-gpm-cold-water-electric-pressure-washer-with-3-spray-tips",
+"https://slickdeals.net/f/20535570-39-99-teton-sports-deer-hunter-0f-sleeping-bag-teton-tough-canvas-green-rose-at-woot",
 "https://slickdeals.net/f/20535804-amazon-26x46inch-fireproof-hearth-mats-for-fireplaces-fire-resistant-rectangle-fire-pit-mat-fireproof-grill-pads-under-grill-mat-for-outdoor-charcoal-15-99",
+"https://slickdeals.net/f/20536392-199-lenovo-chromebook-ideapad-slim-3-14-2k-touchscreen-laptop-mediatek-kompanio-500-series-4gb-ram-64gb-storage-cosmic-blue",
 "https://slickdeals.net/f/20536539-cert-open-box-65-lg-oled-evo-ai-c6-4k-smart-tv-oled65c6pua-1076-free-shipping",
 "https://slickdeals.net/f/20536599-certified-refurbished-logitech-brio-4k-webcam-graphite-79-19-free-shipping",
+"https://slickdeals.net/f/20537187-patbrela-2-5-hp-under-desk-walking-pad-treadmill-w-15-incline-led-display-79-free-shipping",
 "https://slickdeals.net/f/20537232-price-drop-delonghi-stilosa-espresso-machine-matte-black-49-fs",
 "https://slickdeals.net/f/20537562-8-pack-1-5-oz-ice-breakers-sours-assorted-fruit-sugar-free-mints-tins-8-35-w-s-s-free-shipping-w-prime-or-on-35",
+"https://slickdeals.net/f/20537763-4-lbs-dymatize-elite-casein-25g-protein-powder-cookies-cream-53-servings-s-s-5-48-98-with-15-41-98-at-amazon",
 "https://slickdeals.net/f/20538765-get-trend-spongebob-squarepants-folding-umbrella-yellow-spongebob-7-99",
 "https://slickdeals.net/f/20540064-amoowis-2-tier-expandable-metal-shoe-rack-black-14-99-free-shipping-w-prime-or-on-35",
 "https://slickdeals.net/f/20540250-get-trend-south-park-kids-teens-foldable-travel-umbrella-7-99-free-shipping-w-prime-or-on-35",
 "https://slickdeals.net/f/20540442-chefman-6-quart-easy-set-slow-cooker-with-locking-lid-and-dishwasher-safe-insert-black-19-98",
+"https://slickdeals.net/f/20540700-bella-pro-20-cup-digital-rice-cooker-stainless-steel-34-99",
 "https://slickdeals.net/f/20540772-8-pack-nuun-immunity-electrolyte-tablets-80-servings-orange-citrus-20-18-2-52-each-w-s-s-free-shipping-w-prime-or-on-35",
+"https://slickdeals.net/f/20540781-4-honey-can-do-folding-tabletop-ironing-board-with-iron-rest-blue-32-l-x-12-w-steel-frame-at-woot",
 "https://slickdeals.net/f/20540790-151-99-delsey-paris-chatelet-air-2-0-2-piece-set-19-28-inch-luggage-at-woot",
+"https://slickdeals.net/f/20541606-9-count-met-rx-big-100-protein-bars-peanut-butter-pretzel-12-12-w-s-s-free-shipping-w-prime-or-on-35",
 "https://slickdeals.net/f/20541894-6-pack-16-oz-burt-s-bees-natural-oatmeal-dog-shampoo-w-colloidal-oat-flour-honey-15-17-w-s-s-free-shipping-w-prime-or-on-35",
 "https://slickdeals.net/f/20542221-candle-warmer-lamp-with-timer-dimmable-height-adjustable-14",
+"https://slickdeals.net/f/20542290-16-oz-dot-s-homestyle-original-seasoned-pretzel-twists-original-honey-mustard-3-29-flavored-various-3-83-w-s-s-free-shipping-w-prime-or-on-35",
 "https://slickdeals.net/f/20542302-53-99-lego-editions-ayrton-senna-helmet-43024-931-piece-building-set-ages-14-at-macy-s",
+"https://slickdeals.net/f/20542404-11-99-lego-city-fire-ladder-truck-toddler-building-toy-60463-82-pieces-multi-color-at-macy-s",
 "https://slickdeals.net/f/20542629-heavy-duty-1-inch-adjustable-curtain-rods-32-84-inch-black-w-promo-code-9-39-w-prime",
 "https://slickdeals.net/f/20542884-curved-shower-curtain-rod-40-72-inches-adjustable-w-promo-code-14-81-w-prime",
 "https://slickdeals.net/f/20542977-3-pack-scentorini-christmas-reed-diffuser-set-w-18-reed-sticks-5-3-oz-10-99-free-shipping-w-prime-or-on-35",
 "https://slickdeals.net/f/20543601-zacme-8-4-qt-800w-commercial-stand-mixer-w-stainless-steel-bowl-dough-hook-whisk-beater-porcelain-385-free-shipping",
 "https://slickdeals.net/f/20544231-6-count-rubbermaid-brilliance-plastic-food-storage-containers-17-70-2-95-each-container-w-lid-free-shipping-w-prime-or-35",
 "https://slickdeals.net/f/20544330-lg-partner-store-65-lg-oled-evo-ai-c6-4k-smart-tv-s40t-dolby-audio-soundbar-1124",
+"https://slickdeals.net/f/20544381-lg-partner-store-65-inch-class-lg-oled-ai-b6-4k-smart-tv-2026-809",
 "https://slickdeals.net/f/20544534-1500w-portable-ceramic-space-heater-w-adjustable-thermostat-19-98",
 "https://slickdeals.net/f/20545095-pair-energy-connoisseur-cb-10-bookshelf-speakers-79-free-s-h",
+"https://slickdeals.net/f/20545332-suedi-men-s-insulated-sherpa-fleece-snow-boots-20-99-free-shipping",
+"https://slickdeals.net/f/20545689-6-98-fs-walmart-or-pick-up-special-kitty-non-clumping-clay-cat-litter-fresh-scent-25-lb-bag",
+"https://slickdeals.net/f/20545866-5-the-super-mario-galaxy-movie-yoshi-action-figure-w-hat-sunglasses-satchel-4-99-free-shipping-w-prime-or-on-35",
+"https://slickdeals.net/f/20546112-12-oz-clorox-fraganzia-scent-beads-air-freshener-coconut-colada-1-38-w-s-s-free-shipping-w-prime-or-on-35",
 "https://slickdeals.net/f/20546628-ninja-ultracrush-professional-kitchen-system-1500w-blender-food-processor-with-to-go-cup-total-crushing-technology-machine-gray-99-99",
 "https://slickdeals.net/f/20546700-hp-chromebook-plus-14-2k-touchscreen-laptop-intel-core-processor-n-series-2025-8gb-memory-128gb-storage-glacier-silver-379",
+"https://slickdeals.net/f/20546721-airmsen-espresso-machine-with-burr-grinder-cold-brew-coffee-machine-for-cappuccino-latte-americano-stainless-steel-154-89-extra-5-when-added-to-cart",
 "https://slickdeals.net/f/20547306-dewalt-5-single-speed-corded-random-orbit-sander-kit-64-89-free-shipping",
+"https://slickdeals.net/f/20547339-skil-pwr-core-20-20-volt-cordless-battery-string-trimmer-and-leaf-blower-and-4-0-ah-charger-included-79",
 "https://slickdeals.net/f/20547354-staples-custom-wrapping-paper-75-off-today-only-free-store-pick-up-or-on-orders-of-35",
 "https://slickdeals.net/f/20547411-99-99-ninja-ultracrush-pro-kitchen-system-1500w-72oz-blender-silver-bp401-at-amazon",
+"https://slickdeals.net/f/20547414-18-roll-charmin-essentials-strong-toilet-paper-7-00",
+"https://slickdeals.net/f/20547981-gooloo-a3-pro-12v-3000a-portable-car-jump-starter-with-air-compressor-50",
 "https://slickdeals.net/f/20548497-59-garvee-wooden-9-drawer-dresser-w-drawers-74-99-free-shipping",
 "https://slickdeals.net/f/20548536-better-homes-gardens-nola-70-88-extendable-dining-table-light-honey-77-40-free-shipping",
 "https://slickdeals.net/f/20548779-6-pack-6-count-36-bags-total-3-29-oz-angie-s-boomchickapop-real-butter-microwave-popcorn-20-37-free-shipping-w-walmart-or-on-35",
+"https://slickdeals.net/f/20548809-cheflor-15-oz-portable-electric-travel-kettle-w-4-temp-presets-12h-keep-warm-white-18-89-free-shipping-w-prime-or-on-35",
 "https://slickdeals.net/f/20548854-delta-faucet-r10000-unbxhf-multichoice-universal-shower-valve-body-for-shower-faucet-trim-kits-pack-of-3-27-26",
+"https://slickdeals.net/f/20549094-ikalife-walnut-rattan-living-room-tv-stand-w-elevated-legs-for-up-to-65-inch-tv-starting-at-74-99-ac",
 "https://slickdeals.net/f/20549187-90-x90-phf-lightweight-waffle-weave-blanket-15-19-free-shipping-w-prime-or-on-35",
 "https://slickdeals.net/f/20549223-prime-aerlang-heat-cold-deep-tissue-massage-gun-w-7-heads-20-speeds-27-99-free-shipping",
 "https://slickdeals.net/f/20549487-gardtech-1500w-ptc-ceramic-portable-space-heater-neon-lime-22-79-free-shipping-w-prime-or-on-35",
 "https://slickdeals.net/f/20549820-2-pack-aukey-magfusion-dash-qi2-wireless-charging-phone-mounts-24-99-free-shipping",
+"https://slickdeals.net/f/20550510-adidas-unisex-trefoil-beanie-2-colors-9-60-free-s-h",
 "https://slickdeals.net/f/20551023-3-pack-3-oz-neutrogena-age-shield-oil-free-face-sunscreen-lotion-spf-70-9-80-3-27-each-w-s-s-free-shipping-w-prime-or-on-35",
+"https://slickdeals.net/f/20551353-energizer-hddin32e-250-lumen-rechargeable-led-industrial-headlamp-gray-6-73-free-shipping-w-prime-or-on-35",
 "https://slickdeals.net/f/20552496-6-count-joyjolt-faye-13-oz-highball-glasses-tall-glasses-12-00",
+"https://slickdeals.net/f/20552640-workprox-leaf-blower-20v-variable-speed-4-0ah-battery-33",
 "https://slickdeals.net/f/20552721-eufy-security-smart-lock-c33-keypad-door-lock-w-handle-built-in-wi-fi-black-85-99-free-shipping",
 "https://slickdeals.net/f/20552793-adidas-golf-convertible-garment-duffel-bag-legend-ink-33-6",
 "https://slickdeals.net/f/20552913-adidas-unisex-soccer-ball-boonie-2-colors-9-1",
 "https://slickdeals.net/f/20553060-vintage-america-blues-women-s-skinny-jeans-14-divina-bells-5-17",
 "https://slickdeals.net/f/20553450-sns-ac-11-or-10-16-70-ct-finish-powerball-ultimate-quantum-dishwasher-pods-fresh-scent-at-amazon",
 "https://slickdeals.net/f/20553495-86-99-star-wars-the-black-series-imperial-stormtrooper-premium-electronic-helmet-at-amazon",
+"https://slickdeals.net/f/20553513-ac-74-99-flexispot-oc3-mesh-high-back-ergonomic-office-chair-w-footrest-black-at-amazon",
 "https://slickdeals.net/f/20553543-sns-ac-44-69-or-40-96-35-lbs-purina-pro-plan-complete-blend-chicken-rice-dog-food-at-amazon",
 "https://slickdeals.net/f/20553732-12-count-2-4-oz-clif-builders-oreo-flavored-protein-bars-20g-protein-10-03-w-s-s-free-shipping-w-prime-or-on-35",
 "https://slickdeals.net/f/20553834-smartwool-hike-classic-light-cushion-ankle-socks-medium-mist-blue-11-70",
@@ -110,23 +150,36 @@
 "https://slickdeals.net/f/20556240-spigen-bands-cases-for-apple-watch-pixel-watch-galaxy-watch-from-7-50",
 "https://slickdeals.net/f/20556264-lacoste-home-logo-patch-100-cotton-pique-bath-robe-various-34-99",
 "https://slickdeals.net/f/20556366-16-pack-10-stypop-reusable-christmas-gift-bags-with-tissue-paper-8-99-1-78-each-free-shipping-w-prime-or-35",
+"https://slickdeals.net/f/20556624-coslus-300ml-cordless-rechargeable-water-dental-flosser-black-7-99-shipping-is-free-w-prime-or-35",
 "https://slickdeals.net/f/20556630-adidas-men-s-classic-cushioned-roller-crew-socks-6-pack-7-7",
 "https://slickdeals.net/f/20557023-behost-8-inch-medium-firm-cooling-6-layer-memory-foam-twin-mattress-starting-at-94-99-ac",
+"https://slickdeals.net/f/20557050-zygc-40000pcs-3mm-ab-40-colors-flatback-rhinestone-kit-with-4-b7000-jewelry-glue-4-wax-pencils-and-tweezers-5-99-ac",
 "https://slickdeals.net/f/20557068-renegade-game-studios-lanterns-the-harvest-festival-board-game-7-09-free-shipping-w-prime-or-on-35",
 "https://slickdeals.net/f/20557116-snailax-memory-foam-seat-cushion-heated-back-massager-with-6-engines-and-4-levels-39-99-free-shipping",
+"https://slickdeals.net/f/20557371-14-wm-cash-lego-icons-the-lord-of-the-rings-sauron-s-helmet-11373-70",
 "https://slickdeals.net/f/20557566-new-balance-unisex-adult-fuelcell-xc7-v5-cross-country-running-shoes-urgent-red-black-white-select-sizes-29-51-free-shipping-w-prime-or-on-35",
 "https://slickdeals.net/f/20557614-astercook-16-x-12-natural-bamboo-cutting-board-w-juice-groove-handle-7-49-free-shipping-w-prime-or-on-35",
 "https://slickdeals.net/f/20557776-sokcvsea-height-adjustable-candle-warmer-lamp-w-timer-dimmer-2x-50w-bulbs-l-black-13-99-free-shipping-w-prime-or-on-35",
+"https://slickdeals.net/f/20558049-36-or-less-s-s-30-off-q-blue-buffalo-life-protection-formula-lamb-adult-dry-dog-food-40-lb-amz",
+"https://slickdeals.net/f/20558211-10-fs-prime-woot-swiffer-sweeper-2-in-1-mops-for-floor",
+"https://slickdeals.net/f/20558280-swisswell-mens-rain-jacket-raincoat-waterproof-windbreaker-14-99",
 "https://slickdeals.net/f/20558370-avanti-mighty-ice-26-lb-countertop-bullet-ice-maker-black-39-99-free-shipping-costco-com",
 "https://slickdeals.net/f/20558691-15-3-lenovo-chromebook-m-laptop-fhd-kompanio-540-4gb-ram-64gb-emmc-luna-grey-169-free-shipping",
 "https://slickdeals.net/f/20558694-lenovo-legion-pro-5i-2026-16-3k-ips-240hz-intel-ultra-7-251hx-rtx-5070-24gb-ddr5-512gb-ssd-1849-99",
 "https://slickdeals.net/f/20558748-apple-macbook-pro-14-2-m4-pro-24gb-ram-512gb-ssd-1754-1",
+"https://slickdeals.net/f/20558766-apple-ipad-pro-unlocked-13-m4-1tb-wi-fi-cellular-1304-99",
 "https://slickdeals.net/f/20558769-redtiger-4k-starvis-2-dual-dash-cam-front-and-rear-5ghz-wifi-20mb-s-parking-mode-3-18-touch-screen-night-vision-black-123-99",
 "https://slickdeals.net/f/20558781-89-99-grade-a-refurbished-apple-10-2-ipad-7th-gen-2019-model-32gb-wi-fi-cellular-unlocked-at-woot",
 "https://slickdeals.net/f/20559015-50-lb-cap-rubber-coated-hex-dumbbell-w-chrome-handle-14",
+"https://slickdeals.net/f/20559048-149-milwaukee-m18-18-volt-lithium-ion-cordless-1-4-in-sheet-sander-with-one-5-0-ah-battery-and-charger-at-home-depot",
+"https://slickdeals.net/f/20559174-iniu-magsafe-qi2-2-25w-10000mah-power-bank-portable-charger-22-94-free-s-h-w-prime",
 "https://slickdeals.net/f/20559189-iniu-45w-10000mah-portable-charger-power-bank-w-built-in-wall-plug-16-82-free-s-h-w-prime",
 "https://slickdeals.net/f/20559195-de-longhi-ecp3630-15-bar-espresso-machine-w-adjustable-frother-89-99-free-store-pickup-at-macy-s-or-free-shipping-on-39",
 "https://slickdeals.net/f/20559237-ego-power-portable-inverter-400w-power-inverter-generator-quiet-includes-56v-4-0-ah-battery-and-charger-pad5003-249-99",
+"https://slickdeals.net/f/20559480-21-wm-cash-lego-icons-the-lord-of-the-rings-sauron-s-helmet-building-set-11373-70",
+"https://slickdeals.net/f/20559750-cooler-master-masterhub-streaming-bundle-45-00",
+"https://slickdeals.net/f/20559831-12-94-fs-prime-woot-nutrish-healthy-weight-dry-dog-food-13-lb-bag-rachael-ray-turkey-brown-rice-venison",
+"https://slickdeals.net/f/20560365-47-melissa-doug-let-s-explore-camper-rv-pop-up-indoor-play-tent-17-09-free-shipping-w-prime-or-on-35",
 "https://slickdeals.net/f/20560380-36-count-pentonic-gel-pens-assorted-3-97-w-coupon",
 "https://slickdeals.net/f/20560389-ac-100-99-royalbaby-aluminum-kids-bike-16-18-inch-lightweight-bicycle-at-amazon",
 "https://slickdeals.net/f/20560911-prime-citaly-self-heating-double-walled-sus316-cup-portable-espresso-machine-with-cold-brew-mode-59-27-ac-fs",
@@ -138,6 +191,7 @@
 "https://slickdeals.net/f/20561790-bluey-girls-10-mini-quilted-backpack-blue-5-99",
 "https://slickdeals.net/f/20561925-fleximounts-4-11-x-3-absorbent-garage-floor-oil-spill-mat-black-12-34-free-shipping-w-prime-or-on-35",
 "https://slickdeals.net/f/20562027-the-north-face-women-s-isabella-3-0-20l-backpack-w-16-laptop-sleeve-gardenia-white-dark-heather-gravel-28-66-free-shipping-w-prime-or-on-35",
+"https://slickdeals.net/f/20562081-the-north-face-women-s-vault-everyday-26l-backpack-w-15-laptop-sleeve-lali-guran-rhododendron-34-10-free-shipping-w-prime-or-on-35",
 "https://slickdeals.net/f/20562384-lego-ideas-river-steamboat-3d-puzzle-for-adults-21356-214-49",
 "https://slickdeals.net/f/20562426-viofo-a229-plus-dash-cam-front-and-rear-dual-starvis-2-sensors-2-channel-hdr-1440p-1440p-voice-control-dashcam-black-167-99",
 "https://slickdeals.net/f/20562456-bestier-l-shaped-gaming-desk-with-power-outlets-led-lights-and-reversible-storage-shelves-hooks-42-wide-black-carbon-fiber-88-34",
@@ -156,8 +210,10 @@
 "https://slickdeals.net/f/20564154-laser-level-with-adjustable-47-inch-tripod-rockseed-1x360-horizontal-and-1x-150-vertical-green-line-self-leveling-laser-level-rechargable-laser-level-19-99",
 "https://slickdeals.net/f/20564307-sahara-racer-1-24-scale-high-speed-all-terrain-rc-vehicle-7-91",
 "https://slickdeals.net/f/20564817-9-99-glorious-coiled-usb-c-keyboard-cable-black-at-amazon",
+"https://slickdeals.net/f/20564856-refurbished-bulova-men-s-sport-date-indicator-black-stainless-steel-quartz-watch-42mm-98b438-129-74",
 "https://slickdeals.net/f/20564907-2-pack-10-tagzilo-25w-qi2-magnetic-wireless-charging-pads-for-iphone-airpods-white-11-99-free-shipping-w-prime-or-on-35",
 "https://slickdeals.net/f/20564910-64-99-bissell-little-green-mini-cordless-portable-carpet-cleaner",
+"https://slickdeals.net/f/20565831-coffee-gator-moka-pot-aluminum-6-cup-12oz-stovetop-espresso-maker-classic-italian-and-cuban-coffee-percolator-w-2-stainless-steel-cups-matte-grey-aluminum-360ml-17-99",
 "https://slickdeals.net/f/20565969-110-ct-13-gal-glad-tall-kitchen-drawstring-trash-bags-odorshield-febreze-fresh-clean-8-25-w-s-s",
 "https://slickdeals.net/f/20566077-jlab-go-party-speaker-bluetooth-speaker-feat-labsync-audio-and-rgb-lighting-3-colors-29-99",
 "https://slickdeals.net/f/20566089-asus-v16-16-2k-gaming-laptop-intel-core-7-processor-240h-with-nvidia-geforce-rtx-5050-8gb-memory-512gb-ssd-black-899-99",
@@ -183,6 +239,7 @@
 "https://slickdeals.net/f/20569578-dji-avata-360-drone-motion-fly-more-combo-829",
 "https://slickdeals.net/f/20569581-adidas-men-adicolor-classic-backpack-17-60-free-shipping",
 "https://slickdeals.net/f/20569704-crocs-disney-moana-classic-clogs-various-sizes-19-97",
+"https://slickdeals.net/f/20569707-apple-airpods-pro-3-wireless-earbuds-w-anc-149-free-s-h",
 "https://slickdeals.net/f/20569719-smart-led-curtain-light-400-leds-rgb-ic-color-changing-holiday-wall-lights-19-99",
 "https://slickdeals.net/f/20570049-select-accounts-24-count-kind-protein-max-bars-raspberry-cocoa-crisp-16-22-w-s-s-free-shipping-w-prime-or-on-35",
 "https://slickdeals.net/f/20570091-bose-quietcomfort-ultra-earbuds-2nd-gen-refurbished-fs-159",
@@ -191,13 +248,18 @@
 "https://slickdeals.net/f/20570274-sentrysafe-fp082c-fireproof-security-safe-with-combination-dial-lock-13-7-in-x-16-4-in-x-18-8-in-black-119-20",
 "https://slickdeals.net/f/20570409-adidas-boys-camo-graphic-backpack-olive-strata-11-20-free-shipping",
 "https://slickdeals.net/f/20570535-adidas-terrex-skychaser-ax5-hiking-shoes-beige-grey-two-tent-green-35-free-shipping",
+"https://slickdeals.net/f/20570634-bose-quietcomfort-wireless-noise-cancelling-over-ear-headphones-black-124-88-free-shipping",
+"https://slickdeals.net/f/20570679-otterbox-symmetry-cactus-leather-apple-watch-band-for-40-41-42mm-plum-lux-7-73-free-shipping-w-prime-or-on-35",
 "https://slickdeals.net/f/20570700-air-purifiers-for-home-pet-large-room-up-to-2200-ft-true-hepa-ivory-pet-mode-air-purifier-washable-pre-filte-49-99",
 "https://slickdeals.net/f/20571138-anker-maggo-2-pro-power-bank-qi2-2-25w-10000mah-magnetic-portable-charger-92-99",
 "https://slickdeals.net/f/20571381-fruit-of-the-loom-boy-s-cotton-undershirts-t-shirts-tanks-7pk-white-xs-xl-6-88",
+"https://slickdeals.net/f/20571384-80-count-glad-forceflex-13-gallon-tall-kitchen-drawstring-trash-bags-fresh-clean-febreze-8-24-w-s-s-free-shipping-w-prime-or-on-35",
 "https://slickdeals.net/f/20571543-avia-women-s-retro-runner-sneakers-8-bubble-bottom-sneakers-size-8-13-61",
+"https://slickdeals.net/f/20571591-14-89-s-s-quilted-northern-ultra-plush-toilet-paper-18-mega-rolls-72-regular-rolls",
 "https://slickdeals.net/f/20571702-dewalt-20v-max-xr-10-in-cordless-miter-saw-kit-dcs714ww1-321-54",
 "https://slickdeals.net/f/20571783-gopro-max-5-6k-360-waterproof-action-camera-with-touchscreen-179-99",
 "https://slickdeals.net/f/20571837-raddy-n90-wi-fi-weather-station-with-8-8-display-smart-app-connectivity-indoor-outdoor-thermometer-with-wireless-sensor-29-99",
+"https://slickdeals.net/f/20571975-shark-powerdetect-self-empty-robot-vacuum-cleaner-with-neverstuck-technology-30-day-capacity-av2820s-black-299-99",
 "https://slickdeals.net/f/20572347-8-pk-180-ct-kleenex-ultra-soft-3-ply-facial-tissues-9-85-w-s-s",
 "https://slickdeals.net/f/20572404-sns-ac-6-30-or-5-46-3-pack-12-5-oz-mrs-meyer-s-clean-day-hand-soap-lavender-at-amazon-2-10-each",
 "https://slickdeals.net/f/20572674-ac-8-26-2-pk-iniu-30w-gan-mini-usb-c-a-wall-chargers-w-2x-5-usb-c-cables-black-at-amazon",
@@ -208,6 +270,7 @@
 "https://slickdeals.net/f/20573070-1kg-creality-galaxy-stardust-hyper-pla-3d-printer-filament-brown-9-74-w-s-s-amazon",
 "https://slickdeals.net/f/20573073-runstar-smart-body-weight-scale-13-62",
 "https://slickdeals.net/f/20573286-1kg-creality-hyper-pla-1-75mm-3d-printer-filament-white-or-blue-8-99-w-prime-s-h",
+"https://slickdeals.net/f/20573325-refurbished-grade-a-apple-iphone-14-pro-max-various-colors-storage-from-399-99-free-shipping-w-prime",
 "https://slickdeals.net/f/20573424-astroai-150psi-digital-tire-pressure-gauge-2-50-free-shipping-w-prime-or-on-35",
 "https://slickdeals.net/f/20573715-7-5-fl-oz-vaseline-pro-vitab3-serum-burst-lotion-luminous-glow-1-79-w-clip-coupon-and-s-s",
 "https://slickdeals.net/f/20573727-32-degrees-women-s-shorthair-sherpa-hoodie-4-colors-6-99-free-shipping-on-24",
@@ -225,13 +288,19 @@
 "https://slickdeals.net/f/20575398-ray-ban-unisex-rb3648-the-marshal-square-sunglasses-gold-clear-gradient-blue-54-mm-109",
 "https://slickdeals.net/f/20575452-adidas-men-s-d4t-x-shorts-black-14",
 "https://slickdeals.net/f/20575596-select-accounts-30-count-kind-breakfast-protein-bars-apple-cinnamon-7-45-w-s-s-free-shipping-w-prime-or-on-35",
+"https://slickdeals.net/f/20575608-ofeefan-women-s-v-neck-cap-sleeve-boho-maxi-dress-various-from-12-49-free-shipping-w-prime-or-on-35",
 "https://slickdeals.net/f/20575620-ebay-excellent-refurbished-apple-ipad-pro-11-m5-512gb-wifi-space-black-999",
 "https://slickdeals.net/f/20575674-eminem-curtain-call-the-hits-15-99-vinyl-lp-mp3-free-shipping-w-prime-or-on-35",
 "https://slickdeals.net/f/20575929-25-count-3-35-oz-glade-plugins-scented-oil-air-freshener-refills-hawaiian-breeze-15-68-w-s-s-free-shipping-w-prime-or-on-35",
+"https://slickdeals.net/f/20575932-wepvo-mini-portable-projector-with-wi-fi-bluetooth-and-remote-compatible-with-phone-39-90-ac",
 "https://slickdeals.net/f/20576202-15-wm-cash-lego-creator-3-in-1-sea-animals-beautiful-dolphins-31385-40",
 "https://slickdeals.net/f/20576523-adidas-men-s-zenboost-running-shoes-core-black-core-black-grey-six-8-10-10-5-11-5-12-5-35-free-shipping",
+"https://slickdeals.net/f/20576724-nobull-men-s-ripstop-golf-shoe-various-from-35",
 "https://slickdeals.net/f/20576856-vanguard-veo-3x-235cbp-carbon-fiber-travel-tripod-ball-head-119-95-at-b-h-259-95",
+"https://slickdeals.net/f/20576934-peak-design-x-logitech-g-everyday-backpack-zip-20l-black-99-95-at-b-h",
+"https://slickdeals.net/f/20577027-logitech-pop-keys-wireless-mechanical-keyboard-w-emoji-keys-cosmos-spanish-layout-19-99-free-shipping-w-prime-or-6-fee-per-order",
 "https://slickdeals.net/f/20577342-bella-pro-barista-elite-espresso-drink-station-machine-stainless-steel-50-free-pickup",
+"https://slickdeals.net/f/20577429-50-hisense-m7-miniled-series-hi-qled-4k-uhd-smart-roku-tv-2026-199-99-best-buy",
 "https://slickdeals.net/f/20577504-eubootree-barista-towels-12-pack-extra-thick-microfiber-coffee-cleaning-cloths-12-x12-2-59",
 "https://slickdeals.net/f/20577516-nintendo-animal-crossing-kids-insulated-lunch-box-2-04",
 "https://slickdeals.net/f/20577681-mr-coffee-espresso-and-cappuccino-machine-54-99",
@@ -253,9 +322,12 @@
 "https://slickdeals.net/f/20579073-8x10-hugear-non-slip-soft-floral-large-area-rug-39-99-free-shipping",
 "https://slickdeals.net/f/20579253-anker-prime-3-in-1-magsafe-compatible-charging-station-qi2-25w-certified-wireless-charger-stand-refurbished-72",
 "https://slickdeals.net/f/20579289-fanatics-pittsburg-steelers-office-chair-40-84",
+"https://slickdeals.net/f/20579514-ufree-men-s-cordless-hair-clipper-trimmer-set-29-99-free-shipping-w-prime-or-on-35",
 "https://slickdeals.net/f/20579688-workpro-3302-multi-purpose-workbench-w-work-light-68-08-free-shipping",
 "https://slickdeals.net/f/20579850-60-lowes-craftsman-plastic-16-gallon-6-hp-corded-shop-vacuum-with-accessories-included",
 "https://slickdeals.net/f/20579904-vera-bradley-women-s-outlet-lighten-up-essential-large-backpack-medium-heather-gray-4-99",
+"https://slickdeals.net/f/20579937-c-c-california-soft-microfiber-comforter-any-size-various-colors-18-99-free-pickup-at-macys-or-free-shipping-on-39",
+"https://slickdeals.net/f/20579964-amazon-basics-6-quart-enameled-cast-iron-dutch-oven-w-lid-green-29-99-free-shipping-w-prime-or-6-fee-per-order",
 "https://slickdeals.net/f/20580012-hot-wheels-batman-themed-1-64-scale-die-cast-vehicle-set-10-pack-12",
 "https://slickdeals.net/f/20580192-89-00-apple-airpods-5-wireless-earbuds-with-active-noise-cancellation",
 "https://slickdeals.net/f/20581194-gosports-range-cage-10-ft-x-8-ft-golf-hitting-net-59-99",
@@ -267,27 +339,37 @@
 "https://slickdeals.net/f/20582388-ac-18-27-apple-iphone-18-pro-silicone-case-w-magsafe-olive-at-amazon",
 "https://slickdeals.net/f/20582424-kobalt-13-in-1-dual-position-ratcheting-impact-screwdriver-in-blue-56669-14-98",
 "https://slickdeals.net/f/20582433-kobalt-74-in-1-precision-screwdriver-in-blue-56567-14-98",
+"https://slickdeals.net/f/20582478-tissot-prx-digital-40mm-watch-157-47",
 "https://slickdeals.net/f/20582649-casio-a158-digital-watch-silver-gold-a158wea-9cf-22-00",
 "https://slickdeals.net/f/20582787-new-17-49-taylormade-speedsoft-ink-golf-ball-at-amazon",
 "https://slickdeals.net/f/20582886-hanes-men-s-ecosmart-fleece-pullover-hoodie-deep-forest-gold-6-71-free-shipping-w-prime-or-on-35",
 "https://slickdeals.net/f/20582952-64-pc-lego-city-rides-gaming-race-car-building-toy-5-99-free-shipping-w-prime-or-on-35",
 "https://slickdeals.net/f/20583228-holiday-living-100-count-led-c9-christmas-string-lights-7-5",
+"https://slickdeals.net/f/20583471-dreo-hepa-filtration-1726-sq-ft-2h-coverage-air-purifier-w-pm2-5-display-white-matte-black-54-99-free-shipping-w-walmart-or-on-35",
 "https://slickdeals.net/f/20583519-59-99-100-qt-coleman-classic-series-insulated-portable-rolling-cooler-with-wheels-at-amazon",
 "https://slickdeals.net/f/20584287-apple-macbook-pro-16-inch-m5-pro-24gb-ram-1tb-ssd-space-black-open-box-1849",
-"https://slickdeals.net/f/20584794-3-pack-under-armour-performance-cotton-no-show-socks-large-black-white-3-83"
+"https://slickdeals.net/f/20584362-apple-airpods-4-wireless-earbuds-w-anc-wireless-charging-99-woot",
+"https://slickdeals.net/f/20584677-23-piece-barbie-dream-pool-playset-19-50-free-store-pickup-at-best-buy",
+"https://slickdeals.net/f/20584794-3-pack-under-armour-performance-cotton-no-show-socks-large-black-white-3-83",
+"https://slickdeals.net/f/20585322-open-box-32-dell-ultrasharp-6k-ips-hdr-monitor-60hz-u3224kb-629-99-free-shipping",
+"https://slickdeals.net/f/20586087-open-box-apple-studio-display-27-standard-glass-tilt-adjustable-silver-mfex4ll-a-1214-1",
+"https://slickdeals.net/f/20586372-20-fs-prime-amazon-basics-microsdxc-memory-card-with-full-size-adapter-a2-u3-read-speed-up-to-100-mb-s-64gb-black-2pack-19-99"
 ],
 "unsure": [
 "androidauthority.com",
+"athleta.gap.com",
+"bananarepublic.gap.com",
 "budgetbuzz.deals",
 "camelcamelcamel.com",
+"costco97.com",
+"oldnavy.gap.com",
 "shop.lululemon.com",
 "slickdeals.net",
 "tjmaxx.tjx.com",
 "usa.tommy.com",
 "www.acehardware.com",
 "www.adidas.com",
-"www.ae.com",
-"www.amazon.com",
+"www.akulalaw.com",
 "www.ashleyfurniture.com",
 "www.asics.com",
 "www.avvo.com",
@@ -297,22 +379,25 @@
 "www.cabelas.com",
 "www.calvinklein.us",
 "www.carters.com",
+"www.clarks.com",
 "www.coach.com",
 "www.coachoutlet.com",
 "www.converse.com",
-"www.costco.com",
 "www.costcotravel.com",
 "www.crateandbarrel.com",
 "www.dealnews.com",
+"www.dell.com",
 "www.dickssportinggoods.com",
 "www.ebay.com",
 "www.fabletics.com",
 "www.facebook.com",
 "www.fosterglobal.com",
+"www.gap.com",
 "www.harborfreight.com",
 "www.hoka.com",
 "www.homedepot.com",
 "www.hp.com",
+"www.indiabazaardfw.com",
 "www.jcpenney.com",
 "www.jcrew.com",
 "www.josbank.com",
@@ -328,19 +413,20 @@
 "www.mathurlawoffices.com",
 "www.mattressfirm.com",
 "www.michaelkors.com",
+"www.nellisauction.com",
 "www.newbalance.com",
 "www.potterybarn.com",
+"www.premiumoutlets.com",
 "www.ralphlauren.com",
 "www.rei.com",
-"www.rnlawgroup.com",
 "www.sephora.com",
+"www.tbls.org",
 "www.thenorthface.com",
 "www.underarmour.com",
 "www.uniqlo.com",
 "www.vans.com",
 "www.wayfair.com",
 "www.williams-sonoma.com",
-"www.yankeecandle.com",
 "www.yelp.com",
 "www2.hm.com"
 ],
@@ -348,7 +434,40 @@
 "crazy-hot-deals-garland-tx": {
 "shut": false,
 "r": 4.6,
-"k": 928
+"k": 928,
+"w": [
+[
+"10 AM",
+"8 PM",
+4.0
+],
+[
+"9 AM",
+"8 PM",
+2.0
+],
+[
+"9 AM",
+"8 PM",
+1.0
+],
+[
+"9 AM",
+"6 PM",
+0.5
+],
+0,
+[
+"9 AM",
+"8 PM",
+8.0
+],
+[
+"9 AM",
+"8 PM",
+6.0
+]
+]
 },
 "daily-deals-carrollton-tx": {
 "shut": false,
@@ -395,17 +514,116 @@
 "bullseye-bargains-bin-store-and-more-garland-tx": {
 "shut": false,
 "r": 4.5,
-"k": 4
+"k": 4,
+"w": [
+[
+"10 AM",
+"4 PM",
+6.0
+],
+[
+"9 AM",
+"5 PM",
+4.0
+],
+[
+"9 AM",
+"5 PM",
+2.0
+],
+[
+"9 AM",
+"5 PM",
+1.0
+],
+0,
+[
+"9 AM",
+"5 PM",
+12.0
+],
+[
+"10 AM",
+"4 PM",
+8.0
+]
+]
 },
 "mega-deals-ofertas-garland-tx": {
 "shut": false,
 "r": 4.1,
-"k": 56
+"k": 56,
+"w": [
+[
+"10 AM",
+"8 PM",
+6.0
+],
+[
+"10 AM",
+"8 PM",
+4.0
+],
+[
+"10 AM",
+"8 PM",
+2.0
+],
+[
+"10 AM",
+"7 PM",
+1.0
+],
+0,
+[
+"10 AM",
+"8 PM",
+10.0
+],
+[
+"10 AM",
+"8 PM",
+8.0
+]
+]
 },
 "bargain-bins-inc-garland-tx": {
 "shut": false,
 "r": 4.1,
-"k": 14
+"k": 14,
+"w": [
+[
+"10 AM",
+"7 PM",
+4.0
+],
+[
+"10 AM",
+"7 PM",
+3.0
+],
+[
+"10 AM",
+"7 PM",
+2.0
+],
+[
+"10 AM",
+"7 PM",
+1.0
+],
+0,
+[
+"9 AM",
+"7 PM",
+7.0
+],
+[
+"9 AM",
+"7 PM",
+5.0
+]
+]
 },
 "crazy-deals-mckinney-tx": {
 "shut": false,
@@ -456,13 +674,13 @@
 "Academy Sports + Outdoors": "sale",
 "Ace Hardware": "front",
 "Adidas": "front",
-"Aerie": "front",
+"Aerie": "sale",
 "Amazon Big Spring Sale": "sale",
-"American Eagle": "front",
+"American Eagle": "sale",
 "Ann Taylor": "sale",
 "Ashley Furniture": "front",
-"Athleta": "sale",
-"Banana Republic": "sale",
+"Athleta": "front",
+"Banana Republic": "front",
 "Barnes & Noble": "front",
 "Bath & Body Works": "front",
 "Best Buy": "front",
@@ -478,13 +696,13 @@
 "Crate & Barrel": "front",
 "Crocs": "sale",
 "DSW": "sale",
-"Dell": "sale",
+"Dell": "front",
 "Dick's Sporting Goods": "front",
 "Dillard's": "sale",
 "Discount Tire": "sale",
 "Fabletics": "front",
 "Foot Locker": "sale",
-"Gap": "sale",
+"Gap": "front",
 "Gymshark": "front",
 "H&M": "front",
 "HP": "front",
@@ -515,7 +733,7 @@
 "Nike": "sale",
 "Nordstrom": "sale",
 "Nordstrom Rack": "sale",
-"Old Navy": "sale",
+"Old Navy": "front",
 "Patagonia": "sale",
 "Pottery Barn": "front",
 "Prime Big Deal Days": "sale",
@@ -540,7 +758,7 @@
 "Walmart": "sale",
 "Wayfair Way Day": "sale",
 "Williams Sonoma": "front",
-"Yankee Candle": "front"
+"Yankee Candle": "sale"
 },
 "sites": {
 "ASICS": [
@@ -564,15 +782,15 @@
 "unsure"
 ],
 "Aerie": [
-"unsure",
-"unsure"
+"ok",
+"ok"
 ],
 "Amazon Big Spring Sale": [
 "ok",
-"unsure"
+"ok"
 ],
 "American Eagle": [
-"unsure",
+"ok",
 "ok"
 ],
 "Ann Taylor": [
@@ -584,12 +802,12 @@
 "unsure"
 ],
 "Athleta": [
-"ok",
-"ok"
+"unsure",
+"unsure"
 ],
 "Banana Republic": [
-"ok",
-"ok"
+"unsure",
+"unsure"
 ],
 "Barnes & Noble": [
 "dead",
@@ -620,8 +838,8 @@
 "unsure"
 ],
 "Clarks": [
-"dead",
-"ok"
+"unsure",
+"unsure"
 ],
 "Coach": [
 "unsure",
@@ -652,7 +870,7 @@
 "ok"
 ],
 "Dell": [
-"ok",
+"unsure",
 "ok"
 ],
 "Dick's Sporting Goods": [
@@ -676,8 +894,8 @@
 "ok"
 ],
 "Gap": [
-"ok",
-"ok"
+"unsure",
+"unsure"
 ],
 "Gymshark": [
 "dead",
@@ -800,8 +1018,8 @@
 "ok"
 ],
 "Old Navy": [
-"ok",
-"ok"
+"unsure",
+"unsure"
 ],
 "Patagonia": [
 "ok",
@@ -813,11 +1031,11 @@
 ],
 "Prime Big Deal Days": [
 "ok",
-"unsure"
+"ok"
 ],
 "Prime Day": [
 "ok",
-"unsure"
+"ok"
 ],
 "REI": [
 "unsure",
@@ -900,8 +1118,8 @@
 "unsure"
 ],
 "Yankee Candle": [
-"unsure",
-"unsure"
+"ok",
+"ok"
 ]
 },
 "nolink": [],
@@ -925,8 +1143,8 @@
 "https://pristerlaw.com/": "ok",
 "https://pristerlaw.com/contact": "ok",
 "https://theatlaslegal.com/reviews/": "ok",
-"https://www.akulalaw.com/": "ok",
-"https://www.akulalaw.com/immigration-services/employment-based-visas/": "ok",
+"https://www.akulalaw.com/": "unsure",
+"https://www.akulalaw.com/immigration-services/employment-based-visas/": "unsure",
 "https://www.atlasimmigrationlawfirm.com/": "ok",
 "https://www.atlasimmigrationlawfirm.com/contact": "ok",
 "https://www.avvo.com/attorneys/22205-va-rajiv-khanna-709198.html": "unsure",
@@ -953,8 +1171,8 @@
 "https://www.murthy.com/consultations/": "ok",
 "https://www.pollakimmigration.com/": "ok",
 "https://www.rnlawgroup.com/": "ok",
-"https://www.rnlawgroup.com/resources/conference-call-schedule/": "unsure",
-"https://www.tbls.org/": "ok",
+"https://www.rnlawgroup.com/resources/conference-call-schedule/": "ok",
+"https://www.tbls.org/": "unsure",
 "https://www.texasbar.com/": "ok",
 "https://www.verdinlaw.com/": "ok",
 "https://www.visalaw.com/": "ok",
