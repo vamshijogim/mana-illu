@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-24",
+ "updated": "2026-12-25",
  "deals": [
   {
    "cat": "food",
@@ -69,28 +69,6 @@
   },
   {
    "cat": "tech",
-   "t": "HP OmniBook 3 laptop, 16-inch",
-   "st": "bestbuy",
-   "p": 399.99,
-   "u": "https://www.bestbuy.com/site/searchpage.jsp?st=HP+OmniBook+3+16",
-   "s": "https://9to5toys.com/2026/12/23/best-buy-last-minute-flash-sale-deals-christmas-delivery",
-   "e": "2026-12-24",
-   "c": "2026-12-23",
-   "k": "laptop college"
-  },
-  {
-   "cat": "tech",
-   "t": "Lenovo IdeaPad Slim laptop, 15.6-inch",
-   "st": "bestbuy",
-   "p": 249.99,
-   "u": "https://www.bestbuy.com/site/searchpage.jsp?st=Lenovo+IdeaPad+Slim+15.6",
-   "s": "https://www.techradar.com/seasonal-sales/best-buy-has-launched-a-last-minute-savings-sale-airpods-tvs-cheap-laptops-and-more-that-arrive-before-christmas",
-   "e": "2026-12-24",
-   "c": "2026-12-22",
-   "k": "laptop college"
-  },
-  {
-   "cat": "tech",
    "t": "AirPods 5",
    "st": "amazon",
    "p": 89,
@@ -110,29 +88,6 @@
    "s": "https://9to5toys.com/guides/apple/",
    "c": "2026-12-22",
    "k": "headphones earbuds"
-  },
-  {
-   "cat": "tech",
-   "t": "Beats Studio Pro headphones",
-   "st": "bestbuy",
-   "p": 139.99,
-   "u": "https://www.bestbuy.com/site/searchpage.jsp?st=Beats+Studio+Pro",
-   "s": "https://9to5toys.com/2026/12/18/best-buy-launches-final-last-minute-doorbuster-savings-sale/",
-   "e": "2026-12-24",
-   "c": "2026-12-22",
-   "k": "headphones"
-  },
-  {
-   "cat": "tech",
-   "t": "Sony WH-1000XM6 headphones",
-   "st": "bestbuy",
-   "p": 348,
-   "was": 458,
-   "u": "https://www.bestbuy.com/site/searchpage.jsp?st=Sony+WH-1000XM6",
-   "s": "https://www.techradar.com/seasonal-sales/best-buy-has-launched-a-last-minute-savings-sale-airpods-tvs-cheap-laptops-and-more-that-arrive-before-christmas",
-   "e": "2026-12-24",
-   "c": "2026-12-22",
-   "k": "headphones"
   },
   {
    "cat": "list",
@@ -241,61 +196,6 @@
   },
   {
    "cat": "food",
-   "t": "Yellow onions, 3 lb bag",
-   "st": "heb",
-   "p": 1.47,
-   "u": "https://www.heb.com/search?q=yellow+onions+3+lb",
-   "s": "https://www.weeklyad.io/heb",
-   "e": "2026-12-24",
-   "c": "2026-12-22",
-   "n": "Texas ad; the Plano price may differ"
-  },
-  {
-   "cat": "food",
-   "t": "Apples",
-   "st": "heb",
-   "p": 0.97,
-   "u": "https://www.heb.com/search?q=apples",
-   "s": "https://www.weeklyad.io/heb",
-   "e": "2026-12-24",
-   "c": "2026-12-22",
-   "n": "Per lb. Texas ad; the Plano price may differ"
-  },
-  {
-   "cat": "food",
-   "t": "Navel oranges, 4 lb bag",
-   "st": "heb",
-   "p": 2.97,
-   "u": "https://www.heb.com/search?q=navel+oranges+4+lb",
-   "s": "https://www.weeklyad.io/heb",
-   "e": "2026-12-24",
-   "c": "2026-12-22",
-   "n": "Texas ad; the Plano price may differ"
-  },
-  {
-   "cat": "food",
-   "t": "Green beans",
-   "st": "heb",
-   "p": 1.47,
-   "u": "https://www.heb.com/search?q=green+beans",
-   "s": "https://www.weeklyad.io/heb",
-   "e": "2026-12-24",
-   "c": "2026-12-22",
-   "n": "Per lb. Texas ad; the Plano price may differ"
-  },
-  {
-   "cat": "food",
-   "t": "Broccoli crowns",
-   "st": "tomthumb",
-   "p": 0.99,
-   "u": "https://www.tomthumb.com/shop/search-results.html?q=broccoli%20crowns",
-   "s": "https://www.weeklyad.io/tom-thumb",
-   "e": "2026-12-24",
-   "c": "2026-12-22",
-   "n": "Per lb, member price"
-  },
-  {
-   "cat": "food",
    "t": "Optimum Nutrition whey, 5.5 lb",
    "st": "costco",
    "u": "https://www.costco.com/s?keyword=Optimum+Nutrition+whey",
@@ -304,27 +204,6 @@
    "c": "2026-12-22",
    "n": "Shelf price is about $84 before the discount",
    "off": 19
-  },
-  {
-   "cat": "home",
-   "t": "KitchenAid 6-quart bowl-lift mixer",
-   "st": "costco",
-   "p": 300,
-   "was": 400,
-   "u": "https://www.costco.com/s?keyword=KitchenAid+bowl-lift+mixer",
-   "s": "https://costcoguides.com/costco-holiday-ad/",
-   "e": "2026-12-24",
-   "c": "2026-12-22"
-  },
-  {
-   "cat": "tech",
-   "t": "Samsung 55-inch M70H TV",
-   "st": "costco",
-   "p": 329.99,
-   "u": "https://www.costco.com/s?keyword=Samsung+55+M70H",
-   "s": "https://costcoguides.com/costco-holiday-ad/",
-   "e": "2026-12-24",
-   "c": "2026-12-22"
   },
   {
    "cat": "home",
@@ -422,36 +301,132 @@
   },
   {
    "cat": "tech",
-   "t": "55-inch QLED 4K Fire TV",
-   "st": "bestbuy",
-   "p": 170,
-   "u": "https://www.bestbuy.com/site/searchpage.jsp?st=55+QLED+Fire+TV",
-   "s": "https://9to5toys.com/2026/12/23/best-buy-day-23-deals-daily-electronics-home-deals/",
-   "e": "2026-12-23",
-   "c": "2026-12-23",
-   "n": "One-day deal, 12/23 only"
-  },
-  {
-   "cat": "tech",
-   "t": "HyperX OMEN gaming laptop, RTX 5060",
-   "st": "bestbuy",
-   "p": 1350,
-   "was": 2100,
-   "u": "https://www.bestbuy.com/site/searchpage.jsp?st=HyperX+OMEN+RTX+5060",
-   "s": "https://9to5toys.com/2026/12/23/best-buy-day-23-deals-daily-electronics-home-deals/",
-   "e": "2026-12-23",
-   "c": "2026-12-23",
-   "n": "One-day deal, 12/23 only",
-   "k": "laptop college"
-  },
-  {
-   "cat": "tech",
    "t": "TCL 50-inch mini-LED 4K TV",
    "st": "bestbuy",
    "p": 269.99,
    "u": "https://www.bestbuy.com/site/searchpage.jsp?st=TCL+50+mini-LED",
    "s": "https://9to5toys.com/2026/12/23/best-buy-last-minute-flash-sale-deals-christmas-delivery",
    "c": "2026-12-23"
+  },
+  {
+   "cat": "food",
+   "t": "Green cabbage, 2 lb",
+   "st": "heb",
+   "p": 1.0,
+   "u": "https://www.heb.com/search?q=green+cabbage",
+   "s": "https://www.weeklyad.io/heb",
+   "b": "2026-12-25",
+   "e": "2026-12-31",
+   "c": "2026-12-25",
+   "n": "2 lb for $1. Texas ad; the Plano price may differ"
+  },
+  {
+   "cat": "food",
+   "t": "Cara Cara navel oranges",
+   "st": "heb",
+   "p": 0.97,
+   "u": "https://www.heb.com/search?q=cara+cara+navel+oranges",
+   "s": "https://www.weeklyad.io/heb",
+   "b": "2026-12-25",
+   "e": "2026-12-31",
+   "c": "2026-12-25",
+   "n": "Per lb. Texas ad; the Plano price may differ"
+  },
+  {
+   "cat": "food",
+   "t": "Large avocados",
+   "st": "heb",
+   "p": 0.97,
+   "u": "https://www.heb.com/search?q=large+avocados",
+   "s": "https://www.weeklyad.io/heb",
+   "b": "2026-12-25",
+   "e": "2026-12-31",
+   "c": "2026-12-25",
+   "n": "Each. Texas ad; the Plano price may differ"
+  },
+  {
+   "cat": "food",
+   "t": "H-E-B Organics red potatoes, 2 lb bag",
+   "st": "heb",
+   "p": 2.97,
+   "u": "https://www.heb.com/search?q=h-e-b+organics+red+potatoes",
+   "s": "https://www.weeklyad.io/heb",
+   "b": "2026-12-25",
+   "e": "2026-12-31",
+   "c": "2026-12-25",
+   "n": "Texas ad; the Plano price may differ"
+  },
+  {
+   "cat": "food",
+   "t": "H-E-B natural sliced cheese, two 8 oz packs",
+   "st": "heb",
+   "p": 5.0,
+   "u": "https://www.heb.com/search?q=h-e-b+natural+sliced+cheese",
+   "s": "https://www.weeklyad.io/heb",
+   "b": "2026-12-25",
+   "e": "2026-12-31",
+   "c": "2026-12-25",
+   "n": "With yellow coupon. Texas ad; the Plano price may differ"
+  },
+  {
+   "cat": "home",
+   "t": "Glass meal prep container set",
+   "st": "aldi",
+   "p": 7.99,
+   "u": "https://www.aldi.us/",
+   "s": "https://www.weeklyad.io/aldi",
+   "b": "2026-12-30",
+   "e": "2027-01-05",
+   "c": "2026-12-25",
+   "n": "While they last"
+  },
+  {
+   "cat": "home",
+   "t": "4-tier expandable shoe rack",
+   "st": "aldi",
+   "p": 12.99,
+   "u": "https://www.aldi.us/",
+   "s": "https://www.weeklyad.io/aldi",
+   "b": "2026-12-30",
+   "e": "2027-01-05",
+   "c": "2026-12-25",
+   "n": "While they last"
+  },
+  {
+   "cat": "home",
+   "t": "4-drawer storage tower",
+   "st": "aldi",
+   "p": 29.99,
+   "u": "https://www.aldi.us/",
+   "s": "https://www.weeklyad.io/aldi",
+   "b": "2026-12-30",
+   "e": "2027-01-05",
+   "c": "2026-12-25",
+   "n": "While they last"
+  },
+  {
+   "cat": "home",
+   "t": "King-size heating pad",
+   "st": "aldi",
+   "p": 14.99,
+   "u": "https://www.aldi.us/",
+   "s": "https://www.weeklyad.io/aldi",
+   "b": "2026-12-30",
+   "e": "2027-01-05",
+   "c": "2026-12-25",
+   "n": "While they last"
+  },
+  {
+   "cat": "home",
+   "t": "Weighted vest",
+   "st": "aldi",
+   "p": 19.99,
+   "u": "https://www.aldi.us/",
+   "s": "https://www.weeklyad.io/aldi",
+   "b": "2026-12-30",
+   "e": "2027-01-05",
+   "c": "2026-12-25",
+   "n": "While they last"
   }
  ],
  "stores": {
@@ -495,22 +470,6 @@
   {
    "g": "Onions",
    "o": [
-    {
-     "st": "tomthumb",
-     "p": 1.49,
-     "u": "per lb",
-     "b": "2026-12-16",
-     "e": "2026-12-24",
-     "c": "2026-12-24",
-     "n": "Flier, read by AI."
-    },
-    {
-     "st": "heb",
-     "p": 1.47,
-     "u": "3 lb bag",
-     "e": "2026-12-24",
-     "c": "2026-12-22"
-    },
     {
      "st": "heb",
      "p": 2.52,
@@ -634,27 +593,11 @@
   },
   {
    "g": "Beans",
-   "o": [
-    {
-     "st": "heb",
-     "p": 1.47,
-     "u": "per lb",
-     "e": "2026-12-24",
-     "c": "2026-12-22"
-    }
-   ]
+   "o": []
   },
   {
    "g": "Broccoli",
-   "o": [
-    {
-     "st": "tomthumb",
-     "p": 0.99,
-     "u": "per lb, member price",
-     "e": "2026-12-24",
-     "c": "2026-12-22"
-    }
-   ]
+   "o": []
   },
   {
    "g": "Cauliflower",
@@ -727,19 +670,21 @@
      "c": "2026-12-22"
     },
     {
+     "st": "heb",
+     "p": 0.97,
+     "u": "per lb, Cara Cara oranges",
+     "b": "2026-12-25",
+     "e": "2026-12-31",
+     "c": "2026-12-25",
+     "n": "Texas ad; the Plano price may differ"
+    },
+    {
      "st": "aldi",
      "p": 2.69,
      "u": "3 lb mandarins",
      "b": "2026-12-23",
      "e": "2026-12-29",
      "c": "2026-12-23"
-    },
-    {
-     "st": "heb",
-     "p": 0.97,
-     "u": "per lb, apples",
-     "e": "2026-12-24",
-     "c": "2026-12-22"
     },
     {
      "st": "heb",
@@ -753,15 +698,6 @@
    "g": "Chicken breast",
    "o": [
     {
-     "st": "tomthumb",
-     "p": 1.67,
-     "u": "per lb",
-     "b": "2026-12-16",
-     "e": "2026-12-24",
-     "c": "2026-12-24",
-     "n": "Flier, read by AI. Digital coupon"
-    },
-    {
      "st": "aldi",
      "p": 1.99,
      "u": "per lb, family pack",
@@ -774,13 +710,6 @@
      "p": 2.29,
      "u": "per lb, boneless",
      "e": "2026-12-29",
-     "c": "2026-12-22"
-    },
-    {
-     "st": "heb",
-     "p": 2.99,
-     "u": "per lb, value pack",
-     "e": "2026-12-24",
      "c": "2026-12-22"
     }
    ]
