@@ -1,5 +1,5 @@
 {
- "at": "2026-12-26T03:12Z",
+ "at": "2026-12-26T03:46Z",
  "future": [],
  "apps": [
   {
@@ -23,43 +23,43 @@
   {
    "app": "gunateja",
    "size": "phone",
-   "pressed": 17,
+   "pressed": 13,
    "faults": []
   },
   {
    "app": "jeevika",
    "size": "laptop",
-   "pressed": 387,
+   "pressed": 378,
    "faults": []
   },
   {
    "app": "jeevika",
    "size": "phone",
-   "pressed": 392,
+   "pressed": 390,
    "faults": []
   },
   {
    "app": "notes",
    "size": "laptop",
-   "pressed": 805,
+   "pressed": 806,
    "faults": []
   },
   {
    "app": "notes",
    "size": "phone",
-   "pressed": 809,
+   "pressed": 812,
    "faults": []
   },
   {
    "app": "poker",
    "size": "laptop",
-   "pressed": 344,
+   "pressed": 320,
    "faults": []
   },
   {
    "app": "poker",
    "size": "phone",
-   "pressed": 384,
+   "pressed": 338,
    "faults": []
   },
   {
@@ -71,13 +71,13 @@
   {
    "app": "vamfit",
    "size": "phone",
-   "pressed": 332,
+   "pressed": 336,
    "faults": []
   },
   {
    "app": "vibha",
    "size": "laptop",
-   "pressed": 267,
+   "pressed": 271,
    "faults": []
   },
   {
