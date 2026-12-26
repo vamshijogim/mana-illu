@@ -26,6 +26,9 @@ Written so a person or any AI coding tool can take over. Nothing here depends on
 - Self-check: `.github/workflows/selfcheck.yml` runs `tools/daily_check.mjs` daily (all apps, live pages, age of every list) and writes `health.json`. A fault counts when it comes twice. The run ends red on a fault. New automatic list: add it to `FEEDS` there.
 - Videos: put a public YouTube link in `learn-hub/videos/links.txt` and push; Google's Gemini watches it and writes `learn-hub/videos/<id>.json`. Never scrape YouTube pages.
 - AI radar: `learn-hub/tools/ai_radar.py`, see RULES.md point 18.
+- Plan and decide: `learn-hub/life.js` (Mana Illu through `addons/life.js`, both kids' apps, Gunateja's app, Study Notes). Kept in `S.edits.life`; merge with `LIFE.merge`, never overwrite. Big screen and Hide amounts are in `addons/life.js` too.
+- Answers to selected ideas: `addons/ideas-now.js` first, then the MANA MADE draft. An idea answered in either place is done.
+- Audit: `tools/audit.mjs`, part of the daily self-check. `docs/gym.js` in vamfit holds Check my form and Cardio ride.
 - Labs and games: `learn-hub/labs.js` (Study Notes and both kids' apps). Spoken lines are recorded by `cx_voice.py`.
 - GitHub switches scheduled jobs off after 60 days without repository activity. The daily commits count as activity.
 

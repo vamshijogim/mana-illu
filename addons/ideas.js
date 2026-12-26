@@ -33,6 +33,8 @@
   // Ideas now live on the Tools tab, but the page still redrew only its old Ideas tab when the ideas arrived, so Tools stayed on "Loading ideas"
   window.MANA_OPT = (window.MANA_OPT || []).concat([{ id: 'ideas-redraw', all: true, re: /if \(view === 'ideas'\) draw\(\)/g, to: function () { return "if (view === 'ideas' || view === 'tools') draw()"; } }, { id: 'ask-check', re: /return 'https:\/\/claude\.ai\/new\?q=' \+ encodeURIComponent\(p\);/g, to: function () { return "return 'https://claude.ai/new?q=' + encodeURIComponent(p + '\\n\\nFirst repeat my goal in one line. At the end give three yes or no checks that the answer is right, name your sources, and say what is not certain.');"; } }, { id: 'ideas', re: /function ideasBlock\(\) \{ loadIdeas\(\);/g, to: function (m) { return m + ' if (window.MANA_IDEAS && IDB) try { return window.MANA_IDEAS.block({ ideas: IDB.ideas, videos: IDB.videos, mark: ideaMark, made: madeOf, card: ideaCard, draw: draw, go: go }); } catch (e) { console.log(\'Mana ideas\', e); }'; } }]);
   function place(x, mk) { // where to open a built idea
+    if (/^view:/.test(mk.url || '')) return ['Open it', mk.url.slice(5)];
+    if (/\/(vibha|jeevika)\//.test(mk.url || '')) return ['Open Vibha\u2019s app', mk.url];
     if (/^https:\/\//.test(mk.url || '')) return [/vamfit/.test(mk.url) ? 'Open VamFit' : /learn-hub/.test(mk.url) ? 'Open Study Notes' : 'Open it', mk.url];
     var t = String(mk.note || '');
     if (/VamFit/.test(t) || x.app === 'VamFit') return ['Open VamFit', G + 'vamfit/'];
@@ -45,7 +47,7 @@
   var ORDER = [['wait', 'Waiting', 'Not built yet. The morning run or a Claude chat takes these next.'], ['built', 'Built', 'These work today. Tap the button to open one.'], ['tip', 'How to use it', 'Nothing to build: a habit, or something to ask Claude for.'], ['needs', 'On hold', 'These need your go-ahead or something from you first.'], ['cant', 'Can\u2019t be built', 'Left out, with the reason.']];
   window.MANA_IDEAS = { top: null, sort: function (C) {
     var B = { wait: [], built: [], tip: [], needs: [], cant: [] }, fresh = [];
-    C.ideas.forEach(function (x) { var m = C.mark(x.id), mk = C.made(x.id), yes = !!m && m.kind === 'build'; if (NOW[x.id]) mk = NOW[x.id]; if (mk && /^https:\/\/www\.google\.com\/url\?q=/.test(mk.url || '')) mk = { s: mk.s, note: mk.note, url: decodeURIComponent(mk.url.split('?q=')[1].split('&')[0]) };
+    C.ideas.forEach(function (x) { var m = C.mark(x.id), mk = C.made(x.id), yes = !!m && m.kind === 'build'; if (NOW[x.id]) mk = NOW[x.id]; else if (window.MANA_NOW && window.MANA_NOW[x.id]) mk = window.MANA_NOW[x.id]; if (mk && /^https:\/\/www\.google\.com\/url\?q=/.test(mk.url || '')) mk = { s: mk.s, note: mk.note, url: decodeURIComponent(mk.url.split('?q=')[1].split('&')[0]) };
       if (mk) { if (B[mk.s] && (yes || mk.s === 'built' || mk.s === 'needs')) B[mk.s].push({ x: x, mk: mk, yes: yes, d: m && m.d || '' }); }
       else if (yes) B.wait.push({ x: x, yes: true, d: m.d || '' }); else if (!m) fresh.push(x); });
     Object.keys(B).forEach(function (k) { B[k].sort(function (a, b) { return a.yes !== b.yes ? (a.yes ? -1 : 1) : a.d < b.d ? 1 : a.d > b.d ? -1 : 0; }); });
@@ -55,7 +57,7 @@
     var card = E('section', 'card pad ia'), body = E('div', '');
     function row(o) { var p = o.mk && o.mk.s === 'built' ? place(o.x, o.mk) : null;
       return E('div', 'ia-r', E('b', '', o.x.title), E('div', 'mu', (o.x.app || 'All apps') + (o.yes ? ' \u00b7 you approved it' + (o.d ? ' ' + new Date(o.d + 'T12:00').toLocaleDateString('en-US', { month: 'short', day: 'numeric' }) : '') : '')), E('div', '', o.mk ? String(o.mk.note || '').slice(0, 400) : o.x.what),
-        p ? E('div', 'chips', /^https/.test(p[1]) ? own(M.out(p[1], p[0], 'chip')) : M.on(E('button', 'chip', p[0]), function () { C.go(p[1]); })) : null); }
+        p ? E('div', 'chips', /^https/.test(p[1]) ? own(M.out(p[1], p[0], 'chip')) : M.on(E('button', 'chip', p[0]), function () { if (p[1] === 'board' && window.MANA_BOARD) return window.MANA_BOARD(); C.go(p[1]); })) : null); }
     function show() { body.textContent = ''; var o = ORDER.filter(function (z) { return z[0] === open; })[0]; if (!o) return;
       var all = B[open], apps = {}; all.forEach(function (z) { apps[z.x.app || 'All apps'] = 1; }); var ks = Object.keys(apps).sort(); if (app && !apps[app]) app = '';
       var L = all.filter(function (z) { return !app || (z.x.app || 'All apps') === app; });

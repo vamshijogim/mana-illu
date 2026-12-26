@@ -2,6 +2,48 @@
  "app": "Mana Illu",
  "items": [
   {
+   "id": "mi-life1",
+   "d": "2026-12-26",
+   "t": "Plan and decide",
+   "w": "Home, tile Plan and decide. Six advisors help with a hard choice, projects move their own dates, and What I improved turns small fixes into a report. The same on phone and laptop. The girls and Gunateja have it too.",
+   "go": "life"
+  },
+  {
+   "id": "mi-board1",
+   "d": "2026-12-26",
+   "t": "Big screen",
+   "w": "Home, tile Big screen: clock, what is next, today’s food and reminders in large letters, for a TV browser or a tablet.",
+   "go": "home"
+  },
+  {
+   "id": "mi-hide1",
+   "d": "2026-12-26",
+   "t": "Hide amounts",
+   "w": "The eye button at the top covers money and health numbers on this device.",
+   "go": "money"
+  },
+  {
+   "id": "mi-ideas137",
+   "d": "2026-12-26",
+   "t": "All your selected ideas have an answer",
+   "w": "Tools, Your approved ideas. Each one says what was built and where, or why not.",
+   "go": "tools"
+  },
+  {
+   "id": "mi-gymrun1",
+   "d": "2026-12-26",
+   "t": "VamFit: Check my form and Cardio ride",
+   "w": "VamFit, Gym tools. Film a set and check four points, or ride a road that tells you when to push.",
+   "go": "health"
+  },
+  {
+   "id": "mi-games1",
+   "d": "2026-12-26",
+   "t": "Three new games for the girls",
+   "w": "Study room, Labs and games: Surf the answer, Mouse and cheese, State race.",
+   "go": "https://vamshijogim.github.io/vibha/"
+  },
+  {
    "id": "mi-salepg1",
    "d": "2026-12-26",
    "t": "Sale dates open the sale page",
