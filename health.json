@@ -1,5 +1,5 @@
 {
- "at": "2026-12-26T02:46Z",
+ "at": "2026-12-26T03:12Z",
  "future": [],
  "apps": [
   {
@@ -15,51 +15,63 @@
    "faults": []
   },
   {
+   "app": "gunateja",
+   "size": "laptop",
+   "pressed": 17,
+   "faults": []
+  },
+  {
+   "app": "gunateja",
+   "size": "phone",
+   "pressed": 17,
+   "faults": []
+  },
+  {
    "app": "jeevika",
    "size": "laptop",
-   "pressed": 370,
+   "pressed": 387,
    "faults": []
   },
   {
    "app": "jeevika",
    "size": "phone",
-   "pressed": 382,
+   "pressed": 392,
    "faults": []
   },
   {
    "app": "notes",
    "size": "laptop",
-   "pressed": 784,
+   "pressed": 805,
    "faults": []
   },
   {
    "app": "notes",
    "size": "phone",
-   "pressed": 774,
+   "pressed": 809,
    "faults": []
   },
   {
    "app": "poker",
    "size": "laptop",
-   "pressed": 318,
+   "pressed": 344,
    "faults": []
   },
   {
    "app": "poker",
    "size": "phone",
-   "pressed": 393,
+   "pressed": 384,
    "faults": []
   },
   {
    "app": "vamfit",
    "size": "laptop",
-   "pressed": 337,
+   "pressed": 339,
    "faults": []
   },
   {
    "app": "vamfit",
    "size": "phone",
-   "pressed": 330,
+   "pressed": 332,
    "faults": []
   },
   {
@@ -97,7 +109,7 @@
   },
   {
    "n": "Immigration news",
-   "d": "2026-12-25",
+   "d": "2026-12-26",
    "max": 3,
    "ok": true
   },
