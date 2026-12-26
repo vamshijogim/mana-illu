@@ -2,10 +2,17 @@
  "app": "Mana Illu",
  "items": [
   {
+   "id": "mi-salepg1",
+   "d": "2026-12-26",
+   "t": "Sale dates open the sale page",
+   "w": "Deals, Sale dates: 52 more stores now open their sale page instead of their front page.",
+   "go": "deals"
+  },
+  {
    "id": "mi-brands1",
    "d": "2026-12-26",
    "t": "Shopping list with brand names and Bobby Approved picks",
-   "w": "Food, under What to buy: the brand under each item, and a green line for a product Bobby Parrish named, with store and price. The same in VamFit, and the full list in Deals, tab Food.",
+   "w": "Food, under What to buy: the brand under each item, and a green line for a product Bobby Parrish named, with store and price. The same in VamFit, and all of them by store in Deals, tab Food. His new store videos are read every day.",
    "go": "food"
   },
   {

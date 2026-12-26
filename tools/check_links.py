@@ -75,7 +75,10 @@ def main():
         for u in old.get(k, []):
             if u in I and u not in got: got[u] = k
     # which page each store opens: the sale page only when it was really seen to open, else the store's front page; 'no' = neither
-    said = {k: ('sale' if got.get(a) == 'ok' and a != b else 'no' if got.get(b) == 'dead' else 'front') for k, (a, b) in SH.items()}
+    # a store that refuses robots: its sale page counts when a web search listed that very page (sale_seen.json), for two years
+    try: SEEN = {u for u, d in json.load(open(os.path.join(R, 'sale_seen.json'), encoding='utf-8'))['seen'].items() if (dt.date.today() - dt.date.fromisoformat(d)).days < 730}
+    except Exception: SEEN = set()
+    said = {k: ('sale' if a != b and (got.get(a) == 'ok' or got.get(a) == 'unsure' and a in SEEN) else 'no' if got.get(b) == 'dead' else 'front') for k, (a, b) in SH.items()}
     sites = {k: [got.get(a), got.get(b)] for k, (a, b) in SH.items()}
     # a sale with no store in shops.json would show without a link: say so loudly
     cal = {x['n'] for x in json.load(open(os.path.join(R, 'live.json'), encoding='utf-8'))['cal']['L']}

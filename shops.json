@@ -1,92 +1,362 @@
 {
-"ASICS":["https://www.asics.com/us/en-us/sale/c/aa60000000/","https://www.asics.com/us/en-us/"],
-"Abercrombie & Fitch":["https://www.abercrombie.com/shop/us/sale","https://www.abercrombie.com/shop/us"],
-"Academy Sports + Outdoors":["https://www.academy.com/c/shops/hot-deals","https://www.academy.com/"],
-"Ace Hardware":["https://www.acehardware.com/sale-and-specials","https://www.acehardware.com/"],
-"Adidas":["https://www.adidas.com/us/sale","https://www.adidas.com/us"],
-"Aerie":["https://www.ae.com/us/en/c/aerie/clearance/cat7710015","https://www.ae.com/us/en/c/aerie/cat4840006"],
-"Amazon Big Spring Sale":["https://www.amazon.com/deals","https://www.amazon.com/"],
-"American Eagle":["https://www.ae.com/us/en/c/clearance/cat7330009","https://www.ae.com/us/en"],
-"Ann Taylor":["https://www.anntaylor.com/cat/sale/cata000014","https://www.anntaylor.com/"],
-"Ashley Furniture":["https://www.ashleyfurniture.com/c/sale/","https://www.ashleyfurniture.com/"],
-"Athleta":["https://athleta.gap.com/browse/category.do?cid=1005761","https://athleta.gap.com/"],
-"Banana Republic":["https://bananarepublic.gap.com/browse/category.do?cid=1014329","https://bananarepublic.gap.com/"],
-"Barnes & Noble":["https://www.barnesandnoble.com/b/bargain-books/_/N-2vw","https://www.barnesandnoble.com/"],
-"Bath & Body Works":["https://www.bathandbodyworks.com/c/sale","https://www.bathandbodyworks.com/"],
-"Best Buy":["https://www.bestbuy.com/site/electronics/top-deals/pcmcat1563299784494.c?id=pcmcat1563299784494","https://www.bestbuy.com/"],
-"Brooks Brothers":["https://www.brooksbrothers.com/sale","https://www.brooksbrothers.com/"],
-"Cabela's":["https://www.cabelas.com/l/sale","https://www.cabelas.com/"],
-"Calvin Klein":["https://www.calvinklein.us/en/sale","https://www.calvinklein.us/en"],
-"Carter's":["https://www.carters.com/c/sale","https://www.carters.com/"],
-"Clarks":["https://www.clarks.com/en-us/sale","https://www.clarks.com/en-us"],
-"Coach":["https://www.coach.com/shop/sale/view-all","https://www.coach.com/"],
-"Coach Outlet":["https://www.coachoutlet.com/shop/deals","https://www.coachoutlet.com/"],
-"Converse":["https://www.converse.com/shop/sale","https://www.converse.com/"],
-"Costco":["https://www.costco.com/warehouse-savings.html","https://www.costco.com/"],
-"Crate & Barrel":["https://www.crateandbarrel.com/sale/","https://www.crateandbarrel.com/"],
-"Crocs":["https://www.crocs.com/c/sale","https://www.crocs.com/"],
-"DSW":["https://www.dsw.com/category/sale","https://www.dsw.com/"],
-"Dell":["https://www.dell.com/en-us/shop/deals","https://www.dell.com/en-us"],
-"Dick's Sporting Goods":["https://www.dickssportinggoods.com/s/deals","https://www.dickssportinggoods.com/"],
-"Dillard's":["https://www.dillards.com/c/sale-clearance","https://www.dillards.com/"],
-"Discount Tire":["https://www.discounttire.com/promotions","https://www.discounttire.com/"],
-"Fabletics":["https://www.fabletics.com/sale","https://www.fabletics.com/"],
-"Foot Locker":["https://www.footlocker.com/category/sale.html","https://www.footlocker.com/"],
-"Gap":["https://www.gap.com/browse/category.do?cid=65289","https://www.gap.com/"],
-"Gymshark":["https://www.gymshark.com/collections/all-sale","https://www.gymshark.com/"],
-"H&M":["https://www2.hm.com/en_us/sale.html","https://www2.hm.com/en_us/index.html"],
-"HP":["https://www.hp.com/us-en/shop/slp/weekly-deals","https://www.hp.com/us-en/shop"],
-"Harbor Freight":["https://www.harborfreight.com/promotions","https://www.harborfreight.com/"],
-"Hoka":["https://www.hoka.com/en/us/sale/","https://www.hoka.com/en/us/"],
-"Hollister":["https://www.hollisterco.com/shop/us/sale","https://www.hollisterco.com/shop/us"],
-"Home Depot":["https://www.homedepot.com/c/Savings_Center","https://www.homedepot.com/"],
-"IKEA":["https://www.ikea.com/us/en/offers/","https://www.ikea.com/us/en/"],
-"J.Crew":["https://www.jcrew.com/plp/sale","https://www.jcrew.com/"],
-"JCPenney":["https://www.jcpenney.com/m/jcpenney-coupons","https://www.jcpenney.com/"],
-"Jos. A. Bank":["https://www.josbank.com/c/sale","https://www.josbank.com/"],
-"Kate Spade":["https://www.katespade.com/shop/sale/view-all","https://www.katespade.com/"],
-"KitchenAid":["https://www.kitchenaid.com/promotions.html","https://www.kitchenaid.com/"],
-"Kohl's":["https://www.kohls.com/sale-event/coupons-deals.jsp","https://www.kohls.com/"],
-"L.L.Bean":["https://www.llbean.com/llb/shop/26","https://www.llbean.com/"],
-"LOFT":["https://www.loft.com/cat/sale/catl000014","https://www.loft.com/"],
-"Le Creuset":["https://www.lecreuset.com/sale","https://www.lecreuset.com/"],
-"Lenovo":["https://www.lenovo.com/us/en/d/deals/","https://www.lenovo.com/us/en/"],
-"Levi's":["https://www.levi.com/US/en_US/sale/c/levi_sale","https://www.levi.com/US/en_US/"],
-"Lowe's":["https://www.lowes.com/l/shop/savings","https://www.lowes.com/"],
-"Lululemon":["https://shop.lululemon.com/c/we-made-too-much/n18mhd","https://shop.lululemon.com/"],
-"Macy's":["https://www.macys.com/shop/sale","https://www.macys.com/"],
-"Marshalls":["https://www.marshalls.com/us/store/shop/clearance/_/N-3951437597","https://www.marshalls.com/"],
-"Mattress Firm":["https://www.mattressfirm.com/en-us/mattress-sale","https://www.mattressfirm.com/"],
-"Michael Kors":["https://www.michaelkors.com/sale/","https://www.michaelkors.com/"],
-"Michaels":["https://www.michaels.com/coupons","https://www.michaels.com/"],
-"New Balance":["https://www.newbalance.com/sale/","https://www.newbalance.com/"],
-"Nike":["https://www.nike.com/w/sale-3yaep","https://www.nike.com/"],
-"Nordstrom":["https://www.nordstrom.com/browse/sale","https://www.nordstrom.com/"],
-"Nordstrom Rack":["https://www.nordstromrack.com/clearance","https://www.nordstromrack.com/"],
-"Old Navy":["https://oldnavy.gap.com/browse/category.do?cid=26061","https://oldnavy.gap.com/"],
-"Patagonia":["https://www.patagonia.com/shop/web-specials","https://www.patagonia.com/home/"],
-"Pottery Barn":["https://www.potterybarn.com/shop/sale/","https://www.potterybarn.com/"],
-"Prime Big Deal Days":["https://www.amazon.com/deals","https://www.amazon.com/"],
-"Prime Day":["https://www.amazon.com/primeday","https://www.amazon.com/"],
-"REI":["https://www.rei.com/deals","https://www.rei.com/"],
-"Ralph Lauren":["https://www.ralphlauren.com/sale","https://www.ralphlauren.com/"],
-"Rooms To Go":["https://www.roomstogo.com/sale","https://www.roomstogo.com/"],
-"Ross":["https://www.rossstores.com/","https://www.rossstores.com/"],
-"Sam's Club":["https://www.samsclub.com/instant-savings","https://www.samsclub.com/"],
-"Samsung":["https://www.samsung.com/us/shop/all-deals/","https://www.samsung.com/us/"],
-"Sephora":["https://www.sephora.com/sale","https://www.sephora.com/"],
-"Skechers":["https://www.skechers.com/sale/","https://www.skechers.com/"],
-"TJ Maxx":["https://tjmaxx.tjx.com/store/shop/clearance/_/N-3951437597","https://tjmaxx.tjx.com/"],
-"Target":["https://www.target.com/c/top-deals/-/N-4xw74","https://www.target.com/"],
-"The North Face":["https://www.thenorthface.com/en-us/c/sale-211702","https://www.thenorthface.com/en-us"],
-"Tommy Hilfiger":["https://usa.tommy.com/en/sale","https://usa.tommy.com/en"],
-"Tory Burch":["https://www.toryburch.com/en-us/sale/","https://www.toryburch.com/en-us/"],
-"Ulta Beauty":["https://www.ulta.com/promotion/all","https://www.ulta.com/"],
-"Under Armour":["https://www.underarmour.com/en-us/c/outlet/","https://www.underarmour.com/en-us/"],
-"Uniqlo":["https://www.uniqlo.com/us/en/feature/sale/men","https://www.uniqlo.com/us/en/"],
-"Vans":["https://www.vans.com/en-us/c/sale-5410","https://www.vans.com/en-us"],
-"Walmart":["https://www.walmart.com/shop/deals","https://www.walmart.com/"],
-"Wayfair Way Day":["https://www.wayfair.com/daily-sales","https://www.wayfair.com/"],
-"Williams Sonoma":["https://www.williams-sonoma.com/shop/sale-special-offer/","https://www.williams-sonoma.com/"],
-"Yankee Candle":["https://www.yankeecandle.com/sale","https://www.yankeecandle.com/"]
+"ASICS": [
+"https://www.asics.com/us/en-us/clearance/c/aa60000000/",
+"https://www.asics.com/us/en-us/"
+],
+"Abercrombie & Fitch": [
+"https://www.abercrombie.com/shop/us/sale",
+"https://www.abercrombie.com/shop/us"
+],
+"Academy Sports + Outdoors": [
+"https://www.academy.com/c/shops/hot-deals",
+"https://www.academy.com/"
+],
+"Ace Hardware": [
+"https://www.acehardware.com/shop-all-sales-specials/c/15557",
+"https://www.acehardware.com/"
+],
+"Adidas": [
+"https://www.adidas.com/us/sale",
+"https://www.adidas.com/us"
+],
+"Aerie": [
+"https://www.ae.com/us/en/x/aerie/aerie-clearance?menu=cat4840006",
+"https://www.ae.com/us/en/c/aerie/cat4840006"
+],
+"Amazon Big Spring Sale": [
+"https://www.amazon.com/deals",
+"https://www.amazon.com/"
+],
+"American Eagle": [
+"https://www.ae.com/us/en/x/clearance?menu=cat4840004",
+"https://www.ae.com/us/en"
+],
+"Ann Taylor": [
+"https://www.anntaylor.com/cat/sale/cata000014",
+"https://www.anntaylor.com/"
+],
+"Ashley Furniture": [
+"https://www.ashleyfurniture.com/coupons-deals-and-offers",
+"https://www.ashleyfurniture.com/"
+],
+"Athleta": [
+"https://athleta.gap.com/browse/category.do?cid=1005761",
+"https://athleta.gap.com/"
+],
+"Banana Republic": [
+"https://bananarepublic.gap.com/browse/category.do?cid=1014329",
+"https://bananarepublic.gap.com/"
+],
+"Barnes & Noble": [
+"https://www.barnesandnoble.com/shop/50-off-books",
+"https://www.barnesandnoble.com/"
+],
+"Bath & Body Works": [
+"https://www.bathandbodyworks.com/g/all-sale",
+"https://www.bathandbodyworks.com/"
+],
+"Best Buy": [
+"https://www.bestbuy.com/top-deals",
+"https://www.bestbuy.com/"
+],
+"Brooks Brothers": [
+"https://www.brooksbrothers.com/sale",
+"https://www.brooksbrothers.com/"
+],
+"Cabela's": [
+"https://www.cabelas.com/c/bargain-cave-sale-and-clearance",
+"https://www.cabelas.com/"
+],
+"Calvin Klein": [
+"https://www.calvinklein.us/en/sale",
+"https://www.calvinklein.us/en"
+],
+"Carter's": [
+"https://www.carters.com/c/clearance",
+"https://www.carters.com/"
+],
+"Clarks": [
+"https://www.clarks.com/en-us/all-sale/sale_us-c",
+"https://www.clarks.com/en-us"
+],
+"Coach": [
+"https://www.coach.com/shop/sale/view-all",
+"https://www.coach.com/"
+],
+"Coach Outlet": [
+"https://www.coachoutlet.com/shop/clearance/view-all",
+"https://www.coachoutlet.com/"
+],
+"Converse": [
+"https://www.converse.com/shop/sale",
+"https://www.converse.com/"
+],
+"Costco": [
+"https://www.costco.com/warehouse-savings.html",
+"https://www.costco.com/"
+],
+"Crate & Barrel": [
+"https://www.crateandbarrel.com/sale/",
+"https://www.crateandbarrel.com/"
+],
+"Crocs": [
+"https://www.crocs.com/c/sale",
+"https://www.crocs.com/"
+],
+"DSW": [
+"https://www.dsw.com/category/sale",
+"https://www.dsw.com/"
+],
+"Dell": [
+"https://www.dell.com/en-us/shop/deals",
+"https://www.dell.com/en-us"
+],
+"Dick's Sporting Goods": [
+"https://www.dickssportinggoods.com/f/clearance-apparel-gear-footwear",
+"https://www.dickssportinggoods.com/"
+],
+"Dillard's": [
+"https://www.dillards.com/c/sale-clearance",
+"https://www.dillards.com/"
+],
+"Discount Tire": [
+"https://www.discounttire.com/promotions",
+"https://www.discounttire.com/"
+],
+"Fabletics": [
+"https://www.fabletics.com/womens/promo",
+"https://www.fabletics.com/"
+],
+"Foot Locker": [
+"https://www.footlocker.com/category/sale.html",
+"https://www.footlocker.com/"
+],
+"Gap": [
+"https://www.gap.com/browse/category.do?cid=65289",
+"https://www.gap.com/"
+],
+"Gymshark": [
+"https://www.gymshark.com/collections/last-chance",
+"https://www.gymshark.com/"
+],
+"H&M": [
+"https://www2.hm.com/en_us/women/sale/view-all.html",
+"https://www2.hm.com/en_us/index.html"
+],
+"HP": [
+"https://www.hp.com/us-en/shop/slp/weekly-deals",
+"https://www.hp.com/us-en/shop"
+],
+"Harbor Freight": [
+"https://www.harborfreight.com/deals.html",
+"https://www.harborfreight.com/"
+],
+"Hoka": [
+"https://www.hoka.com/en/us/sale/",
+"https://www.hoka.com/en/us/"
+],
+"Hollister": [
+"https://www.hollisterco.com/shop/us/sale",
+"https://www.hollisterco.com/shop/us"
+],
+"Home Depot": [
+"https://www.homedepot.com/c/Savings_Center",
+"https://www.homedepot.com/"
+],
+"IKEA": [
+"https://www.ikea.com/us/en/offers/",
+"https://www.ikea.com/us/en/"
+],
+"J.Crew": [
+"https://www.jcrew.com/sale",
+"https://www.jcrew.com/"
+],
+"JCPenney": [
+"https://www.jcpenney.com/d/sales-deals",
+"https://www.jcpenney.com/"
+],
+"Jos. A. Bank": [
+"https://www.josbank.com/c/clearance-center",
+"https://www.josbank.com/"
+],
+"Kate Spade": [
+"https://www.katespade.com/shop/sale/view-all",
+"https://www.katespade.com/"
+],
+"KitchenAid": [
+"https://www.kitchenaid.com/countertop-appliances/outlet",
+"https://www.kitchenaid.com/"
+],
+"Kohl's": [
+"https://www.kohls.com/sale-event/todays-deals.jsp",
+"https://www.kohls.com/"
+],
+"L.L.Bean": [
+"https://www.llbean.com/llb/shop/26",
+"https://www.llbean.com/"
+],
+"LOFT": [
+"https://www.loft.com/cat/sale/catl000014",
+"https://www.loft.com/"
+],
+"Le Creuset": [
+"https://www.lecreuset.com/sale",
+"https://www.lecreuset.com/"
+],
+"Lenovo": [
+"https://www.lenovo.com/us/en/d/deals/",
+"https://www.lenovo.com/us/en/"
+],
+"Levi's": [
+"https://www.levi.com/US/en_US/sale/c/levi_clothing_sale_us",
+"https://www.levi.com/US/en_US/"
+],
+"Lowe's": [
+"https://www.lowes.com/l/savings",
+"https://www.lowes.com/"
+],
+"Lululemon": [
+"https://shop.lululemon.com/c/we-made-too-much/n18mhd",
+"https://shop.lululemon.com/"
+],
+"Macy's": [
+"https://www.macys.com/shop/sale?id=3536",
+"https://www.macys.com/"
+],
+"Marshalls": [
+"https://www.marshalls.com/us/store/shop/clearance/_/N-3951437597",
+"https://www.marshalls.com/"
+],
+"Mattress Firm": [
+"https://www.mattressfirm.com/sale/5637147613.c",
+"https://www.mattressfirm.com/"
+],
+"Michael Kors": [
+"https://www.michaelkors.com/sale/outlet-exclusives/",
+"https://www.michaelkors.com/"
+],
+"Michaels": [
+"https://www.michaels.com/coupons",
+"https://www.michaels.com/"
+],
+"New Balance": [
+"https://www.newbalance.com/sale/",
+"https://www.newbalance.com/"
+],
+"Nike": [
+"https://www.nike.com/w/sale-3yaep",
+"https://www.nike.com/"
+],
+"Nordstrom": [
+"https://www.nordstrom.com/browse/sale",
+"https://www.nordstrom.com/"
+],
+"Nordstrom Rack": [
+"https://www.nordstromrack.com/clearance",
+"https://www.nordstromrack.com/"
+],
+"Old Navy": [
+"https://oldnavy.gap.com/browse/category.do?cid=26061",
+"https://oldnavy.gap.com/"
+],
+"Patagonia": [
+"https://www.patagonia.com/shop/web-specials",
+"https://www.patagonia.com/home/"
+],
+"Pottery Barn": [
+"https://www.potterybarn.com/shop/sale/view-all-sale/furniture-sale-view-all/",
+"https://www.potterybarn.com/"
+],
+"Prime Big Deal Days": [
+"https://www.amazon.com/deals",
+"https://www.amazon.com/"
+],
+"Prime Day": [
+"https://www.amazon.com/primeday",
+"https://www.amazon.com/"
+],
+"REI": [
+"https://www.rei.com/outlet",
+"https://www.rei.com/"
+],
+"Ralph Lauren": [
+"https://www.ralphlauren.com/sale-men",
+"https://www.ralphlauren.com/"
+],
+"Rooms To Go": [
+"https://www.roomstogo.com/sale",
+"https://www.roomstogo.com/"
+],
+"Ross": [
+"https://www.rossstores.com/",
+"https://www.rossstores.com/"
+],
+"Sam's Club": [
+"https://www.samsclub.com/shop/savings",
+"https://www.samsclub.com/"
+],
+"Samsung": [
+"https://www.samsung.com/us/shop/all-deals/",
+"https://www.samsung.com/us/"
+],
+"Sephora": [
+"https://www.sephora.com/beauty/beauty-offers",
+"https://www.sephora.com/"
+],
+"Skechers": [
+"https://www.skechers.com/sale/",
+"https://www.skechers.com/"
+],
+"TJ Maxx": [
+"https://tjmaxx.tjx.com/store/shop/clearance/_/N-3951437597",
+"https://tjmaxx.tjx.com/"
+],
+"Target": [
+"https://www.target.com/c/top-deals/-/N-4xw74",
+"https://www.target.com/"
+],
+"The North Face": [
+"https://www.thenorthface.com/en-us/c/sale/mens-sale-317774",
+"https://www.thenorthface.com/en-us"
+],
+"Tommy Hilfiger": [
+"https://usa.tommy.com/en/sale",
+"https://usa.tommy.com/en"
+],
+"Tory Burch": [
+"https://www.toryburch.com/en-us/sale/",
+"https://www.toryburch.com/en-us/"
+],
+"Ulta Beauty": [
+"https://www.ulta.com/promotion/all",
+"https://www.ulta.com/"
+],
+"Under Armour": [
+"https://www.underarmour.com/en-us/c/outlet/",
+"https://www.underarmour.com/en-us/"
+],
+"Uniqlo": [
+"https://www.uniqlo.com/us/en/feature/sale/men",
+"https://www.uniqlo.com/us/en/"
+],
+"Vans": [
+"https://www.vans.com/en-us/c/sale-5410",
+"https://www.vans.com/en-us"
+],
+"Walmart": [
+"https://www.walmart.com/shop/deals",
+"https://www.walmart.com/"
+],
+"Wayfair Way Day": [
+"https://www.wayfair.com/daily-sales",
+"https://www.wayfair.com/"
+],
+"Williams Sonoma": [
+"https://www.williams-sonoma.com/shop/home-sale/home-all-sale/",
+"https://www.williams-sonoma.com/"
+],
+"Yankee Candle": [
+"https://www.yankeecandle.com/yankee-candle/sale/",
+"https://www.yankeecandle.com/"
+]
 }
