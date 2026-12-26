@@ -1,10 +1,10 @@
 /* Mana Illu add-on: Family devices (Vamshi 12/25: "let them not ask, give me an option to select to see which devices, it is running and if I want, i can remove it from there").
-   One list of every phone and laptop that runs the girls' apps or Speak and Cook. A link made here works once. Remove takes effect the next time that device is online.
+   One list of every phone and laptop that runs the girls' apps or Gunateja's app. A link made here works once. Remove takes effect the next time that device is online.
    Lists live in the family script (dev* functions); the device's side is learn-hub/devices.js and learn-hub/gate.js. A girls' app key is sealed here and opens only with the key inside the link. */
 (function () {
   'use strict';
   window.MANA_DEV = 1;
-  var M = null, VER = 'devices-1.0 (2026-12-26)', APP = { V: ['Vibha', 'vibha/'], J: ['Jeevika', 'jeevika/'], G: ['Speak and Cook', 'learn-hub/speak/'] }, U = { app: 'V', d: null, old: false, err: '' };
+  var M = null, VER = 'devices-1.1 (2026-12-26)', APP = { V: ['Vibha', 'vibha/'], J: ['Jeevika', 'jeevika/'], G: ['Gunateja', 'learn-hub/gunateja/'] }, U = { app: 'V', d: null, old: false, err: '' };
   function E() { return M.el.apply(null, arguments); }
   function B(t, f, c) { var b = E('button', c || 'btn', t); b.type = 'button'; return M.on(b, f); }
   function api(fn, a) { return new Promise(function (ok, no) { M.api(fn, a, ok, no); }); }
@@ -13,6 +13,9 @@
   async function send(text, say, name) { try { if (navigator.share && matchMedia('(pointer:coarse)').matches) { await navigator.share({ text: text }); say('Sent. It works once, for two days.'); return; } } catch (e) { if (e && e.name === 'AbortError') return; }
     var ok = false; try { await navigator.clipboard.writeText(text); ok = true; } catch (e) { var a = E('textarea'); a.value = text; document.body.append(a); a.select(); try { ok = document.execCommand('copy'); } catch (x) {} a.remove(); } say(ok ? 'Copied. Paste it in a message to ' + name + '. It works once, for two days.' : 'Could not copy. Try again.'); }
   function card() { var b = B('', function () { M.go('devices'); }, 'card pad ap-card'); b.replaceChildren(E('b', '', 'Family devices'), E('small', 'mu', 'See where the family\u2019s apps run, add a phone or laptop, or remove one')); return b; }
+  /* Home: a tile beside Vibha and Arc, in the same row of apps (Vamshi 12/25: "Where is Gunateja app? I don't see it in mana illu") */
+  function tile() { var a = E('a', 'tile app dv-tile'); a.href = '/learn-hub/gunateja/'; a.target = '_top'; a.append(E('span', 'ic p', M.ico('notes')), E('b', '', 'Gunateja'), E('span', '', 'speak, food, notes and calendar'));
+    var b = E('button', 'shr', M.ico('share')); b.type = 'button'; b.setAttribute('aria-label', 'Put Gunateja\u2019s app on a device'); b.addEventListener('click', function (e) { e.preventDefault(); e.stopPropagation(); U.app = 'G'; M.go('devices'); }); a.append(b); return a; }
   function view() {
     var list = E('div', 'dv-l'), msg = E('p', 'mu'), add = E('section', 'card pad'); msg.setAttribute('role', 'status');
     function say(t) { msg.textContent = t || ''; }
@@ -24,7 +27,7 @@
       if (U.err) { list.append(E('section', 'card pad', E('p', '', U.err), B('Try again', load))); return; } if (!U.d) { list.append(E('p', 'mu', 'Loading\u2026')); return; }
       Object.keys(APP).forEach(function (a) { var D = U.d.dev.filter(function (d) { return d.a === a; }).sort(function (x, y) { return y.s - x.s; }), I = U.d.inv.filter(function (d) { return d.a === a; }), s = E('section', 'card pad', E('b', 'ap-h', APP[a][0]));
         D.forEach(function (d) { s.append(row(d)); }); I.forEach(function (x) { s.append(E('div', 'dv-r', E('div', '', E('b', '', x.n || 'New device'), E('span', 'mu', 'Link not used yet. It ends ' + new Date(x.x).toLocaleString('en-US', { weekday: 'short', hour: 'numeric', minute: '2-digit' }))), E('div', 'dv-a', B('Cancel link', async function () { try { await api('devDrop', x.i); load(); } catch (e) { say('Could not cancel. Try again.'); } }, 'chip')))); });
-        if (!D.length && !I.length) s.append(E('p', 'mu', a === 'G' ? 'No device yet. Make a link to share the menu.' : 'No device on the list yet. A device shows up after the app is opened on it.')); if (a === 'G') s.append(E('div', 'dv-g', M.out('https://vamshijogim.github.io/learn-hub/speak/', 'Open the app here', 'chip', 'share'))); list.append(s); });
+        if (!D.length && !I.length) s.append(E('p', 'mu', a === 'G' ? 'No device yet. Make a link to share the menu.' : 'No device on the list yet. A device shows up after the app is opened on it.')); if (a === 'G') s.append(E('div', 'dv-g', M.out('https://vamshijogim.github.io/learn-hub/gunateja/', 'Open the app here', 'chip', 'share'))); list.append(s); });
     }
     async function load() { try { var r = await api('devList', { pr: await proof() || undefined }); U.d = r; U.old = false; U.err = ''; } catch (e) { var t = String(e && e.message || e || ''); U.old = /Unknown action/i.test(t); U.err = U.old ? '' : 'Could not read the list. Check the internet.'; } draw(); drawAdd(); }
     function drawAdd() {
@@ -33,7 +36,7 @@
       var go = B('Make a one-time link', async function () { var a = U.app, k = '', p = ''; go.disabled = true; st.textContent = 'One moment\u2026';
         try { if (a !== 'G') { var keys = await window.GATE.parent(); if (!keys || !keys[a]) throw new Error('keys'); k = window.GATE.b64u(crypto.getRandomValues(new Uint8Array(32))); p = await window.GATE.box(k, keys[a]); }
           var r = await api('devMake', { a: a, n: nm.value.trim(), p: p }), link = 'https://vamshijogim.github.io/' + APP[a][1] + (a === 'G' ? '#j=' + r.c : '#d=' + r.c + '.' + k), text = 'Open this on your ' + (nm.value.trim() || 'phone or laptop') + ' and tap Use on this device. It works once:\n' + link; go.disabled = false;
-          var s2 = B(navigator.share && matchMedia('(pointer:coarse)').matches ? 'Send the link' : 'Copy the link', function () { send(text, function (t) { st.textContent = t; }, APP[a][0] === 'Speak and Cook' ? 'the family' : APP[a][0]); }); go.replaceWith(s2); st.textContent = 'The link is ready. The first device that uses it keeps it; after that it is dead.'; var more = B('Make another', function () { load(); }, 'chip'); s2.after(more); var y = await api('devList', {}); U.d = y; draw();
+          var s2 = B(navigator.share && matchMedia('(pointer:coarse)').matches ? 'Send the link' : 'Copy the link', function () { send(text, function (t) { st.textContent = t; }, APP[a][0]); }); go.replaceWith(s2); st.textContent = 'The link is ready. The first device that uses it keeps it; after that it is dead.'; var more = B('Make another', function () { load(); }, 'chip'); s2.after(more); var y = await api('devList', {}); U.d = y; draw();
         } catch (e) { go.disabled = false; st.textContent = /keys/.test(String(e && e.message)) ? 'Could not read your keys. Open Mana Illu from your own link again.' : /Too many/.test(String(e && e.message || e)) ? 'There are eight open links. Cancel one below first.' : 'Could not make the link. Try again.'; } });
       add.replaceChildren(E('b', 'ap-h', 'Add a device'), E('div', 'mu', 'Which app?'), seg, nm, E('div', 'dv-g', go), st);
     }
@@ -43,5 +46,6 @@
   (window.MANA_ADDONS = window.MANA_ADDONS || []).push({ id: 'devices', ver: VER, titles: { devices: 'Family devices' }, views: { devices: view },
     init: function (m) { M = m; var s = document.createElement('style'); s.textContent = CSS; document.head.append(s);
       var o = M.V.tools; if (typeof o === 'function') M.V.tools = function () { var r = o.apply(this, arguments); try { r = (Array.isArray(r) ? r : [r]).slice(); r.unshift(card()); } catch (e) { console.log('Mana devices', e); } return r; };
+      var h = M.V.home; if (typeof h === 'function') M.V.home = function () { var r = h.apply(this, arguments); try { var ap = r.filter(function (x) { return x && x.classList && x.classList.contains('apptop'); })[0]; if (ap) { var j = Array.prototype.filter.call(ap.children, function (x) { return /jeevika/.test(x.href || ''); })[0]; if (j) j.after(tile()); else ap.append(tile()); } } catch (e) { console.log('Mana family app tile', e); } return r; };
       if (M.BUILT) M.BUILT.splice(Math.max(0, M.BUILT.length - 1), 0, ['Family devices: see, add and remove', 'Tools, first card', 'devices']); } });
 })();
