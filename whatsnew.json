@@ -2,6 +2,13 @@
  "app": "Mana Illu",
  "items": [
   {
+   "id": "mi-brands1",
+   "d": "2026-12-26",
+   "t": "Shopping list with brand names and Bobby Approved picks",
+   "w": "Food, under What to buy: the brand under each item, and a green line for a product Bobby Parrish named, with store and price. The same in VamFit, and the full list in Deals, tab Food.",
+   "go": "home"
+  },
+  {
    "id": "mi-devices1",
    "d": "2026-12-26",
    "t": "Family devices",
@@ -12,7 +19,7 @@
    "id": "mi-speak1",
    "d": "2026-12-26",
    "t": "Gunateja's app, and your speaking mentor",
-   "w": "Home, tile Gunateja: one app with Speak (English, Telugu, Kannada, Hindi), Food (the same plan as yours), Notes and Calendar. Your own speaking mentor for work is in Study Notes, tab Speak well.",
+   "w": "Home, tile Gunateja: one app with Speak (English, Telugu, Kannada, Hindi), Food (the same plan as yours; dishes can be changed there too), Bookkeeping (12 talking lessons, practice, words), Notes and Calendar. Your own speaking mentor for work is in Study Notes, tab Speak well.",
    "go": "home"
   },
   {

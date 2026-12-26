@@ -7,7 +7,7 @@
 // Not covered: a real iPhone, real WhatsApp, playing YouTube, camera and microphone, and the private hub page (it is not in this folder).
 const { chromium, devices } = require('playwright'), http = require('http'), fs = require('fs'), path = require('path'), { spawn } = require('child_process');
 const ROOT = path.resolve(__dirname, '../..'), LIVE = 'https://vamshijogim.github.io';
-const APPS = { food: '/mana-illu/food/', poker: '/mana-illu/poker/', vamfit: '/vamfit/', notes: '/learn-hub/', vibha: '/vibha/', jeevika: '/jeevika/' };
+const APPS = { food: '/mana-illu/food/', poker: '/mana-illu/poker/', vamfit: '/vamfit/', notes: '/learn-hub/', vibha: '/vibha/', jeevika: '/jeevika/', gunateja: '/learn-hub/gunateja/#books' };
 // The hub's own page is private and not in this folder. With a private copy: HUB_PAGE=/path/page.html VIEW=deals node tools/check_all.js hub phone (never put that file in a repository)
 // Big apps can be split: SHARD=1/4 takes every fourth button of the first screen and all that opens from it.
 if (process.env.HUB_PAGE) APPS.hub = '/mana-illu/index.html';

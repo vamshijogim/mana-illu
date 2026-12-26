@@ -17,6 +17,9 @@ def named(t):
     if re.search(r"\d+ ?ct case|bulk|wholesale", t): return ""
     return next((g for g, y, n in ITEM if re.search(y, t) and not (n and re.search(n, t))), "")
 def size(u): return re.sub(r"\s+", " ", re.sub(r"[^A-Za-z0-9./ ]", " ", re.sub(r"\([^)]*\)", " ", str(u or "")))).strip().lower().replace("each head", "each")[:30]
+BR = ["Laxmi", "Deep", "Swad", "Desi Mandi", "Aara", "Jiva Organics", "Nanak", "Gopi", "Haldiram's", "Aashirvaad", "Tata Sampann", "MTR", "24 Mantra", "Shan", "Kirkland Signature"]
+def brand(t): # the brand as the ad writes it; the shopping list shows it (addons/brands.js)
+    b = next((b for b in BR if str(t).lower().startswith(b.lower())), ""); return {"n": "Brand: " + b} if b else {}
 def mandi(j, T):
     f = j.get("flyer") or {}; b, e = str(f.get("validFrom"))[:10], str(f.get("validTo"))[:10]
     if f.get("status") != "PUBLISHED" or not (re.fullmatch(r"\d{4}-\d\d-\d\d", b) and re.fullmatch(r"\d{4}-\d\d-\d\d", e)): return [], "no ad"
@@ -24,13 +27,13 @@ def mandi(j, T):
     out = {}
     for x in j.get("items") or []:
         g, u, p = named(str(x.get("name"))), size(x.get("uom")), x.get("price")
-        if g and u and isinstance(p, (int, float)) and not isinstance(p, bool) and .1 <= p <= 120 and (g not in out or p < out[g]["p"]): out[g] = {"st": "mandi", "p": round(p, 2), "u": u, "b": b, "e": e, "c": T}
+        if g and u and isinstance(p, (int, float)) and not isinstance(p, bool) and .1 <= p <= 120 and (g not in out or p < out[g]["p"]): out[g] = {"st": "mandi", "p": round(p, 2), "u": u, "b": b, "e": e, "c": T, **brand(x["name"])}
     return list(out.items()), "%d prices" % len(out)
 def costco(m, T):
     out = {}
     for x in m.get("L", []):
         g, b, e = named(x["t"]), x.get("b") or m["b"], x.get("e") or m["e"]
-        if g and x["k"] == "Food" and b <= T <= e and x["p"] <= 120 and g not in out: out[g] = {"st": "costco", "p": x["p"], "u": size(x.get("z")) or "pack", "b": b, "e": e, "c": T, "n": "Costco warehouse savings"}
+        if g and x["k"] == "Food" and b <= T <= e and x["p"] <= 120 and g not in out: out[g] = {"st": "costco", "p": x["p"], "u": size(x.get("z")) or "pack", "b": b, "e": e, "c": T, "n": "Costco warehouse savings", **brand(x["t"])}
     return list(out.items()), "%d on the grocery list" % len(out)
 def put(old, R, T):
     new = copy.deepcopy(old); new["updated"] = T; G = {g["g"]: g for g in new["groceries"]}; n = 0

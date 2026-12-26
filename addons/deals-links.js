@@ -489,9 +489,12 @@
   }
   function groceries() {
     var S = FOUND && FOUND.stores || {}, L = ['patel', 'bazaar', 'mandi'].filter(function (k) { return S[k] && check(S[k].flier).ok; });
-    return [window.MANA_PAID ? MANA_PAID.card() : null, E('section', 'card pad dx-place', E('div', '', E('b', '', 'This week\u2019s shopping list'), E('div', 'dx-n', 'Every item on the family food plan, with its price and store.')), E('div', 'chips', M.on(E('button', 'btn', 'Open Food plan'), function () { M.go('food'); }))),
-      L.length ? E('section', 'card pad dx-list', L.map(function (k) { return E('div', 'dx-row', E('div', '', E('b', '', PLACES[k][0]), E('div', 'dx-n', PLACES[k][1])), OUT(S[k].flier, 'Store page', 'chip'), OUT(mapTo(PLACES[k][2]), 'Go', 'chip')); })) : null];
+    return [window.MANA_PAID ? MANA_PAID.card() : null, E('section', 'card pad dx-place', E('div', '', E('b', '', 'This week\u2019s shopping list'), E('div', 'dx-n', 'Every item on the family food plan, with its brand, price and store.')), E('div', 'chips', M.on(E('button', 'btn', 'Open Food plan'), function () { M.go('food'); }))),
+      L.length ? E('section', 'card pad dx-list', L.map(function (k) { return E('div', 'dx-row', E('div', '', E('b', '', PLACES[k][0]), E('div', 'dx-n', PLACES[k][1])), OUT(S[k].flier, 'Store page', 'chip'), OUT(mapTo(PLACES[k][2]), 'Go', 'chip')); })) : null].concat(bobby());
   }
+  // Bobby Parrish's named picks (addons/brands.js), and his newest videos for every store
+  function bobby() { var B = window.BRANDS; if (!B) return []; return [head('Bobby Approved brands', 'Brand and store, with the price when it was seen'), E('section', 'card pad dx-list', B.picks().map(function (k) { return E('div', 'dx-row', E('div', '', E('b', '', k.b), E('div', 'dx-n', [k.item, k.u, k.store, k.p ? 'seen in ' + new Date(k.c + 'T12:00').toLocaleDateString('en-US', { month: 'short', year: 'numeric' }) : 'price not found'].filter(Boolean).join(' · '))), k.p ? E('b', '', usd(k.p)) : null, OUT(k.st === 'costco' ? 'https://www.costco.com/s?keyword=' + encodeURIComponent(k.b.split(',')[0]) : 'https://www.aldi.us/store/aldi/s?k=' + encodeURIComponent(k.b.replace(/^Aldi /, '').split(',')[0]), 'Open', 'chip')); })),
+    E('section', 'card pad', E('b', '', 'What Bobby says now, by store'), E('div', 'dx-n', B.note), E('div', 'chips', B.stores.map(function (s) { return OUT(B.tube(s), s, 'chip'); })))]; }
   // Fun: movies, free weekend events, trips. live.json "fun" is read every morning; each part hides itself when it is old.
   function funPart(k, days, t0) { var f = LV && LV.fun; return f && f[k] && ago(f[k + 'D'], t0) <= days ? f[k] : null; }
   function tidy(t) { return String(t).replace(/\*+/g, '').replace(/\[Email Delivery\)?\]?/i, '(by email)').replace(/^\$20, Cinemark \$25 eGift Card/, 'Cinemark $25 eGift card for $20').replace(/\bwyb\b/i, 'when you buy a').replace(/\bGC\b/g, 'gift card').replace(/\bTix\b/g, 'tickets').trim(); }

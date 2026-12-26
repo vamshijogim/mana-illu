@@ -70,13 +70,15 @@
     }
     function go() {
       if (busy || !ready()) return; busy = true;
-      var end = function (far) { busy = false; try { if (join(far)) M.save(); } catch (e) { console.log('Mana food sync', e); } };
+      var end = function (far, hers) { busy = false; try { if (join(far) || hers) M.save(); } catch (e) { console.log('Mana food sync', e); } };
       if (!M.cloud) return end(S.edits.food);
+      // dishes chosen in Gunateja's app wait on the family server; the newest choice wins. No answer (older script): nothing changes
+      var withHers = function (food) { M.api('devPicks', undefined, function (g) { g = obj(JSON.stringify(g || {})); food = food && typeof food === 'object' && !Array.isArray(food) ? food : {}; var hit = false; for (var k in g) if (ok(k) && /^mp\.(ch|fin)\./.test(k) && g[k] && typeof g[k].at === 'number' && (!food[k] || !(food[k].at >= g[k].at))) { food[k] = g[k]; hit = true; } end(food, hit); }, function () { end(food); }); };
       var was = JSON.stringify(S.edits);
       M.api('load', undefined, function (r) {
         var far = obj(r && r.edits), k; if (!far.done && !far.add) { busy = false; return; } // not a real answer: touch nothing
         if (JSON.stringify(S.edits) === was) for (k in far) if (far[k] != null) S.edits[k] = far[k]; // start from what his other device saved last, so nothing of it is lost
-        end(far.food);
+        withHers(far.food);
       }, function () { busy = false; });
     }
     var n = 0, t = setInterval(function () { if (ready()) { clearInterval(t); go(); } else if (++n > 240) clearInterval(t); }, 250);

@@ -14,7 +14,7 @@
     var ok = false; try { await navigator.clipboard.writeText(text); ok = true; } catch (e) { var a = E('textarea'); a.value = text; document.body.append(a); a.select(); try { ok = document.execCommand('copy'); } catch (x) {} a.remove(); } say(ok ? 'Copied. Paste it in a message to ' + name + '. It works once, for two days.' : 'Could not copy. Try again.'); }
   function card() { var b = B('', function () { M.go('devices'); }, 'card pad ap-card'); b.replaceChildren(E('b', '', 'Family devices'), E('small', 'mu', 'See where the family\u2019s apps run, add a phone or laptop, or remove one')); return b; }
   /* Home: a tile beside Vibha and Arc, in the same row of apps (Vamshi 12/25: "Where is Gunateja app? I don't see it in mana illu") */
-  function tile() { var a = E('a', 'tile app dv-tile'); a.href = '/learn-hub/gunateja/'; a.target = '_top'; a.append(E('span', 'ic p', M.ico('notes')), E('b', '', 'Gunateja'), E('span', '', 'speak, food, notes and calendar'));
+  function tile() { var a = E('a', 'tile app dv-tile'); a.href = '/learn-hub/gunateja/'; a.target = '_top'; a.append(E('span', 'ic p', M.ico('notes')), E('b', '', 'Gunateja'), E('span', '', 'speak, food, bookkeeping, notes'));
     var b = E('button', 'shr', M.ico('share')); b.type = 'button'; b.setAttribute('aria-label', 'Put Gunateja\u2019s app on a device'); b.addEventListener('click', function (e) { e.preventDefault(); e.stopPropagation(); U.app = 'G'; M.go('devices'); }); a.append(b); return a; }
   function view() {
     var list = E('div', 'dv-l'), msg = E('p', 'mu'), add = E('section', 'card pad'); msg.setAttribute('role', 'status');
