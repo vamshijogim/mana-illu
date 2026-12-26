@@ -8,4 +8,11 @@ for f in $(git diff --name-only --diff-filter=ACM HEAD; git ls-files --others --
     *.json) python3 -c "import json,sys;json.load(open(sys.argv[1],encoding='utf8'))" "$f" 2>/dev/null || { echo "BROKEN $f"; bad=1; } ;;
   esac
 done
+# the girls get every new feature too (12/26): each new line in whatsnew.json says where in their apps it is, or "no: " and the reason
+if [ -f whatsnew.json ]; then python3 - <<'P' || bad=1
+import json,sys
+m=[x['id'] for x in json.load(open('whatsnew.json',encoding='utf8'))['items'] if x.get('d','')>='2026-12-26' and len(str(x.get('kids','')))<6]
+if m: print('KIDS VERSION MISSING for '+', '.join(m)+': add "kids": where it is in their apps, or "no: reason"'); sys.exit(1)
+P
+fi
 exit $bad

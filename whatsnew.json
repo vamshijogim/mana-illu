@@ -6,77 +6,88 @@
    "d": "2026-12-26",
    "t": "Plan and decide",
    "w": "Home, tile Plan and decide. Six advisors help with a hard choice, projects move their own dates, and What I improved turns small fixes into a report. The same on phone and laptop. The girls and Gunateja have it too.",
-   "go": "life"
+   "go": "life",
+   "kids": "Study room: Plan and decide"
   },
   {
    "id": "mi-board1",
    "d": "2026-12-26",
    "t": "Big screen",
    "w": "Home, tile Big screen: clock, what is next, today’s food and reminders in large letters, for a TV browser or a tablet.",
-   "go": "home"
+   "go": "home",
+   "kids": "no: it shows the parents’ day plan"
   },
   {
    "id": "mi-hide1",
    "d": "2026-12-26",
    "t": "Hide amounts",
    "w": "The eye button at the top covers money and health numbers on this device.",
-   "go": "money"
+   "go": "money",
+   "kids": "no: their apps hold no money or lab numbers"
   },
   {
    "id": "mi-ideas137",
    "d": "2026-12-26",
    "t": "All your selected ideas have an answer",
    "w": "Tools, Your approved ideas. Each one says what was built and where, or why not.",
-   "go": "tools"
+   "go": "tools",
+   "kids": "no: the list belongs to the parent app"
   },
   {
    "id": "mi-gymrun1",
    "d": "2026-12-26",
    "t": "VamFit: Check my form and Cardio ride",
    "w": "VamFit, Gym tools. Film a set and check four points, or ride a road that tells you when to push.",
-   "go": "health"
+   "go": "health",
+   "kids": "Study room, Move: Cardio ride and Check my form"
   },
   {
    "id": "mi-games1",
    "d": "2026-12-26",
    "t": "Three new games for the girls",
    "w": "Study room, Labs and games: Surf the answer, Mouse and cheese, State race.",
-   "go": "https://vamshijogim.github.io/vibha/"
+   "go": "https://vamshijogim.github.io/vibha/",
+   "kids": "Study room: Labs and games"
   },
   {
    "id": "mi-salepg1",
    "d": "2026-12-26",
    "t": "Sale dates open the sale page",
    "w": "Deals, Sale dates: 52 more stores now open their sale page instead of their front page.",
-   "go": "deals"
+   "go": "deals",
+   "kids": "no: store sales are for the parents"
   },
   {
    "id": "mi-brands1",
    "d": "2026-12-26",
    "t": "Shopping list with brand names and Bobby Approved picks",
    "w": "Food, under What to buy: the brand under each item, and a green line for a product Bobby Parrish named, with store and price. The same in VamFit, and all of them by store in Deals, tab Food. His new store videos are read every day.",
-   "go": "food"
+   "go": "food",
+   "kids": "no: the shopping list is for the parents"
   },
   {
    "id": "mi-devices1",
    "d": "2026-12-26",
    "t": "Family devices",
    "w": "Tools, first card. See every phone and laptop that runs the family's apps, add one with a link that works once, rename or remove it. Starts after the new family script is pasted.",
-   "go": "tools"
+   "go": "tools",
+   "kids": "no: only a parent manages the devices"
   },
   {
    "id": "mi-speak1",
    "d": "2026-12-26",
    "t": "Gunateja's app, and your speaking mentor",
    "w": "Home, tile Gunateja: one app with Speak (English, Telugu, Kannada, Hindi), Food (the same plan as yours; dishes can be changed there too), Bookkeeping (12 talking lessons, practice, words), Notes and Calendar. Your own speaking mentor for work is in Study Notes, tab Speak well.",
-   "go": "home"
+   "go": "home",
+   "kids": "Study room: Speak well"
   },
   {
    "id": "mi-notes1",
    "d": "2026-12-26",
    "t": "Notes and reminders",
    "w": "Home, under Needs you now. Type or say a few things at once, like: milk and eggs, call Ravi tomorrow 5 pm, pay water bill Jan 5. Each goes to its own group with its date. Same list on phone and laptop.",
-   "go": "home"
+   "go": "home",
+   "kids": "Today: Notes and reminders"
   },
   {
    "id": "mi-receipt1",
