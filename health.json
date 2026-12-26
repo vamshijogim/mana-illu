@@ -1,5 +1,5 @@
 {
- "at": "2026-12-26T00:42Z",
+ "at": "2026-12-26T01:25Z",
  "future": [],
  "apps": [
   {
@@ -17,37 +17,37 @@
   {
    "app": "jeevika",
    "size": "laptop",
-   "pressed": 387,
+   "pressed": 372,
    "faults": []
   },
   {
    "app": "jeevika",
    "size": "phone",
-   "pressed": 398,
+   "pressed": 377,
    "faults": []
   },
   {
    "app": "notes",
    "size": "laptop",
-   "pressed": 965,
+   "pressed": 781,
    "faults": []
   },
   {
    "app": "notes",
    "size": "phone",
-   "pressed": 950,
+   "pressed": 773,
    "faults": []
   },
   {
    "app": "poker",
    "size": "laptop",
-   "pressed": 331,
+   "pressed": 310,
    "faults": []
   },
   {
    "app": "poker",
    "size": "phone",
-   "pressed": 349,
+   "pressed": 341,
    "faults": []
   },
   {
@@ -59,19 +59,19 @@
   {
    "app": "vamfit",
    "size": "phone",
-   "pressed": 330,
+   "pressed": 328,
    "faults": []
   },
   {
    "app": "vibha",
    "size": "laptop",
-   "pressed": 271,
+   "pressed": 267,
    "faults": []
   },
   {
    "app": "vibha",
    "size": "phone",
-   "pressed": 265,
+   "pressed": 269,
    "faults": []
   }
  ],
@@ -115,7 +115,7 @@
   },
   {
    "n": "New lessons",
-   "d": "2026-12-25",
+   "d": "2026-12-26",
    "max": 3,
    "ok": true
   },
