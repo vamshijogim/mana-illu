@@ -74,6 +74,7 @@ Click every button and play every animation at 390 px and 1440 px, light and dar
 
 ## Following the person, and lasting 25 years
 - Owner: `addons/me.js` (About me now) saves `mana.me.v1` and `edits.me`: job, next job, visa stage, food days, words never to show, first Horoscope topic. Readers: `learn-hub/role.js` (career plan with no AI), `addons/immig.js` top block, `vamfit/docs/pref.js` (Food and VamFit dinners), `addons/horo.js`.
+- Notes and reminders: `learn-hub/notes.js` (box, sorting, dates, joining two devices) used by `addons/notes.js` on Home (`mana.notes.v1` and `edits.notes`) and by both girls' apps (`nt.v1.<app>`, device only, no microphone). New words for a group: one line in `FOOD` or `group()`.
 - Students: `learn-hub/path.js`. Typed goal, year of study that moves on every August, topics, steps, projects, questions, news group. Add a field as one line in `F`; test with a few typed goals and the years up to 2056. An unknown goal gets the general template with its own name.
 - `tools/check_future.js` opens every app in later years. `tools/daily_check.mjs` runs it every day for 25 years ahead.
 - Down or gone: `learn-hub/keep-sw.js` keeps each app's public files on the device. `index.html` keeps the last private page and data, locked with the device's key. `tools/make_offline.py` makes one file that opens the hub and Horoscope with no site at all (private, OneDrive only).

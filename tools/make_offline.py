@@ -5,7 +5,7 @@ The hub page is private: keep both files out of every repository; the output goe
 It holds the pages, the add-ons and the calendar rules. What was typed in the live app is not inside; anything typed here stays in that browser."""
 import html, json, os, re, sys
 HERE = os.path.dirname(os.path.abspath(__file__)); MI = os.path.join(HERE, '..'); page = open(sys.argv[1], encoding='utf-8').read(); idx = open(os.path.join(MI, 'index.html'), encoding='utf-8').read()
-src = re.findall(r'<script src="(addons/[^"?]+)', idx); js = [open(os.path.join(MI, '..', 'learn-hub', 'role.js'), encoding='utf-8').read()] + [open(os.path.join(MI, s), encoding='utf-8').read() for s in src]
+src = re.findall(r'<script src="(addons/[^"?]+)', idx); js = [open(os.path.join(MI, '..', 'learn-hub', f), encoding='utf-8').read() for f in ('role.js', 'notes.js')] + [open(os.path.join(MI, s), encoding='utf-8').read() for s in src]
 safe = lambda t: t.replace('</script', '<\\/script').replace('<!--', '<\\!--')
 data = safe(json.dumps(page))
 boot = r"""(function(){var h=DATA;try{if(window.MANA_PATCH)h=window.MANA_PATCH(h)}catch(e){}var d=new DOMParser().parseFromString(h,'text/html'),A=Array.prototype;document.title=d.title||'Mana Illu';

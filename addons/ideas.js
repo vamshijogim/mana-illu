@@ -18,7 +18,7 @@
     'eXatkJ2p0k8-4': { s: 'built', note: "Already how every app works: nothing is sent, paid or submitted until you tap it yourself." },
     'xrNpxpGz_os-2': { s: 'tip', note: "Nothing to build. If you want it: App Store, Signal, install on all four phones, then make one family group. It is free." },
     'xrNpxpGz_os-3': { s: 'cant', note: "Mullvad costs about 5 euros a month, and your rule is free only." },
-    'D80KFhH3tUw-0': { s: 'tip', note: "Use the search box with the keyboard microphone. A listening button inside the page would send your voice to an outside company, which Mana Shield does not allow." },
+    'D80KFhH3tUw-0': { s: 'tip', note: "On Home, Notes and reminders, tap Say it. Your browser's own speech service (Google or Apple) turns it into words; typing always works. In other boxes use the keyboard microphone." },
     'D80KFhH3tUw-1': { s: 'built', note: "Already in Study Notes: while a lesson plays, the picture map moves to the step being spoken.", url: 'https://vamshijogim.github.io/learn-hub/' },
     'D80KFhH3tUw-2': { s: 'cant', note: "Live webcam coaching sends your camera to an outside AI, which Mana Shield does not allow." },
     'D80KFhH3tUw-3': { s: 'cant', note: "A live overlay needs an AI listening all the time. Study Notes, Mentor, Check facts does the same job when you tap it." },

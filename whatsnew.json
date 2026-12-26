@@ -2,6 +2,13 @@
  "app": "Mana Illu",
  "items": [
   {
+   "id": "mi-notes1",
+   "d": "2026-12-26",
+   "t": "Notes and reminders",
+   "w": "Home, under Needs you now. Type or say a few things at once, like: milk and eggs, call Ravi tomorrow 5 pm, pay water bill Jan 5. Each goes to its own group with its date. Same list on phone and laptop.",
+   "go": "home"
+  },
+  {
    "id": "mi-receipt1",
    "d": "2026-12-24",
    "t": "Costco and Indian store prices",
