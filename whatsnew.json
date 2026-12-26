@@ -2,6 +2,20 @@
  "app": "Mana Illu",
  "items": [
   {
+   "id": "mi-devices1",
+   "d": "2026-12-26",
+   "t": "Family devices",
+   "w": "Tools, first card. See every phone and laptop that runs the family's apps, add one with a link that works once, rename or remove it. Starts after the new family script is pasted.",
+   "go": "tools"
+  },
+  {
+   "id": "mi-speak1",
+   "d": "2026-12-26",
+   "t": "Speak and Cook, and your speaking mentor",
+   "w": "A family app that teaches how to say it in English, Telugu, Kannada and Hindi, with your food menu inside: Tools, Family devices. Your own version for work is in Study Notes, tab Speak well.",
+   "go": "tools"
+  },
+  {
    "id": "mi-notes1",
    "d": "2026-12-26",
    "t": "Notes and reminders",

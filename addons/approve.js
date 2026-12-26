@@ -42,7 +42,6 @@
   (window.MANA_ADDONS = window.MANA_ADDONS || []).push({ id: 'approve', ver: VER, titles: { approve: 'Approve a device' }, views: { approve: view },
     init: function (m) {
       M = m; var s = document.createElement('style'); s.textContent = CSS; document.head.append(s);
-      var o = M.V.tools; if (typeof o === 'function') M.V.tools = function () { var r = o.apply(this, arguments); try { r = (Array.isArray(r) ? r : [r]).slice(); r.unshift(card()); } catch (e) { console.log('Mana approve', e); } return r; };
-      if (M.BUILT) M.BUILT.splice(Math.max(0, M.BUILT.length - 1), 0, ['Approve a device for the girls\u2019 apps', 'Tools, first card', 'approve']);
+      var o = M.V.tools; if (typeof o === 'function') M.V.tools = function () { var r = o.apply(this, arguments); try { r = (Array.isArray(r) ? r : [r]).slice(); if (!window.MANA_DEV) r.unshift(card()); /* now one place: Family devices */ } catch (e) { console.log('Mana approve', e); } return r; };
     } });
 })();

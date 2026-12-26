@@ -5,7 +5,7 @@
    Wide screens: a Food tab in the top bar. Phones: Food in the bottom bar, and a row on Home. */
 (function () {
   'use strict';
-  var VER = 'food-2.0 (2026-12-22)';
+  var VER = 'food-2.1 (2026-12-26)';
   var PAGE = 'food/';
   var M = null, F = null;
   function wide() { try { return matchMedia('(min-width: 600px)').matches; } catch (e) { return innerWidth >= 600; } }
@@ -52,7 +52,7 @@
     var S = M.S, E0 = S.edits, busy = false, tm = 0, LOG = 'mp.sync';
     function ls(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
     function obj(t) { try { var v = JSON.parse(t || 'null'); return v && typeof v === 'object' && !Array.isArray(v) ? v : {}; } catch (e) { return {}; } }
-    function ok(k) { if (k === 'vfHelp') return true; var m = /^mp\.(?:ch|fin)\.(\d{4}-\d\d-\d\d)[bls]?$/.exec(k); return m && Date.parse(m[1]) > Date.now() - 14 * 864e5; }
+    function ok(k) { if (k === 'vfHelp' || k === 'mp.hide' || k === 'mp.sea') return true; var m = /^mp\.(?:ch|fin)\.(\d{4}-\d\d-\d\d)[bls]?$/.exec(k); return m && Date.parse(m[1]) > Date.now() - 14 * 864e5; }
     function ready() { return S.edits && S.edits !== E0 && typeof S.edits === 'object'; } // never save before his real data has loaded
     function mine() { // what this device holds, with the time each thing last changed here
       var L = obj(ls(LOG)), now = Date.now(), k, i;
@@ -62,7 +62,7 @@
     }
     function join(far) { // returns true when this device has something newer
       var L = mine(), up = false, hit = false, k; far = far && typeof far === 'object' && !Array.isArray(far) ? far : {};
-      for (k in far) if (ok(k) && far[k] && typeof far[k].at === 'number' && (far[k].v === null || typeof far[k].v === 'string' && far[k].v.length < 900) && (!L[k] || L[k].at < far[k].at)) {
+      for (k in far) if (ok(k) && far[k] && typeof far[k].at === 'number' && (far[k].v === null || typeof far[k].v === 'string' && far[k].v.length < (k === 'mp.hide' ? 4000 : 900)) && (!L[k] || L[k].at < far[k].at)) {
         hit = true; L[k] = { v: far[k].v, at: far[k].at }; try { if (far[k].v === null) localStorage.removeItem(k); else localStorage.setItem(k, far[k].v); } catch (e) {} if (k === 'vfHelp') try { document.dispatchEvent(new Event('vfhelp')); } catch (e) {} }
       for (k in L) if (!far[k] || far[k].at < L[k].at) up = true;
       try { localStorage.setItem(LOG, JSON.stringify(L)); } catch (e) {}

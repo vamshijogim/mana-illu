@@ -66,6 +66,8 @@ Click every button and play every animation at 390 px and 1440 px, light and dar
 - Code: `learn-hub/gate.js` (lock page and sealing), `addons/approve.js` (Tools, Approve a device). No server, no AI.
 - A child's device makes a key pair the browser will not export. "Ask Dad" sends the public half. The hub seals the app key to that device. The reply opens that device only.
 - `approve.enc.json` holds both app keys, encrypted with the hub's own key, so a parent's devices need no approval. If the hub key ever changes, make this file again.
+- Family devices (12/26): `addons/devices.js` (Tools, first card) lists devices, makes one-time links, renames, removes. Device side: `learn-hub/devices.js`, `gate.js`. Server: dev* functions in the family script (keeps fingerprints only). A removed device locks when it is next online. A parent's own devices are not listed.
+- Speak and Cook: `learn-hub/speak/` (sentences `lines.json`, voices by `.github/workflows/speak.yml`, shared part `speak.js`, also used by Study Notes tab Speak well and the girls' Study room). Its menu is `mana-illu/food/?view=1`, read only; choices arrive by the `menu` call for approved devices.
 - To cut off a lost device: make new app keys (new `vibha/key.enc.json`, `pub.json`, `status.enc.json`, `approve.enc.json`, and the `check` value in the app's GATE.init), then approve the remaining devices again. Never keep the plain keys in a file.
 - `vibha/pub.json` is what the daily status update encrypts with; nothing to change in that job.
 - Items inside each store sale and what is in each local sale: `tools/details.py` writes `detail.json` in the morning job (also `.github/workflows/details.yml` when that file changes). Deals rows must be single items; whole-store sales go last.
