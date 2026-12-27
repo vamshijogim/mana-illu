@@ -2,6 +2,14 @@
  "app": "Mana Illu",
  "items": [
   {
+   "id": "mi-proof1",
+   "d": "2026-12-27",
+   "t": "See the purchases behind every number",
+   "w": "In Money, tap any row, or See the purchases under an alert: date, store, amount and card, and what was not there last month. Food is split into groceries and eating out, and insurance and school are no longer hidden in Services.",
+   "go": "money",
+   "kids": "no: money is for the parents only"
+  },
+  {
    "id": "mi-alert1",
    "d": "2026-12-26",
    "t": "Money tells you when to stop",

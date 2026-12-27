@@ -1,7 +1,7 @@
 var MY_CLIENT_ID = 'PASTE_CLIENT_ID_HERE';
 var MY_SECRET = 'PASTE_PRODUCTION_SECRET_HERE';
-// Mana Illu bank figures, 2026-12-26. Reads the linked banks through Plaid (read only: it can not move money) and puts the figures in Money and Tax.
-// Fill the two lines above, save, run bankConnect, open one link per bank, then run bankRun. After that it runs by itself.
+// Mana Illu bank figures, 2026-12-27. Reads the linked banks through Plaid (read only: it can not move money) and puts the figures in Money and Tax.
+// The two lines above stay empty when the keys are already stored. New set-up: fill them, save, run bankConnect, open one link per bank, then run bankRun. After that it runs by itself.
 var BK_MAX = 10; // the free plan allows 10 banks in total, removed ones count too
 function bkP_() { return PropertiesService.getScriptProperties(); }
 function bkJ_(k, d) { try { return JSON.parse(bkP_().getProperty(k) || '') || d; } catch (e) { return d; } }
@@ -66,17 +66,19 @@ function bankRun() {
     var F = get_('bankfin') ? JSON.parse(get_('bankfin')) : null;
     if (hand || got || !F || Date.now() - last > 6 * 36e5) { F = bkRead_(items, F); bkS_('bk:items', items); if (F) { put_('bankfin', JSON.stringify(F)); bkP_().setProperty('bk:at', String(Date.now())); } }
     if (F) bkSave_(F);
-    Logger.log(F ? 'DONE. ' + F.acc.length + ' accounts from ' + items.length + ' banks are in Mana Illu, Money.' + (F.err ? ' ' + F.err : '') : 'The banks gave no figures yet. It tries again by itself.');
+    Logger.log(F ? 'DONE. ' + F.acc.length + ' accounts from ' + items.length + ' banks are in Mana Illu, Money. ' + (F.tx || []).length + ' purchases and payments with details.' + (F.err ? ' ' + F.err : '') : 'The banks gave no figures yet. It tries again by itself.');
   } finally { lock.releaseLock(); }
 }
 function bkSave_(F) { // only the part "fin" is replaced, everything else in the family save stays
   var t = get_('edits'), o = t ? JSON.parse(t) : { done: {}, add: [] }; if (!o || typeof o.done !== 'object' || !Array.isArray(o.add)) throw new Error('The family save could not be read, nothing was changed.');
-  if (JSON.stringify(o.fin) === JSON.stringify(F)) return; o.fin = F; var s = JSON.stringify(o); if (s.length > 100000) throw new Error('The family save is full.'); put_('edits', s);
+  if (JSON.stringify(o.fin) === JSON.stringify(F)) return; o.fin = F; var s = JSON.stringify(o); while (s.length > 96000 && o.fin.tx && o.fin.tx.length) { o.fin = JSON.parse(JSON.stringify(o.fin)); o.fin.tx = o.fin.tx.slice(0, -20); s = JSON.stringify(o); } if (s.length > 100000) throw new Error('The family save is full.'); put_('edits', s);
 }
 function bkKind_(a) { var s = String(a.subtype || ''); return a.type === 'credit' ? 'card' : a.type === 'loan' ? 'loan' : a.type === 'depository' ? 'cash' : /401|403|457|ira|roth|retire|pension|keogh|sep/i.test(s) ? 'retire' : 'invest'; }
-function bkWord_(c) { var W = { FOOD_AND_DRINK: 'Food and drink', GENERAL_MERCHANDISE: 'Shopping', RENT_AND_UTILITIES: 'Rent and utilities', TRANSPORTATION: 'Car and transport', TRANSFER_OUT: 'Sent to others', LOAN_PAYMENTS: 'Loan and card payments', MEDICAL: 'Health', GENERAL_SERVICES: 'Services', PERSONAL_CARE: 'Personal care', GOVERNMENT_AND_NON_PROFIT: 'Government and giving', HOME_IMPROVEMENT: 'Home', BANK_FEES: 'Bank fees', ENTERTAINMENT: 'Entertainment', TRAVEL: 'Travel' }; return W[c] || 'Other'; }
+function bkWord_(c, d) { // the bank's own fine label first: "services" alone hides insurance, school and car repairs
+  d = String(d || ''); if (/^FOOD_AND_DRINK/.test(d)) return /GROCER/.test(d) ? 'Groceries' : 'Eating out'; if (/SERVICES_INSURANCE/.test(d)) return 'Insurance'; if (/SERVICES_(EDUCATION|CHILDCARE)/.test(d)) return 'School and classes'; if (/SERVICES_AUTOMOTIVE/.test(d)) return 'Car and transport';
+  var W = { FOOD_AND_DRINK: 'Food and drink', GENERAL_MERCHANDISE: 'Shopping', RENT_AND_UTILITIES: 'Rent and utilities', TRANSPORTATION: 'Car and transport', TRANSFER_OUT: 'Sent to others', LOAN_PAYMENTS: 'Loan and card payments', MEDICAL: 'Health', GENERAL_SERVICES: 'Services', PERSONAL_CARE: 'Personal care', GOVERNMENT_AND_NON_PROFIT: 'Government and giving', HOME_IMPROVEMENT: 'Home', BANK_FEES: 'Bank fees', ENTERTAINMENT: 'Entertainment', TRAVEL: 'Travel' }; return W[c] || 'Other'; }
 function bkRead_(items, old) {
-  var t = bkDay_(), y = t.slice(0, 4), F = { d: t, auto: 1, at: {}, acc: [], due: [], mon: [], spend: [], bill: [], large: [], tax: [], h: old && old.h || [] }, tx = [], who = {}, errs = [], okTx = 0, okAcc = 0, taxes = {};
+  var t = bkDay_(), y = t.slice(0, 4), F = { d: t, auto: 1, at: {}, acc: [], due: [], mon: [], spend: [], bill: [], large: [], tax: [], tx: [], tw: [], his: {}, part: '', h: old && old.h || [] }, tx = [], who = {}, errs = [], okTx = 0, okAcc = 0, taxes = {};
   function tax(d, kind, acc, a) { var yy = d.slice(0, 4), k = yy + '|' + kind + '|' + acc; if (yy >= String(y - 1)) taxes[k] = bkR_((taxes[k] || 0) + a); }
   items.forEach(function (it) {
     var A; it.err = '';
@@ -105,15 +107,19 @@ function bkRead_(items, old) {
   var M = {}, C = {}, now = t.slice(0, 7), pd = new Date(t.slice(0, 7) + '-15T12:00:00Z'); pd.setUTCMonth(pd.getUTCMonth() - 1); var prev = pd.toISOString().slice(0, 7);
   tx.forEach(function (x) { var c = x.personal_finance_category || {}; if (/INTEREST_EARNED/.test(c.detailed || '') && x.amount < 0) tax(x.date, 'Interest', who[x.account_id] || '', -x.amount);
     if (skip[x.k]) return; var m = x.date.slice(0, 7), q = M[m] = M[m] || [0, 0]; if (x.amount < 0 && !/^(INCOME|TRANSFER_IN)$/.test(cat(x))) q[1] += x.amount; /* a refund lowers spending */ else if (x.amount < 0) q[0] -= x.amount; else q[1] += x.amount;
-    if ((m === now || m === prev) && !/^(INCOME|TRANSFER_IN)$/.test(cat(x))) { var w = bkWord_(cat(x)); C[w] = C[w] || [0, 0]; C[w][m === now ? 0 : 1] += x.amount; }
+    var inn = /^(INCOME|TRANSFER_IN)$/.test(cat(x)) && x.amount < 0, w = inn ? '+' : bkWord_(cat(x), c.detailed), H = F.his[m] = F.his[m] || {}; if (!inn) H[w] = (H[w] || 0) + x.amount;
+    if (m === now || m === prev) { var an = who[x.account_id] || '', ai = F.tw.indexOf(an); if (ai < 0) ai = F.tw.push(an) - 1; F.tx.push([x.date, bkName_(x.merchant_name || x.name).slice(0, 34), bkR_(inn ? -x.amount : x.amount), w, ai]); }
+    if ((m === now || m === prev) && !inn) { C[w] = C[w] || [0, 0]; C[w][m === now ? 0 : 1] += x.amount; }
     if (x.amount > 0 && m >= prev) F.large.push([x.date, bkName_(x.merchant_name || x.name), bkR_(x.amount)]); });
   F.mon = Object.keys(M).sort().slice(-6).map(function (m) { return [m, bkR_(Math.max(0, M[m][0])), bkR_(Math.max(0, M[m][1]))]; });
-  F.spend = Object.keys(C).map(function (w) { return [w, bkR_(Math.max(0, C[w][0])), bkR_(Math.max(0, C[w][1]))]; }).filter(function (x) { return x[1] || x[2]; }).sort(function (a, b) { return b[1] - a[1] || b[2] - a[2]; }).slice(0, 12);
+  F.spend = Object.keys(C).map(function (w) { return [w, bkR_(Math.max(0, C[w][0])), bkR_(Math.max(0, C[w][1]))]; }).filter(function (x) { return x[1] || x[2]; }).sort(function (a, b) { return b[1] - a[1] || b[2] - a[2]; }).slice(0, 20);
+  F.part = Object.keys(M).sort()[0] || ''; Object.keys(F.his).sort().slice(0, -6).forEach(function (m) { delete F.his[m]; }); Object.keys(F.his).forEach(function (m) { Object.keys(F.his[m]).forEach(function (w) { var v = Math.round(F.his[m][w]); if (v > 0) F.his[m][w] = v; else delete F.his[m][w]; }); });
+  F.tx.sort(function (a, b) { return Math.abs(b[2]) - Math.abs(a[2]); }); while (JSON.stringify(F.tx).length > 26000) F.tx = F.tx.slice(0, -10); // the smallest ones go first; the app says how many dollars are not listed
   F.large = F.large.sort(function (a, b) { return b[2] - a[2]; }).slice(0, 8); F.tax = Object.keys(taxes).filter(function (k) { return taxes[k] > 0; }).sort().map(function (k) { return k.split('|').concat(taxes[k]); }).slice(0, 40);
   F.acc = F.acc.slice(0, 40); F.due = F.due.slice(0, 20); F.bill = F.bill.sort(function (a, b) { return a.d < b.d ? -1 : 1; }).slice(0, 40);
-  if (old && (errs.length || !okTx)) ['mon', 'spend', 'large'].concat(errs.length ? ['tax', 'due', 'bill'] : []).forEach(function (k) { // one bank did not answer: a half picture would mislead, so these parts keep their last full figures and date
-    var had = old[k] || []; if (!had.length) return; if (k === 'due' || k === 'bill') had = had.filter(function (x) { return x.d >= t && !F[k].some(function (z) { return z.n === x.n; }); }).concat(F[k]); F[k] = had; F.at[k] = old.at && old.at[k]; });
-  ['acc', 'due', 'mon', 'spend', 'bill', 'large', 'tax'].forEach(function (k) { if (F[k].length && !F.at[k]) F.at[k] = t; });
+  if (old && (errs.length || !okTx)) ['mon', 'spend', 'large', 'tx'].concat(errs.length ? ['tax', 'due', 'bill'] : []).forEach(function (k) { // one bank did not answer: a half picture would mislead, so these parts keep their last full figures and date
+    var had = old[k] || []; if (!had.length) return; if (k === 'due' || k === 'bill') had = had.filter(function (x) { return x.d >= t && !F[k].some(function (z) { return z.n === x.n; }); }).concat(F[k]); F[k] = had; F.at[k] = old.at && old.at[k]; if (k === 'tx') { F.tw = old.tw; F.his = old.his; F.part = old.part; } });
+  ['acc', 'due', 'mon', 'spend', 'bill', 'large', 'tax', 'tx'].forEach(function (k) { if (F[k].length && !F.at[k]) F.at[k] = t; });
   var sum = Math.round(F.acc.reduce(function (s, x) { return s + (x.k === 'card' || x.k === 'loan' ? -x.a : x.a); }, 0)); F.h = F.h.filter(function (x) { return x[0] !== t; }).concat([[t, sum]]).slice(-60);
   F.err = errs.join(' '); return F;
 }

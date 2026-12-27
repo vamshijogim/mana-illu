@@ -2,13 +2,14 @@
    Plain arithmetic on his own bank figures, on his own device. No AI, nothing is sent anywhere, no family figure in this file.
    make({f: bank figures, acc: accounts, bills, plan, t: today}) gives {ready, facts, first[], cut[], next[], good[]}; every item is {t, w, d, y}: title, why, what to do, dollars a year. */
 (function () {
-  var FLEX = /^(Food and drink|Shopping|Entertainment|Travel|Personal care|Services)$/, HOW = {
+  var FLEX = /^(Food and drink|Groceries|Eating out|Shopping|Entertainment|Travel|Personal care|Services)$/, HOW = {
     'Food and drink': 'Pick two home-cooked evenings that are takeout today. The Food tab has the week ready, and Deals has the cheapest store.',
     'Shopping': 'Put it in the cart and wait 48 hours. Buy only what you still want, and check Deals for a coupon first.',
     'Entertainment': 'Keep the one service used most and pause the others for a month.',
     'Travel': 'Set the amount before you look at flights or hotels.',
     'Personal care': 'Space the visits out by one more week.',
     'Services': 'Ask each one for a lower price or cancel what was not used in the last month.' };
+  HOW['Eating out'] = HOW['Food and drink']; HOW.Groceries = 'Buy the week from the list in the Food tab, once a week. Deals shows the cheapest store.';
   function r0(n) { return Math.round(n); }
   function usd(n) { return (n < 0 ? '-$' : '$') + Math.abs(r0(n)).toLocaleString('en-US'); }
   function sum(L, k) { return L.reduce(function (s, x) { return s + (+x[k] || 0); }, 0); }
@@ -47,7 +48,7 @@
     if (whole) (f.spend || []).forEach(function (x) { if (FLEX.test(x[0]) && x[2] >= 80 && dn >= 20 && x[1] / dn * dm < x[2] * 0.8) R.good.push({ t: x[0] + ' is going down', w: usd(x[1]) + ' so far, last month ' + usd(x[2]) + '.' }); });
     R.whole = whole; R.ready = whole && (f.spend || []).length > 0; return R; }
   // Vamshi 12/26: "I reached or spent more on an activity and need to stop or reduce; if I never click on advice, how will I know?" watch() finds that; Home and the top of Money show it.
-  var STOP = { 'Food and drink': 'Cook from the Food tab for the rest of the month. No takeout.', 'Shopping': 'Buy nothing more this month. Leave it in the cart until the 1st.', 'Entertainment': 'No new tickets or rentals this month.', 'Travel': 'Book nothing more this month.', 'Personal care': 'Move the next visit to next month.', 'Services': 'Look in Largest purchases for what it was. Cancel it if it repeats and you do not need it.', 'Home': 'Only repairs that can not wait.', 'Sent to others': 'Pause transfers that can wait until next month. Keep the India money.', 'Other': 'Look in Largest purchases for what it was.' };
+  var STOP = { 'Food and drink': 'Cook from the Food tab for the rest of the month. No takeout.', 'Shopping': 'Buy nothing more this month. Leave it in the cart until the 1st.', 'Entertainment': 'No new tickets or rentals this month.', 'Travel': 'Book nothing more this month.', 'Personal care': 'Move the next visit to next month.', 'Services': 'Open the list below. Cancel only what repeats and nobody uses.', 'Groceries': 'Open the list below. Use up what is at home before the next big trip.', 'Eating out': 'Cook from the Food tab for the rest of the month. No takeout.', 'Home': 'Only repairs that can not wait.', 'Sent to others': 'Pause transfers that can wait until next month. Keep the India money.', 'Other': 'Open the list below and check that you know each one.' };
   function usual(c, x, o) { var L = o.lim || {}, H = o.his || {}, now = o.t.slice(0, 7), v = []; if (L[c] > 0) return { v: +L[c], me: 1 }; Object.keys(H).sort().filter(function (m) { return m < now && H[m]; }).slice(-3).forEach(function (m) { v.push(+H[m][c] || 0); }); if (!v.length && x && x[2] !== null && o.whole) v = [+x[2] || 0]; return v.length ? { v: v.reduce(function (a, b) { return a + b; }, 0) / v.length, n: v.length } : null; }
   function watch(o) { // o as for make(), plus lim {kind: dollars a month} and his {month: {kind: dollars}}
     var t = o.t, now = t.slice(0, 7), f = o.f || {}, dm = new Date(Date.UTC(+t.slice(0, 4), +t.slice(5, 7), 0)).getUTCDate(), dn = +t.slice(8), rest = dm - dn, R = [], A = make(o), q = Object.assign({ whole: A.whole }, o), dl = rest === 0 ? 'last day of the month' : rest === 1 ? '1 day left' : rest + ' days left';
@@ -55,11 +56,11 @@
     if (f.at && f.at.spend && f.at.spend.slice(0, 7) !== now) return R.sort(function (a, b) { return b.lv - a.lv; }); // the banks have not sent this month yet
     (f.spend || []).forEach(function (x) { var c = x[0], a = +x[1] || 0, u = STOP[c] && usual(c, x, q); if (!u || a <= 0) return; var L = u.v, by = u.me ? 'your limit' : 'your usual month', ov = a - L, sent = c === 'Sent to others', left = L - a, pace = a / dn * dm, id = c + ' ' + now;
       if (L < 40 && a < 150 && !u.me) return;
-      if (u.me ? ov > 1 : ov >= 50 && a > L * 1.15) R.push({ lv: 3, c: c, id: 'over ' + id, t: 'Stop: ' + c, w: usd(a) + ' spent, ' + by + ' is ' + usd(L) + '. ' + usd(ov) + ' over, ' + dl + '.', d: STOP[c], o: ov });
+      if (u.me ? ov > 1 : ov >= 50 && a > L * 1.15) R.push({ lv: 3, c: c, m: now, id: 'over ' + id, t: (u.me || /^(Eating out|Shopping|Entertainment|Travel|Personal care)$/.test(c) ? 'Stop: ' : 'Check: ') + c, w: usd(a) + ' spent, ' + by + ' is ' + usd(L) + '. ' + usd(ov) + ' over, ' + dl + '.', d: STOP[c], o: ov });
       else if (sent) return;
-      else if (a >= L * 0.85 && rest >= 2) R.push({ lv: 2, c: c, id: 'near ' + id, t: 'Slow down: ' + c, w: usd(a) + ' spent, ' + by + ' is ' + usd(L) + ', ' + dl + '. ' + (left >= 5 ? usd(left) + ' left: about ' + usd(Math.max(1, left / rest)) + ' a day.' : 'Nothing is left.'), d: left >= 5 ? HOW[c] || STOP[c] : STOP[c], o: a - L });
-      else if (dn >= 8 && rest >= 2 && pace > L * 1.15 && pace - L >= 50) R.push({ lv: 2, c: c, id: 'fast ' + id, t: 'Slow down: ' + c, w: usd(a) + ' spent in ' + dn + ' days. At this speed ' + usd(pace) + ' by the end of the month, ' + by + ' is ' + usd(L) + '.', d: HOW[c] || STOP[c], o: pace - L }); });
+      else if (a >= L * 0.85 && rest >= 2) R.push({ lv: 2, c: c, m: now, id: 'near ' + id, t: 'Slow down: ' + c, w: usd(a) + ' spent, ' + by + ' is ' + usd(L) + ', ' + dl + '. ' + (left >= 5 ? usd(left) + ' left: about ' + usd(Math.max(1, left / rest)) + ' a day.' : 'Nothing is left.'), d: left >= 5 ? HOW[c] || STOP[c] : STOP[c], o: a - L });
+      else if (dn >= 8 && rest >= 2 && pace > L * 1.15 && pace - L >= 50) R.push({ lv: 2, c: c, m: now, id: 'fast ' + id, t: 'Slow down: ' + c, w: usd(a) + ' spent in ' + dn + ' days. At this speed ' + usd(pace) + ' by the end of the month, ' + by + ' is ' + usd(L) + '.', d: HOW[c] || STOP[c], o: pace - L }); });
     var m = (f.mon || []).filter(function (x) { return x[0] === now; })[0]; if (m && dn >= 25 && m[2] > m[1] + 25) R.push({ lv: 3, id: 'month ' + now, t: 'Stop extra spending this month', w: usd(m[2]) + ' went out, ' + usd(m[1]) + ' came in: ' + usd(m[2] - m[1]) + ' over.', d: 'Only food and bills until the 1st.', o: m[2] - m[1] });
     return R.sort(function (a, b) { return b.lv - a.lv || (b.o || 0) - (a.o || 0); }); }
-  window.MANA_ADVICE = { watch: watch, usual: usual, make: make, ver: 'advice-1.1 (2026-12-26)' };
+  window.MANA_ADVICE = { watch: watch, usual: usual, make: make, ver: 'advice-1.2 (2026-12-26)' };
 })();
