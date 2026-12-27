@@ -1,5 +1,5 @@
 {
- "at": "2026-12-27T18:40Z",
+ "at": "2026-12-27T19:06Z",
  "future": [],
  "audit": [],
  "apps": [
@@ -30,38 +30,42 @@
   {
    "app": "gunateja",
    "size": "laptop",
-   "pressed": 18,
+   "pressed": 19,
    "faults": []
   },
   {
    "app": "gunateja",
    "size": "phone",
-   "pressed": 13,
+   "pressed": 14,
    "faults": []
   },
   {
    "app": "jeevika",
    "size": "laptop",
-   "pressed": 401,
+   "pressed": 384,
    "faults": []
   },
   {
    "app": "jeevika",
    "size": "phone",
-   "pressed": 413,
+   "pressed": 411,
    "faults": []
   },
   {
    "app": "notes",
    "size": "laptop",
-   "pressed": 1205,
-   "faults": []
+   "pressed": 1216,
+   "faults": [
+    "a broken word on the screen: cause the substitution type is undefined. 2. Define access sequences"
+   ]
   },
   {
    "app": "notes",
    "size": "phone",
-   "pressed": 1171,
-   "faults": []
+   "pressed": 1144,
+   "faults": [
+    "a broken word on the screen: cause the substitution type is undefined. 2. Define access sequences"
+   ]
   },
   {
    "app": "poker",
@@ -72,19 +76,19 @@
   {
    "app": "poker",
    "size": "phone",
-   "pressed": 377,
+   "pressed": 343,
    "faults": []
   },
   {
    "app": "vamfit",
    "size": "laptop",
-   "pressed": 372,
+   "pressed": 377,
    "faults": []
   },
   {
    "app": "vamfit",
    "size": "phone",
-   "pressed": 368,
+   "pressed": 371,
    "faults": []
   },
   {
@@ -96,7 +100,7 @@
   {
    "app": "vibha",
    "size": "phone",
-   "pressed": 269,
+   "pressed": 265,
    "faults": []
   }
  ],
@@ -157,5 +161,5 @@
    "ok": true
   }
  ],
- "faults": 0
+ "faults": 2
 }
