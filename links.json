@@ -1,5 +1,5 @@
 {
-"at": "2026-12-27T15:46Z",
+"at": "2026-12-27T15:54Z",
 "n": 1035,
 "dead": [
 "https://www.binfever.com/store/"
@@ -489,7 +489,9 @@
 "https://slickdeals.net/f/20590752-alylo-prone-sleeping-wedge-pillow-w-adjustable-head-rest-gray-32-99-free-shipping-w-walmart-or-on-35",
 "https://slickdeals.net/f/20591478-prime-members-dbsono-g901-hybrid-active-noise-cancelling-headphones-black-15-99",
 "https://slickdeals.net/f/20591961-new-balance-kids-fresh-foam-roav-v1-running-shoe-12-wide-little-kid-cloud-blue-taffy-blue-13-20",
-"https://slickdeals.net/f/20594748-39-99-2-pack-sprint-demon-zero-gravity-chairs-w-cup-holders-and-removable-headrests"
+"https://slickdeals.net/f/20593554-saucony-men-s-guide-metro-le-running-shoes-39-99-reg-150-free-shipping-w-prime-at-woot",
+"https://slickdeals.net/f/20594748-39-99-2-pack-sprint-demon-zero-gravity-chairs-w-cup-holders-and-removable-headrests",
+"https://slickdeals.net/f/20595102-polaroid-now-2nd-generation-instant-film-camera-blue-camera-only-58-99"
 ],
 "unsure": [
 "androidauthority.com",
@@ -502,7 +504,6 @@
 "www.acehardware.com",
 "www.adidas.com",
 "www.ae.com",
-"www.akulalaw.com",
 "www.ashleyfurniture.com",
 "www.asics.com",
 "www.avvo.com",
@@ -518,6 +519,7 @@
 "www.costcotravel.com",
 "www.crateandbarrel.com",
 "www.dealnews.com",
+"www.dell.com",
 "www.dickssportinggoods.com",
 "www.ebay.com",
 "www.fabletics.com",
@@ -546,12 +548,12 @@
 "www.potterybarn.com",
 "www.ralphlauren.com",
 "www.rei.com",
-"www.rnlawgroup.com",
 "www.sephora.com",
 "www.thenorthface.com",
 "www.underarmour.com",
 "www.uniqlo.com",
 "www.vans.com",
+"www.wayfair.com",
 "www.williams-sonoma.com",
 "www.yankeecandle.com",
 "www.yelp.com",
@@ -823,7 +825,7 @@
 "Crate & Barrel": "sale",
 "Crocs": "sale",
 "DSW": "sale",
-"Dell": "sale",
+"Dell": "front",
 "Dick's Sporting Goods": "sale",
 "Dillard's": "sale",
 "Discount Tire": "sale",
@@ -997,7 +999,7 @@
 "ok"
 ],
 "Dell": [
-"ok",
+"unsure",
 "ok"
 ],
 "Dick's Sporting Goods": [
@@ -1238,7 +1240,7 @@
 ],
 "Wayfair Way Day": [
 "ok",
-"ok"
+"unsure"
 ],
 "Williams Sonoma": [
 "unsure",
@@ -1271,7 +1273,7 @@
 "https://pristerlaw.com/contact": "ok",
 "https://theatlaslegal.com/reviews/": "ok",
 "https://www.akulalaw.com/": "ok",
-"https://www.akulalaw.com/immigration-services/employment-based-visas/": "unsure",
+"https://www.akulalaw.com/immigration-services/employment-based-visas/": "ok",
 "https://www.atlasimmigrationlawfirm.com/": "ok",
 "https://www.atlasimmigrationlawfirm.com/contact": "ok",
 "https://www.avvo.com/attorneys/22205-va-rajiv-khanna-709198.html": "unsure",
@@ -1298,7 +1300,7 @@
 "https://www.murthy.com/consultations/": "ok",
 "https://www.pollakimmigration.com/": "ok",
 "https://www.rnlawgroup.com/": "ok",
-"https://www.rnlawgroup.com/resources/conference-call-schedule/": "unsure",
+"https://www.rnlawgroup.com/resources/conference-call-schedule/": "ok",
 "https://www.tbls.org/": "ok",
 "https://www.texasbar.com/": "ok",
 "https://www.verdinlaw.com/": "ok",
