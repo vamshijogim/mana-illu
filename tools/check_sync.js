@@ -28,11 +28,11 @@ if (!HUB) { console.log('Set HUB_PAGE to the private page file.'); process.exit(
     const go = async w => { await p.locator('nav button', { hasText: w }).first().click(); await p.waitForTimeout(700); return p.evaluate(() => document.body.innerText); };
     const n = size + ' · ' + c[0], fsa = await tile('FSA') || await tile('balance not read'), lab = await tile('labs out of range'), tax = await tile('tax items');
     say(fsa === c[2], n + ': Home FSA ' + fsa + ', expected ' + c[2]);
-    const m = await go('Money'), amt = await p.evaluate(() => { const s = [...document.querySelectorAll('.card > span')].find(s => /FSA|Ready to claim/.test(s.textContent)); return s ? s.parentElement.querySelector('.amt.big').textContent.trim() : null; });
+    await go('Money'); await p.locator('.fn-t .chip', { hasText: 'FSA' }).click(); await p.waitForTimeout(300); const m = await p.evaluate(() => document.body.innerText), amt = await p.evaluate(() => { const s = [...document.querySelectorAll('.card > span')].find(s => /FSA|Ready to claim/.test(s.textContent)); return s ? s.parentElement.querySelector('.amt.big').textContent.trim() : null; });
     say(c[1] ? amt === fsa : amt === 'Check Inspira', n + ': Money FSA ' + amt);
     say(!/Ready to claim/.test(m), n + ': Money does not say Ready to claim');
     if (all) { const h = await go('Health'); say(h.includes('Labs to watch · ' + lab), n + ': labs, Home ' + lab + ' and Health');
-      const x = await go('Tax'), k = [...new Set(x.match(/(?:Coming later or to check|Missing[^·\n]*) · (\d+)/g) || [])], sum = k.reduce((a, s) => a + +s.match(/(\d+)$/)[1], 0); say(sum === +tax, n + ': tax items, Home ' + tax + ' and Tax ' + sum); }
+      const x = await go('Tax'), k = [...new Set(x.match(/Get these now · (\d+)/gi) || [])], sum = k.reduce((a, s) => a + +s.match(/(\d+)$/)[1], 0); say(sum === +tax, n + ': tax items, Home ' + tax + ' and Tax ' + sum); }
     await ctx.close();
   }
   await Promise.all(['phone', 'laptop'].map(async s => { for (let i = 0; i < CASES.length; i++) await one(s, CASES[i], i === 0); }));
