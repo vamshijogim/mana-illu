@@ -1,6 +1,6 @@
 {
-"at": "2026-12-27T15:54Z",
-"n": 1035,
+"at": "2026-12-27T16:09Z",
+"n": 1041,
 "dead": [
 "https://www.binfever.com/store/"
 ],
@@ -490,6 +490,8 @@
 "https://slickdeals.net/f/20591478-prime-members-dbsono-g901-hybrid-active-noise-cancelling-headphones-black-15-99",
 "https://slickdeals.net/f/20591961-new-balance-kids-fresh-foam-roav-v1-running-shoe-12-wide-little-kid-cloud-blue-taffy-blue-13-20",
 "https://slickdeals.net/f/20593554-saucony-men-s-guide-metro-le-running-shoes-39-99-reg-150-free-shipping-w-prime-at-woot",
+"https://slickdeals.net/f/20594304-40-oz-hydro-flask-travel-tumbler-w-handle-lid-straw-cascade-17-38-free-shipping-w-prime-or-on-35",
+"https://slickdeals.net/f/20594544-12-99-taylormade-speedsoft-ink-blue-golf-balls-1-dozen-soft-feel-enhanced-distance-at-woot",
 "https://slickdeals.net/f/20594748-39-99-2-pack-sprint-demon-zero-gravity-chairs-w-cup-holders-and-removable-headrests",
 "https://slickdeals.net/f/20595102-polaroid-now-2nd-generation-instant-film-camera-blue-camera-only-58-99"
 ],
@@ -516,6 +518,7 @@
 "www.coach.com",
 "www.coachoutlet.com",
 "www.converse.com",
+"www.costco.com",
 "www.costcotravel.com",
 "www.crateandbarrel.com",
 "www.dealnews.com",
@@ -553,7 +556,6 @@
 "www.underarmour.com",
 "www.uniqlo.com",
 "www.vans.com",
-"www.wayfair.com",
 "www.williams-sonoma.com",
 "www.yankeecandle.com",
 "www.yelp.com",
@@ -1240,7 +1242,7 @@
 ],
 "Wayfair Way Day": [
 "ok",
-"unsure"
+"ok"
 ],
 "Williams Sonoma": [
 "unsure",
