@@ -9,7 +9,7 @@
   function fresh() { var s = seen(), lim = Date.now() - 5 * 864e5; return ALL.filter(function (x) { return !s[x.id] && new Date(x.d + 'T12:00').getTime() > lim; }); }
   function open(x) {
     mark([x]); var d = document.getElementById('dlg'); if (d.open) d.close();
-    if (/^https:\/\/vamshijogim\.github\.io\/(vibha|jeevika)\/$/.test(x.go)) { window.open(x.go); return; }
+    if (/^https:\/\/vamshijogim\.github\.io\/(vibha|jeevika)\/$/.test(x.go)) { location.href = x.go; return; }
     if (x.repo !== 'mana-illu') { try { sessionStorage.setItem('fromMana', '1'); } catch (e) {} location.href = B + x.repo + '/#new-' + x.go; return; }
     var p = x.go.split(':'); if (p[0] === 'deals' && window.MANA_DEALS) window.MANA_DEALS.open(p[1]); else M.go(p[0]); }
   function list() {
