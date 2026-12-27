@@ -46,7 +46,8 @@ PLANS = [
  ('wash', 'Snap Clean Car Wash', 'McKinney', 'https://snapcleancarwash.com/locations/mckinney-tx/', (15.95, 0, '')),
 ]
 SEEN = '2026-12-27'
-def get(u, data=None, t=60): return urllib.request.urlopen(urllib.request.Request(u, data=data, headers=UA), timeout=t).read(4_000_000).decode('utf-8', 'replace')
+T0 = time.time(); ERR = []; MAPS = ('https://overpass-api.de/api/interpreter', 'https://overpass.private.coffee/api/interpreter', 'https://maps.mail.ru/osm/tools/overpass/api/interpreter', 'https://overpass.kumi.systems/api/interpreter')
+def get(u, data=None, t=60, h=None): return urllib.request.urlopen(urllib.request.Request(u, data=data, headers=h or UA), timeout=t).read(4_000_000).decode('utf-8', 'replace')
 def allowed(u):
     p = urllib.parse.urlparse(u); r = urllib.robotparser.RobotFileParser()
     try: r.parse(get(f'{p.scheme}://{p.netloc}/robots.txt', t=15).splitlines())
@@ -58,14 +59,15 @@ def miles(a, b):
 def tag(t): return ''.join('[' + ('"%s"="%s"' % tuple(x.split('=')) if '=' in x else '"%s"~"%s",i' % tuple(x.split('~')) if '~' in x else '"%s"' % x).replace('",i', '",i') + ']' for x in t.split(']['))
 def has(g, t): return all((g.get(x.split('=')[0]) == x.split('=')[1]) if '=' in x else (x.split('~')[1] in g.get(x.split('~')[0], '').lower()) if '~' in x else x in g for x in t.split(']['))
 def places():
-    q = '[out:json][timeout:90];(' + ''.join(f'nwr{tag(t)}(around:{R},{LAT},{LON});' for k in KINDS for t in k[3]) + ');out center tags;'
-    J = None
-    for h in ('https://overpass-api.de/api/interpreter', 'https://overpass.private.coffee/api/interpreter'):
-        for n in range(2):
-            try: J = json.loads(get(h, urllib.parse.urlencode({'data': q}).encode(), 120)); break
-            except Exception as e: print('map source', h.split('/')[2], str(e)[:80]); time.sleep(15)
-        if J and J.get('elements'): break
-    if not J or not J.get('elements'): return None
+    J, T = {'elements': []}, [t for k in KINDS for t in k[3]]; S = list(MAPS)
+    for i in range(0, len(T), 8):   # small questions: big ones time out
+        q = '[out:json][timeout:60];(' + ''.join(f'nwr{tag(t)}(around:{R},{LAT},{LON});' for t in T[i:i + 8]) + ');out center tags;'
+        for h in S * 2:
+            if time.time() - T0 > 300: ERR.append('out of time'); break
+            try: J['elements'] += json.loads(get(h, urllib.parse.urlencode({'data': q}).encode(), 75, {'User-Agent': 'family-deals-page/1.0'}))['elements']; S = [h] + [x for x in S if x != h]; break
+            except Exception as e: ERR.append((h.split('/')[2] + ' ' + str(e))[:70]); time.sleep(4)
+        time.sleep(2)
+    if not J['elements']: return None
     P = {}
     for k in KINDS:
         L, seen = [], set()
@@ -96,7 +98,7 @@ def main():
     for k, n, a, u, s in PLANS:
         r = None
         try: r = plan(u)
-        except Exception as e: print('plan page', n, str(e)[:80])
+        except Exception as e: ERR.append((n + ' ' + str(e))[:70])
         x = {'k': k, 'n': n, 'a': a, 'u': u}; o = next((y for y in old.get('plans', []) if y['n'] == n), None)
         if r: x.update(lo=r[0], hi=r[1], w=r[2], d=TODAY, src='page')
         elif o and o.get('src') == 'page': x = {**o, 'a': a, 'u': u}
@@ -105,7 +107,7 @@ def main():
     if P is None and not old.get('P') and '--seed' not in sys.argv: print('no map data; only the plans are written')
     kept = old.get('P') or {}
     if P: kept = {**kept, **P}   # a kind the map did not answer today keeps its last list
-    J = {'d': TODAY if P else old.get('d', ''), 'kinds': [[k[0], k[1], k[2]] for k in KINDS], 'plans': pl, 'P': kept}
+    J = {'d': TODAY if P else old.get('d', ''), 'kinds': [[k[0], k[1], k[2]] for k in KINDS], 'plans': pl, 'P': kept, 'err': ERR[-6:]}
     json.dump(J, open(OUT, 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
     print('near.json', {k: len(v) for k, v in kept.items()}, os.path.getsize(OUT))
 main()
