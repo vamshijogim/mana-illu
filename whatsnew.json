@@ -2,6 +2,14 @@
  "app": "Mana Illu",
  "items": [
   {
+   "id": "food-ahead",
+   "d": "2026-12-27",
+   "t": "Food: shop for the days ahead",
+   "w": "The shopping list covers the next 7 days, weekends open next week's plan, your next meal is marked, and the plate and flour match the dish.",
+   "go": "food",
+   "kids": "yes: Gunateja's Food page is the same page; the girls' apps have no family menu"
+  },
+  {
    "id": "jy-agree",
    "d": "2026-12-27",
    "t": "Horoscope: Day, Week and Month now agree",
