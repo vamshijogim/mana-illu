@@ -2,10 +2,62 @@
  "about": "Every family app, for the daily self-check and the automatic upgrade. A new app in this GitHub account that has a web page is added here by itself (tools/upgrade.mjs find).",
  "days": 3,
  "apps": [
-  {"id": "mana-illu", "name": "Mana Illu", "dir": "", "url": "/mana-illu/", "checks": ["food", "poker"]},
-  {"id": "vamfit", "name": "VamFit", "dir": "docs", "url": "/vamfit/", "checks": ["vamfit"]},
-  {"id": "learn-hub", "name": "Study Notes and Gunateja", "dir": "", "url": "/learn-hub/", "checks": ["notes", "gunateja"]},
-  {"id": "vibha", "name": "Vibha's app", "dir": "", "url": "/vibha/", "checks": ["vibha"]},
-  {"id": "jeevika", "name": "Jeevika's app", "dir": "", "url": "/jeevika/", "checks": ["jeevika"]}
+  {
+   "id": "mana-illu",
+   "name": "Mana Illu",
+   "dir": "",
+   "url": "/mana-illu/",
+   "checks": [
+    "food",
+    "poker"
+   ]
+  },
+  {
+   "id": "vamfit",
+   "name": "VamFit",
+   "dir": "docs",
+   "url": "/vamfit/",
+   "checks": [
+    "vamfit"
+   ]
+  },
+  {
+   "id": "learn-hub",
+   "name": "Study Notes and Gunateja",
+   "dir": "",
+   "url": "/learn-hub/",
+   "checks": [
+    "notes",
+    "gunateja"
+   ]
+  },
+  {
+   "id": "vibha",
+   "name": "Vibha's app",
+   "dir": "",
+   "url": "/vibha/",
+   "checks": [
+    "vibha"
+   ]
+  },
+  {
+   "id": "jeevika",
+   "name": "Jeevika's app",
+   "dir": "",
+   "url": "/jeevika/",
+   "checks": [
+    "jeevika"
+   ]
+  },
+  {
+   "id": "family",
+   "name": "Family Command Center",
+   "dir": "",
+   "url": "/family/",
+   "checks": [
+    "family"
+   ],
+   "auto": true
+  }
  ]
 }
