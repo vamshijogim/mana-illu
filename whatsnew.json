@@ -2,18 +2,10 @@
  "app": "Mana Illu",
  "items": [
   {
-   "id": "mi-spend2",
+   "id": "mi-alert1",
    "d": "2026-12-26",
-   "t": "New Spending page, in Money",
-   "w": "One bar for each month shows how much of your income you spent and what you kept. Spending is in three groups: must pay, day to day, sent to others. Tap to see this month or all of last month.",
-   "go": "money",
-   "kids": "no: money is for the parents only"
-  },
-  {
-   "id": "mi-adv1",
-   "d": "2026-12-26",
-   "t": "Advice, in Money",
-   "w": "Money, Advice shows what to pay first, where to stop or spend less with the saving in dollars a year, and where the next dollar goes. It is worked out in the app from your own accounts.",
+   "t": "Money tells you when to stop",
+   "w": "When a kind of spending goes over your usual amount or your own limit, Home shows it with what to do. Money is now one page: alerts, what you kept, where it went, bills, accounts and savings advice.",
    "go": "money",
    "kids": "no: money is for the parents only"
   },
