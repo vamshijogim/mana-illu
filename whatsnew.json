@@ -2,6 +2,30 @@
  "app": "Mana Illu",
  "items": [
   {
+   "id": "mi-glance1",
+   "d": "2026-12-27",
+   "t": "Money in five seconds",
+   "w": "One answer on top, then tiles: this month, cash, next bill, where it went. Tap a tile for its details.",
+   "go": "money",
+   "kids": "no: money is only for the parents"
+  },
+  {
+   "id": "mi-glance2",
+   "d": "2026-12-27",
+   "t": "Immigration, Tools and Deals on one screen",
+   "w": "No more long pages. Each part opens with one tap and has a button back.",
+   "go": "tools",
+   "kids": "no: immigration, tools and deals are parent pages; the girls apps already open on tiles"
+  },
+  {
+   "id": "mi-casino1",
+   "d": "2026-12-27",
+   "t": "A real casino poker table",
+   "w": "Poker, Casino table: nine seats, players who call a lot and raise big, WinStar or Choctaw stakes, 18 real spots and the house rules.",
+   "go": "poker",
+   "kids": "no: poker is not for the girls"
+  },
+  {
    "id": "mi-dev2",
    "d": "2026-12-27",
    "t": "Every family device, by name",

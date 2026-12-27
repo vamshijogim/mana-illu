@@ -228,7 +228,7 @@
   // ---- The Deals page (3.0). live.json is written by tools/update_live.py from public pages; deals.json holds the grocery and family list.
   // Rule: nothing old is shown. Gas older than 3 days, a code not re-checked for 4 days, a sale past its last day: all leave by themselves.
   var LIVE_URL = 'https://vamshijogim.github.io/mana-illu/live.json', LV = null, LTRY = 0, TAB = 'today', Q = '', CALW = 'now', CALK = 'All', OPEN = {};
-  var TABS = [['today', 'Today'], ['stores', 'My stores'], ['gas', 'Gas'], ['coupons', 'Coupons'], ['fun', 'Movies and trips'], ['food', 'Food'], ['sport', 'Sports'], ['goruck', 'GORUCK'], ['clothes', 'Clothes'], ['home', 'Home'], ['tech', 'Tech'], ['outlet', 'Allen outlets'], ['local', 'Local sales'], ['returns', 'Returns'], ['dates', 'Sale dates'], ['tools', 'My list']];
+  var TABS = [['today', 'Today'], ['picks', 'Picked for you'], ['stores', 'My stores'], ['gas', 'Gas'], ['coupons', 'Coupons'], ['fun', 'Movies and trips'], ['food', 'Food'], ['sport', 'Sports'], ['goruck', 'GORUCK'], ['clothes', 'Clothes'], ['home', 'Home'], ['tech', 'Tech'], ['outlet', 'Allen outlets'], ['local', 'Local sales'], ['returns', 'Returns'], ['dates', 'Sale dates'], ['tools', 'My list']];
   function mapTo(q) { return 'https://www.google.com/maps/dir/?api=1&destination=' + encodeURIComponent(q); }
   function shortD(d) { return d.toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric' }); }
   function span(b, e) { return !e || +b === +e ? shortD(b) : b.toLocaleDateString('en-US', { month: 'short', day: 'numeric' }) + ' to ' + e.toLocaleDateString('en-US', { month: 'short', day: 'numeric' }); }
@@ -279,7 +279,7 @@
   }
   function head(t, sub, to) { return E('div', 'dx-head', E('div', '', E('h2', '', t), sub ? E('p', 'mu', sub) : null), to ? M.on(E('button', 'chip', 'See all'), function () { tab(to); }) : null); }
   window.MANA_DEALS = { open: function (k) { TAB = k || 'today'; Q = ''; M.go('deals'); } };
-  function tab(k) { TAB = k; Q = ''; M.draw(); var n = document.querySelector('.dx-navs'); if (n && n.getBoundingClientRect().top < 0) n.scrollIntoView({ block: 'start' }); }
+  function tab(k) { if (TAB === 'today' && k !== 'today' && window.MANA_GLANCE) window.MANA_GLANCE.pushed(k); TAB = k; Q = ''; M.draw(); var n = document.querySelector('.dx-navs'); if (n && n.getBoundingClientRect().top < 0) n.scrollIntoView({ block: 'start' }); }
   function cols() { var m = M.q('main'), w = m ? m.clientWidth : 1000; return w < 700 ? 6 : Math.max(3, Math.floor((w - 20) / 260)); }
   function strip(L) { return E('div', 'dx-grid dx-strip', L); }
   function none(t) { return E('div', 'card pad', E('p', 'mu', t)); }
@@ -557,7 +557,7 @@
     return [E('p', 'mu', 'From GORUCK\u2019s own sale list, sizes in stock only. ' + LV.goruck.all + ' items are on sale; the best savings are here.'), E('div', 'chips dl-c', OUT('https://www.goruck.com/collections/deals', 'See the full GORUCK sale', 'chip'))].concat(['Rucks and gear', 'Shoes', 'Clothes'].reduce(function (o, g) { var G = L.filter(function (x) { return x.g === g; }); return G.length ? o.concat([head(g), grid(G, t0, 'g' + g, 60)]) : o; }, []));
   }
   // 12/27 "Relook at deals tab UI design": five groups instead of sixteen tabs, Today is one short page with the picks on top, and an item is one row, not a tall card.
-  var GROUPS = [['today', 'Today', ['today']], ['shop', 'Shop', ['stores', 'clothes', 'sport', 'goruck', 'tech', 'home', 'outlet']], ['eat', 'Food, gas', ['food', 'gas']], ['save', 'Coupons', ['coupons', 'dates', 'tools']], ['out', 'Go out', ['fun', 'local', 'returns']]];
+  var GROUPS = [['today', 'Today', ['today', 'picks']], ['shop', 'Shop', ['stores', 'clothes', 'sport', 'goruck', 'tech', 'home', 'outlet']], ['eat', 'Food, gas', ['food', 'gas']], ['save', 'Coupons', ['coupons', 'dates', 'tools']], ['out', 'Go out', ['fun', 'local', 'returns']]];
   function tabName(k) { return TABS.filter(function (t) { return t[0] === k; })[0][1]; }
   function groupOf(k) { return GROUPS.filter(function (g) { return g[2].indexOf(k) >= 0; })[0] || GROUPS[0]; }
   function item(x, t0) {
@@ -576,6 +576,15 @@
   }
   function picksFor(A) { // things you buy, best saving first, no more than two of a kind or three from one shop
     var k = {}, sh = {}, seen = {}; var CL = wants().filter(function (w) { return w.done && ago(w.dd, today()) <= 60; }).map(function (w) { return toks(w.t).map(stem); }); return A.filter(function (x) { var T = toks(x.t).map(stem); return x.p && x.c !== 'list' && x.c !== 'food' && !CL.some(function (C) { return C.length && C.every(function (c) { return T.indexOf(c) >= 0; }); }) && why(x.t)[2] >= 3 && pct(x) >= 20; }).sort(function (a, b) { return score(b) - score(a); }).filter(function (x) { var w = why(x.t)[1], t = x.t.toLowerCase().slice(0, 22); if (seen[t] || (k[w] || 0) >= 2 || (sh[x.shop] || 0) >= 3) return false; seen[t] = 1; k[w] = (k[w] || 0) + 1; sh[x.shop] = (sh[x.shop] || 0) + 1; return true; }).slice(0, cols() === 6 ? 5 : 8); }
+  // 12/27 "its like reading a story novel": the best deal and tiles; the long page is behind "Picked for you"
+  function front(t0) {
+    var H = window.MANA_GLANCE; if (!LV) return [none('Loading today\u2019s deals\u2026')]; if (LV.bad) return [none('Could not load. Check the internet and open this page again.')];
+    var A = allDeals(t0), P = picksFor(A), b = P[0], g = place().home && part('gas', 3, t0), gr = g ? gasRows(g).filter(function (r) { return !r.d || ago(r.d, t0) <= 3; })[0] : null, w = wants().filter(function (x) { return !x.done; }), cd = codeGroups(t0).length + clipsNow(t0).length, l = place().home ? part('local', 8, t0) : null, ls = l ? l.L.filter(function (x) { return dayOf(x.e) >= t0; }).length : 0, nx = calRows(t0).filter(function (x) { return x.b > t0; })[0], o = function (k) { return function () { tab(k); }; }, best = A.reduce(function (n, x) { return Math.max(n, x.p ? pct(x) : 0); }, 0), hr = null;
+    if (w.length) loadItems(); if (b) { hr = H.hero({ w: 'b', k: 'Best for you today \u00b7 ' + b.shop, t: cut(b.t), s: usd(b.p) + ', ' + pct(b) + '% off' }); hr.append(E('div', 'chips dx-hc', OUT(b.u, 'Open deal', 'btn'), P.length > 1 ? M.on(E('button', 'btn', (P.length - 1) + ' more picks'), o('picks')) : null)); }
+    return [undoBar(), hr, H.grid([gr ? { i: 'gas', c: 4, l: 'Cheapest gas', v: '$' + gr.p.toFixed(2), s: gr.n + (gr.n.indexOf(gr.w) < 0 ? ', ' + gr.w : ''), on: o('gas') } : { i: 'gas', c: 4, l: 'Gas', on: o('gas') },
+      { i: 'cart', c: 1, l: 'Shop', v: 'To ' + best + '% off', s: 'Clothes, tech, home', on: o('stores') }, { i: 'food', c: 3, l: 'Food', s: 'Costco, Kroger, Indian', on: o('food') },
+      { i: 'tag', c: 5, l: 'Coupons', v: cd ? cd + ' codes' : '', on: o('coupons') }, { i: 'list', c: 2, l: 'My list', v: w.length ? w.length + (w.length === 1 ? ' item' : ' items') : '', s: w.length ? '' : 'Add what you need', on: o('tools') }, { i: 'ticket', c: 6, l: 'Go out', s: 'Movies, events, flights', on: o('fun') }, { i: 'home', c: 3, l: 'Garage sales', v: ls ? String(ls) : '', s: 'And returns shops', on: o('local') },
+      { i: 'cal', c: 1, l: 'Next big sale', v: nx ? nx.b.toLocaleDateString('en-US', { month: 'short', day: 'numeric' }) : '', s: nx ? cut(nx.n) : '', on: o('dates') }])]; }
   function todayTab(t0) {
     if (!LV) return [none('Loading today\u2019s deals\u2026')];
     var A = allDeals(t0), mine = wants().filter(function (w) { return !w.done; }), P = picksFor(A), G = codeGroups(t0), C = clipsNow(t0), s = {}, home = place().home;
@@ -691,7 +700,7 @@
   var STAT = '';
   function dealsView() {
     var t0 = today(), box = E('div', 'dx-body'), old = LV && !LV.bad && ago(LV.updated, t0); loadDeals(); loadLive();
-    var fill = function () { var B = Q.trim().length > 1 ? found(Q.trim(), t0) : TAB === 'today' ? todayTab(t0) : TAB === 'gas' ? gasBlock(t0, true) : TAB === 'coupons' ? coupons(t0) : TAB === 'fun' ? funTab(t0) : TAB === 'local' ? localTab(t0) : TAB === 'stores' ? myStores(t0) : TAB === 'returns' ? returnsTab(t0) : TAB === 'outlet' ? outlet(t0) : TAB === 'dates' ? dates(t0) : TAB === 'tools' ? myList(t0).concat([amazonBox(), E('section', 'card pad', E('b', '', 'Save a deal link'), linkForm('deals')), linkList('deals', 20)]) : dealTab(TAB, t0); if (TAB === 'food' && Q.trim().length < 2) B = groceries().concat(B); box.replaceChildren.apply(box, B.filter(Boolean)); if (STAT.charAt(0) === 'x') STAT = ''; paintSt(); };
+    var fill = function () { var B = Q.trim().length > 1 ? found(Q.trim(), t0) : TAB === 'today' ? front(t0) : TAB === 'picks' ? todayTab(t0) : TAB === 'gas' ? gasBlock(t0, true) : TAB === 'coupons' ? coupons(t0) : TAB === 'fun' ? funTab(t0) : TAB === 'local' ? localTab(t0) : TAB === 'stores' ? myStores(t0) : TAB === 'returns' ? returnsTab(t0) : TAB === 'outlet' ? outlet(t0) : TAB === 'dates' ? dates(t0) : TAB === 'tools' ? myList(t0).concat([amazonBox(), E('section', 'card pad', E('b', '', 'Save a deal link'), linkForm('deals')), linkList('deals', 20)]) : dealTab(TAB, t0); if (TAB === 'food' && Q.trim().length < 2) B = groceries().concat(B); box.replaceChildren.apply(box, B.filter(Boolean)); if (STAT.charAt(0) === 'x') STAT = ''; paintSt(); };
     var st = E('div', 'dx-st'); st.setAttribute('role', 'status');
     var q = E('input', 'dx-q'); q.type = 'search'; q.placeholder = 'Store, item or service'; q.setAttribute('aria-label', 'Search deals'); q.value = Q; q.enterKeyHint = 'search'; q.autocomplete = 'off'; q.onfocus = function () { loadItems(); loadNear(); }; q.oninput = function () { Q = q.value; SMORE = 0; clearTimeout(q.tm); q.tm = setTimeout(fill, 140); go.disabled = false; }; q.onkeydown = function (e) { if (e.key === 'Enter') { e.preventDefault(); press1(); } }; FILL = fill;
     var go = E('button', 'btn dx-sb', 'Search'); go.type = 'button'; M.on(go, function () { press1(); });
@@ -700,10 +709,10 @@
       else { var b = [FNUM.p ? FNUM.p + (FNUM.p === 1 ? ' price' : ' prices') : '', FNUM.n ? FNUM.n + (FNUM.n === 1 ? ' place' : ' places') + ' near you' : '', FNUM.o && !FNUM.p && !FNUM.n ? 'see below' : ''].filter(Boolean); t = (b.length ? '\u2705 Done: ' + b.join(', ') : 'Done: nothing found for \u201c' + s + '\u201d. Two other places to look are below') + ' \u00b7 ' + new Date().toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit' }) + (IT.bad || NR.bad ? '. Part of the list did not load; press Search to try again.' : ''); c = b.length ? 'k' : ''; }
       st.textContent = t; st.className = 'dx-st ' + c; st.hidden = !t; }
     var g0 = groupOf(TAB), press = function (x, on, k) { var b = E('button', 'chip', x); b.type = 'button'; b.setAttribute('aria-pressed', String(on && !Q)); return M.on(b, function () { tab(k); }); };
-    var nav = E('div', 'dx-navs', E('div', 'dx-gs', GROUPS.map(function (g) { return press(g[1], g === g0, g[2][0]); })), g0[2].length > 1 ? E('div', 'dx-tabs', g0[2].map(function (k) { return press(tabName(k), TAB === k, k); })) : null); fill();
+var sib = g0[2].filter(function (k) { return k !== 'today'; }), hd = TAB === 'today' ? null : window.MANA_GLANCE.head('deals', sib.length > 1 ? g0[1] : tabName(TAB)), nav = E('div', 'dx-navs', TAB !== 'today' && sib.length > 1 ? E('div', 'dx-tabs', sib.map(function (k) { return press(tabName(k), TAB === k, k); })) : null); fill();
     setTimeout(function () { var t = nav.querySelector('.dx-tabs'), on = t && t.querySelector('[aria-pressed=true]'); if (on) t.scrollLeft = on.offsetLeft - t.offsetLeft - 40; }, 0);
-    if (Q.trim().length < 2 && !place().home && /^(today|gas|food|local|returns|stores|outlet)$/.test(TAB)) box.prepend(nearStores());
-    return [nearBar(), E('div', 'dx-bar', q, go, E('span', 'dx-n', !LV ? 'Loading\u2026' : LV.bad ? 'Could not load. Check the internet.' : 'Updated ' + readOn(LV.updated, t0))), st, nav, old > 1 ? E('div', 'card pad dx-old', 'The daily update has not run since ' + shortD(dayOf(LV.updated.slice(0, 10))) + '. Prices too old to trust are hidden.') : null, box].filter(Boolean);
+    if (Q.trim().length < 2 && !place().home && /^(gas|food|local|returns|stores|outlet)$/.test(TAB)) box.prepend(nearStores());
+    return [hd, TAB === 'today' && !NEAR_OPEN && place().home ? null : nearBar(), E('div', 'dx-bar', q, go, E('span', 'dx-n', !LV ? 'Loading\u2026' : LV.bad ? 'Could not load. Check the internet.' : 'Updated ' + readOn(LV.updated, t0))), st, nav, old > 1 ? E('div', 'card pad dx-old', 'The daily update has not run since ' + shortD(dayOf(LV.updated.slice(0, 10))) + '. Prices too old to trust are hidden.') : null, box].filter(Boolean);
   }
 
   window.MANA_ADDONS = window.MANA_ADDONS || [];
@@ -713,7 +722,7 @@
     nav: function (list) { var out = list.filter(function (x) { return x[0] !== 'ideas'; }); if (!out.some(function (x) { return x[0] === 'deals'; })) { var at = out.map(function (x) { return x[0]; }).indexOf('tools'); out.splice(at < 0 ? out.length : at + 1, 0, ['deals', 'Deals']); } return out; },
     open: function (v) { if (v === 'link') { openLink(); return true; } return false; },
     init: function (m) {
-      M = m; css();
+      M = m; css(); if (window.MANA_GLANCE) window.MANA_GLANCE.reset('deals', function () { TAB = 'today'; Q = ''; });
       if (!M.P.deals) M.P.deals = 'M3 12V4a1 1 0 0 1 1-1h8l9 9-9 9zM8 8.5a1.5 1.5 0 1 0 0-.01';
       if (!M.P.link) M.P.link = 'M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1';
       oldTools = M.V.tools; oldIdeas = M.V.ideas;

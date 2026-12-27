@@ -3,7 +3,7 @@
    Anything about a family is read when the page opens, from the owner's own private notes. None of it is in this file. */
 (function () {
   'use strict';
-  var VER = 'immig-1.0 (2026-12-23)', X = window.MANA_IMMIG_DATA, M, J = null, VI = {}, AU = null, tab = 'now', step = 0, ask = 'h1b', filt = '', more = false, asked = false, PRE = 'Immigration: ', HERE = 'https://vamshijogim.github.io/mana-illu/';
+  var VER = 'immig-2.0 (2026-12-27)', X = window.MANA_IMMIG_DATA, M, J = null, VI = {}, AU = null, step = 0, ask = 'h1b', filt = '', more = false, asked = false, PRE = 'Immigration: ', HERE = 'https://vamshijogim.github.io/mana-illu/';
   var SVGN = 'http://www.w3.org/2000/svg';
   function E() { return M.el.apply(null, arguments); }
   function wide() { try { return matchMedia('(min-width:600px)').matches; } catch (e) { return innerWidth >= 600; } }
@@ -45,9 +45,10 @@
     return m ? { d: up ? up[1] : '', L: m[1].split('\n').map(function (l) { return l.replace(/^-\s*/, ''); }).filter(function (l) { return l && !/^(STALE|IN MASTER ONLY|Security)/.test(l); }) } : null;
   }
   function us(s) { var m = /(\d{1,2})\/(\d{1,2})\/(\d{4})/.exec(s || ''); return m ? new Date(+m[3], m[1] - 1, +m[2], 12) : null; }
-  function queue() { // the wait: where the line is, where we stand
+  function queue(short) { // the wait: where the line is, where we stand
     var N = notes(), t = N ? N.L.join('\n') : '', pd = t.match(/EB-(\d)\w? priority date (\d{1,2}\/\d{1,2}\/\d{4})/), mine = us(pd && pd[2]), cat = 'eb' + (pd ? pd[1] : 1), fil = us((t.match(/Filing (\d{1,2}\/\d{1,2}\/\d{4})/) || [])[1]), e = J && J.india, fin = e && e[cat] ? dt(e[cat]) : null;
     if (!fin) return null;
+    if (short) { var c0 = J && J.chart; return { cur: mine && ((c0 && c0.use === 'filing' ? fil : fin) || fin) > mine, at: c0 && c0.use === 'filing' && fil ? fil : fin, mine: mine }; }
     var a = +fin, z = +(mine || fil || fin), pad = Math.max((z - a) * 0.1, 40 * 864e5), lo = a - pad, hi = z + pad, x = function (d) { return Math.round(24 + 272 * (d - lo) / (hi - lo)); };
     var pin = function (d, c, up, lab) { var X0 = x(d), an = X0 < 80 ? 'start' : X0 > 240 ? 'end' : 'middle', tx = an === 'start' ? X0 - 8 : an === 'end' ? X0 + 8 : X0; return '<circle cx="' + X0 + '" cy="75" r="9" fill="' + c + '" stroke="' + C + '" stroke-width="3"/><path d="M' + X0 + ' ' + (up ? '64V52' : '86V98') + '" stroke="' + c + '" stroke-width="2"/><text x="' + tx + '" y="' + (up ? 30 : 112) + '" text-anchor="' + an + '" font-size="12" fill="' + T + '" font-weight="700">' + lab + '</text><text x="' + tx + '" y="' + (up ? 45 : 127) + '" text-anchor="' + an + '" font-size="12" fill="' + T + '">' + nice(d) + '</text>'; };
     var s = '<path d="M20 75h280" stroke="' + L + '" stroke-width="10" stroke-linecap="round"/><path class="im-ln" d="M20 75H' + x(fin) + '" stroke="' + G + '" stroke-width="10" stroke-linecap="round"/>' + (fil ? '<path class="im-ln b" d="M' + x(fin) + ' 75H' + x(fil) + '" stroke="' + O + '" stroke-width="10"/>' : '') + pin(fin, G, 1, 'Approved now') + (fil ? pin(fil, O, 0, 'May file now') : '') + (mine ? pin(mine, B, 1, 'You') + '<circle class="im-ping" cx="' + x(mine) + '" cy="75" r="9" fill="none" stroke="' + B + '" stroke-width="3"/>' : '');
@@ -89,9 +90,9 @@
       mine.map(function (a) { var c = ans.filter(function (k) { return k.q === a.q; })[0]; return E('div', 'im-u', E('b', '', a.q.slice(PRE.length)), c ? E('p', 'im-you', c.a) : E('span', 'mu', 'Waiting for an answer' + (a.at ? ' \u00b7 added ' + nice(new Date(a.at), 0) : ''))); }),
       ans.filter(function (c) { return !mine.some(function (a) { return a.q === c.q; }); }).map(function (c) { return E('div', 'im-u', E('b', '', c.q.slice(PRE.length)), E('p', 'im-you', c.a)); }));
   }
-  function dates() {
+  function dates(next) {
     var t = new Date(); t.setHours(0, 0, 0, 0); var src = []; Object.keys(M.D || {}).forEach(function (k) { if (Array.isArray(M.D[k])) M.D[k].forEach(function (x) { if (x && x.g === 'Immigration' && /^\d{4}-/.test(x.d || '')) src.push(x); }); });
-    src = src.filter(function (x) { return dt(x.d) >= t; }).sort(function (a, b) { return a.d < b.d ? -1 : 1; }); if (!src.length) return null;
+    src = src.filter(function (x) { return dt(x.d) >= t; }).sort(function (a, b) { return a.d < b.d ? -1 : 1; }); if (next) return src[0]; if (!src.length) return null;
     return E('section', 'card pad', E('b', 'im-h', 'Your dates'), E('div', 'im-tl', src.slice(0, 9).map(function (x) { var n = Math.floor((dt(x.d) - t) / 864e5); /* dt() is noon, t is midnight */ return E('div', '', E('i'), E('b', '', nice(dt(x.d))), E('span', 'mu', n < 1 ? 'today' : n === 1 ? 'tomorrow' : n < 60 ? 'in ' + n + ' days' : n < 700 ? 'in ' + Math.round(n / 30.4) + ' months' : 'in ' + (n / 365).toFixed(1) + ' years'), E('p', '', x.t)); })));
   }
   function mine() { var N = notes(); if (!N) return M.cloud ? E('section', 'card pad', E('b', 'im-h', 'Your notes'), E('p', 'mu', 'Reading your notes\u2026')) : null;
@@ -116,7 +117,7 @@
     var c = E('button', 'btn', 'Copy the questions'); M.on(c, function () { var ok = function () { c.textContent = 'Copied'; setTimeout(function () { c.textContent = 'Copy the questions'; }, 2000); }, old = function () { var t = E('textarea'); t.value = copy; document.body.append(t); t.select(); try { document.execCommand('copy'); ok(); } catch (e) { M.say('Could not copy.'); } t.remove(); }; if (navigator.clipboard) navigator.clipboard.writeText(copy).then(ok, old); else old(); });
     return [E('section', 'card pad', E('b', 'im-h', 'What is changing?'), E('div', 'im-f w', X.asks.map(function (x) { var b = E('button', 'chip' + (x.id === ask ? ' on' : ''), x.n); b.type = 'button'; b.setAttribute('aria-pressed', x.id === ask); return M.on(b, function () { hush(); keep(function () { ask = x.id; }); }); }))),
       E('section', 'card pad', E('h3', 'im-t', a.n), E('p', '', a.y), E('p', 'im-no', a.no), E('p', 'im-you', E('b', '', 'Who to ask: '), a.who), E('div', 'chips', listen(askSay(a))),
-        E('b', 'im-s', 'Questions to ask'), E('ol', '', a.q.map(function (q) { return E('li', '', q); })), E('b', 'im-s', 'Bring or send'), E('ul', '', a.b.map(function (q) { return E('li', '', q); })), E('div', 'im-nx', c, M.on(E('button', 'btn s', 'See lawyers'), function () { keep(function () { tab = 'law'; }); scrollTo(0, 0); })))];
+        E('b', 'im-s', 'Questions to ask'), E('ol', '', a.q.map(function (q) { return E('li', '', q); })), E('b', 'im-s', 'Bring or send'), E('ul', '', a.b.map(function (q) { return E('li', '', q); })), E('div', 'im-nx', c, M.on(E('button', 'btn s', 'See lawyers'), function () { window.MANA_GLANCE.open('immig', 'law'); })))];
   }
   function score(x) { // 100 points, the same rule for everyone; what was not found counts zero
     var r = x.st ? 30 * Math.max(0, Math.min(1, (x.st - 3.5) / 1.5)) * (x.nr ? Math.min(1, Math.log(x.nr + 1) / Math.log(200)) : 0.4) * (x.own ? 0.5 : 1) : 0;
@@ -138,21 +139,26 @@
     var all = X.law.slice().sort(function (a, b) { return score(b) - score(a); });
     var F = [['all', 'All', function () { return true; }], ['near', 'Near you', function (x) { return x.near; }], ['far', 'By phone or video', function (x) { return !x.near; }], ['price', 'Price known', function (x) { return x.pp; }]];
     var pick = F.filter(function (f) { return f[0] === LW; })[0];
-    return [E('section', 'card pad', E('b', 'im-h', 'How the order is made'), X.how.map(function (t) { return E('p', '', t); }), E('div', 'chips', listen(X.how.join(' ')))),
+    return [
       E('div', 'im-f', F.map(function (f) { var b = E('button', 'chip' + (f[0] === LW ? ' on' : ''), f[1] + ' (' + all.filter(f[2]).length + ')'); b.type = 'button'; b.setAttribute('aria-pressed', f[0] === LW); return M.on(b, function () { hush(); LW = f[0]; keep(function () {}); }); })),
-      E('div', 'im-g', all.map(function (x, i) { return pick[2](x) ? law(x, i) : null; })), LW === 'all' ? M.h2('The company\u2019s own firm') : null, LW === 'all' ? E('div', 'im-g', X.firm.map(law)) : null]; }
+      E('div', 'im-g', all.map(function (x, i) { return pick[2](x) ? law(x, i) : null; })), LW === 'all' ? M.h2('The company\u2019s own firm') : null, LW === 'all' ? E('div', 'im-g', X.firm.map(law)) : null, E('details', 'card pad', E('summary', '', 'How the order is made'), X.how.map(function (t) { return E('p', '', t); }), E('div', 'chips', listen(X.how.join(' '))))]; }
 
   function view() {
     hush(); if (!M.S.jobs && M.cloud && !asked) { asked = true; M.api('jobs', undefined, function (j) { if (j && !j.err) { M.S.jobs = j; if (M.view() === 'immig') again(); } }, function () {}); }
-    var T0 = [['now', 'Today'], ['h1b', 'Change to H-1B'], ['ask', 'Ask first'], ['law', 'Lawyers'], ['off', 'Official pages']];
-    var bar = E('div', 'im-tabs', T0.map(function (x) { var b = E('button', tab === x[0] ? 'on' : '', x[1]); b.type = 'button'; b.setAttribute('aria-pressed', tab === x[0]); return M.on(b, function () { hush(); tab = x[0]; M.draw(); scrollTo(0, 0); }); })), k;
-    if (tab === 'now') k = [window.MANA_STAGE ? MANA_STAGE.immBlock(page) : null, E('div', 'im-2', E('div', '', queue(), forUs(), news()), E('div', '', check(), dates(), mine()))];
-    else if (tab === 'h1b') { var h = h1b(); k = [h[0], E('div', 'im-2', E('div', '', h[1], h[2]), E('div', '', h[3], h[4]))]; }
-    else if (tab === 'ask') k = [E('div', 'im-2 a', askTab())];
-    else if (tab === 'law') k = lawTab();
-    else k = [guide(J && J.pages || [], 'Official pages'), J ? null : news()];
-    setTimeout(function () { var o = document.querySelector('.im-tabs .on'); if (o && o.scrollIntoView) { var p = o.parentNode; p.scrollLeft = o.offsetLeft - p.clientWidth / 2 + o.offsetWidth / 2; } }, 0);
-    return [E('p', 'mu im-lead', 'General facts to prepare you for the lawyer. This is not legal advice.'), bar].concat(k);
+    // 12/27 "its like reading a story novel": one answer and tiles. Each part opens on its own.
+    var H = window.MANA_GLANCE, at = H.at('immig'), lead = E('p', 'mu im-lead', 'General facts to prepare you for the lawyer. Not legal advice.'), o = function (k) { return function () { hush(); H.open('immig', k); }; };
+    var D = { line: ['Green card line', function () { return [queue() || E('section', 'card pad', E('p', '', 'The line date could not be read. Try again later.'))]; }], dates: ['Your dates', function () { return [dates(), mine()]; }], us: ['For your family', function () { return [forUs()]; }], news: ['Rule news', function () { return [news(), J ? guide(J.pages || [], 'Official pages') : null]; }], steps: ['Your steps', function () { return [window.MANA_STAGE ? MANA_STAGE.immBlock(page) : null]; }], ask: ['Ask first', function () { return [E('div', 'im-2 a', askTab())]; }], law: ['Lawyers', lawTab], h1b: ['Change to H-1B', function () { var h = h1b(); return [h[0], E('div', 'im-2', E('div', '', h[1], h[2]), E('div', '', h[3], h[4]))]; }], check: ['Your questions', function () { return [check()]; }], };
+    if (D[at]) return [H.head('immig', D[at][0])].concat(D[at][1](), [lead]).filter(Boolean);
+    var q = queue(1), nd = dates(1), F = Array.isArray(M.S.imm) ? M.S.imm : [], nw = J ? J.news.filter(function (x) { return Date.now() - dt(x.d) < 7 * 864e5; }).length : 0, st = window.MANA_STAGE && MANA_STAGE.stage(), dd = nd ? Math.round((dt(nd.d) - new Date().setHours(12, 0, 0, 0)) / 864e5) : 0;
+    return [H.hero(q && q.cur ? { w: 'r', k: 'Green card line', t: 'Your date is current', s: 'Call the lawyer today.', on: o('line') } : { w: q ? 'g' : 'b', k: 'Green card', t: q ? 'Nothing to file this month' : 'Checking the line\u2026', s: q ? 'Line: ' + nice(q.at) + (q.mine ? '. You: ' + nice(q.mine) + '.' : '.') : '', on: o('line') }),
+      H.grid([nd ? { i: 'cal', c: 4, l: 'Next date', v: nice(dt(nd.d)), s: dd < 1 ? 'today' : dd < 60 ? 'in ' + dd + ' days' : 'in ' + Math.round(dd / 30.4) + ' months', w: dd <= 14 ? 'a' : '', on: o('dates') } : { i: 'cal', c: 4, l: 'Dates and notes', on: o('dates') },
+        F.length ? { i: 'people', c: 1, l: 'For your family', v: String(F.length), s: F.length === 1 ? 'rule to know' : 'rules to know', on: o('us') } : null,
+        { i: 'bell', c: 2, l: 'Rule news', v: J ? nw ? nw + ' new' : 'None new' : '\u2026', s: 'this week', on: o('news') },
+        { i: 'steps', c: 3, l: 'Your steps', v: st ? st.s.length + ' steps' : 'Choose', on: o('steps') },
+        { i: 'ask', c: 5, l: 'Ask first', s: 'Job, travel, move', on: o('ask') },
+        { i: 'case', c: 6, l: 'Lawyers', s: 'Best rated on top', on: o('law') },
+        { i: 'swap', c: 7, l: 'Change to H-1B', on: o('h1b') },
+        { i: 'chat', c: 1, l: 'Your questions', on: o('check') }]), E('p', 'gl-n', 'General facts, not legal advice.')];
   }
   function again() { var a = document.activeElement; if (a && a.id === 'imq' && a.value) return; keep(function () {}); }
   function card() { var n = (Array.isArray(M.S.imm) ? M.S.imm : [])[0], b = E('button', 'card pad im-card', E('i', '', M.ico('immig')), E('span', '', E('b', '', 'Immigration'), E('small', '', n ? String(n.t) : 'News, H-1B steps, lawyers and your dates'))); b.type = 'button'; return M.on(b, function () { M.go('immig'); }); }
