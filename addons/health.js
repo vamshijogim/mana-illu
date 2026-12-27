@@ -14,6 +14,7 @@
     var c = E('div', 'card pad hr-ask', E('h2', 'hr-t', 'Fix a health problem'), l, E('div', 'chips hr-b', QUICK.map(function (x) { var b = E('button', 'chip', x[0]); b.type = 'button'; return M.on(b, function () { open('', x[1]); }); })), f, E('div', 'mu hr-p', a ? 'In your food plan now: ' + a.t + '.' : 'You get the steps, warning signs, food, what to buy, and doctors if you want one. It stays on this device.'), E('div', 'chips hr-b', M.on(E('button', 'chip', a ? 'Open my problem' : 'See all problems'), function () { open(a ? a.id : ''); })));
     c.id = 'vhCard'; return c;
   }
+  window.MANA_FIX = { open: open, active: function () { return window.VFHELP && window.VFHELP.active(); } };
   (window.MANA_ADDONS = window.MANA_ADDONS || []).push({ id: 'health', ver: 'health-1.2 (2026-12-24)', init: function (m) {
     M = m; var old = M.V.health;
     if (old) M.V.health = function () { var r = old.apply(this, arguments); try { r = Array.isArray(r) ? r.slice() : [r]; r.unshift(card()); tool().catch(function () {}); } catch (e) { console.log('Mana health', e); } return r; };

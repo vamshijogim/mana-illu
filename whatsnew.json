@@ -2,6 +2,30 @@
  "app": "Mana Illu",
  "items": [
   {
+   "id": "jy-front",
+   "d": "2026-12-27",
+   "t": "Horoscope on one screen",
+   "w": "One verdict on top, best time and Rahu Kalam as tiles. Tap a tile for the rest.",
+   "go": "jy",
+   "kids": "no: personal to one birth chart; the girls have no horoscope page"
+  },
+  {
+   "id": "health-front",
+   "d": "2026-12-27",
+   "t": "Health on one screen",
+   "w": "Your latest numbers as tiles, and one box for what is bothering you.",
+   "go": "health",
+   "kids": "no: adult labs and medicines"
+  },
+  {
+   "id": "food-front",
+   "d": "2026-12-27",
+   "t": "Food plan on one screen",
+   "w": "Today's three meals first. The week, shopping and new dishes are one tap away.",
+   "go": "food",
+   "kids": "yes: Gunateja's food page; the girls see their own meal cards"
+  },
+  {
    "id": "mi-glance1",
    "d": "2026-12-27",
    "t": "Money in five seconds",

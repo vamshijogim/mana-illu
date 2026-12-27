@@ -18,9 +18,7 @@
     return F;
   }
   function foodView() {
-    var bar = E('div', 'snbar', E('span', 'mu', 'What to cook, how to make it and what to buy. Send any of it to the family.'),
-      M.out(new URL(PAGE, location.href).href, 'Open full screen', 'chip', 'share'));
-    return [bar, frame()]; // the food page sets its own height, so there is one scrollbar
+    return [frame()]; // the food page sets its own height, so there is one scrollbar
   }
   function healthCard() {
     return E('div', 'card pad mxfoodcard', E('b', '', 'Food plan'),

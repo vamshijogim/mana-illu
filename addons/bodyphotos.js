@@ -9,7 +9,7 @@
    If the card is not found, or this browser cannot keep photos, the old OneDrive link stays as it was. */
 (function () {
   'use strict';
-  var VER = 'bodyphotos-3.1 (2026-12-27)', LINK = 'a[href*="22d05647997d4868"]', POSES = ['Front', 'Side', 'Back'], WEEK = 6 * 864e5;
+  var VER = 'bodyphotos-3.2 (2026-12-27)', LINK = 'a[href*="22d05647997d4868"]', POSES = ['Front', 'Side', 'Back'], WEEK = 6 * 864e5;
   function E(t, c) { var e = document.createElement(t); if (c) e.className = c; for (var i = 2; i < arguments.length; i++) { var x = arguments[i]; if (x != null) e.append(x); } return e; }
   function day() { var n = new Date(); return n.getFullYear() + '-' + ('0' + (n.getMonth() + 1)).slice(-2) + '-' + ('0' + n.getDate()).slice(-2); }
   function db() { return new Promise(function (ok, no) { try { var r = indexedDB.open('vamfitPhotos', 1);
@@ -66,6 +66,9 @@
   var UP = {}, rec, box = null, chg, msg, slots, send, steps, see, SHOW = false, CUR = {}, URLS = [], SHARING = false, AUTO = false, RELAY = false, BUSY = false, note;
   function say(t) { msg.textContent = t; }
   function todo() { return POSES.map(function (p) { return CUR[p]; }).filter(function (r) { return r && (AUTO ? !r.od && !r.dir : !r.sent); }); }
+  // 3.2 (12/27, "where is the enter button"): one place for his numbers, VamFit's check-in; it says what was saved and what changed. The old waist row here is hidden.
+  function nums() { try { var L = JSON.parse(localStorage.getItem('bodyLog') || '[]'), x = L[L.length - 1]; return x && x.waist && Date.now() - x.t < WEEK ? x : null; } catch (e) { return null; } }
+  function go(t, done) { var a = E('a', done ? 'chip' : 'btn bp-go', t); a.href = '/vamfit/#checkin'; a.style.cssText = 'display:inline-flex;align-items:center;min-height:44px;margin-top:8px;text-decoration:none' + (done ? '' : ';background:#0a7a43;color:#fff;font-weight:600;width:auto;padding:0 18px'); return a; }
   function paint() {
     URLS.forEach(function (u) { URL.revokeObjectURL(u); }); URLS = [];
     slots.replaceChildren.apply(slots, POSES.map(function (p) {
@@ -76,10 +79,10 @@
       l.append(E('b', '', p), E('span', 'bp-n', r ? (todo().indexOf(r) < 0 ? 'Saved \u2713' : 'Ready') + ' \u00b7 ' + (PC ? 'replace' : 'retake') : PC ? 'Click or drop a photo' : 'Tap to add')); return l; }));
     var got = POSES.filter(function (p) { return CUR[p]; }), n = todo().length, need = ['Front', 'Side'].filter(function (p) { return !CUR[p]; });
     see.hidden = !got.length; see.textContent = SHOW ? 'Hide photos' : 'Show photos';
-    var S = [[!need.length, 'Photos', got.length ? got.join(', ') + ' added' + (need.length ? '. Still to add: ' + need.join(', ').toLowerCase() : '') : (PC ? 'Drop them on the boxes, or click a box' : 'Tap the boxes') + ': front and side. Back is optional'],
+    var num = nums(), S = [[!need.length, 'Photos', got.length ? got.join(', ') + ' added' + (need.length ? '. Still to add: ' + need.join(', ').toLowerCase() : '') : (PC ? 'Drop them on the boxes, or click a box' : 'Tap the boxes') + ': front and side. Back is optional'],
       [got.length > 0 && !n, 'Copy in OneDrive', !got.length ? 'After you add photos' : n ? (AUTO ? 'Saving by itself\u2026' : (PC ? 'Click' : 'Tap') + ' Save to OneDrive') : got.every(function (p) { return CUR[p].od; }) ? (RELAY ? 'Sent. Your laptop puts them in 07. Body-Check when Mana Illu is open there' : 'Saved by itself') : got.every(function (p) { return CUR[p].dir; }) ? 'Saved in the folder ' + CUR[got[0]].dir : 'Sent from this ' + (PC ? 'laptop' : 'phone')],
-      [false, 'Waist and numbers', 'Save your waist below, then open VamFit \u203a Sunday body check. That is what updates your plan']], nx = 0; while (nx < 2 && S[nx][0]) nx++;
-    steps.replaceChildren.apply(steps, S.map(function (x, i) { return E('li', '', E('span', '', x[0] ? '\u2705' : i === nx ? '\ud83d\udc49' : '\u26aa'), E('div', '', E('b', '', x[1] + (!x[0] && i === nx ? ' \u00b7 next' : '')), E('div', 'mu', x[2]))); }));
+      num ? [true, 'Your numbers', 'Waist ' + num.waist + ' in, saved ' + num.d, 'See what changed'] : [false, 'Your numbers', 'These change your exercise and food', 'Enter my numbers']], nx = 0; while (nx < 3 && S[nx][0]) nx++;
+    steps.replaceChildren.apply(steps, S.map(function (x, i) { return E('li', '', E('span', '', x[0] ? '\u2705' : i === nx ? '\ud83d\udc49' : '\u26aa'), E('div', '', E('b', '', x[1] + (!x[0] && i === nx ? ' \u00b7 next' : '')), E('div', 'mu', x[2]), x[3] ? go(x[3], x[0]) : null)); }));
     proof(); send.hidden = !n || AUTO; chg.hidden = !DIR || AUTO; note.textContent = AUTO ? 'You only upload. They go by themselves to ' + WHERE + '.' : CANDIR ? (DIR ? 'Saves straight into the folder \u201c' + DIR.name + '\u201d on this laptop.' : 'First time only: pick this folder: ' + WHERE + '. After that, one click saves.') : PC ? 'This browser downloads the photos; drag them into 07. Body-Check in OneDrive. In Chrome or Edge they save straight into the folder.' : 'Saving opens the share sheet: pick ' + WHERE + '.'; send.textContent = 'Save ' + (n === 1 ? '1 photo' : n + ' photos') + ' to OneDrive';
   }
   // 3.1 (12/27, "there is no confirmation on if the photo i uploaded is in the app"): one line per photo: when it was added, its size, and where it is now
@@ -140,7 +143,7 @@
     var card = a.closest('section'), row = a.closest('.chips') || a; if (!card) return;
     if (!box) build(a.href);
     var p = card.querySelector('p.mu'); if (p && /OneDrive app tap/.test(p.textContent)) p.remove();
-    row.replaceWith(box);
+    row.replaceWith(box); var w = card.querySelector('.phrow'); if (w) { w.hidden = true; w.style.display = 'none'; [].forEach.call(card.children, function (x) { if (x.textContent === 'Save waist') x.style.display = 'none'; }); }
   }
   function css() { var s = E('style'); s.textContent = '.bp{margin:8px 0 14px}.bp-g{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:10px 0}.bp-s{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:112px;padding:8px 4px;border:1.5px dashed currentColor;border-radius:14px;cursor:pointer;text-align:center;overflow:hidden}.bp-s.has{border-style:solid}.bp-s input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer;margin:0;padding:0}.bp-s:focus-within{outline:3px solid #0a84ff;outline-offset:2px}.bp-s img{width:100%;height:96px;object-fit:cover;border-radius:9px}.bp-rc{display:grid;gap:8px;margin:10px 0}.bp-rc[hidden]{display:none}.bp-r{display:grid;gap:2px;border:1px solid var(--ln,#d2d2d7);border-left:4px solid #15803d;border-radius:12px;padding:10px 12px;line-height:1.4}.bp-r.w{border-left-color:#b45309}.bp-r.x{border-left-color:#b91c1c}.bp-r .chip{justify-self:start;min-height:44px;margin-top:6px}.bp-st{list-style:none;margin:10px 0;padding:0}.bp-st li{display:flex;gap:10px;padding:5px 0}.bp-i{font-size:26px;line-height:1.2}.bp-n{font-size:12px;opacity:.75}.bp-go{width:100%;min-height:48px}.bp-go[hidden],.bp-home[hidden]{display:none}.bp-home{border-left:4px solid var(--ac)}.bp-home .btn{min-height:46px;background:#0a66c2;color:#fff}.bp .chips{margin-top:10px}.bp-2{display:flex;flex-direction:column}.bp-l{order:2}.bp.drag .bp-s{border-color:#0a84ff;background:rgba(10,132,255,.08)}@media(min-width:900px){.bp-l{order:0}.bp-2{display:grid;grid-template-columns:minmax(260px,1fr) minmax(420px,1.6fr);gap:8px 32px;align-items:start}.bp-s{min-height:170px}.bp-s:hover{background:rgba(127,127,127,.08)}.bp-s img{height:132px}.bp-go{width:auto;min-width:240px}}'; document.head.append(s); }
   window.MANA_ADDONS = window.MANA_ADDONS || [];
