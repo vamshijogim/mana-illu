@@ -2,11 +2,19 @@
  "app": "Mana Illu",
  "items": [
   {
+   "id": "mi-adv1",
+   "d": "2026-12-26",
+   "t": "Advice, in Money",
+   "w": "Money, Advice shows what to pay first, where to stop or spend less with the saving in dollars a year, and where the next dollar goes. It is worked out in the app from your own accounts.",
+   "go": "money",
+   "kids": "no: money is for the parents only"
+  },
+  {
    "id": "mi-fin1",
    "d": "2026-12-26",
-   "t": "Money and Tax show only current numbers",
-   "w": "Both tabs are hidden while there are no current bank numbers. To bring them back: Tools, Money and Tax, Bring in my bank numbers. Then Claude reads your linked banks and you paste the answer.",
-   "go": "tools",
+   "t": "Money and Tax read your banks by themselves",
+   "w": "Balances, bills, spending and tax figures now come from your linked banks a few times a day. Nothing to paste.",
+   "go": "money",
    "kids": "no: money and tax are for grown-ups only"
   },
   {
