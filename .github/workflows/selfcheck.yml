@@ -21,8 +21,8 @@ jobs:
           TOKEN: ${{ github.token }}
         run: |
           mkdir w && cd w
-          for r in vamfit learn-hub vibha jeevika; do git clone -q --depth 1 "https://github.com/${GITHUB_REPOSITORY_OWNER}/$r.git"; done
           git clone -q --depth 1 "https://x-access-token:${TOKEN}@github.com/${GITHUB_REPOSITORY}.git" mana-illu
+          for r in $(python3 -c 'import json;print(" ".join(a["id"] for a in json.load(open("mana-illu/tools/apps.json"))["apps"] if a["id"]!="mana-illu"))'); do git clone -q --depth 1 "https://github.com/${GITHUB_REPOSITORY_OWNER}/$r.git" || true; done
           if [ "${{ github.event_name }}" = "schedule" ] && [ "$(python3 -c 'import json;print(json.load(open("mana-illu/health.json"))["at"][:10])' 2>/dev/null)" = "$(date -u +%F)" ]; then echo "checked today"; exit 0; fi
           npm init -y >/dev/null && npm i --silent playwright && npx playwright install --with-deps chromium >/dev/null
           NODE_PATH=$PWD/node_modules node mana-illu/tools/daily_check.mjs

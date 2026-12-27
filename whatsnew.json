@@ -2,6 +2,14 @@
  "app": "Mana Illu",
  "items": [
   {
+   "id": "mi-upgrade",
+   "d": "2026-12-27",
+   "t": "Automatic upgrades",
+   "w": "Every app is tested and upgraded every three days, and goes back by itself if something breaks. See Tools, What runs by itself.",
+   "go": "auto",
+   "kids": "both girls apps are upgraded the same way; nothing to see in them"
+  },
+  {
    "id": "mi-deals7",
    "d": "2026-12-27",
    "t": "Deals search finds places and monthly plans",

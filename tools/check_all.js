@@ -10,6 +10,7 @@ const ROOT = path.resolve(__dirname, '../..'), LIVE = 'https://vamshijogim.githu
 const APPS = { food: '/mana-illu/food/', poker: '/mana-illu/poker/', vamfit: '/vamfit/', notes: '/learn-hub/', vibha: '/vibha/', jeevika: '/jeevika/', gunateja: '/learn-hub/gunateja/#books' };
 // The hub's own page is private and not in this folder. With a private copy: HUB_PAGE=/path/page.html VIEW=deals node tools/check_all.js hub phone (never put that file in a repository)
 // Big apps can be split: SHARD=1/4 takes every fourth button of the first screen and all that opens from it.
+try { for (const a of require('./apps.json').apps) if (a.auto && /^[\w.-]+$/.test(a.id)) APPS[a.id] = a.url; } catch (e) {} // apps found later (tools/apps.json)
 if (process.env.HUB_PAGE) APPS.hub = '/mana-illu/index.html';
 const VIEW = process.env.VIEW || '', [PART, PARTS] = (process.env.SHARD || '1/1').split('/').map(Number);
 const SEED = { vibha: { 'vibha.v6': '{}' }, jeevika: { arc1: '{"name":"Test"}' }, hub: { 'mana.k': 'K'.repeat(43) } }; // a device already in use, so the app itself opens
@@ -29,7 +30,7 @@ const srv = http.createServer((q, r) => { const f = file(q.url.split('?')[0]); i
 srv.listen(0, async () => {
   const U = app === 'hub' ? LIVE : 'http://localhost:' + srv.address().port, /* the hub page carries its own address */ bad = new Map(), fail = (w, d) => { const k = w + ': ' + d; bad.set(k, (bad.get(k) || 0) + 1); }, end = Date.now() + SECS * 1000;
   const b = await chromium.launch(); let pressed = 0, all = 0, lost = 0;
-  const o = size === 'phone' ? { ...devices['iPhone 13'], defaultBrowserType: undefined } : { viewport: { width: 1440, height: 800 } };
+  const o = size === 'phone' ? { ...devices['iPhone 13'], defaultBrowserType: undefined } : size === 'tablet' ? { viewport: { width: 800, height: 1280 }, hasTouch: true, isMobile: true, deviceScaleFactor: 1.5, userAgent: 'Mozilla/5.0 (Linux; Android 15; SM-X230) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.0.0 Safari/537.36' } : { viewport: { width: 1440, height: 800 } };
   const c = await b.newContext({ ...o, serviceWorkers: 'block', timezoneId: 'America/Chicago' }); c.setDefaultTimeout(1500);
   await c.route('**/*', async r => { const u = new URL(r.request().url()); if (u.origin === U && app !== 'hub') return r.continue();
     if (u.origin === LIVE) { const f = file(u.pathname); if (!fs.existsSync(f)) { if (!/jeevika-opps\.json/.test(f)) fail('missing file', u.pathname); return r.fulfill({ status: 404 }); } return r.fulfill({ path: f, contentType: TYPE[f.split('.').pop()] || 'application/octet-stream', headers: { 'access-control-allow-origin': '*' } }); }
