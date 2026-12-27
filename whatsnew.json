@@ -4,9 +4,9 @@
   {
    "id": "mi-fin1",
    "d": "2026-12-26",
-   "t": "Money and Tax, rebuilt",
-   "w": "Money now has Overview, Spending, Bills, Plan and FSA. Tap 1. Ask Claude, copy the answer, tap 2. Paste the answer: balances, cards, bills and spending are filled in from your linked banks. Tax shows what to get now, what comes later and by which date.",
-   "go": "money",
+   "t": "Money and Tax show only current numbers",
+   "w": "Both tabs are hidden while there are no current bank numbers. To bring them back: Tools, Money and Tax, Bring in my bank numbers. Then Claude reads your linked banks and you paste the answer.",
+   "go": "tools",
    "kids": "no: money and tax are for grown-ups only"
   },
   {
