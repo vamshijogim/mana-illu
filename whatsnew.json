@@ -2,6 +2,14 @@
  "app": "Mana Illu",
  "items": [
   {
+   "id": "mi-dev2",
+   "d": "2026-12-27",
+   "t": "Every family device, by name",
+   "w": "Tools, Family devices: your own and the family’s devices, with name, model and last use. Removing one needs a name and a tick first.",
+   "go": "devices",
+   "kids": "no: only the parent sees and manages the device list; the girls apps report their device by themselves"
+  },
+  {
    "id": "mi-upgrade",
    "d": "2026-12-27",
    "t": "Automatic upgrades",

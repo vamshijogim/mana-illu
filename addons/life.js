@@ -17,6 +17,7 @@
       if (t !== JSON.stringify(LIFE.merge(far, []))) M.save(); if (ch && LF && !LF.busy()) LF.paint(); if (again) { again = false; go(); } };
     if (!M.cloud) return end(S.edits.life);
     M.api('load', undefined, function (r) { var far = {}; try { far = JSON.parse(r && r.edits || '{}') || {}; } catch (e) {} if (!far.done && !far.add) { busy = false; return; } end(far.life); }, function () { busy = false; }); }
+  window.MANA_LIFE = { get: get, put: put, ready: function () { return !!(M && ready()); } }; // the device list keeps his own devices here
   function E() { return M.el.apply(null, arguments); }
   function B(t, f, c) { var b = E('button', c || 'btn', t); b.type = 'button'; return M.on(b, f); }
   // My week also reads the notes: what was ticked, and what has a day in the next seven
