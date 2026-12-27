@@ -2,6 +2,22 @@
  "app": "Mana Illu",
  "items": [
   {
+   "id": "jy-dates",
+   "d": "2026-12-27",
+   "t": "Best time to: your date, your topic",
+   "w": "Pick a date and press Get my answer. Type any topic of your own and it joins the list.",
+   "go": "jy",
+   "kids": "no: personal to one birth chart; the girls have no horoscope page"
+  },
+  {
+   "id": "mi-send",
+   "d": "2026-12-27",
+   "t": "Submit buttons everywhere",
+   "w": "Every box you type in has a button, and it says Working, then Saved with the time, or Not saved.",
+   "go": "tools",
+   "kids": "yes: every box in both girls' apps"
+  },
+  {
    "id": "jy-front",
    "d": "2026-12-27",
    "t": "Horoscope on one screen",

@@ -14,7 +14,7 @@
   function go() {
     if (!ready()) { clearTimeout(tm); tm = setTimeout(go, 1000); return; } if (busy) { again = true; return; } busy = true;
     var S = M.S, end = function (far) { busy = false; far = arr(far); var L = LIFE.merge(get(), far), t = JSON.stringify(L), ch = t !== JSON.stringify(local()); S.edits.life = L; try { localStorage.setItem(KEY, t); } catch (e) {}
-      if (t !== JSON.stringify(LIFE.merge(far, []))) M.save(); if (ch && LF && !LF.busy()) LF.paint(); if (again) { again = false; go(); } };
+      if (t !== JSON.stringify(LIFE.merge(far, []))) { window.SEND_BG = Date.now(); /* a quiet copy, not something he pressed */ M.save(); } if (ch && LF && !LF.busy()) LF.paint(); if (again) { again = false; go(); } };
     if (!M.cloud) return end(S.edits.life);
     M.api('load', undefined, function (r) { var far = {}; try { far = JSON.parse(r && r.edits || '{}') || {}; } catch (e) {} if (!far.done && !far.add) { busy = false; return; } end(far.life); }, function () { busy = false; }); }
   window.MANA_LIFE = { get: get, put: put, ready: function () { return !!(M && ready()); } }; // the device list keeps his own devices here

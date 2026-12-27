@@ -52,6 +52,11 @@ srv.listen(0, async () => {
       if (window.VFV) document.querySelectorAll('a[href*="youtube.com/results"]').forEach(e => { const q = new URL(e.href).searchParams.get('search_query').replace(/\s+/g, ' ').trim().toLowerCase(); if (see(e) && !VFV[q]) out.push(['opens a YouTube search, not a video (run vamfit/pick_videos.py all)', q]); });
       document.querySelectorAll('#wk .day').forEach(r => { if (r.querySelectorAll('a[href*="youtu"]').length < 3) out.push(['menu day without 3 video links', r.innerText.slice(0, 40)]); });
       document.querySelectorAll('#main .dx-card,#main .dx-row').forEach(c => { if (see(c) && !c.querySelector('a[href]') && c.querySelector('.dx-p,.dx-t')) out.push(['deal without a link', c.innerText.replace(/\s+/g, ' ').slice(0, 60)]); });
+      { const bt = [...document.body.innerText.matchAll(/(^|[^\w'])(null|undefined|NaN|Invalid Date|Invalid D|\[object \w+\])(?![\w'])/g)][0]; if (bt) out.push(['a broken word on the screen', document.body.innerText.slice(Math.max(0, bt.index - 30), bt.index + 40).replace(/\s+/g, ' ')]); }
+      // 12/27: every place to type has a button to send it, near it and visible
+      const okBtn = /\b(save|submit|add|go|show|search|get|check|send|find|enter|done|ok|update|apply|start|next|answer|ask|look|make|create|work|see|try|link|use|set|plan|log|join|continue|finish|test|build|compare|say|put|open|unlock|load|copy|translate|sort|count|explain|read|copied)\b|[\u2713\u2192\u203a\u2795\u23f3+]/i;
+      document.querySelectorAll('input,textarea').forEach(e => { if (!see(e) || e.disabled || e.readOnly || /^(checkbox|radio|file|range|color|hidden|button|submit)$/.test(e.type)) return; let n = e.closest('form,dialog,[role=dialog]'), hit = false; for (let q = e.parentElement, i = 0; q && q !== document.body && i < 5 && !hit; q = q.parentElement, i++) { hit = [...q.querySelectorAll('button,input[type=submit],[role=button]')].some(x => see(x) && okBtn.test(x.innerText || x.value || x.getAttribute('aria-label') || '')); if (q === n || /^(SECTION|MAIN|DETAILS)$/.test(q.tagName)) break; }
+        if (!hit) out.push(['a place to type without a button', (e.getAttribute('aria-label') || e.placeholder || (e.labels && e.labels[0] && e.labels[0].innerText) || e.id || e.name || e.className || e.type).trim().replace(/\s+/g, ' ').slice(0, 60) + ' [' + e.type + ']']); });
       return out; }, [size === 'phone'])) fail(w, d + (VIEW ? ' (after ' + at + ')' : '')); };
 
   const list = async () => p.$$eval('button,[role=button],summary', E => E.filter(e => e.offsetParent && !e.disabled).map(x => ((x.innerText || x.getAttribute('aria-label') || x.title || x.id || '').trim().replace(/\s+/g, ' ').slice(0, 50)) + '|' + (x.closest('dialog,nav,section')?.id || '')));
@@ -73,6 +78,6 @@ srv.listen(0, async () => {
     all = [...way.keys()].filter(k => !seen.has(k)).length;
   } catch (e) { fail('check stopped', e.message.split('\n')[0].slice(0, 160)); }
   console.log(`${bad.size ? 'FAIL' : all || lost ? 'part' : 'ok  '} ${app}${VIEW ? ' ' + VIEW : ''}${PARTS > 1 ? ' part ' + PART + '/' + PARTS : ''} ${size}: ${pressed} buttons pressed${all ? ', ' + all + ' more not reached in ' + SECS + ' s' : lost ? '' : ', all reached'}${lost ? ', ' + lost + ' seen but not pressed' : ''}`);
-  for (const [k, n] of [...bad].slice(0, 25)) console.log('       ' + k + (n > 1 ? ' (' + n + ' times)' : '')); if (bad.size > 25) console.log('       and ' + (bad.size - 25) + ' more');
+  for (const [k, n] of [...bad].slice(0, +process.env.MAX || 25)) console.log('       ' + k + (n > 1 ? ' (' + n + ' times)' : '')); if (bad.size > 25) console.log('       and ' + (bad.size - 25) + ' more');
   await b.close(); process.exit(bad.size ? 1 : 0);
 });
