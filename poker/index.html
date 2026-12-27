@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="color-scheme" content="light dark"><title>Poker Coach</title><script src="../fresh.js?v=1" data-build="e4a9334abb" defer></script><meta name="claude:search" content="A Texas Hold'em poker coach that teaches the game from the rules to advanced strategy. You work through short lessons and quizzes, run drills on hand rankings, outs and pot odds, and play practice hands on a green felt table against five computer players while a coach explains every decision. Also replays famous championship hands. Practice chips only, like a poker trainer or poker school app.">
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="color-scheme" content="light dark"><title>Poker Coach</title><script src="../fresh.js?v=1" data-build="bddfd86ad9" defer></script><meta name="claude:search" content="A Texas Hold'em poker coach that teaches the game from the rules to advanced strategy. You work through short lessons and quizzes, run drills on hand rankings, outs and pot odds, and play practice hands on a green felt table against five computer players while a coach explains every decision. Also replays famous championship hands. Practice chips only, like a poker trainer or poker school app.">
 <style>:root{--bg:#f5f5f7;--card:#fff;--ink:#1d1d1f;--ink2:#6e6e73;--line:#e5e5ea;--ac:#0066cc;--acs:#e8f1fd;--g:#15703a;--gb:#dcfce7;--r:#b91c1c;--rb:#fee2e2;--a:#b45309;--ab:#fef3c7;--felt:#0f5132;--felt2:#14633e;--pcbg:#fff;--red:#d1221b;--blk:#111}
 [data-theme=dark]{--bg:#000;--card:#1c1c1e;--ink:#f5f5f7;--ink2:#a1a1a6;--line:#2c2c2e;--ac:#2997ff;--acs:#0b2a4a;--g:#4ade80;--gb:#14301f;--r:#f87171;--rb:#3b1515;--a:#f7cf85;--ab:#3a321a;--felt:#0b3b25;--felt2:#0f4a2f;--pcbg:#f2f2f2}
 *{box-sizing:border-box}html,body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;-webkit-text-size-adjust:100%}
@@ -10,7 +10,7 @@ header.top{position:sticky;top:0;z-index:20;background:var(--bg);background:colo
 .hrow h1{font-size:19px;margin:0;flex:1;letter-spacing:-.2px}.badge{font-size:12px;padding:3px 8px;border-radius:99px;background:var(--acs);color:var(--ac);white-space:nowrap}
 nav.tabs{display:flex;gap:6px;overflow-x:auto;max-width:760px;margin:0 auto;padding:4px 12px 8px;scrollbar-width:none}nav.tabs::-webkit-scrollbar{display:none}
 nav.tabs button{border:0;background:var(--card);border:1px solid var(--line);border-radius:99px;padding:7px 13px;font-size:14px;white-space:nowrap;min-height:44px}@media(min-width:900px){nav.tabs,.hrow{max-width:1100px}}
-nav.tabs .mo{display:none}@media(max-width:699px){nav.tabs{flex-wrap:wrap;gap:6px 5px}nav.tabs button{padding:7px 10px}nav.tabs .mo{display:block}nav.tabs:not(.all) .xt{display:none}}nav.tabs button.on{background:#0066cc;border-color:#0066cc;color:#fff}
+nav.tabs .mo{display:none}@media(max-width:699px){nav.tabs{flex-wrap:wrap;gap:6px 4px}nav.tabs button{padding:7px 4px;flex:1 1 auto;font-size:13px}nav.tabs.all button{flex:1 1 auto;padding:7px 11px}nav.tabs .mo{display:block}nav.tabs:not(.all) .xt{display:none}}nav.tabs button.on{background:#0066cc;border-color:#0066cc;color:#fff}
 h2{font-size:18px;margin:18px 0 8px}h3{font-size:16px;margin:12px 0 6px}
 .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;margin:10px 0}
 .muted{color:var(--ink2);font-size:14px}.small{font-size:13px}
@@ -61,7 +61,7 @@ input[type=range]{width:100%}
 </head><body>
 <header class="top"><div class="hrow"><a id="bk" href="../" hidden style="text-decoration:none;color:var(--ac);font-weight:600;padding:10px 4px;margin:-6px 0">‹ Mana Illu</a><h1>Poker Coach</h1><span class="badge" id="rank">Rookie</span></div><nav class="tabs" id="tabs" aria-label="Sections"></nav></header>
 <main class="wrap" id="main"></main><div class="toast hide" id="toast" role="status"></div>
-<script src="hands.js?v=20261223r"></script><script src="odds.js?v=20261223r"></script><script src="table.js?v=20261223s"></script><script src="school.js?v=20261224b"></script><script src="casino.js?v=1"></script><script src="guide.js?v=20261223s"></script>
+<script src="hands.js?v=20261223r"></script><script src="odds.js?v=20261223r"></script><script src="table.js?v=20261223s"></script><script src="school.js?v=20261227a"></script><script src="casino.js?v=1"></script><script src="guide.js?v=20261223s"></script>
 <script>/* Poker Coach engine: cards, 7-card evaluator, equity, ranges, side pots. No network, no libraries. */
 var PE = (function () {
   var RANKS = '23456789TJQKA', SUITS = 'shdc', SUITSYM = ['♠', '♥', '♦', '♣'];
@@ -958,7 +958,7 @@ if (typeof module !== 'undefined') module.exports = PK;
     }
     h += '<details class="card"><summary>Hand log</summary><div class="log">' + G.log.map(esc).join('<br>') + '</div></details>' + settingsH() + '</div></div>';
     main.innerHTML = h; bindSettings();
-    $('#gquit').onclick = function () { var rm = G.room; clearTimeout(timer); timer = null; G = null; if (rm) go('casino'); else play(); };
+    $('#gquit').onclick = function () { if (!G) return; var rm = G.room; clearTimeout(timer); timer = null; G = null; if (rm) go('casino'); else play(); };
     if (my) { $('#afold').onclick = function () { heroAct('fold'); }; $('#acall').onclick = function () { heroAct(toCall === 0 ? 'check' : 'call'); };
       var ar = $('#araise'); ar.onclick = function () { heroAct(raiseTo >= hero.bet + hero.stack ? 'allin' : 'raise', raiseTo); };
       var szb = $('#sizes'); if (szb) szb.onclick = function (e) { var b = e.target.closest('button'); if (!b) return; raiseTo = +b.dataset.v; drawTable(); };

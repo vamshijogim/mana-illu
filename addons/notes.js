@@ -19,7 +19,7 @@
   }
   (window.MANA_ADDONS = window.MANA_ADDONS || []).push({ id: 'notes', ver: 'notes-1.0 (2026-12-26)', init: function (m) {
     M = m; E0 = M.S.edits; if (!window.NOTES || typeof M.V.home !== 'function') return; var o = M.V.home;
-    M.V.home = function () { var r = o.apply(this, arguments); try { r = r.slice(); var c = M.el('section', 'card pad'); c.id = 'notesCard'; NT = NOTES.mount(c, { kind: 'home', get: get, put: put, talk: true });
+    M.V.home = function () { var r = o.apply(this, arguments); try { r = r.slice(); var c = M.el('section', 'card pad'); c.id = 'notesCard'; c.style.marginBottom = '12px'; NT = NOTES.mount(c, { kind: 'home', get: get, put: put, talk: true });
       var i = r.findIndex(function (x) { return x && x.classList && x.classList.contains('apptop'); }); r.splice(i < 0 ? 1 : i, 0, c); } catch (e) { console.log('Mana notes', e); } return r; };
     var n = 0, t = setInterval(function () { if (ready()) { clearInterval(t); go(); } else if (++n > 240) clearInterval(t); }, 250);
     document.addEventListener('visibilitychange', function () { if (!document.hidden) go(); }); setInterval(function () { if (!document.hidden) go(); }, 3e5);

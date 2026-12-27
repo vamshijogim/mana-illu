@@ -2,6 +2,14 @@
  "app": "Mana Illu",
  "items": [
   {
+   "id": "hl-steps",
+   "d": "2026-12-27",
+   "t": "Body check: every step is a button",
+   "w": "Photos, Copy in OneDrive and Your numbers now open what they name. The same in VamFit.",
+   "go": "health",
+   "kids": "the girls' apps have no body photo steps; the crash and spacing fixes are in both of theirs"
+  },
+  {
    "id": "jy-dates",
    "d": "2026-12-27",
    "t": "Best time to: your date, your topic",
