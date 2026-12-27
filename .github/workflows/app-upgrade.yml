@@ -29,5 +29,9 @@ jobs:
           git add -A; git diff --cached --quiet && { echo "nothing to publish"; exit 0; }
           git commit -qm "$(cat ../msg.txt 2>/dev/null || echo 'New app found')"
           V=$(git ls-files | grep -E '(^|docs/)version.json$' | head -1)
-          if [ -s ../good.txt ]; then python3 -c 'import json,sys;d=json.load(open(sys.argv[1]));d["good"]=sys.argv[2];json.dump(d,open(sys.argv[1],"w"),separators=(",",":"),ensure_ascii=False)' "$V" "$(git rev-parse HEAD)"; git commit -qam "$(cat ../msg.txt): kept as the last good one"; fi
-          for i in 1 2 3 4; do git pull -q --rebase origin main && git push -q origin HEAD:main && break; git rebase --abort 2>/dev/null; sleep 6; done
+          for i in 1 2 3 4 5; do
+            git pull -q --rebase origin main || { git rebase --abort 2>/dev/null; echo "somebody else changed the same lines: next run tries again"; exit 0; }
+            if [ -s ../good.txt ]; then python3 -c 'import json,sys;d=json.load(open(sys.argv[1]));d["good"]=sys.argv[2];json.dump(d,open(sys.argv[1],"w"),separators=(",",":"),ensure_ascii=False)' "$V" "$(git rev-parse HEAD)"; git commit -qam "$(cat ../msg.txt): kept as the last good one"; fi
+            git push -q origin HEAD:main && { cat ../msg.txt; exit 0; }
+            [ -s ../good.txt ] && git reset -q --hard HEAD~1; sleep 6
+          done
