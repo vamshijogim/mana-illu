@@ -1,6 +1,6 @@
 {
-"at": "2026-12-27T16:09Z",
-"n": 1041,
+"at": "2026-12-27T16:18Z",
+"n": 1038,
 "dead": [
 "https://www.binfever.com/store/"
 ],
@@ -506,6 +506,7 @@
 "www.acehardware.com",
 "www.adidas.com",
 "www.ae.com",
+"www.amazon.com",
 "www.ashleyfurniture.com",
 "www.asics.com",
 "www.avvo.com",
@@ -918,7 +919,7 @@
 ],
 "Amazon Big Spring Sale": [
 "ok",
-"ok"
+"unsure"
 ],
 "American Eagle": [
 "unsure",
@@ -1162,11 +1163,11 @@
 ],
 "Prime Big Deal Days": [
 "ok",
-"ok"
+"unsure"
 ],
 "Prime Day": [
 "ok",
-"ok"
+"unsure"
 ],
 "REI": [
 "unsure",
