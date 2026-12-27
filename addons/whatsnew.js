@@ -6,7 +6,7 @@
   var VER = 'whatsnew-1.1 (2026-12-22)', B = 'https://vamshijogim.github.io/', APPS = [['mana-illu', ''], ['learn-hub', 'learn-hub/'], ['vamfit', 'vamfit/']], ALL = [], M;
   function seen() { try { return JSON.parse(localStorage.getItem('wn.seen')) || {}; } catch (e) { return {}; } }
   function mark(L) { var s = seen(); L.forEach(function (x) { s[x.id] = 1; }); try { localStorage.setItem('wn.seen', JSON.stringify(s)); } catch (e) {} show(); }
-  function fresh() { var s = seen(), lim = Date.now() - 45 * 864e5; return ALL.filter(function (x) { return !s[x.id] && new Date(x.d + 'T12:00').getTime() > lim; }); }
+  function fresh() { var s = seen(), lim = Date.now() - 5 * 864e5; return ALL.filter(function (x) { return !s[x.id] && new Date(x.d + 'T12:00').getTime() > lim; }); }
   function open(x) {
     mark([x]); var d = document.getElementById('dlg'); if (d.open) d.close();
     if (/^https:\/\/vamshijogim\.github\.io\/(vibha|jeevika)\/$/.test(x.go)) { window.open(x.go); return; }
@@ -15,7 +15,7 @@
   function list() {
     var E = M.el, d = document.getElementById('dlg'), F = fresh(), f = F.map(function (x) { return x.id; }), L = F.concat(ALL.filter(function (x) { return f.indexOf(x.id) < 0; })).slice(0, 20), h = E('h3', '', F.length ? 'New in your apps' : 'Added lately'); h.tabIndex = -1;
     d.replaceChildren(h, E('div', 'wn-l', L.map(function (x) { var b = E('button', 'wn-i', E('div', '', f.indexOf(x.id) >= 0 ? E('i', 'wn-t', 'New') : null, E('b', '', x.t)), E('span', '', x.w), E('small', '', x.app + ' \u00b7 ' + new Date(x.d + 'T12:00').toLocaleDateString('en-US', { month: 'short', day: 'numeric' }))); return M.on(b, function () { open(x); }); })),
-      E('div', 'chips', F.length ? M.on(E('button', 'btn', 'Mark all as seen'), function () { mark(F); d.close(); }) : null, M.on(E('button', 'btn s', 'Close'), function () { d.close(); }))); d.showModal(); h.focus(); }
+      E('div', 'chips', M.on(E('button', 'btn', 'Close'), function () { d.close(); }))); d.showModal(); h.focus(); mark(F); } // opened once = seen: the bar goes away by itself
   function show() {
     var F = fresh(), top = document.querySelector('.top'), b = document.getElementById('wnb'); if (!top) return;
     if (!b) { b = document.createElement('button'); b.id = 'wnb'; b.type = 'button'; b.onclick = list; top.insertBefore(b, document.getElementById('thm')); }

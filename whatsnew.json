@@ -2,6 +2,30 @@
  "app": "Mana Illu",
  "items": [
   {
+   "id": "mi-deals7",
+   "d": "2026-12-27",
+   "t": "Deals search finds places and monthly plans",
+   "w": "Type a wish, press Search or Enter, and see Searching, then what was found. It now finds car washes, haircuts, oil change and more near home, nearest first, with monthly plan prices where the shop lists them.",
+   "go": "deals",
+   "kids": "no: shopping for the home; their own search boxes got the same Search button"
+  },
+  {
+   "id": "mi-list1",
+   "d": "2026-12-27",
+   "t": "My list closes finished items",
+   "w": "Tap the circle when you bought it, or Not buying when you changed your mind. It folds into Done with the date. Undo and Put back are there.",
+   "go": "deals",
+   "kids": "no: shopping list; their to-dos already close with a tap and an Undo"
+  },
+  {
+   "id": "mi-photo4",
+   "d": "2026-12-27",
+   "t": "Body photos show a receipt",
+   "w": "After each photo you see its name, the date and time, the size, and Uploaded, Waiting or Failed with Try again.",
+   "go": "health",
+   "kids": "no: this is the parent's own body check; the girls have their own progress pictures on their device"
+  },
+  {
    "id": "mi-deals6",
    "d": "2026-12-27",
    "t": "Deals is short and starts with you",
