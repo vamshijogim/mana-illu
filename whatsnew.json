@@ -2,6 +2,14 @@
  "app": "Mana Illu",
  "items": [
   {
+   "id": "jy-agree",
+   "d": "2026-12-27",
+   "t": "Horoscope: Day, Week and Month now agree",
+   "w": "Hours that are over are no longer offered, special days show what is coming, and a subject no longer lands on a day when most people are away.",
+   "go": "jy",
+   "kids": "no: personal to one birth chart; the girls have no horoscope page"
+  },
+  {
    "id": "jy-from-to",
    "d": "2026-12-27",
    "t": "Best time to: from and to, not one minute",
