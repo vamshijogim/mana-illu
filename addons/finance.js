@@ -3,7 +3,7 @@
    The figures live in his own save (S.edits.fin). This file holds none. Without Claude everything still works: bills from his notes, balances typed by hand, tax dates by the calendar. */
 (function () {
   'use strict';
-  var VER = 'finance-1.1 (2026-12-26)', M, o$, tab = 'now', ttab = 'next', MSG = '', PASTE = false;
+  var VER = 'finance-1.2 (2026-12-26)', M, o$, tab = 'now', ttab = 'next', MSG = '', PASTE = false;
   var KIND = { cash: 'Cash', invest: 'Investments', retire: 'Retirement', card: 'Credit cards', loan: 'Loans' }, OWE = { card: 1, loan: 1 };
   var OLD = [[/fidelity/i, 'Fidelity', 'invest'], [/bofa|bank of america/i, 'BofA', 'cash'], [/vanguard|401/i, '401(k)', 'retire'], [/robinhood/i, 'Robinhood', 'invest']];
   function pad(n) { return ('0' + n).slice(-2); }
@@ -79,7 +79,8 @@
 
   // ---- the update card, the same in both tabs ----
   function updater(big) {
-    var f = fin(), s = fresh(f.d), go = M.out('https://claude.ai/new?q=' + encodeURIComponent(ask()), '1. Ask Claude', 'btn fn-go'), box = E('textarea'), c;
+    var f0 = fin(), s0 = fresh(f0.d); if (f0.auto && gap(f0.d, now()) <= 3) return card(E('div', 'fn-h', E('h3', '', 'Bank figures'), E('span', 'pill ' + s0[0], s0[1])), E('p', 'mu', 'Read from your linked banks by itself, a few times a day. Nothing to do here.'), f0.err ? E('p', 'fn-m', String(f0.err).slice(0, 300)) : null); // Bank.gs in the family script
+    var f = f0, s = s0, go = M.out('https://claude.ai/new?q=' + encodeURIComponent(ask()), '1. Ask Claude', 'btn fn-go'), box = E('textarea'), c;
     go.addEventListener('click', function () { try { navigator.clipboard.writeText(ask()).catch(function () {}); } catch (e) {} });
     var paste = B('btn' + (f.d ? ' s' : ''), '2. Paste the answer', function () { MSG = ''; if (navigator.clipboard && navigator.clipboard.readText) navigator.clipboard.readText().then(function (t) { if (/MANA MONEY|ACCOUNT\s*\|/i.test(t) && parse(t).n) take(t); else { PASTE = true; M.draw(); } }, function () { PASTE = true; M.draw(); }); else { PASTE = true; M.draw(); } });
     c = card(E('div', 'fn-h', E('h3', '', big ? 'Bring in today\u2019s real numbers' : 'Bank figures'), E('span', 'pill ' + s[0], s[1])),
