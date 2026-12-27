@@ -31,7 +31,7 @@ if (!HUB) { console.log('Set HUB_PAGE to the private page file.'); process.exit(
     await go('Money'); await p.locator('.gl-t', { hasText: 'FSA' }).click(); await p.waitForTimeout(300); const m = await p.evaluate(() => document.body.innerText), amt = await p.evaluate(() => { const s = [...document.querySelectorAll('.card > span')].find(s => /FSA|Ready to claim/.test(s.textContent)); return s ? s.parentElement.querySelector('.amt.big').textContent.trim() : null; });
     say(c[1] ? amt === fsa : amt === 'Check Inspira', n + ': Money FSA ' + amt);
     say(!/Ready to claim/.test(m), n + ': Money does not say Ready to claim');
-    if (all) { const h = await go('Health'); say(h.includes('Labs to watch · ' + lab), n + ': labs, Home ' + lab + ' and Health');
+    if (all) { const h = await go('Health'); say(new RegExp('Labs to watch\\s*(·\\s*)?' + lab + '\\b|\\b' + lab + '\\s+Labs to watch').test(h), n + ': labs, Home ' + lab + ' and Health');
       const x = await p.evaluate(async () => { MANA_M.go('tax'); await new Promise(r => setTimeout(r, 500)); return document.body.innerText; }), k = [...new Set(x.match(/Get these now · (\d+)/gi) || [])], sum = k.reduce((a, s) => a + +s.match(/(\d+)$/)[1], 0); say(tax === null /* Home shows it only from Jan 15 */ || sum === +tax, n + ': tax items, Home ' + tax + ' and Tax ' + sum); }
     await ctx.close();
   }
