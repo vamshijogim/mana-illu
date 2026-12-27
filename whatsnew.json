@@ -2,6 +2,14 @@
  "app": "Mana Illu",
  "items": [
   {
+   "id": "jy-from-to",
+   "d": "2026-12-27",
+   "t": "Best time to: from and to, not one minute",
+   "w": "Say when you are free, from and to. The answer is a clear stretch inside it, with the bad hours named.",
+   "go": "jy",
+   "kids": "no: personal to one birth chart; the girls have no horoscope page"
+  },
+  {
    "id": "hl-steps",
    "d": "2026-12-27",
    "t": "Body check: every step is a button",
