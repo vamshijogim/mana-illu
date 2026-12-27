@@ -2,6 +2,38 @@
  "app": "Mana Illu",
  "items": [
   {
+   "id": "mi-deals6",
+   "d": "2026-12-27",
+   "t": "Deals is short and starts with you",
+   "w": "Five groups instead of sixteen tabs. Today opens with picks for the things you buy, then gas, coupons and what ends today. Every item is one row: price, saving, store, Open.",
+   "go": "deals",
+   "kids": "no: shopping page for the parents"
+  },
+  {
+   "id": "mi-photo3",
+   "d": "2026-12-27",
+   "t": "Body photos file themselves",
+   "w": "You only upload in the app. When Mana Illu is next open on your laptop it puts the photos in 05. Health, 07. Body-Check. It starts after the new family script is pasted; until then the full folder path is shown.",
+   "go": "health",
+   "kids": "no: this is the parent's own body check; the girls have their own progress pictures on their device"
+  },
+  {
+   "id": "mi-qr1",
+   "d": "2026-12-27",
+   "t": "Put Gunateja's app on the tablet with a scan",
+   "w": "Tools, Family devices: point the tablet's camera at the code on your screen. No message, no typing.",
+   "go": "devices",
+   "kids": "Family devices makes the same scan code for the girls' phones and laptops"
+  },
+  {
+   "id": "mi-tax1",
+   "d": "2026-12-27",
+   "t": "Tax is no longer a tab",
+   "w": "It is a yearly list of papers, so it is the last card in Money and a card in Tools. Home shows it only from January 15 until the return is due.",
+   "go": "money",
+   "kids": "no: tax is for the parents only"
+  },
+  {
    "id": "mi-proof1",
    "d": "2026-12-27",
    "t": "See the purchases behind every number",

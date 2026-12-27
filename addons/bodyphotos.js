@@ -4,10 +4,12 @@
    (camera or photo library) and one button that hands all of them to the phone's share sheet, where OneDrive is picked.
    Laptop (2.0): drop photos on the card or pick several at once; Save writes them straight into the OneDrive folder on that laptop (picked once, Chrome or Edge).
    Photos stay in this browser's own storage, the same place and shape VamFit uses. Once OneDrive is connected (one time, in VamFit) they are saved by themselves through the family backend; no AI, no keys in this file.
+   3.0 (12/27, "i will only upload in the app... rest you had to take care"): the phone only uploads. The photo waits in the family mailbox as a draft
+   (server: od_ in the family script) and this page, the next time it is open on the laptop, writes it into the OneDrive folder, checks its size and clears the wait.
    If the card is not found, or this browser cannot keep photos, the old OneDrive link stays as it was. */
 (function () {
   'use strict';
-  var VER = 'bodyphotos-2.0 (2026-12-22)', LINK = 'a[href*="22d05647997d4868"]', POSES = ['Front', 'Side', 'Back'], WEEK = 6 * 864e5;
+  var VER = 'bodyphotos-3.0 (2026-12-27)', LINK = 'a[href*="22d05647997d4868"]', POSES = ['Front', 'Side', 'Back'], WEEK = 6 * 864e5;
   function E(t, c) { var e = document.createElement(t); if (c) e.className = c; for (var i = 2; i < arguments.length; i++) { var x = arguments[i]; if (x != null) e.append(x); } return e; }
   function day() { var n = new Date(); return n.getFullYear() + '-' + ('0' + (n.getMonth() + 1)).slice(-2) + '-' + ('0' + n.getDate()).slice(-2); }
   function db() { return new Promise(function (ok, no) { try { var r = indexedDB.open('vamfitPhotos', 1);
@@ -30,7 +32,8 @@
   var CANDIR = PC && typeof window.showDirectoryPicker === 'function';
   function ddb(mode, f) { return new Promise(function (ok, no) { var r = indexedDB.open('manaFolder', 1); r.onupgradeneeded = function () { r.result.createObjectStore('h'); }; r.onerror = function () { no(r.error); };
     r.onsuccess = function () { var d = r.result, t = d.transaction('h', mode), q = f(t.objectStore('h')); t.oncomplete = function () { d.close(); ok(q.result); }; t.onerror = function () { d.close(); no(t.error); }; }; }); }
-  function pick() { return window.showDirectoryPicker({ id: 'bodycheck', mode: 'readwrite', startIn: 'documents' }).then(function (h) { DIR = h; paint(); return ddb('readwrite', function (s) { return s.put(h, 'body'); }).catch(function () {}).then(function () { return h; }); }); }
+  var PATH = '%USERPROFILE%\\OneDrive\\Personal\\1. Master\\Family\\01. Vamshi\\05. Health\\07. Body-Check', WHERE = 'OneDrive \u203a Personal \u203a 1. Master \u203a Family \u203a 01. Vamshi \u203a 05. Health \u203a 07. Body-Check';
+  function pick() { return window.showDirectoryPicker({ id: 'bodycheck', mode: 'readwrite', startIn: 'documents' }).then(function (h) { if (!/body-?check/i.test(h.name)) { var e = new Error('wrong'); e.name = 'WrongFolder'; e.dir = h.name; throw e; } DIR = h; if (box) paint(); return ddb('readwrite', function (s) { return s.put(h, 'body'); }).catch(function () {}).then(function () { return h; }); }); }
   function toFolder() { // must start from a click: the browser may ask to allow the folder again
     var L = todo(); if (!L.length || SHARING) return; SHARING = true;
     var ask = DIR ? DIR.requestPermission({ mode: 'readwrite' }).then(function (p) { if (p !== 'granted') { var e = new Error('no'); e.name = 'AbortError'; throw e; } return DIR; }) : pick();
@@ -38,11 +41,30 @@
       .then(function (f) { return f.createWritable(); }).then(function (w) { return w.write(r.b).then(function () { return w.close(); }); }).then(function () { r.sent = Date.now(); r.dir = h.name; return write([r]); }); }, Promise.resolve()).then(function () { return h; }); })
       .then(function (h) { SHARING = false; paint(); say('\u2705 Saved in the folder \u201c' + h.name + '\u201d. OneDrive uploads it by itself.'); })
       .catch(function (e) { SHARING = false; paint(); if (e && e.name === 'AbortError') { say('Not saved yet. Click the button when you are ready.'); return; }
+        if (e && e.name === 'WrongFolder') { say(wrong(e)); return; }
         if (e && e.name === 'NotFoundError') { DIR = null; paint(); say('That folder was moved or renamed. Click Save and pick it again.'); return; } say('Could not write to that folder. Click Change folder and pick 07. Body-Check.'); });
   }
-  var box = null, chg, msg, slots, send, steps, see, SHOW = false, CUR = {}, URLS = [], SHARING = false, AUTO = false, BUSY = false, note;
+  function wrong(e) { return 'You picked \u201c' + e.dir + '\u201d. Pick 07. Body-Check: ' + WHERE + '.'; }
+  // ---- photos that came from the phone: into the folder, checked, then cleared ----
+  var WAIT = [], DRAIN = false, TOLD = '', HOME = null;
+  function drain(click) {
+    if (!CANDIR || !RELAY || DRAIN || !WAIT.length) return Promise.resolve(); DRAIN = true;
+    var ok = !DIR ? (click ? pick() : Promise.resolve(null)) : (click ? DIR.requestPermission({ mode: 'readwrite' }) : DIR.queryPermission({ mode: 'readwrite' })).then(function (p) { return p === 'granted' ? DIR : null; });
+    return ok.then(function (h) { if (!h) return 0; TOLD = 'Saving\u2026'; home(); var n = 0; return WAIT.slice().reduce(function (P, w) { return P.then(function () { return od({ act: 'get', id: w.id }); }).then(function (o) { if (!o || !o.b64) return;
+        var x = atob(o.b64), u = new Uint8Array(x.length); for (var i = 0; i < x.length; i++) u[i] = x.charCodeAt(i);
+        return h.getFileHandle(o.name, { create: true }).then(function (f) { return f.createWritable().then(function (q) { return q.write(u).then(function () { return q.close(); }); }).then(function () { return f.getFile(); }); })
+          .then(function (f) { if (f.size !== u.length) throw new Error('size'); return od({ act: 'done', id: w.id }); }).then(function () { n++; WAIT = WAIT.filter(function (y) { return y !== w; }); }); }); }, Promise.resolve()).then(function () { return n; }); })
+      .then(function (n) { DRAIN = false; if (n) TOLD = '\u2705 ' + (n === 1 ? '1 photo' : n + ' photos') + ' from your phone saved in 07. Body-Check.'; home(); if (box && n) say(TOLD); })
+      .catch(function (e) { DRAIN = false; TOLD = e && e.name === 'WrongFolder' ? wrong(e) : e && e.name === 'AbortError' ? '' : e && e.name === 'NotFoundError' ? 'The folder was moved. Click Save and pick 07. Body-Check again.' : 'Could not save yet. The photos are safe; click Save to try again.'; if (e && e.name === 'NotFoundError') DIR = null; home(); });
+  }
+  function home() { // one card on the laptop's Home, only while photos wait or right after they were saved
+    if (!HOME) return; HOME.hidden = !WAIT.length && !TOLD; if (HOME.hidden) return; var b = E('button', 'btn', 'Save to OneDrive'); b.type = 'button'; b.addEventListener('click', function () { drain(true); });
+    var cp = E('button', 'chip', 'Copy folder path'); cp.type = 'button'; cp.addEventListener('click', function () { navigator.clipboard.writeText(PATH).then(function () { cp.textContent = 'Copied'; }, function () {}); });
+    HOME.replaceChildren(E('b', '', WAIT.length ? (WAIT.length === 1 ? '1 body check photo' : WAIT.length + ' body check photos') + ' from your phone' : 'Body check photos'), E('p', 'mu', TOLD || (DIR ? 'One click saves them in 07. Body-Check. If Chrome asks, choose Allow on every visit: then it needs no click.' : 'First time only: click Save, then pick this folder: ' + WHERE + '.')), WAIT.length && !DRAIN ? E('div', 'chips', b, DIR ? null : cp) : ''); }
+  function waiting() { if (!CANDIR || !RELAY) return; od({ act: 'list' }).then(function (o) { WAIT = o && o.L || []; if (WAIT.length) { TOLD = ''; home(); drain(false); } }).catch(function () {}); }
+  var box = null, chg, msg, slots, send, steps, see, SHOW = false, CUR = {}, URLS = [], SHARING = false, AUTO = false, RELAY = false, BUSY = false, note;
   function say(t) { msg.textContent = t; }
-  function todo() { return POSES.map(function (p) { return CUR[p]; }).filter(function (r) { return r && !r.sent; }); }
+  function todo() { return POSES.map(function (p) { return CUR[p]; }).filter(function (r) { return r && (AUTO ? !r.od && !r.dir : !r.sent); }); }
   function paint() {
     URLS.forEach(function (u) { URL.revokeObjectURL(u); }); URLS = [];
     slots.replaceChildren.apply(slots, POSES.map(function (p) {
@@ -50,14 +72,14 @@
       inp.addEventListener('change', function () { if (inp.files && inp.files.length) many(inp.files, p); });
       var l = E('label', 'bp-s' + (r ? ' has' : ''), inp); l.dataset.p = p;
       if (r && !SHOW) l.append(E('span', 'bp-i', '\u2705')); else if (r) { var u = URL.createObjectURL(r.b), im = E('img'); URLS.push(u); im.src = u; im.alt = p + ' ' + r.d; l.append(im); } else l.append(E('span', 'bp-i', '\ud83d\udcf7'));
-      l.append(E('b', '', p), E('span', 'bp-n', r ? (r.sent ? 'Saved \u2713' : 'Ready') + ' \u00b7 ' + (PC ? 'replace' : 'retake') : PC ? 'Click or drop a photo' : 'Tap to add')); return l; }));
+      l.append(E('b', '', p), E('span', 'bp-n', r ? (todo().indexOf(r) < 0 ? 'Saved \u2713' : 'Ready') + ' \u00b7 ' + (PC ? 'replace' : 'retake') : PC ? 'Click or drop a photo' : 'Tap to add')); return l; }));
     var got = POSES.filter(function (p) { return CUR[p]; }), n = todo().length, need = ['Front', 'Side'].filter(function (p) { return !CUR[p]; });
     see.hidden = !got.length; see.textContent = SHOW ? 'Hide photos' : 'Show photos';
     var S = [[!need.length, 'Photos', got.length ? got.join(', ') + ' added' + (need.length ? '. Still to add: ' + need.join(', ').toLowerCase() : '') : (PC ? 'Drop them on the boxes, or click a box' : 'Tap the boxes') + ': front and side. Back is optional'],
-      [got.length > 0 && !n, 'Copy in OneDrive', !got.length ? 'After you add photos' : n ? (AUTO ? 'Saving by itself\u2026' : (PC ? 'Click' : 'Tap') + ' Save to OneDrive') : got.every(function (p) { return CUR[p].od; }) ? 'Saved by itself' : got.every(function (p) { return CUR[p].dir; }) ? 'Saved in the folder ' + CUR[got[0]].dir : 'Sent from this ' + (PC ? 'laptop' : 'phone')],
+      [got.length > 0 && !n, 'Copy in OneDrive', !got.length ? 'After you add photos' : n ? (AUTO ? 'Saving by itself\u2026' : (PC ? 'Click' : 'Tap') + ' Save to OneDrive') : got.every(function (p) { return CUR[p].od; }) ? (RELAY ? 'Sent. Your laptop puts them in 07. Body-Check when Mana Illu is open there' : 'Saved by itself') : got.every(function (p) { return CUR[p].dir; }) ? 'Saved in the folder ' + CUR[got[0]].dir : 'Sent from this ' + (PC ? 'laptop' : 'phone')],
       [false, 'Waist and numbers', 'Save your waist below, then open VamFit \u203a Sunday body check. That is what updates your plan']], nx = 0; while (nx < 2 && S[nx][0]) nx++;
     steps.replaceChildren.apply(steps, S.map(function (x, i) { return E('li', '', E('span', '', x[0] ? '\u2705' : i === nx ? '\ud83d\udc49' : '\u26aa'), E('div', '', E('b', '', x[1] + (!x[0] && i === nx ? ' \u00b7 next' : '')), E('div', 'mu', x[2]))); }));
-    send.hidden = !n || AUTO; chg.hidden = !DIR || AUTO; note.textContent = AUTO ? 'Photos save to your OneDrive by themselves, in the Apps folder.' : CANDIR ? (DIR ? 'Saves straight into the folder \u201c' + DIR.name + '\u201d on this laptop.' : 'First time only: pick your OneDrive folder 05. Health \u203a 07. Body-Check. After that, one click saves.') : PC ? 'This browser downloads the photos; drag them into 07. Body-Check in OneDrive. In Chrome or Edge they save straight into the folder.' : 'Saving opens the share sheet: pick OneDrive, then 05. Health \u203a 07. Body-Check. The photos go nowhere else.'; send.textContent = 'Save ' + (n === 1 ? '1 photo' : n + ' photos') + ' to OneDrive';
+    send.hidden = !n || AUTO; chg.hidden = !DIR || AUTO; note.textContent = AUTO ? 'You only upload. They go by themselves to ' + WHERE + '.' : CANDIR ? (DIR ? 'Saves straight into the folder \u201c' + DIR.name + '\u201d on this laptop.' : 'First time only: pick this folder: ' + WHERE + '. After that, one click saves.') : PC ? 'This browser downloads the photos; drag them into 07. Body-Check in OneDrive. In Chrome or Edge they save straight into the folder.' : 'Saving opens the share sheet: pick ' + WHERE + '.'; send.textContent = 'Save ' + (n === 1 ? '1 photo' : n + ' photos') + ' to OneDrive';
   }
   function load() { return all().then(function (L) { CUR = newest(L); paint(); }); }
   function many(fs, from) { // several files: the box used first, then the empty ones, then the rest
@@ -79,10 +101,10 @@
     var r = todo()[0]; if (!AUTO || BUSY || !r || !box) return; BUSY = true; say('Saving ' + r.pose.toLowerCase() + ' to OneDrive\u2026');
     b64(r.b).then(function (x) { return od({ act: 'put', name: 'Vamshi - Body Check - ' + r.pose + ' - ' + r.d + '.jpg', b64: x }); }).then(function (o) {
       if (!o || !o.saved) { var e = new Error('no'); e.sign = o && o.bad === 'signin'; throw e; }
-      r.sent = Date.now(); r.od = 1; return write([r]).then(function () { BUSY = false; say('\u2705 ' + r.pose + ' is in your OneDrive.'); paint(); auto(); });
+      r.sent = Date.now(); r.od = 1; return write([r]).then(function () { BUSY = false; say('\u2705 ' + r.pose + (RELAY ? ' sent. Nothing more to do on this ' + (PC ? 'laptop' : 'phone') + '.' : ' is in your OneDrive.')); if (RELAY) waiting(); paint(); auto(); });
     }).catch(function (e) { BUSY = AUTO = false; paint(); say(e.sign ? 'OneDrive needs your OK again: open VamFit \u203a Progress photos \u203a Automatic save to OneDrive.' : 'Could not reach OneDrive. The photo is safe in this browser. It tries again next time, or tap Save.'); });
   }
-  function odCheck() { try { od({ act: 'status' }).then(function (o) { if (o && o.v && o.on) { AUTO = true; if (box) { paint(); auto(); } } }).catch(function () {}); } catch (e) {} }
+  function odCheck() { try { od({ act: 'status' }).then(function (o) { if (o && o.v && o.on) { AUTO = true; RELAY = !!o.relay; if (box) { paint(); auto(); } waiting(); } }).catch(function () {}); } catch (e) {} }
   function share() {
     if (CANDIR) { toFolder(); return; }
     var L = todo(); if (!L.length || SHARING) return;
@@ -112,15 +134,16 @@
     var p = card.querySelector('p.mu'); if (p && /OneDrive app tap/.test(p.textContent)) p.remove();
     row.replaceWith(box);
   }
-  function css() { var s = E('style'); s.textContent = '.bp{margin:8px 0 14px}.bp-g{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:10px 0}.bp-s{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:112px;padding:8px 4px;border:1.5px dashed currentColor;border-radius:14px;cursor:pointer;text-align:center;overflow:hidden}.bp-s.has{border-style:solid}.bp-s input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer;margin:0;padding:0}.bp-s:focus-within{outline:3px solid #0a84ff;outline-offset:2px}.bp-s img{width:100%;height:96px;object-fit:cover;border-radius:9px}.bp-st{list-style:none;margin:10px 0;padding:0}.bp-st li{display:flex;gap:10px;padding:5px 0}.bp-i{font-size:26px;line-height:1.2}.bp-n{font-size:12px;opacity:.75}.bp-go{width:100%;min-height:48px}.bp-go[hidden]{display:none}.bp .chips{margin-top:10px}.bp-2{display:flex;flex-direction:column}.bp-l{order:2}.bp.drag .bp-s{border-color:#0a84ff;background:rgba(10,132,255,.08)}@media(min-width:900px){.bp-l{order:0}.bp-2{display:grid;grid-template-columns:minmax(260px,1fr) minmax(420px,1.6fr);gap:8px 32px;align-items:start}.bp-s{min-height:170px}.bp-s:hover{background:rgba(127,127,127,.08)}.bp-s img{height:132px}.bp-go{width:auto;min-width:240px}}'; document.head.append(s); }
+  function css() { var s = E('style'); s.textContent = '.bp{margin:8px 0 14px}.bp-g{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:10px 0}.bp-s{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:112px;padding:8px 4px;border:1.5px dashed currentColor;border-radius:14px;cursor:pointer;text-align:center;overflow:hidden}.bp-s.has{border-style:solid}.bp-s input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer;margin:0;padding:0}.bp-s:focus-within{outline:3px solid #0a84ff;outline-offset:2px}.bp-s img{width:100%;height:96px;object-fit:cover;border-radius:9px}.bp-st{list-style:none;margin:10px 0;padding:0}.bp-st li{display:flex;gap:10px;padding:5px 0}.bp-i{font-size:26px;line-height:1.2}.bp-n{font-size:12px;opacity:.75}.bp-go{width:100%;min-height:48px}.bp-go[hidden],.bp-home[hidden]{display:none}.bp-home{border-left:4px solid var(--ac)}.bp-home .btn{min-height:46px;background:#0a66c2;color:#fff}.bp .chips{margin-top:10px}.bp-2{display:flex;flex-direction:column}.bp-l{order:2}.bp.drag .bp-s{border-color:#0a84ff;background:rgba(10,132,255,.08)}@media(min-width:900px){.bp-l{order:0}.bp-2{display:grid;grid-template-columns:minmax(260px,1fr) minmax(420px,1.6fr);gap:8px 32px;align-items:start}.bp-s{min-height:170px}.bp-s:hover{background:rgba(127,127,127,.08)}.bp-s img{height:132px}.bp-go{width:auto;min-width:240px}}'; document.head.append(s); }
   window.MANA_ADDONS = window.MANA_ADDONS || [];
   window.MANA_ADDONS.push({ id: 'bodyphotos', ver: VER, views: {}, init: function (M) {
     var main = M.q('main'); if (!main || !window.indexedDB) return;
+    var hv = CANDIR && M.V.home; if (typeof hv === 'function') M.V.home = function () { var r = hv.apply(this, arguments); if (!Array.isArray(r)) return r; HOME = E('section', 'card pad bp-home'); HOME.setAttribute('aria-live', 'polite'); home(); r = r.slice(); r.unshift(HOME); return r; };
     all().then(function (L) { return CANDIR ? ddb('readonly', function (s) { return s.get('body'); }).then(function (h) { DIR = h || null; }, function () {}).then(function () { return L; }) : L; }).then(function (L) { css(); CUR = newest(L);
       (M.BUILT || []).forEach(function (b) { if (/Body check: waist here/.test(b[0])) b[0] = '\ud83d\udcf8 Body check: waist and photos here, saved to your OneDrive'; });
       var run = function () { try { var had = !!box; fix(main); if (!had && box) { paint(); auto(); } } catch (e) { console.log('Mana bodyphotos', e); } };
       new MutationObserver(run).observe(main, { childList: true, subtree: true }); run(); odCheck();
-      document.addEventListener('visibilitychange', function () { if (!document.hidden && box && !SHARING) load().catch(function () {}); });
+      document.addEventListener('visibilitychange', function () { if (!document.hidden && RELAY && !DRAIN) waiting(); if (!document.hidden && box && !SHARING) load().catch(function () {}); });
     }).catch(function () {}); // no storage: the old link stays
   } });
 })();
