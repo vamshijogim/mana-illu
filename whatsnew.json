@@ -2,6 +2,30 @@
  "app": "Mana Illu",
  "items": [
   {
+   "id": "mi-week1",
+   "d": "2026-12-26",
+   "t": "My week, 7-day goal, Meeting plan, Ask better and Loans",
+   "w": "Home, tile Plan and decide. Five new parts: a week report you can print, one small goal for seven days, a meeting with a clock, a clear request in four lines, and a loan calculator.",
+   "go": "life",
+   "kids": "Study room, Plan and decide: 7-day goal, Study hour, Ask better, My week (loans: no, that is money)"
+  },
+  {
+   "id": "mi-tsize1",
+   "d": "2026-12-26",
+   "t": "Text size, and what stays here",
+   "w": "Tools, under Use now: bigger words and buttons in all your apps on this device, and a short list of what stays here and what goes out.",
+   "go": "tools",
+   "kids": "Study room, Keep: Text size"
+  },
+  {
+   "id": "mi-ideas357",
+   "d": "2026-12-26",
+   "t": "All 220 new ideas answered",
+   "w": "Tools, your approved ideas: each one says Built and where, How to use it, or why not.",
+   "go": "tools",
+   "kids": "no: the list belongs to the parent app"
+  },
+  {
    "id": "mi-life1",
    "d": "2026-12-26",
    "t": "Plan and decide",
