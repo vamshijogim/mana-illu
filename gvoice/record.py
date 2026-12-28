@@ -40,7 +40,15 @@ def wanted():
                 add(t, v)
     for v, t in list(W.values()): # the lines she copies, in Indian English too: the app plays these first
         if v in ('en', 'slow'): add(t, 'in' if v == 'en' else 'is')
+    for t in json.load(open(os.path.join(H, 'math.json'), encoding='utf-8'))['N'] + classes(): LATER.add(key('N:' + t)); add(t, 'N') # the maths tutor and class questions of the teen apps: only human voices
     return W
+def classes():
+    """class questions and reasons: written ones, and those tools/cases.py adds"""
+    d, o = os.environ.get('TEEN'), []
+    get = lambda f: open(os.path.join(d, f), encoding='utf-8').read() if d else urllib.request.urlopen('https://raw.githubusercontent.com/' + os.environ.get('GITHUB_REPOSITORY_OWNER', 'vamshijogim') + '/learn-hub/main/teen/' + f, timeout=40).read().decode('utf-8')
+    for l in get('bank.txt').split('\n'):
+        if l.strip() and l[0] not in '#@': q = l.split('|'); o += [q[0].strip(), q[3].strip()]
+    return o + [t for x in json.loads(get('more.json'))['L'] for t in (x['q'], x['w'])]
 def talks():
     """the subjects of the long talks, written daily in the Study Notes repo; no answer stops the run, so that nothing is thrown away"""
     f = os.environ.get('TALKS')

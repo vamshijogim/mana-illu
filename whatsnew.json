@@ -2,6 +2,14 @@
  "app": "Mana Illu",
  "items": [
   {
+   "id": "teen1228",
+   "d": "2026-12-28",
+   "t": "The girls' apps, new for teenagers",
+   "w": "New first screen: one real question of the day and three short steps. A maths tutor that talks, asks why and answers the exact mistake. Class questions with new ones added by themselves, school plan first. For college: each path with classes, pay, credit and volunteering, two paths side by side.",
+   "go": "devices",
+   "kids": "Today, Learn and Practice in both apps; career paths under Pick a path in Vibha's app."
+  },
+  {
    "id": "gchat1227",
    "d": "2026-12-27",
    "t": "Gunateja's app: long talks in English",
