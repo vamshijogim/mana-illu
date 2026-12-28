@@ -5,6 +5,7 @@ on:
   schedule:
     - cron: "38 13 * * *"
     - cron: "17 18 * * *"
+    - cron: "52 15 * * *" # GitHub skipped the 13:38 slot on 2026-12-28
   push:
     branches: [main]
     paths: ["tools/daily_check.mjs", "tools/check_all.js", "tools/check_future.js", "poker/**", "addons/**", ".github/workflows/selfcheck.yml"]
