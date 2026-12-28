@@ -2,6 +2,14 @@
  "app": "Mana Illu",
  "items": [
   {
+   "id": "food-week",
+   "d": "2026-12-27",
+   "t": "Food: the week in one look, and what to buy by store",
+   "w": "Under today's meals: the next 7 days in one table, then the shopping by store with prices. Tap a day or a store to open it.",
+   "go": "food",
+   "kids": "yes: Gunateja's Food page is the same page; the girls' apps have no family menu"
+  },
+  {
    "id": "mi-hot1",
    "d": "2026-12-27",
    "t": "Hot now: the deals everyone is talking about",
