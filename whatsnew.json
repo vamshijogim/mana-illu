@@ -2,6 +2,14 @@
  "app": "Mana Illu",
  "items": [
   {
+   "id": "gchat1227",
+   "d": "2026-12-27",
+   "t": "Gunateja's app: long talks in English",
+   "w": "Talk tab: Emma asks, listens, answers back and corrects at the end, for 5, 10, 20 minutes or as long as wanted. Over 100 subjects from easy to free talk, a new one every day from the news, and a box for her own subject. Six new lessons start from the very first words. The teacher now speaks Indian English.",
+   "go": "devices",
+   "kids": "Not for the girls: they speak English every day. Their own speaking coach stays as it is."
+  },
+  {
    "id": "dealsearch1227",
    "d": "2026-12-27",
    "t": "Deals search, written new",
