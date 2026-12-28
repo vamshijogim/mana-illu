@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Records the voices of the English course in Gunateja's app (gvoice/talk.json) once each, free, no key: .github/workflows/gvoice.yml, when the text changes and weekly for anything missing.
+"""Records the voices of the English course in Gunateja's app (gvoice/talk.json, zero.json) once each, free, no key: .github/workflows/gvoice.yml, when the text changes and weekly for anything missing.
 Her own lines are recorded twice: at a natural pace, and really spoken slowly (never a stretched recording, which sounds like a robot). The people she talks with each have their own voice.
 File name = key(voice letter + ':' + sentence), the same as vkey() in learn-hub/speak/speak.js. The recordings live here because the Study Notes repo is at its size limit."""
 import asyncio, glob, json, os, sys
@@ -22,6 +22,14 @@ def wanted():
     for g in J['guide']:
         add(g['rt'], 'te')
         for x in g['ex']: add(x['en'], 'en', 'slow')
+    Z = json.load(open(os.path.join(H, 'zero.json'), encoding='utf-8')) # the voice only course from zero
+    for t in Z['S'].values(): add(t, 'te')
+    for l in Z['L']:
+        add(l['say'], 'te')
+        for x in l['i'] + l['b']:
+            add(x['en'], 'en', 'slow'); add(x['te'], 'te')
+            if x.get('tip'): add(x['tip'], 'te')
+        for x in l['d']: add(x['a'], 'A'); add(x['me'], 'en', 'slow'); add(x['mt'], 'te'); add(x['at'], 'te')
     return W
 async def one(k, v, t, sem):
     import edge_tts

@@ -3,7 +3,7 @@ on:
   workflow_dispatch:
   push:
     branches: [main]
-    paths: ['gvoice/talk.json', 'gvoice/record.py', '.github/workflows/gvoice.yml']
+    paths: ['gvoice/talk.json', 'gvoice/zero.json', 'gvoice/record.py', '.github/workflows/gvoice.yml']
   schedule:
     - cron: '23 10 * * 0' # weekly: records anything that is still missing
 permissions:
