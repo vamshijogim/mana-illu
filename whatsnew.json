@@ -2,6 +2,14 @@
  "app": "Mana Illu",
  "items": [
   {
+   "id": "path1228",
+   "d": "2026-12-28",
+   "t": "Girls' maths: one path, moving pictures, a human voice",
+   "w": "Maths is now one path where each lesson opens the next. Every step has a picture that moves, with Watch again. Only the recorded human voice speaks, never the computer voice. Know a lesson already? Three questions tick it off.",
+   "go": "https://vamshijogim.github.io/jeevika/",
+   "kids": "Both girls' apps: Today, Practice and Coach in Jeevika's, Today and Learn in Vibha's."
+  },
+  {
    "id": "sell1228",
    "d": "2026-12-28",
    "t": "Gunateja's app: new look, search and Sell from home",
