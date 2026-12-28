@@ -4,7 +4,7 @@
 (function () {
   'use strict';
   window.MANA_DEV = 1;
-  var M = null, VER = 'devices-1.3 (2026-12-27)', APP = { V: ['Vibha', 'vibha/'], J: ['Jeevika', 'jeevika/'], G: ['Gunateja', 'learn-hub/gunateja/'] }, U = { app: 'V', d: null, old: false, err: '' };
+  var M = null, VER = 'devices-1.4 (2026-12-27)', APP = { V: ['Vibha', 'vibha/'], J: ['Jeevika', 'jeevika/'], G: ['Gunateja', 'learn-hub/gunateja/'] }, U = { app: 'V', d: null, old: false, err: '' };
   /* his own devices (12/27): each phone or laptop that opens Mana Illu writes one small line (what it is, its name, the day) in the family's own save, next to projects and notes */
   function myId() { var k = null; try { k = localStorage.getItem('mana.dev'); if (!/^dev-[a-z0-9]{10}$/.test(k || '')) { k = 'dev-' + (Math.random().toString(36) + Math.random().toString(36)).replace(/0\./g, '').slice(0, 10).padEnd(10, '0'); localStorage.setItem('mana.dev', k); } } catch (e) {} return k; }
   function own() { var L = window.MANA_LIFE; return L && L.ready() ? L.get().filter(function (x) { return x.k === 'dev' && !x.x; }).map(function (x) { return { i: x.id, n: x.n || '', u: x.t || '', c: x.c || 0, s: x.s || x.u, me: x.id === myId() }; }).sort(function (a, b) { return b.me - a.me || b.s - a.s; }) : []; }
@@ -19,7 +19,7 @@
     var ok = false; try { await navigator.clipboard.writeText(text); ok = true; } catch (e) { var a = E('textarea'); a.value = text; document.body.append(a); a.select(); try { ok = document.execCommand('copy'); } catch (x) {} a.remove(); } say(ok ? 'Copied. Paste it in a message to ' + name + '. It works once, for two days.' : 'Could not copy. Try again.'); }
   function card() { var b = B('', function () { M.go('devices'); }, 'card pad ap-card'); b.replaceChildren(E('b', '', 'Family devices'), E('small', 'mu', 'See where the family\u2019s apps run, add a phone or laptop, or remove one')); return b; }
   /* Home: a tile beside Vibha and Arc, in the same row of apps (Vamshi 12/25: "Where is Gunateja app? I don't see it in mana illu") */
-  function tile() { var a = E('a', 'tile app dv-tile'); a.href = '/learn-hub/gunateja/'; a.target = '_top'; a.append(E('span', 'ic p', M.ico('notes')), E('b', '', 'Gunateja'), E('span', '', 'speak, food, bookkeeping, notes'));
+  function tile() { var a = E('a', 'tile app dv-tile'); a.href = '/learn-hub/gunateja/'; a.target = '_top'; a.append(E('span', 'ic p', M.ico('notes')), E('b', '', 'Gunateja'), E('span', '', 'talk, stitch, cook, learn'));
     var b = E('button', 'shr', M.ico('share')); b.type = 'button'; b.setAttribute('aria-label', 'Put Gunateja\u2019s app on a device'); b.addEventListener('click', function (e) { e.preventDefault(); e.stopPropagation(); U.app = 'G'; M.go('devices'); }); a.append(b); return a; }
   /* 12/27: "she will use her app in the tab ... give me the idea on how to send to her": the tablet's camera reads the code from this screen. Nothing is sent in a message. */
   function scan(link, once) { var d = E('div', 'dv-q2'); try { d.append(window.QR.svg(link)); } catch (e) { return null; }

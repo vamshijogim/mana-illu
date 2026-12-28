@@ -2,6 +2,14 @@
  "app": "Mana Illu",
  "items": [
   {
+   "id": "gunateja-class",
+   "d": "2026-12-27",
+   "t": "Gunateja's app is new",
+   "w": "Live talks for real situations, say it in Telugu and hear it in English, a stitching course from zero to expert, a new dish to try each day, learn anything, and a mentor. New videos come in by themselves every day.",
+   "go": "devices",
+   "kids": "The girls keep their own lessons and mentor; this course is made for one person."
+  },
+  {
    "id": "food-week",
    "d": "2026-12-27",
    "t": "Food: the week in one look, and what to buy by store",
