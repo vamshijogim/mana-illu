@@ -2,6 +2,14 @@
  "app": "Mana Illu",
  "items": [
   {
+   "id": "sell1228",
+   "d": "2026-12-28",
+   "t": "Gunateja's app: new look, search and Sell from home",
+   "w": "A calmer home with one search box for everything. A new tab, Sell from home: what to ask for 83 Indian dishes from a taste pack to a full tray, beside local shop prices, with orders, a menu message, labels and where to advertise. Pickup only.",
+   "go": "https://vamshijogim.github.io/learn-hub/gunateja/",
+   "kids": "Only for Gunateja: selling food is not for the girls' apps"
+  },
+  {
    "id": "teen1228",
    "d": "2026-12-28",
    "t": "The girls' apps, new for teenagers",
