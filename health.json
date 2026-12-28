@@ -1,8 +1,8 @@
 {
- "at": "2026-12-28T20:42Z",
+ "at": "2026-12-28T22:14Z",
  "future": [],
  "audit": [
-  "jeevika/: the page jumps while loading (1.44)"
+  "vibha/: the page jumps while loading (1.08)"
  ],
  "apps": [
   {
@@ -32,73 +32,73 @@
   {
    "app": "gunateja",
    "size": "laptop",
-   "pressed": 20,
+   "pressed": 18,
    "faults": []
   },
   {
    "app": "gunateja",
    "size": "phone",
-   "pressed": 20,
+   "pressed": 23,
    "faults": []
   },
   {
    "app": "jeevika",
    "size": "laptop",
-   "pressed": 729,
+   "pressed": 717,
    "faults": []
   },
   {
    "app": "jeevika",
    "size": "phone",
-   "pressed": 750,
+   "pressed": 722,
    "faults": []
   },
   {
    "app": "notes",
    "size": "laptop",
-   "pressed": 1448,
+   "pressed": 1421,
    "faults": []
   },
   {
    "app": "notes",
    "size": "phone",
-   "pressed": 1371,
+   "pressed": 1394,
    "faults": []
   },
   {
    "app": "poker",
    "size": "laptop",
-   "pressed": 360,
+   "pressed": 362,
    "faults": []
   },
   {
    "app": "poker",
    "size": "phone",
-   "pressed": 360,
+   "pressed": 359,
    "faults": []
   },
   {
    "app": "vamfit",
    "size": "laptop",
-   "pressed": 538,
+   "pressed": 533,
    "faults": []
   },
   {
    "app": "vamfit",
    "size": "phone",
-   "pressed": 535,
+   "pressed": 531,
    "faults": []
   },
   {
    "app": "vibha",
    "size": "laptop",
-   "pressed": 458,
+   "pressed": 452,
    "faults": []
   },
   {
    "app": "vibha",
    "size": "phone",
-   "pressed": 473,
+   "pressed": 467,
    "faults": []
   }
  ],
