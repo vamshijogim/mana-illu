@@ -1,0 +1,35 @@
+name: Course voices
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['gvoice/talk.json', 'gvoice/record.py', '.github/workflows/gvoice.yml']
+  schedule:
+    - cron: '23 10 * * 0' # weekly: records anything that is still missing
+permissions:
+  contents: write
+concurrency:
+  group: gvoice
+  cancel-in-progress: false
+jobs:
+  record:
+    runs-on: ubuntu-latest
+    continue-on-error: true
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - run: |
+          pip install -q edge-tts
+          python gvoice/record.py || true
+      - name: Save
+        run: |
+          git config user.name voice-bot
+          git config user.email voice-bot@users.noreply.github.com
+          git add -A gvoice/voice
+          git diff --cached --quiet && exit 0
+          git commit -q -m "gvoice: recordings"
+          for i in 1 2 3 4 5; do git pull -q --rebase && git push -q && exit 0; sleep 7; done
+          exit 1

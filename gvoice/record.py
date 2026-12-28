@@ -1,0 +1,48 @@
+#!/usr/bin/env python3
+"""Records the voices of the English course in Gunateja's app (gvoice/talk.json) once each, free, no key: .github/workflows/gvoice.yml, when the text changes and weekly for anything missing.
+Her own lines are recorded twice: at a natural pace, and really spoken slowly (never a stretched recording, which sounds like a robot). The people she talks with each have their own voice.
+File name = key(voice letter + ':' + sentence), the same as vkey() in learn-hub/speak/speak.js. The recordings live here because the Study Notes repo is at its size limit."""
+import asyncio, glob, json, os, sys
+H = os.path.dirname(os.path.abspath(__file__)); OUT = os.path.join(H, 'voice')
+V = {'en': ('en-US-AvaMultilingualNeural', '-6%'), 'slow': ('en-US-AvaMultilingualNeural', '-38%'), 'A': ('en-US-AndrewMultilingualNeural', '-4%'), 'E': ('en-US-EmmaMultilingualNeural', '-4%'), 'B': ('en-US-BrianMultilingualNeural', '-4%'), 'te': ('te-IN-ShrutiNeural', '-6%')}
+def key(t):
+    a, b = 0x811c9dc5, 0x1000193; u = t.encode('utf-16-le')
+    for i in range(0, len(u), 2):
+        c = u[i] | u[i + 1] << 8; a = (a ^ c) * 16777619 & 0xffffffff; b = (b ^ c) * 2246822519 & 0xffffffff
+    return f'{a:08x}{b:08x}'
+def wanted():
+    J = json.load(open(os.path.join(H, 'talk.json'), encoding='utf-8')); W = {}
+    def add(t, *vs):
+        for v in vs: W[key(v + ':' + t)] = (v, t)
+    for s in J['scenes']:
+        for x in s['turns'] + s['sur']: add(x['a'], s['v']); add(x['me'], 'en', 'slow'); add(x['mt'], 'te')
+        for x in s['words']: add(x['en'].replace('…', ''), 'en', 'slow')
+        for x in s['slips']: add(x['yes'], 'en')
+    for b in J['book']: add(b['en'], 'en', 'slow')
+    for g in J['guide']:
+        add(g['rt'], 'te')
+        for x in g['ex']: add(x['en'], 'en', 'slow')
+    return W
+async def one(k, v, t, sem):
+    import edge_tts
+    f = os.path.join(OUT, k + '.mp3')
+    async with sem:
+        for n in range(6):
+            try:
+                await edge_tts.Communicate(t, V[v][0], rate=V[v][1]).save(f + '.part')
+                if os.path.getsize(f + '.part') > 2500: os.replace(f + '.part', f); return True
+            except Exception as e: print('again', v, type(e).__name__, str(e)[:80])
+            await asyncio.sleep(2 + n * 3)
+    print('NOT RECORDED', v, t); return False
+async def main():
+    os.makedirs(OUT, exist_ok=True); W = wanted(); sem = asyncio.Semaphore(5); todo = [k for k in W if not os.path.exists(os.path.join(OUT, k + '.mp3'))]; print(len(W), 'wanted,', len(todo), 'to record')
+    await asyncio.gather(*[one(k, *W[k], sem) for k in todo])
+    for f in glob.glob(os.path.join(OUT, '*.part')): os.remove(f)
+    have = sorted(k for k in W if os.path.exists(os.path.join(OUT, k + '.mp3')))
+    if len(have) > len(W) * .9:
+        for f in glob.glob(os.path.join(OUT, '*.mp3')):
+            if os.path.basename(f)[:-4] not in W: os.remove(f)
+    json.dump({'k': have}, open(os.path.join(OUT, 'index.json'), 'w'), separators=(',', ':')); print(len(have), 'of', len(W), 'recorded')
+if __name__ == '__main__':
+    if sys.argv[1:] == ['--count']: print(len(wanted()))
+    else: asyncio.run(main())
