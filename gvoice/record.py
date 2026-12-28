@@ -10,6 +10,7 @@ def key(t):
     for i in range(0, len(u), 2):
         c = u[i] | u[i + 1] << 8; a = (a ^ c) * 16777619 & 0xffffffff; b = (b ^ c) * 2246822519 & 0xffffffff
     return f'{a:08x}{b:08x}'
+LATER = set() # the long talks: only human voices, never recorded twice
 def wanted():
     J = json.load(open(os.path.join(H, 'talk.json'), encoding='utf-8')); W = {}
     def add(t, *vs):
@@ -33,7 +34,10 @@ def wanted():
     for t in [t for L in Z.get('R', {}).values() for t in L]: add(t, 'F') # the friend in the long talks
     for t in Z.get('C', {}).values(): add(t, 'te')
     for s in talks()['L']:
-        for x in s['q']: add(x['a'], 'F'); add(x['at'], 'te'); add(x['me'], 'in'); add(x['mt'], 'te')
+        for x in s['q']:
+            for v, t in (('F', x['a']), ('te', x['at']), ('in', x['me']), ('te', x['mt'])):
+                if key(v + ':' + t) not in W: LATER.add(key(v + ':' + t))
+                add(t, v)
     for v, t in list(W.values()): # the lines she copies, in Indian English too: the app plays these first
         if v in ('en', 'slow'): add(t, 'in' if v == 'en' else 'is')
     return W
@@ -57,11 +61,11 @@ async def one(k, v, t, sem):
             await asyncio.sleep(2 + n * 3)
     print('NOT RECORDED', v, t); return False
 async def main():
-    os.makedirs(OUT, exist_ok=True); W = wanted(); sem = asyncio.Semaphore(5); todo = [k for k in W if W[k][0] in V and not os.path.exists(os.path.join(OUT, k + '.mp3'))]; print(len(W), 'wanted,', len(todo), 'to record')
+    os.makedirs(OUT, exist_ok=True); W = wanted(); sem = asyncio.Semaphore(5); todo = [k for k in W if W[k][0] in V and k not in LATER and not os.path.exists(os.path.join(OUT, k + '.mp3'))]; print(len(W), 'wanted,', len(todo), 'to record')
     await asyncio.gather(*[one(k, *W[k], sem) for k in todo])
     for f in glob.glob(os.path.join(OUT, '*.part')): os.remove(f)
     have = sorted(k for k in W if os.path.exists(os.path.join(OUT, k + '.mp3')))
-    if len(have) > len([1 for v, _ in W.values() if v in V]) * .9:
+    if len(have) > len([1 for k, (v, _) in W.items() if v in V and k not in LATER]) * .9:
         for f in glob.glob(os.path.join(OUT, '*.mp3')):
             if os.path.basename(f)[:-4] not in W: os.remove(f)
     human = 0 # 12/27: Google's live voices, recorded by learn-hub/tools/gvoice_live.py on its branch 'gvoice', replace the plain ones
