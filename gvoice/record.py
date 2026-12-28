@@ -2,7 +2,7 @@
 """Records the voices of the English course in Gunateja's app (gvoice/talk.json, zero.json) once each, free, no key: .github/workflows/gvoice.yml, when the text changes and weekly for anything missing.
 Her own lines are recorded twice: at a natural pace, and really spoken slowly (never a stretched recording, which sounds like a robot). The people she talks with each have their own voice.
 File name = key(voice letter + ':' + sentence), the same as vkey() in learn-hub/speak/speak.js. The recordings live here because the Study Notes repo is at its size limit."""
-import asyncio, glob, json, os, sys
+import asyncio, glob, json, os, shutil, sys
 H = os.path.dirname(os.path.abspath(__file__)); OUT = os.path.join(H, 'voice')
 V = {'en': ('en-US-AvaMultilingualNeural', '-6%'), 'slow': ('en-US-AvaMultilingualNeural', '-38%'), 'A': ('en-US-AndrewMultilingualNeural', '-4%'), 'E': ('en-US-EmmaMultilingualNeural', '-4%'), 'B': ('en-US-BrianMultilingualNeural', '-4%'), 'te': ('te-IN-ShrutiNeural', '-6%')}
 def key(t):
@@ -50,7 +50,14 @@ async def main():
     if len(have) > len(W) * .9:
         for f in glob.glob(os.path.join(OUT, '*.mp3')):
             if os.path.basename(f)[:-4] not in W: os.remove(f)
-    json.dump({'k': have}, open(os.path.join(OUT, 'index.json'), 'w'), separators=(',', ':')); print(len(have), 'of', len(W), 'recorded')
+    human = 0 # Google's live voices, recorded by learn-hub/tools/gvoice_live.py on its branch 'gvoice', replace the plain ones
+    if len(sys.argv) > 1 and os.path.isdir(sys.argv[1]):
+        for k in W:
+            f = os.path.join(sys.argv[1], k + '.mp3')
+            if os.path.exists(f) and os.path.getsize(f) > 1500: shutil.copyfile(f, os.path.join(OUT, k + '.mp3')); human += 1
+        have = sorted(k for k in W if os.path.exists(os.path.join(OUT, k + '.mp3')))
+    print('human voices:', human)
+    json.dump({'k': have, 'human': human}, open(os.path.join(OUT, 'index.json'), 'w'), separators=(',', ':')); print(len(have), 'of', len(W), 'recorded')
 if __name__ == '__main__':
     if sys.argv[1:] == ['--count']: print(len(wanted()))
     else: asyncio.run(main())

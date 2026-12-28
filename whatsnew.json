@@ -2,6 +2,14 @@
  "app": "Mana Illu",
  "items": [
   {
+   "id": "gzero1227",
+   "d": "2026-12-27",
+   "t": "English from zero, by voice only, for Gunateja",
+   "w": "30 lessons that start with the very first words. One tap, then no reading and no more tapping: the teacher speaks Telugu, says the English, waits, listens, corrects and goes on. Top of the Talk tab in Gunateja’s app.",
+   "go": "devices",
+   "kids": "Not for the girls: they speak English already. Their own lessons keep their voices."
+  },
+  {
    "id": "gunateja-class",
    "d": "2026-12-27",
    "t": "Gunateja's app is new",

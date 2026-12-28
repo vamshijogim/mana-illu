@@ -5,7 +5,7 @@ on:
     branches: [main]
     paths: ['gvoice/talk.json', 'gvoice/zero.json', 'gvoice/record.py', '.github/workflows/gvoice.yml']
   schedule:
-    - cron: '23 10 * * 0' # weekly: records anything that is still missing
+    - cron: '23 10 * * *' # daily: records what is missing and takes over the human voices
 permissions:
   contents: write
 concurrency:
@@ -23,7 +23,8 @@ jobs:
           python-version: '3.12'
       - run: |
           pip install -q edge-tts
-          python gvoice/record.py || true
+          git clone -q --depth 1 -b gvoice https://github.com/${{ github.repository_owner }}/learn-hub.git /tmp/human || true
+          python gvoice/record.py /tmp/human || true
       - name: Save
         run: |
           git config user.name voice-bot
