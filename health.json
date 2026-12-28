@@ -1,5 +1,5 @@
 {
- "at": "2026-12-28T18:28Z",
+ "at": "2026-12-28T20:27Z",
  "future": [],
  "audit": [],
  "apps": [
@@ -30,7 +30,7 @@
   {
    "app": "gunateja",
    "size": "laptop",
-   "pressed": 21,
+   "pressed": 17,
    "faults": []
   },
   {
@@ -42,61 +42,61 @@
   {
    "app": "jeevika",
    "size": "laptop",
-   "pressed": 639,
+   "pressed": 740,
    "faults": []
   },
   {
    "app": "jeevika",
    "size": "phone",
-   "pressed": 652,
+   "pressed": 739,
    "faults": []
   },
   {
    "app": "notes",
    "size": "laptop",
-   "pressed": 1514,
+   "pressed": 1518,
    "faults": []
   },
   {
    "app": "notes",
    "size": "phone",
-   "pressed": 1455,
+   "pressed": 1504,
    "faults": []
   },
   {
    "app": "poker",
    "size": "laptop",
-   "pressed": 345,
+   "pressed": 411,
    "faults": []
   },
   {
    "app": "poker",
    "size": "phone",
-   "pressed": 359,
+   "pressed": 402,
    "faults": []
   },
   {
    "app": "vamfit",
    "size": "laptop",
-   "pressed": 553,
+   "pressed": 551,
    "faults": []
   },
   {
    "app": "vamfit",
    "size": "phone",
-   "pressed": 546,
+   "pressed": 545,
    "faults": []
   },
   {
    "app": "vibha",
    "size": "laptop",
-   "pressed": 398,
+   "pressed": 487,
    "faults": []
   },
   {
    "app": "vibha",
    "size": "phone",
-   "pressed": 409,
+   "pressed": 490,
    "faults": []
   }
  ],
@@ -110,7 +110,7 @@
   },
   {
    "n": "Deals",
-   "d": "2026-12-27",
+   "d": "2026-12-28",
    "max": 2,
    "ok": true
   },
@@ -146,7 +146,7 @@
   },
   {
    "n": "Grocery fliers",
-   "d": "2026-12-27",
+   "d": "2026-12-28",
    "max": 3,
    "ok": true
   },
