@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Records the voices of the English course in Gunateja's app (gvoice/talk.json, zero.json) once each, free, no key: .github/workflows/gvoice.yml, when the text changes and weekly for anything missing.
+"""Records the voices of the English course in Gunateja's app (gvoice/talk.json, zero.json) and lists those of the maths tutor (math.json, human voices only) once each, free, no key: .github/workflows/gvoice.yml, when the text changes and weekly for anything missing.
 Her own lines are recorded twice: at a natural pace, and really spoken slowly (never a stretched recording, which sounds like a robot). The people she talks with each have their own voice.
 File name = key(voice letter + ':' + sentence), the same as vkey() in learn-hub/speak/speak.js. The recordings live here because the Study Notes repo is at its size limit."""
 import asyncio, glob, json, os, shutil, sys, urllib.error, urllib.request
