@@ -2,6 +2,14 @@
  "app": "Mana Illu",
  "items": [
   {
+   "id": "help1228",
+   "d": "2026-12-28",
+   "t": "Health search answers any words",
+   "w": "Type any problem in your own words. It now looks through all 1,017 topics of the US National Library of Medicine, inside the app. New full answers: sudden temper (with a Calm down now button) and waking up with a heavy head.",
+   "go": "health",
+   "kids": "Not in the girls' apps as is, because it is written for adults. Their own Feel good page stays."
+  },
+  {
    "id": "sync1228",
    "d": "2026-12-28",
    "t": "Phone and laptop show the same thing",
