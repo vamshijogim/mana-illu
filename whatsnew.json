@@ -2,6 +2,14 @@
  "app": "Mana Illu",
  "items": [
   {
+   "id": "top1228",
+   "d": "2026-12-28",
+   "t": "The search box on top finds everything",
+   "w": "Type a health problem, an item to buy or the name of a tool. It used to know only bills, labs and dates and said Nothing found. Press Search or Enter.",
+   "go": "home",
+   "kids": "Not needed: the girls' apps have no such box; their subject search comes with the School tab"
+  },
+  {
    "id": "help1228",
    "d": "2026-12-28",
    "t": "Health search answers any words",

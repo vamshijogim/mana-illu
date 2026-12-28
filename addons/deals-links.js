@@ -294,7 +294,7 @@
     return all ? G : E('div', '', G, E('div', 'chips dx-more', M.on(E('button', 'chip', 'Show all ' + L.length), function () { OPEN[key] = 1; M.draw(); })));
   }
   function head(t, sub, to) { return E('div', 'dx-head', E('div', '', E('h2', '', t), sub ? E('p', 'mu', sub) : null), to ? M.on(E('button', 'chip', 'See all'), function () { tab(to); }) : null); }
-  window.MANA_DEALS = { open: function (k) { TAB = k || 'today'; Q = ''; M.go('deals'); } };
+  window.MANA_DEALS = { open: function (k, q) { TAB = k || 'today'; Q = q || ''; M.go('deals'); } };
   function tab(k) { if (TAB === 'today' && k !== 'today' && window.MANA_GLANCE) window.MANA_GLANCE.pushed(k); TAB = k; Q = ''; M.draw(); var n = document.querySelector('.dx-navs'); if (n && n.getBoundingClientRect().top < 0) n.scrollIntoView({ block: 'start' }); }
   function cols() { var m = M.q('main'), w = m ? m.clientWidth : 1000; return w < 700 ? 6 : Math.max(3, Math.floor((w - 20) / 260)); }
   function strip(L) { return E('div', 'dx-grid dx-strip', L); }
