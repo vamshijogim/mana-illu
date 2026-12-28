@@ -45,10 +45,13 @@ def wanted():
 def classes():
     """class questions and reasons: written ones, and those tools/cases.py adds"""
     d, o = os.environ.get('TEEN'), []
-    get = lambda f: open(os.path.join(d, f), encoding='utf-8').read() if d else urllib.request.urlopen('https://raw.githubusercontent.com/' + os.environ.get('GITHUB_REPOSITORY_OWNER', 'vamshijogim') + '/learn-hub/main/teen/' + f, timeout=40).read().decode('utf-8')
+    get = lambda f: open(os.path.join(d, f), encoding='utf-8').read() if d else urllib.request.urlopen('https://raw.githubusercontent.com/' + os.environ.get('GITHUB_REPOSITORY_OWNER', 'vamshijogim') + '/learn-hub/main/' + (f[3:] if f[:3] == '../' else 'teen/' + f), timeout=40).read().decode('utf-8')
     for l in get('bank.txt').split('\n'):
         if l.strip() and l[0] not in '#@': q = l.split('|'); o += [q[0].strip(), q[3].strip()]
-    return o + [t for x in json.loads(get('more.json'))['L'] for t in (x['q'], x['w'])]
+    o += [t for x in json.loads(get('more.json'))['L'] for t in (x['q'], x['w'])]
+    for i in 'geo alg1 eng1 bio hug hea com eng4 gov econ stat apes art'.split(): # 12/28 the School tab: the three steps and the example of every topic (Spanish waits for a voice that speaks both)
+        o += [l[1:].strip() for l in get('../school/' + i + '.txt').split('\n') if l[:1] in ('-', '!')]
+    return o
 def talks():
     """the subjects of the long talks, written daily in the Study Notes repo; no answer stops the run, so that nothing is thrown away"""
     f = os.environ.get('TALKS')

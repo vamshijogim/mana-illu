@@ -2,6 +2,22 @@
  "app": "Mana Illu",
  "items": [
   {
+   "id": "school1228",
+   "d": "2026-12-28",
+   "t": "School: every subject, topic by topic",
+   "w": "Both girls' apps have a School tab. Pick a subject, take the next topic, see it, do it, answer two questions. 14 subjects and 389 topics, checked against the Texas standards, with the real state tests and AP questions next to the matching topic. The first screen shows one next lesson.",
+   "go": "tools",
+   "kids": "Made for both girls. Subjects can be hidden, and any Frisco ISD class can be added."
+  },
+  {
+   "id": "short1228",
+   "d": "2026-12-28",
+   "t": "Short exercise videos",
+   "w": "Every gym move in VamFit now opens a video that shows it in about a minute. The middle one is 44 seconds long. Long talks are gone, and new picks are checked every day.",
+   "go": "https://vamshijogim.github.io/vamfit/",
+   "kids": "The workouts in both girls' apps use the same list, so they get the short videos too."
+  },
+  {
    "id": "top1228",
    "d": "2026-12-28",
    "t": "The search box on top finds everything",
