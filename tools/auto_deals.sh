@@ -2,7 +2,8 @@
 # Daily deals refresh, run by GitHub itself (.github/workflows/deals.yml). No AI and no keys.
 # Publishes live.json (the deals) and auto.json (when it ran, and which parts could not be read).
 cd "$(dirname "$0")/.." || exit 1
-python3 tools/update_live_v2.py | tee /tmp/deals.log
+timeout 400 python3 tools/item_deals.py || true   # first: the other tools read its list
+python3 tools/sd_pool.py update_live_v2 | tee /tmp/deals.log
 [ "${PIPESTATUS[0]}" = 0 ] || { git checkout -q -- live.json; echo "Nothing could be read; the page stays as it was"; exit 1; }
 python3 - <<'P' || { git checkout -q -- live.json auto.json; echo "Check failed; the page stays as it was"; exit 1; }
 import json, re
@@ -16,12 +17,11 @@ python3 tools/merge_fliers.py || true   # grocery sale prices read from the week
 python3 tools/costco_gas.py || true
 python3 tools/costco_month.py || true   # Costco's own list of this month's warehouse prices
 python3 tools/store_prices.py || true   # Desi Mandi's own ad, Costco items on the grocery list, watch for a Patel Texas flier
-timeout 240 python3 tools/item_deals.py || true
 timeout 150 python3 tools/immig_news.py || git checkout -q -- immig.json
 timeout 200 python3 tools/details.py || true
 timeout 400 python3 tools/near.py || true   # car washes, oil change, salons... near home, for the search box
 timeout 420 python3 tools/check_links.py || true
-git add links.json 2>/dev/null; git add near.json 2>/dev/null; git add deals.json detail.json live.json auto.json costco.json costco_month.json items.json immig.json; git diff --cached --quiet || git commit -qm "Deals: daily refresh by GitHub"
+git add links.json 2>/dev/null; git add near.json 2>/dev/null; git add deals.json detail.json live.json auto.json costco.json costco_month.json items.json hot.json immig.json; git diff --cached --quiet || git commit -qm "Deals: daily refresh by GitHub"
 for i in 1 2 3; do git push -q origin HEAD:main && ok=1 && break; sleep 5; git pull -q --rebase -X theirs origin main; done
 [ "$ok" = 1 ] || { echo "Could not publish"; exit 1; }
 # more than half the parts unread = show the run as failed, so GitHub emails the owner

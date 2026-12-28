@@ -2,6 +2,14 @@
  "app": "Mana Illu",
  "items": [
   {
+   "id": "mi-hot1",
+   "d": "2026-12-27",
+   "t": "Hot now: the deals everyone is talking about",
+   "w": "The most liked deals online right now, with photos, by kind, read again every few hours. Search finds them too, and each opens the deal.",
+   "go": "deals:hot",
+   "kids": "no: shopping page is for the parents"
+  },
+  {
    "id": "food-ahead",
    "d": "2026-12-27",
    "t": "Food: shop for the days ahead",

@@ -1,0 +1,27 @@
+name: Hot deals every 4 hours
+on:
+  schedule:
+    - cron: "11 0,4,12,16,20 * * *"
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ["tools/item_deals.py", ".github/workflows/hot.yml"]
+permissions:
+  contents: write
+concurrency: hot
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    continue-on-error: true # a failed run never emails him; the app shows it
+    timeout-minutes: 10
+    steps:
+      # Plain git and python only: no third-party action whose version can be retired.
+      - env:
+          TOKEN: ${{ github.token }}
+        run: |
+          git clone --depth 1 "https://x-access-token:${TOKEN}@github.com/${GITHUB_REPOSITORY}.git" app
+          cd app
+          git config user.name "github-actions[bot]"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          python3 tools/item_deals.py
+          git add items.json hot.json; git diff --cached --quiet || git commit -qm "Deals: hot now"
+          for i in 1 2 3; do git push -q origin HEAD:main && break; sleep 5; git pull -q --rebase -X theirs origin main; done

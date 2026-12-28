@@ -4,6 +4,7 @@ sale: single items with a price for every store in Sale dates that has a sale on
 import concurrent.futures as cf, datetime as dt, html, json, os, re, subprocess, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import update_live_v2 as U
+import sd_pool; sd_pool.fix(U)   # Slickdeals' closed search feed is never opened
 R = U.HERE; OUT = os.path.join(R, 'detail.json')
 UA = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/143.0.0.0 Safari/537.36'
 def page(u):
