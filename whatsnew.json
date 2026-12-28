@@ -2,6 +2,14 @@
  "app": "Mana Illu",
  "items": [
   {
+   "id": "dealsearch1227",
+   "d": "2026-12-27",
+   "t": "Deals search, written new",
+   "w": "Type it your way: “samsung tablet a11+ screenguard” is now understood as Samsung Galaxy Tab A11+ screen protector. Found deals come first, then one button compares every seller on the internet, then the shops that suit the item, best rated or lowest price first.",
+   "go": "deals",
+   "kids": "Not for the girls: shopping stays with the parents."
+  },
+  {
    "id": "gzero1227",
    "d": "2026-12-27",
    "t": "English from zero, by voice only, for Gunateja",

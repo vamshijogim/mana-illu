@@ -50,7 +50,7 @@ async def main():
     if len(have) > len(W) * .9:
         for f in glob.glob(os.path.join(OUT, '*.mp3')):
             if os.path.basename(f)[:-4] not in W: os.remove(f)
-    human = 0 # Google's live voices, recorded by learn-hub/tools/gvoice_live.py on its branch 'gvoice', replace the plain ones
+    human = 0 # 12/27: Google's live voices, recorded by learn-hub/tools/gvoice_live.py on its branch 'gvoice', replace the plain ones
     if len(sys.argv) > 1 and os.path.isdir(sys.argv[1]):
         for k in W:
             f = os.path.join(sys.argv[1], k + '.mp3')
