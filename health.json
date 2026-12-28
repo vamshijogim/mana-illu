@@ -1,5 +1,5 @@
 {
- "at": "2026-12-28T02:35Z",
+ "at": "2026-12-28T18:28Z",
  "future": [],
  "audit": [],
  "apps": [
@@ -18,85 +18,85 @@
   {
    "app": "food",
    "size": "laptop",
-   "pressed": 103,
+   "pressed": 128,
    "faults": []
   },
   {
    "app": "food",
    "size": "phone",
-   "pressed": 102,
+   "pressed": 127,
    "faults": []
   },
   {
    "app": "gunateja",
    "size": "laptop",
-   "pressed": 19,
+   "pressed": 21,
    "faults": []
   },
   {
    "app": "gunateja",
    "size": "phone",
-   "pressed": 23,
+   "pressed": 18,
    "faults": []
   },
   {
    "app": "jeevika",
    "size": "laptop",
-   "pressed": 545,
+   "pressed": 639,
    "faults": []
   },
   {
    "app": "jeevika",
    "size": "phone",
-   "pressed": 537,
+   "pressed": 652,
    "faults": []
   },
   {
    "app": "notes",
    "size": "laptop",
-   "pressed": 1495,
+   "pressed": 1514,
    "faults": []
   },
   {
    "app": "notes",
    "size": "phone",
-   "pressed": 1501,
+   "pressed": 1455,
    "faults": []
   },
   {
    "app": "poker",
    "size": "laptop",
-   "pressed": 406,
+   "pressed": 345,
    "faults": []
   },
   {
    "app": "poker",
    "size": "phone",
-   "pressed": 401,
+   "pressed": 359,
    "faults": []
   },
   {
    "app": "vamfit",
    "size": "laptop",
-   "pressed": 552,
+   "pressed": 553,
    "faults": []
   },
   {
    "app": "vamfit",
    "size": "phone",
-   "pressed": 547,
+   "pressed": 546,
    "faults": []
   },
   {
    "app": "vibha",
    "size": "laptop",
-   "pressed": 450,
+   "pressed": 398,
    "faults": []
   },
   {
    "app": "vibha",
    "size": "phone",
-   "pressed": 376,
+   "pressed": 409,
    "faults": []
   }
  ],
@@ -116,7 +116,7 @@
   },
   {
    "n": "Food list",
-   "d": "2026-12-27",
+   "d": "2026-12-28",
    "max": 3,
    "ok": true
   },
@@ -128,13 +128,13 @@
   },
   {
    "n": "Study Notes news",
-   "d": "2026-12-24",
+   "d": "2026-12-28",
    "max": 6,
    "ok": true
   },
   {
    "n": "Ideas",
-   "d": "2026-12-27",
+   "d": "2026-12-28",
    "max": 9,
    "ok": true
   },
