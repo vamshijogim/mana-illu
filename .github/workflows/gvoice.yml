@@ -5,7 +5,7 @@ on:
     branches: [main]
     paths: ['gvoice/talk.json', 'gvoice/zero.json', 'gvoice/record.py', '.github/workflows/gvoice.yml']
   schedule:
-    - cron: '23 1,4,7,10,13,16,19,22 * * *' # every 3 hours, on the 23rd minute: records what is missing and takes over the human voices
+    - cron: '23 1,4,7,10,13,16,19,22 * * *' # every 3 hours: records what is missing and takes over the human voices
 permissions:
   contents: write
 concurrency:
