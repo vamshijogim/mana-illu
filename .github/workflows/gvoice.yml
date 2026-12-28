@@ -5,6 +5,7 @@ on:
     branches: [main]
     paths: ['gvoice/talk.json', 'gvoice/zero.json', 'gvoice/record.py', '.github/workflows/gvoice.yml']
   schedule:
+    - cron: '37 22 * * *'
     - cron: '23 10 * * *' # daily: records what is missing and takes over the human voices
 permissions:
   contents: write
@@ -15,7 +16,7 @@ jobs:
   record:
     runs-on: ubuntu-latest
     continue-on-error: true
-    timeout-minutes: 45
+    timeout-minutes: 90
     steps:
       - uses: actions/checkout@v5
       - uses: actions/setup-python@v6

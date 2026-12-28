@@ -1,6 +1,66 @@
 # English from zero, voice only (12/27). L id | title | Telugu title | what the teacher says first (Telugu)
 # I english | telugu | tip in Telugu (may be empty)      T english | telugu   = a new sentence she builds herself      D they say | telugu | she says | telugu
-L z1 | Hello | పలకరింపు | నమస్కారం! మనం మొదటి నుంచి, మెల్లగా నేర్చుకుందాం. మీరు ఏమీ చదవక్కర్లేదు. నేను చెప్పేది వినండి, తర్వాత నాతో పాటు గట్టిగా చెప్పండి. ఈ రోజు పలకరింపులు.
+L a1 | Yes, no, good | అవును, కాదు, మంచిది | నమస్కారం! మనం ఇంగ్లీష్‌ని మొట్టమొదటి మాట నుంచి మొదలుపెడదాం. ఒక్కసారి ఒక్క మాటే. తొందర లేదు. వినండి, తర్వాత గట్టిగా చెప్పండి.
+I Yes | అవును |
+I No | కాదు |
+I Good | మంచిది |
+I Bad | చెడ్డది |
+I Okay | సరే |
+I Please | దయచేసి | ఏది అడిగినా చివర ఈ మాట చేర్చండి.
+T Yes, please | అవును, దయచేసి
+D Is it good? | ఇది బాగుందా? | Yes, good | అవును, బాగుంది
+D Okay? | సరేనా? | Okay | సరే
+L a2 | People | మనుషులు | ఈ రోజు మన చుట్టూ ఉన్న వాళ్ళ గురించి. ఒక్కొక్క మాట వినండి, చెప్పండి.
+I Me | నేను |
+I You | మీరు |
+I Mother | అమ్మ | "మదర్" లో నాలుక కొన పళ్ళ మధ్య పెట్టండి.
+I Father | నాన్న |
+I Daughter | కూతురు | "గ" శబ్దం పలకరు. "డాటర్" అనండి.
+I Friend | స్నేహితురాలు |
+T My friend | నా స్నేహితురాలు
+D Who is this? | వీరు ఎవరు? | My mother | మా అమ్మ
+D And who is she? | మరి ఆమె ఎవరు? | My daughter | నా కూతురు
+L a3 | Things at home | ఇంట్లో వస్తువులు | ఇంట్లో చూసే వస్తువుల పేర్లు నేర్చుకుందాం. పాఠం తర్వాత ఆ వస్తువుని చూసినప్పుడల్లా దాని పేరు చెప్పండి.
+I Water | నీళ్ళు | "వాటర్" అనేటప్పుడు పెదాలు గుండ్రంగా పెట్టండి.
+I Food | భోజనం |
+I Door | తలుపు |
+I Key | తాళం చెవి |
+I Chair | కుర్చీ |
+I Phone | ఫోన్ |
+T My phone | నా ఫోన్
+D What do you need? | మీకు ఏం కావాలి? | Water, please | నీళ్ళు ఇవ్వండి
+D Is this your phone? | ఇది మీ ఫోనా? | Yes, my phone | అవును, నా ఫోన్
+L a4 | Doing words | పని మాటలు | ఇప్పుడు పనులు చెప్పే మాటలు. ఇవి తెలిస్తే ఒక్క మాటతోనే పని చెప్పవచ్చు.
+I Come | రండి |
+I Go | వెళ్ళండి |
+I Sit | కూర్చోండి |
+I Eat | తినండి |
+I Drink | తాగండి |
+I Give me | నాకు ఇవ్వండి |
+T Please sit | దయచేసి కూర్చోండి
+D Can I come in? | లోపలికి రావచ్చా? | Yes, come | అవును, రండి
+D Where can I sit? | ఎక్కడ కూర్చోవాలి? | Sit here | ఇక్కడ కూర్చోండి
+L a5 | What is it like? | ఎలా ఉంది? | రంగులు, పరిమాణం, వేడి, చల్లదనం. వస్తువు పేరు ముందు ఈ మాట చేర్చితే చాలు.
+I Big | పెద్దది |
+I Small | చిన్నది |
+I Hot | వేడి |
+I Cold | చల్లగా |
+I Red | ఎరుపు |
+I White | తెలుపు | "వైట్" అనేటప్పుడు పెదాలు గుండ్రంగా పెట్టండి.
+T Hot water | వేడి నీళ్ళు
+D Which color do you want? | ఏ రంగు కావాలి? | Red, please | ఎరుపు ఇవ్వండి
+D Big or small? | పెద్దదా, చిన్నదా? | Small, please | చిన్నది ఇవ్వండి
+L a6 | Letters and days | అక్షరాలు, రోజులు | అక్షరాల పేర్లు, వారం రోజులు. వీటిని పాటలా చెప్పండి, తొందరగా గుర్తుంటాయి.
+I A, B, C, D, E | ఏ, బీ, సీ, డీ, ఈ |
+I Monday, Tuesday, Wednesday | సోమవారం, మంగళవారం, బుధవారం | "వెడ్‌నెస్‌డే" కాదు. "వెన్జ్‌డే" అనండి.
+I Thursday, Friday | గురువారం, శుక్రవారం | "థర్స్‌డే" కి నాలుక పళ్ళ మధ్య పెట్టండి.
+I Saturday, Sunday | శనివారం, ఆదివారం |
+I Today | ఈ రోజు |
+I Tomorrow | రేపు |
+T Today is Monday | ఈ రోజు సోమవారం
+D What day is it today? | ఈ రోజు ఏ వారం? | Today is Sunday | ఈ రోజు ఆదివారం
+D Can you come on Friday? | శుక్రవారం రాగలరా? | Yes, Friday is good | అవును, శుక్రవారం సరే
+L z1 | Hello | పలకరింపు | ఇప్పుడు మాటల నుంచి చిన్న చిన్న వాక్యాలకు వెళ్దాం. ఈ రోజు పలకరింపులు. వినండి, తర్వాత నాతో పాటు గట్టిగా చెప్పండి.
 I Hello | నమస్కారం | ఎవరిని కలిసినా, ఎప్పుడైనా ఇదే మాట.
 I Good morning | శుభోదయం | మధ్యాహ్నం పన్నెండు లోపు ఇలా అనండి.
 I How are you? | మీరు ఎలా ఉన్నారు? |
