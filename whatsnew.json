@@ -2,6 +2,14 @@
  "app": "Mana Illu",
  "items": [
   {
+   "id": "follow1229",
+   "d": "2026-12-29",
+   "t": "Horoscope: ask a follow-up, and office hours for offices",
+   "w": "Under every \"Best time to\" answer there is now a box, \"Ask a follow-up\": can I do it now, why this time, what if I miss it, what should I say, or any day and time. A lawyer or an office is only offered hours when someone is there to answer, 9 AM to 4 PM on working days.",
+   "go": "jy",
+   "kids": "Not for them: the horoscope stays out of their apps."
+  },
+  {
    "id": "phys1229",
    "d": "2026-12-29",
    "t": "Physics, unit practice, and lessons that move from the first second",
