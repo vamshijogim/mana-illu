@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-27",
+ "updated": "2026-12-29",
  "deals": [
   {
    "cat": "food",
@@ -482,6 +482,15 @@
    "g": "Tomatoes",
    "o": [
     {
+     "st": "kroger",
+     "p": 2.99,
+     "u": "9 oz package",
+     "b": "2026-12-30",
+     "e": "2027-01-05",
+     "c": "2026-12-29",
+     "n": "Flier, read by AI."
+    },
+    {
      "st": "bazaar",
      "p": 0.89,
      "u": "per lb",
@@ -553,6 +562,15 @@
   {
    "g": "Lemon",
    "o": [
+    {
+     "st": "kroger",
+     "p": 5.0,
+     "u": "3 lb bag",
+     "b": "2026-12-30",
+     "e": "2027-01-05",
+     "c": "2026-12-29",
+     "n": "Flier, read by AI."
+    },
     {
      "st": "tomthumb",
      "p": 3.99,
@@ -708,6 +726,15 @@
    "o": [
     {
      "st": "tomthumb",
+     "p": 1.67,
+     "u": "per lb",
+     "b": "2026-12-30",
+     "e": "2027-01-05",
+     "c": "2026-12-29",
+     "n": "Flier, read by AI. Digital coupon"
+    },
+    {
+     "st": "tomthumb",
      "p": 1.99,
      "u": "per lb",
      "b": "2026-12-26",
@@ -735,6 +762,15 @@
   {
    "g": "Eggs",
    "o": [
+    {
+     "st": "tomthumb",
+     "p": 1.47,
+     "u": "dozen",
+     "b": "2026-12-30",
+     "e": "2027-01-05",
+     "c": "2026-12-29",
+     "n": "Flier, read by AI. Digital coupon"
+    },
     {
      "st": "costco",
      "p": 3.39,
@@ -824,6 +860,15 @@
   {
    "g": "Alasande (black-eyed peas)",
    "o": [
+    {
+     "st": "kroger",
+     "p": 1.25,
+     "u": "15.25 oz",
+     "b": "2026-12-30",
+     "e": "2027-01-05",
+     "c": "2026-12-29",
+     "n": "Flier, read by AI. When you buy more than one"
+    },
     {
      "st": "heb",
      "p": 1.66,
