@@ -2,6 +2,14 @@
  "app": "Mana Illu",
  "items": [
   {
+   "id": "films1229b",
+   "d": "2026-12-28",
+   "t": "Lessons that move: all eight 9th grade subjects",
+   "w": "All 216 lessons of the 9th grade School subjects now show a moving picture for each step. New today: Geometry, Algebra I, English I, Spanish, Health and PE, and Professional Communication.",
+   "go": "tools",
+   "kids": "In the School tab, open any of the eight 9th grade subjects, then any lesson. The 12th grade subjects follow."
+  },
+  {
    "id": "films1229",
    "d": "2026-12-28",
    "t": "School lessons that move: Biology and Geography",
