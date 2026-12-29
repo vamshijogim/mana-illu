@@ -1,18 +1,7 @@
 {
- "at": "2026-12-29T14:43Z",
+ "at": "2026-12-29T17:46Z",
  "future": [],
- "audit": [
-  "Unused file: learn-hub/school/film/alg1.js",
-  "Unused file: learn-hub/school/film/apes.js",
-  "Unused file: learn-hub/school/film/bio.js",
-  "Unused file: learn-hub/school/film/com.js",
-  "Unused file: learn-hub/school/film/econ.js",
-  "Unused file: learn-hub/school/film/eng1.js",
-  "Unused file: learn-hub/school/film/eng4.js",
-  "Unused file: learn-hub/school/film/geo.js",
-  "Unused file: learn-hub/school/film/gov.js",
-  "Unused file: learn-hub/school/film/hea.js"
- ],
+ "audit": [],
  "apps": [
   {
    "app": "family",
@@ -41,43 +30,43 @@
   {
    "app": "gunateja",
    "size": "laptop",
-   "pressed": 17,
+   "pressed": 20,
    "faults": []
   },
   {
    "app": "gunateja",
    "size": "phone",
-   "pressed": 19,
+   "pressed": 25,
    "faults": []
   },
   {
    "app": "jeevika",
    "size": "laptop",
-   "pressed": 589,
+   "pressed": 617,
    "faults": []
   },
   {
    "app": "jeevika",
    "size": "phone",
-   "pressed": 581,
+   "pressed": 618,
    "faults": []
   },
   {
    "app": "notes",
    "size": "laptop",
-   "pressed": 1406,
+   "pressed": 1492,
    "faults": []
   },
   {
    "app": "notes",
    "size": "phone",
-   "pressed": 1395,
+   "pressed": 1483,
    "faults": []
   },
   {
    "app": "poker",
    "size": "laptop",
-   "pressed": 368,
+   "pressed": 375,
    "faults": []
   },
   {
@@ -89,25 +78,25 @@
   {
    "app": "vamfit",
    "size": "laptop",
-   "pressed": 549,
+   "pressed": 567,
    "faults": []
   },
   {
    "app": "vamfit",
    "size": "phone",
-   "pressed": 550,
+   "pressed": 563,
    "faults": []
   },
   {
    "app": "vibha",
    "size": "laptop",
-   "pressed": 112,
+   "pressed": 111,
    "faults": []
   },
   {
    "app": "vibha",
    "size": "phone",
-   "pressed": 112,
+   "pressed": 111,
    "faults": []
   }
  ],
@@ -121,19 +110,19 @@
   },
   {
    "n": "Deals",
-   "d": "2026-12-28",
+   "d": "2026-12-29",
    "max": 2,
    "ok": true
   },
   {
    "n": "Food list",
-   "d": "2026-12-28",
+   "d": "2026-12-29",
    "max": 3,
    "ok": true
   },
   {
    "n": "Immigration news",
-   "d": "2026-12-28",
+   "d": "2026-12-29",
    "max": 3,
    "ok": true
   },
@@ -157,7 +146,7 @@
   },
   {
    "n": "Grocery fliers",
-   "d": "2026-12-28",
+   "d": "2026-12-29",
    "max": 3,
    "ok": true
   },
@@ -168,5 +157,5 @@
    "ok": true
   }
  ],
- "faults": 10
+ "faults": 0
 }
