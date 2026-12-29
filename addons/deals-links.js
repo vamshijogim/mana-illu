@@ -238,7 +238,7 @@
   function readOn(s, t0) { var n = ago(s, t0); return n === 999 ? 'earlier' : n <= 0 ? 'today' : n === 1 ? 'yesterday' : shortD(dayOf(String(s).slice(0, 10))); }
   function loadLive() {
     if (LV && !LV.bad ? Date.now() - LTRY < 6e5 : Date.now() - LTRY < 20000) return; LTRY = Date.now();
-    fetch(LIVE_URL, { cache: 'no-cache' }).then(function (r) { if (!r.ok) throw 0; return r.json(); }).then(function (j) { // the Costco list has its own small file, so a warehouse can be added without touching the daily reader
+    fetch(LIVE_URL, { cache: 'no-cache' }).then(function (r) { if (!r.ok) throw 0; return r.json(); }).then(function (j) { if (!j || typeof j.updated !== 'string') throw 0; // the Costco list has its own small file, so a warehouse can be added without touching the daily reader
       return fetch(LIVE_URL.replace('live.json', 'costco.json'), { cache: 'no-cache' }).then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; }).then(function (c) { if (c && c.L && j && j.gas) { var own = j.gas.costco || (j.gas.costco = []), nm = {}; own.forEach(function (x) { nm[x.n] = x; }); c.L.forEach(function (x) { if (!nm[x.n]) own.push({ n: x.n, a: x.a, r: x.r, p: x.p, d: c.at }); else if (c.at > j.gas.at) { nm[x.n].r = x.r; nm[x.n].p = x.p; } }); } return j; }); }).then(function (j) { return Promise.all([loadLinks(), loadSites()]).then(function () { LV = prune(j || {}); if (IT) prune(IT); redraw(); }); }).catch(function () { LV = LV || { bad: true }; redraw(); });
   }
   // Links are opened every day by tools/check_links.py. One that is dead, or a deal that has ended, is not shown.

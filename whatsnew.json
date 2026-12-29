@@ -2,6 +2,14 @@
  "app": "Mana Illu",
  "items": [
   {
+   "id": "check1228c",
+   "d": "2026-12-28",
+   "t": "Search goes to the right place",
+   "w": "Press Enter for passport: immigration. Knee pain: health. A price: deals. VamFit and Gunateja’s app open without jumping.",
+   "go": "home",
+   "kids": "Their first screens open without jumping too. Every app is now tested as a whole before anything goes live."
+  },
+  {
    "id": "sell1228b",
    "d": "2026-12-28",
    "t": "Gunateja’s Sell app: grams, pieces, real prices, places",
