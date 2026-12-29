@@ -2,6 +2,14 @@
  "app": "Mana Illu",
  "items": [
   {
+   "id": "films1229c",
+   "d": "2026-12-28",
+   "t": "Lessons that move: all six 12th grade subjects",
+   "w": "All 136 lessons of the 12th grade School subjects now show a moving picture for each step: AP Statistics, AP Environmental Science, AP 2-D Art and Design, English IV, Government and Economics.",
+   "go": "tools",
+   "kids": "In the School tab, open any of the six 12th grade subjects, then any lesson. The 9th grade subjects moved already."
+  },
+  {
    "id": "films1229b",
    "d": "2026-12-28",
    "t": "Lessons that move: all eight 9th grade subjects",
