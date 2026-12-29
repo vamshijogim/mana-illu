@@ -2,6 +2,14 @@
  "app": "Mana Illu",
  "items": [
   {
+   "id": "back1229",
+   "d": "2026-12-29",
+   "t": "Back goes to where you came from",
+   "w": "A maths lesson opened from School, or from the search box, now goes back there in one step: the arrow, the phone's back button, Esc, \"stop\" and the button at the end. The list stays at the same place.",
+   "go": "tools",
+   "kids": "In the School tab, open Geometry or Algebra I, then a maths lesson, and press the arrow at the top."
+  },
+  {
    "id": "films1229c",
    "d": "2026-12-28",
    "t": "Lessons that move: all six 12th grade subjects",

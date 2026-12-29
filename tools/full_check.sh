@@ -12,7 +12,7 @@ B="$(state)"
   for z in phone laptop tablet; do echo "$D|PART=1 node check_gunateja.js $z"; echo "$D|PART=2 node check_gunateja.js $z"; done
   [ -n "$SYNC_GS" ] && for a in J V G S K F; do echo "$D|node check_sync2.js $a"; done
   for a in food poker vamfit notes vibha jeevika gunateja ${HUB_PAGE:+hub}; do for p in store files days sizes monkey; do echo "$D|STEPS=60 PART=$p node check_odd.js $a"; done; done
-  L="$R/learn-hub/tools"; for a in jeevika vibha; do for z in phone laptop; do echo "$L|node check_teen.js $a $z"; echo "$L|node check_school.js $a $z"; done; echo "$L|node check_path.js $a phone"; done
+  L="$R/learn-hub/tools"; for a in jeevika vibha; do for z in phone laptop; do echo "$L|node check_teen.js $a $z"; echo "$L|node check_school.js $a $z"; echo "$L|node check_back.js $a $z"; done; echo "$L|node check_path.js $a phone"; done
   for a in jeevika vibha notes vamfit food poker gunateja; do echo "$D|node check_jump.js $a"; done
   for a in food poker vamfit notes gunateja jeevika vibha ${HUB_PAGE:+hub}; do echo "$D|node check_features.js $a"; done
   echo "$L|python3 check_school_text.py"; echo "$L|node check_films.js"; echo "$L|python3 sellprices.py --test"; } > "$O/list"
