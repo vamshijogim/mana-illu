@@ -2,6 +2,14 @@
  "app": "Mana Illu",
  "items": [
   {
+   "id": "films1229",
+   "d": "2026-12-28",
+   "t": "School lessons that move: Biology and Geography",
+   "w": "All 32 biology lessons and all 43 human geography lessons now show a real moving picture for each step, large, inside the lesson. Some have a slider to try things out. The other subjects follow.",
+   "go": "tools",
+   "kids": "In the School tab, Biology and AP Human Geography. The word boxes are gone; a round button plays each picture again."
+  },
+  {
    "id": "check1228c",
    "d": "2026-12-28",
    "t": "Search goes to the right place",
