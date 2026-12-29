@@ -2,6 +2,14 @@
  "app": "Mana Illu",
  "items": [
   {
+   "id": "sell1228b",
+   "d": "2026-12-28",
+   "t": "Gunateja’s Sell app: grams, pieces, real prices, places",
+   "w": "Every size shows pieces, grams or liters and one price to ask. Shop prices are listed dish by dish. New tabs: Where to sell and Measures.",
+   "go": "https://vamshijogim.github.io/learn-hub/gunateja/",
+   "kids": "Not for the girls: selling food stays in Gunateja’s app."
+  },
+  {
    "id": "school1228",
    "d": "2026-12-28",
    "t": "School: every subject, topic by topic",
