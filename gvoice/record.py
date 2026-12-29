@@ -49,8 +49,9 @@ def classes():
     for l in get('bank.txt').split('\n'):
         if l.strip() and l[0] not in '#@': q = l.split('|'); o += [q[0].strip(), q[3].strip()]
     o += [t for x in json.loads(get('more.json'))['L'] for t in (x['q'], x['w'])]
-    for i in 'geo alg1 eng1 bio hug hea com eng4 gov econ stat apes art'.split(): # 12/28 the School tab: the three steps and the example of every topic (Spanish waits for a voice that speaks both)
+    for i in 'geo alg1 eng1 bio hug hea com eng4 gov econ stat apes art phy'.split(): # 12/28 the School tab: the three steps and the example of every topic (Spanish waits for a voice that speaks both)
         o += [l[1:].strip() for l in get('../school/' + i + '.txt').split('\n') if l[:1] in ('-', '!')]
+    o += [l.strip() for l in get('../school/voice.txt').split('\n') if l.strip()] # 12/29 maths openings, practice questions and reasons, drawn lessons, the feel page (tools/voice_lines.py)
     return o
 def talks():
     """the subjects of the long talks, written daily in the Study Notes repo; no answer stops the run, so that nothing is thrown away"""

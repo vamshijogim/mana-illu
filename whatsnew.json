@@ -2,6 +2,14 @@
  "app": "Mana Illu",
  "items": [
   {
+   "id": "phys1229",
+   "d": "2026-12-29",
+   "t": "Physics, unit practice, and lessons that move from the first second",
+   "w": "In both girls' apps: 37 physics lessons with moving pictures, \"Practice this unit\" with 8 questions in every subject, and a moving opening for all 59 maths lessons. The computer voice is gone: a line is spoken by the human voice, or it is read until that recording arrives.",
+   "go": "tools",
+   "kids": "Open School, then any subject, and press \"Practice this unit\". Physics is the new subject in the list."
+  },
+  {
    "id": "back1229",
    "d": "2026-12-29",
    "t": "Back goes to where you came from",
