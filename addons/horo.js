@@ -100,9 +100,9 @@
   // offices are half empty around the new year: those days stay in the list, marked, and drop behind the others
   function away(t, a) { var k = a[1] * 100 + a[2]; return !!t.work && (k >= 1221 || k <= 103); }
   // every date worth offering for one subject: at least the next 60 days, so a busy day is never the only answer
-  function options(t, start) {
+  function options(t, start, len) {
     var D = !start && (SPAN === 'month' || SPAN === 'year') ? days() : [], base = start || (SPAN === 'day' ? C.a : C.date(0, C.pl)), td = C.date(0, C.pl);
-    if (C.iso(base) < C.iso(td)) base = td; if (D.length < 45) { var s = D[0] || base; D = []; for (var i = 0; i < 60; i++) { var x = new Date(s[0], s[1] - 1, s[2] + i); D.push([x.getFullYear(), x.getMonth() + 1, x.getDate()]); } }
+    if (C.iso(base) < C.iso(td)) base = td; if (D.length < 45) { var s = D[0] || base; D = []; for (var i = 0; i < (len || 60); i++) { var x = new Date(s[0], s[1] - 1, s[2] + i); D.push([x.getFullYear(), x.getMonth() + 1, x.getDate()]); } }
     var G = rateAll(t, D).filter(function (r) { return r.L.length && r.L[0].v >= 1 && !r.stop; }).map(function (r) { return { r: r, x: r.L[0], aw: away(t, r.a), s: r.L[0].v - (away(t, r.a) ? 3 : 0) }; });
     var B = G.slice().sort(function (p, q) { return q.s - p.s; }), K = B.slice(0, 12); G.slice(0, 3).forEach(function (o) { if (K.indexOf(o) < 0) K.push(o); });
     K.sort(function (p, q) { return p.x.t[0] - q.x.t[0]; }); return { L: K, best: Math.max(0, K.indexOf(B[0])) }; }
@@ -258,7 +258,7 @@
     C = c; 
     var k = c.k, hd = k.findIndex(function (x) { return x && x.tagName === 'H2'; }), top = k.slice(0, hd).concat([tabs()]), h = E('h2', '', 'Best time to\u2026'); h.id = 'hxbest'; var out;
     var B = [h, best()], fr = function (n) { var m = c.iso(c.date(-n, c.pl)); return function (e) { return typeof e.at === 'string' && e.at >= m; }; }, host = function (per, n) { var L = tidy(c.hosts(per, c.who.r, fr(n))); return L.length ? [E('h2', '', 'From the astrologers you follow'), E('p', 'mu jyh', LEAD), E('div', 'list w', L)] : []; };
-    var X = window.MANA_HREAD, HH = { E: E, btn: btn, rate: rate, options: options, topic: topic, plan: plan, lines: lines, verdict: verdict, name: name, now: now, cal: cal, setTopic: function (id, d) { TOP = id; if (d) { PICK = d; PT = PU = ''; } } }, safe = function (f) { if (!X) return []; try { return X[f](C, HH); } catch (e) { console.log('Mana horoscope ' + f, e); return []; } };
+    var X = window.MANA_HREAD, HH = { area: function (t) { return AREA[t.own ? t.base : t.id]; }, E: E, btn: btn, rate: rate, options: options, topic: topic, plan: plan, lines: lines, verdict: verdict, name: name, now: now, cal: cal, setTopic: function (id, d) { TOP = id; if (d) { PICK = d; PT = PU = ''; } } }, safe = function (f) { if (!X) return []; try { return X[f](C, HH); } catch (e) { console.log('Mana horoscope ' + f, e); return []; } };
     C.star = function (n) { return NAK[n]; };
     top = top.concat(safe('ask')); if (SPAN === 'day') { var rest = k.slice(hd), i = rest.findIndex(function (x) { return x && x.classList && x.classList.contains('cols'); }), cols = rest[i], gd = cols && cols.children[0]; if (gd && /Good times/.test(gd.textContent)) { gd.remove(); cols.className = 'hx-p'; } explain([cols]); rest.forEach(function (x) { if (x && x.querySelectorAll) [].forEach.call(x.querySelectorAll('li'), function (l) { if (/^Good energy today/.test(l.textContent)) l.textContent = 'Carry on with work you already started'; }); }); var over0 = C.iso(C.a) < C.iso(C.date(0, C.pl)); // a day that is over offers no times to choose
       out = rest.slice(0, i).concat(safe('reading'), safe('today'), over0 ? [E('section', 'card pad hx-past', E('b', '', 'This day is over.'), E('p', 'mu', 'Times to choose are shown from today on.'), btn('btn s', 'Go to today', function () { C.JV.off = 0; window.MANA_M.draw(); scrollTo(0, 0); }))] : B, clock(), over0 ? [] : table(), rest.slice(i)); }

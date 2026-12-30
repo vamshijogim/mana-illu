@@ -13,13 +13,14 @@ B="$(state)"
   [ -n "$HUB_PAGE" ] && for i in 0 1 2 3 4 5 6 7; do echo "$D|STEP=22 node check_horo45.js $i"; done
   for z in phone laptop; do for i in 0 1 2 3 4 5 6 7; do echo "$D|node check_dead.js $z $i"; done; done
   for z in phone laptop; do echo "$D|node check_whatsnew.js $z"; done
+  [ -n "$HUB_PAGE" ] && for z in phone laptop; do echo "$D|node check_bobby.js $z"; echo "$D|node check_ask.js $z"; done
   for z in phone laptop tablet; do echo "$D|PART=1 node check_gunateja.js $z"; echo "$D|PART=2 node check_gunateja.js $z"; done
   [ -n "$SYNC_GS" ] && for a in J V G S K F; do echo "$D|node check_sync2.js $a"; done
   for a in food poker vamfit notes vibha jeevika gunateja ${HUB_PAGE:+hub}; do for p in store files days sizes monkey; do echo "$D|STEPS=60 PART=$p node check_odd.js $a"; done; done
   L="$R/learn-hub/tools"; for a in jeevika vibha; do for z in phone laptop; do echo "$L|node check_teen.js $a $z"; echo "$L|node check_school.js $a $z"; echo "$L|node check_back.js $a $z"; echo "$L|node check_new.js $a $z"; done; echo "$L|node check_path.js $a phone"; done
   for a in jeevika vibha notes vamfit food poker gunateja; do echo "$D|node check_jump.js $a"; done
   for a in food poker vamfit notes gunateja jeevika vibha ${HUB_PAGE:+hub}; do echo "$D|node check_features.js $a"; done
-  echo "$L|python3 check_school_text.py"; echo "$L|python3 voice_lines.py --check"; echo "$L|node check_films.js"; echo "$L|python3 sellprices.py --test"; } > "$O/list"
+  echo "$L|python3 check_school_text.py"; echo "$L|python3 voice_lines.py --check"; echo "$L|node check_films.js"; echo "$L|python3 sellprices.py --test"; echo "$L|python3 fliers.py --test"; echo "$L|python3 bobby.py --test"; } > "$O/list"
 run() { d="${1%%|*}"; c="${1#*|}"; n=$(echo "$c" | tr -c 'a-zA-Z0-9\n' _); cd "$d" && s=$SECONDS; timeout 200 sh -c "$c" > "$O/$n.txt" 2>&1; x=$?; if [ $x != 0 ]; then timeout 200 sh -c "$c" > "$O/$n.txt" 2>&1; x=$?; fi; echo "$x|$c"; }
 export -f run; xargs -a "$O/list" -d '\n' -P "${JOBS:-4}" -I{} bash -c 'run "$1"' _ {} > "$O/result"
 F=$(grep -vc '^0|' "$O/result"); echo "$(grep -c . "$O/result") tests, $F not passed"

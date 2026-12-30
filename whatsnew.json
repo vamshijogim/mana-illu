@@ -2,6 +2,30 @@
  "app": "Mana Illu",
  "items": [
   {
+   "id": "ask-1230",
+   "d": "2026-12-30",
+   "t": "One search bar that understands a question",
+   "w": "Ask from any tab: a plan or a date opens Horoscope with the answer for that month, a visa question opens Immigration, a product opens Deals.",
+   "go": "home",
+   "kids": "no: their apps have no shop search, so a question can not land there."
+  },
+  {
+   "id": "bobby-1230",
+   "d": "2026-12-30",
+   "t": "Bobby's picks come first wherever food is suggested",
+   "w": "The shopping list, meals, What should I do? and the Deals search show his pick with its store and price. No pick known: it says so.",
+   "go": "https://vamshijogim.github.io/mana-illu/food/",
+   "kids": "In both apps: Feel good, food ideas show his pick as plain words."
+  },
+  {
+   "id": "stores-1230",
+   "d": "2026-12-30",
+   "t": "A store name opens the store",
+   "w": "Deals, Food: Weekly ads for Patel Brothers, India Bazaar, Desi Mandi and eight more. Bobby's videos have their own row.",
+   "go": "deals",
+   "kids": "no: shopping deals are for the parents."
+  },
+  {
    "id": "five-1230",
    "d": "2026-12-30",
    "t": "Five questions now come from every subject",
