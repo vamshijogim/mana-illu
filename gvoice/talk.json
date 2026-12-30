@@ -1,0 +1,2415 @@
+{
+"scenes": [
+{
+"id": "hello",
+"i": "👋",
+"lv": 1,
+"t": "Meeting a neighbor",
+"te": "పక్కింటి వారిని కలవడం",
+"who": "Emily, your neighbor",
+"v": "E",
+"at": "You are outside your house. A neighbor walks over.",
+"turns": [
+{
+"a": "Hi there! I don't think we've met. I'm Emily.",
+"at": "హాయ్! మనం కలవలేదు అనుకుంటా. నేను ఎమిలీ.",
+"me": "Hi Emily, nice to meet you. I'm Teja.",
+"mt": "హాయ్ ఎమిలీ, మిమ్మల్ని కలవడం సంతోషం. నేను తేజ."
+},
+{
+"a": "Nice to meet you too! Which house are you in?",
+"at": "నాకూ సంతోషం! మీరు ఏ ఇంట్లో ఉంటారు?",
+"me": "We live just down the street.",
+"mt": "మేము ఇదే వీధిలో కొంచెం ముందు ఉంటాం."
+},
+{
+"a": "Oh, great! Do you have kids?",
+"at": "ఓ, బాగుంది! మీకు పిల్లలు ఉన్నారా?",
+"me": "Yes, I have two children. They keep me busy!",
+"mt": "అవును, నాకు ఇద్దరు పిల్లలు. వాళ్ళతో తీరిక ఉండదు!"
+},
+{
+"a": "How fun! Well, let me know if you ever need anything.",
+"at": "బాగుంది! ఏమైనా కావాలంటే చెప్పండి.",
+"me": "Thank you, that is very kind. See you around!",
+"mt": "ధన్యవాదాలు, మీరు చాలా మంచివారు. మళ్ళీ కలుద్దాం!"
+}
+],
+"words": [
+{
+"en": "Nice to meet you.",
+"te": "మిమ్మల్ని కలవడం సంతోషం.",
+"why": "Say this the first time you meet. After that say \"Good to see you\"."
+},
+{
+"en": "That is very kind.",
+"te": "మీరు చాలా మంచివారు.",
+"why": "Use it when someone offers help, even if you do not need it."
+},
+{
+"en": "See you around!",
+"te": "మళ్ళీ కలుద్దాం!",
+"why": "A friendly way to end. You do not need to fix a time."
+}
+],
+"slips": [
+{
+"no": "Myself Teja.",
+"yes": "I'm Teja.",
+"why": "పేరు చెప్పేటప్పుడు \"Myself\" వాడరు. \"I'm\" అనండి."
+},
+{
+"no": "I am having two children.",
+"yes": "I have two children.",
+"why": "ఉన్నారు అని చెప్పడానికి \"I have\" చాలు."
+}
+],
+"sur": [
+{
+"a": "So, where are you from?",
+"at": "మీరు ఎక్కడి నుంచి వచ్చారు?",
+"me": "I'm from India, from a Telugu family. How about you?",
+"mt": "నేను ఇండియా నుంచి, తెలుగు కుటుంబం. మీరు?"
+},
+{
+"a": "How do you like the neighborhood?",
+"at": "ఈ ప్రాంతం మీకు నచ్చిందా?",
+"me": "I like it a lot. It is quiet and safe.",
+"mt": "చాలా నచ్చింది. ప్రశాంతంగా, సురక్షితంగా ఉంది."
+}
+]
+},
+{
+"id": "store",
+"i": "🛒",
+"lv": 1,
+"t": "Finding something in a store",
+"te": "షాపులో వస్తువు వెతకడం",
+"who": "Mark, who works in the store",
+"v": "A",
+"at": "You cannot find the rice flour.",
+"turns": [
+{
+"a": "Hi, are you finding everything okay?",
+"at": "హాయ్, మీకు కావలసినవి దొరుకుతున్నాయా?",
+"me": "Excuse me, where can I find rice flour?",
+"mt": "క్షమించండి, బియ్యప్పిండి ఎక్కడ ఉంటుంది?"
+},
+{
+"a": "That should be in aisle seven, next to the baking stuff.",
+"at": "అది ఏడో వరుసలో, బేకింగ్ సామాను పక్కన ఉంటుంది.",
+"me": "I looked there, but I could not find it.",
+"mt": "అక్కడ చూశాను, కానీ కనిపించలేదు."
+},
+{
+"a": "Let me check for you. It looks like we're out today.",
+"at": "నేను చూస్తాను. ఈరోజు అయిపోయినట్టుంది.",
+"me": "When will you have it again?",
+"mt": "మళ్ళీ ఎప్పుడు వస్తుంది?"
+},
+{
+"a": "We should get more on Thursday.",
+"at": "గురువారం వస్తుంది.",
+"me": "Okay, thank you for checking.",
+"mt": "సరే, చూసినందుకు ధన్యవాదాలు."
+}
+],
+"words": [
+{
+"en": "Excuse me, where can I find…?",
+"te": "క్షమించండి, … ఎక్కడ ఉంటుంది?",
+"why": "Start with \"Excuse me\". It is polite and it gets attention."
+},
+{
+"en": "I could not find it.",
+"te": "నాకు కనిపించలేదు.",
+"why": "Say it with a smile. They will usually walk you there."
+},
+{
+"en": "We're out.",
+"te": "అయిపోయింది.",
+"why": "They may say this. It means there is none left today."
+}
+],
+"slips": [
+{
+"no": "Where it is there?",
+"yes": "Where is it?",
+"why": "ప్రశ్నలో \"is\" ముందు వస్తుంది."
+},
+{
+"no": "I am not getting it.",
+"yes": "I can't find it.",
+"why": "\"దొరకడం లేదు\" కి \"I can't find it\" అనండి."
+}
+],
+"sur": [
+{
+"a": "Did you need help carrying that out?",
+"at": "సామాను బయటకు తీసుకెళ్ళడానికి సహాయం కావాలా?",
+"me": "No, I'm good. Thank you though.",
+"mt": "వద్దు, పర్వాలేదు. అయినా ధన్యవాదాలు."
+},
+{
+"a": "Do you have our card?",
+"at": "మా షాపు కార్డు ఉందా?",
+"me": "No, I don't. How do I get one?",
+"mt": "లేదు. ఎలా తీసుకోవాలి?"
+}
+]
+},
+{
+"id": "return",
+"i": "🧾",
+"lv": 2,
+"t": "Returning something",
+"te": "వస్తువు వాపసు ఇవ్వడం",
+"who": "Sarah, at the return desk",
+"v": "E",
+"at": "The shirt you bought does not fit.",
+"turns": [
+{
+"a": "Hi, how can I help you today?",
+"at": "హాయ్, ఎలా సహాయం చేయగలను?",
+"me": "Hi, I'd like to return this shirt, please.",
+"mt": "హాయ్, ఈ షర్ట్ వాపసు ఇవ్వాలి."
+},
+{
+"a": "Sure. Is there anything wrong with it?",
+"at": "తప్పకుండా. ఇందులో ఏమైనా సమస్య ఉందా?",
+"me": "No, it is just too small.",
+"mt": "లేదు, కొంచెం చిన్నది అయింది."
+},
+{
+"a": "No problem. Do you have your receipt?",
+"at": "పర్వాలేదు. రసీదు ఉందా?",
+"me": "Yes, here it is. I paid with a card.",
+"mt": "ఉంది, ఇదిగో. కార్డుతో కట్టాను."
+},
+{
+"a": "Would you like a refund or store credit?",
+"at": "డబ్బు వాపసు కావాలా, స్టోర్ క్రెడిట్ కావాలా?",
+"me": "I would like a refund, please.",
+"mt": "నాకు డబ్బు వాపసు కావాలి."
+},
+{
+"a": "Okay, it will be back on your card in three to five days.",
+"at": "మూడు నుంచి ఐదు రోజుల్లో కార్డులోకి వస్తుంది.",
+"me": "Great, thank you. Have a good day!",
+"mt": "బాగుంది, ధన్యవాదాలు. మంచి రోజు కావాలి!"
+}
+],
+"words": [
+{
+"en": "I'd like to return this.",
+"te": "ఇది వాపసు ఇవ్వాలి.",
+"why": "\"I'd like to\" is softer than \"I want to\"."
+},
+{
+"en": "It is too small.",
+"te": "ఇది చాలా చిన్నది.",
+"why": "You do not need a long reason. One is enough."
+},
+{
+"en": "Can I exchange it?",
+"te": "దీన్ని మార్చుకోవచ్చా?",
+"why": "Use this when you want another size, not the money."
+}
+],
+"slips": [
+{
+"no": "I want to return back this.",
+"yes": "I'd like to return this.",
+"why": "\"return\" లోనే \"back\" అర్థం ఉంది. రెండూ వద్దు."
+},
+{
+"no": "It is not coming to me.",
+"yes": "It does not fit me.",
+"why": "బట్టలు సరిపోకపోతే \"does not fit\"."
+}
+],
+"sur": [
+{
+"a": "I'm sorry, it has been more than thirty days.",
+"at": "క్షమించండి, ముప్పై రోజులు దాటింది.",
+"me": "I understand. Can I get store credit instead?",
+"mt": "అర్థమైంది. బదులుగా స్టోర్ క్రెడిట్ ఇస్తారా?"
+},
+{
+"a": "Can I see your ID?",
+"at": "మీ ఐడీ చూపిస్తారా?",
+"me": "Sure, here is my driver's license.",
+"mt": "తప్పకుండా, ఇదిగో నా డ్రైవర్ లైసెన్స్."
+}
+]
+},
+{
+"id": "school",
+"i": "🏫",
+"lv": 1,
+"t": "Calling the school",
+"te": "స్కూల్‌కి ఫోన్",
+"who": "The school office",
+"v": "E",
+"at": "Your daughter has a fever today.",
+"turns": [
+{
+"a": "Good morning, front office. How can I help you?",
+"at": "శుభోదయం, ఫ్రంట్ ఆఫీస్. ఎలా సహాయం చేయగలను?",
+"me": "Good morning. My daughter is sick today, so she will not come to school.",
+"mt": "శుభోదయం. మా అమ్మాయికి ఈరోజు ఒంట్లో బాలేదు, స్కూల్‌కి రాదు."
+},
+{
+"a": "I'm sorry to hear that. What is her name and grade?",
+"at": "అయ్యో. తన పేరు, తరగతి ఏమిటి?",
+"me": "Her name is Anu, and she is in fifth grade.",
+"mt": "తన పేరు అను, ఐదో తరగతి."
+},
+{
+"a": "Thank you. Is it a fever or something else?",
+"at": "ధన్యవాదాలు. జ్వరమా, ఇంకేమైనానా?",
+"me": "She has a fever and a sore throat.",
+"mt": "జ్వరం, గొంతు నొప్పి ఉన్నాయి."
+},
+{
+"a": "Okay. She needs to be fever free for one day before she comes back.",
+"at": "సరే. తిరిగి వచ్చే ముందు ఒక రోజు జ్వరం లేకుండా ఉండాలి.",
+"me": "I understand. Do I need to send a note?",
+"mt": "అర్థమైంది. నేను ఏదైనా నోట్ పంపాలా?"
+},
+{
+"a": "An email to the attendance office is fine.",
+"at": "అటెండెన్స్ ఆఫీస్‌కి ఈమెయిల్ చాలు.",
+"me": "Okay, I will send it today. Thank you.",
+"mt": "సరే, ఈరోజు పంపిస్తాను. ధన్యవాదాలు."
+}
+],
+"words": [
+{
+"en": "She will not be in school today.",
+"te": "ఈరోజు స్కూల్‌కి రాదు.",
+"why": "Say this first. It tells them why you call."
+},
+{
+"en": "Do I need to send a note?",
+"te": "నోట్ పంపాలా?",
+"why": "A note is a short letter or email from a parent."
+},
+{
+"en": "Could you say that again, please?",
+"te": "దయచేసి మళ్ళీ చెప్తారా?",
+"why": "On the phone, ask this as many times as you need."
+}
+],
+"slips": [
+{
+"no": "She is having fever.",
+"yes": "She has a fever.",
+"why": "జబ్బు గురించి \"has a\" అనండి."
+},
+{
+"no": "Today she will take leave.",
+"yes": "She will be absent today.",
+"why": "స్కూల్‌కి \"absent\" అంటారు, \"leave\" కాదు."
+}
+],
+"sur": [
+{
+"a": "Can you spell her last name for me?",
+"at": "ఇంటిపేరు అక్షరాలు చెప్తారా?",
+"me": "Sure. I will say it slowly, one letter at a time.",
+"mt": "తప్పకుండా. ఒక్కో అక్షరం నెమ్మదిగా చెప్తాను."
+},
+{
+"a": "Will someone pick up her work?",
+"at": "తన వర్క్ ఎవరైనా తీసుకెళ్తారా?",
+"me": "Yes, her sister will pick it up after school.",
+"mt": "అవును, వాళ్ళ అక్క స్కూల్ తర్వాత తీసుకుంటుంది."
+}
+]
+},
+{
+"id": "doctor",
+"i": "🩺",
+"lv": 2,
+"t": "At the doctor",
+"te": "డాక్టర్ దగ్గర",
+"who": "Dr. Brown",
+"v": "B",
+"at": "You have had a cough for a week.",
+"turns": [
+{
+"a": "Good morning. What brings you in today?",
+"at": "శుభోదయం. ఈరోజు ఎందుకు వచ్చారు?",
+"me": "I have had a cough for one week.",
+"mt": "వారం రోజులుగా దగ్గు ఉంది."
+},
+{
+"a": "I see. Do you have any fever or pain?",
+"at": "అలాగా. జ్వరం గానీ, నొప్పి గానీ ఉందా?",
+"me": "No fever, but my chest hurts when I cough.",
+"mt": "జ్వరం లేదు, కానీ దగ్గితే ఛాతీ నొప్పి వస్తుంది."
+},
+{
+"a": "Are you taking any medicine right now?",
+"at": "ఇప్పుడు ఏదైనా మందు వాడుతున్నారా?",
+"me": "Only some cough syrup at night.",
+"mt": "రాత్రి కొంచెం దగ్గు మందు మాత్రమే."
+},
+{
+"a": "Okay. I'd like you to take this twice a day for five days.",
+"at": "సరే. ఇది రోజుకు రెండుసార్లు, ఐదు రోజులు వాడండి.",
+"me": "Should I take it before or after food?",
+"mt": "తినే ముందా, తిన్న తర్వాతా?"
+},
+{
+"a": "After food. Come back if it is not better in a week.",
+"at": "తిన్న తర్వాత. వారంలో తగ్గకపోతే మళ్ళీ రండి.",
+"me": "Okay, thank you, doctor. Could you write that down for me?",
+"mt": "సరే, ధన్యవాదాలు డాక్టర్. అది రాసి ఇస్తారా?"
+}
+],
+"words": [
+{
+"en": "It hurts when I…",
+"te": "నేను … చేస్తే నొప్పి వస్తుంది.",
+"why": "Point to the place while you say it. It helps a lot."
+},
+{
+"en": "I have had it for one week.",
+"te": "వారం రోజులుగా ఉంది.",
+"why": "\"for\" tells how long. \"since\" tells the day it began."
+},
+{
+"en": "Could you write that down for me?",
+"te": "అది రాసి ఇస్తారా?",
+"why": "Always fine to ask. You can also ask for a Telugu interpreter, at no cost, at most clinics."
+}
+],
+"slips": [
+{
+"no": "I am suffering from cough since one week.",
+"yes": "I have had a cough for one week.",
+"why": "ఎన్ని రోజులు అంటే \"for\". \"since\" తర్వాత రోజు పేరు వస్తుంది."
+},
+{
+"no": "My chest is paining.",
+"yes": "My chest hurts.",
+"why": "నొప్పికి \"hurts\" వాడండి."
+}
+],
+"sur": [
+{
+"a": "Are you allergic to anything?",
+"at": "మీకు ఏదైనా పడదా?",
+"me": "No, not that I know of.",
+"mt": "నాకు తెలిసి ఏమీ లేదు."
+},
+{
+"a": "On a scale of one to ten, how bad is the pain?",
+"at": "ఒకటి నుంచి పది వరకు, నొప్పి ఎంత?",
+"me": "About a four. It is worse at night.",
+"mt": "సుమారు నాలుగు. రాత్రి ఎక్కువ."
+}
+]
+},
+{
+"id": "phone",
+"i": "📞",
+"lv": 2,
+"t": "Booking an appointment by phone",
+"te": "ఫోన్‌లో అపాయింట్‌మెంట్",
+"who": "The dental office",
+"v": "E",
+"at": "You need a dentist appointment.",
+"turns": [
+{
+"a": "Thank you for calling. How may I help you?",
+"at": "కాల్ చేసినందుకు ధన్యవాదాలు. ఎలా సహాయం చేయగలను?",
+"me": "Hi, I'd like to make an appointment for a cleaning.",
+"mt": "హాయ్, క్లీనింగ్ కోసం అపాయింట్‌మెంట్ కావాలి."
+},
+{
+"a": "Are you a new patient with us?",
+"at": "మీరు కొత్త పేషెంటా?",
+"me": "Yes, this is my first visit.",
+"mt": "అవును, ఇదే మొదటిసారి."
+},
+{
+"a": "We have Tuesday at ten or Friday at two.",
+"at": "మంగళవారం పది గంటలకు, లేదా శుక్రవారం రెండు గంటలకు ఉంది.",
+"me": "Friday at two works for me.",
+"mt": "శుక్రవారం రెండు గంటలు నాకు కుదురుతుంది."
+},
+{
+"a": "Perfect. Do you have insurance?",
+"at": "సరే. ఇన్సూరెన్స్ ఉందా?",
+"me": "Yes, I do. Should I bring the card?",
+"mt": "ఉంది. కార్డు తీసుకురావాలా?"
+},
+{
+"a": "Yes, please. And come fifteen minutes early.",
+"at": "అవును. పదిహేను నిమిషాలు ముందుగా రండి.",
+"me": "Okay. So that is Friday at two. Thank you!",
+"mt": "సరే. అయితే శుక్రవారం రెండు గంటలకు. ధన్యవాదాలు!"
+}
+],
+"words": [
+{
+"en": "That works for me.",
+"te": "నాకు కుదురుతుంది.",
+"why": "The easiest way to say yes to a time."
+},
+{
+"en": "Do you have anything later?",
+"te": "ఇంకా తర్వాత ఏదైనా ఉందా?",
+"why": "Use it when the time is bad for you."
+},
+{
+"en": "So that is Friday at two.",
+"te": "అయితే శుక్రవారం రెండు గంటలకు.",
+"why": "Repeat the day and time at the end. It catches mistakes."
+}
+],
+"slips": [
+{
+"no": "I want appointment.",
+"yes": "I'd like to make an appointment.",
+"why": "\"I'd like to\" మర్యాదగా ఉంటుంది."
+},
+{
+"no": "Please tell once again.",
+"yes": "Could you repeat that, please?",
+"why": "అడిగేటప్పుడు \"Could you\" తో మొదలుపెట్టండి."
+}
+],
+"sur": [
+{
+"a": "Can I put you on hold for a minute?",
+"at": "ఒక్క నిమిషం హోల్డ్‌లో పెట్టనా?",
+"me": "Sure, no problem.",
+"mt": "తప్పకుండా, పర్వాలేదు."
+},
+{
+"a": "What is a good phone number for you?",
+"at": "మీ ఫోన్ నంబర్ ఏమిటి?",
+"me": "I will say it slowly. Please tell me if I am too fast.",
+"mt": "నెమ్మదిగా చెప్తాను. వేగంగా ఉంటే చెప్పండి."
+}
+]
+},
+{
+"id": "pharmacy",
+"i": "💊",
+"lv": 1,
+"t": "At the pharmacy",
+"te": "మందుల షాపులో",
+"who": "The pharmacist",
+"v": "A",
+"at": "You are picking up medicine.",
+"turns": [
+{
+"a": "Hi, picking up or dropping off?",
+"at": "హాయ్, తీసుకోవడానికా, ఇవ్వడానికా?",
+"me": "I'm here to pick up a prescription.",
+"mt": "ప్రిస్క్రిప్షన్ మందులు తీసుకోవడానికి వచ్చాను."
+},
+{
+"a": "What is the last name and date of birth?",
+"at": "ఇంటిపేరు, పుట్టిన తేదీ చెప్పండి?",
+"me": "I will write it down for you.",
+"mt": "నేను రాసి ఇస్తాను."
+},
+{
+"a": "Got it. Do you have any questions about this medicine?",
+"at": "సరే. ఈ మందు గురించి ఏమైనా అడగాలా?",
+"me": "Yes. Will it make me sleepy?",
+"mt": "అవును. ఇది వేసుకుంటే నిద్ర వస్తుందా?"
+},
+{
+"a": "It might. Don't drive until you know how it feels.",
+"at": "రావచ్చు. ఎలా ఉంటుందో తెలిసే వరకు డ్రైవ్ చేయకండి.",
+"me": "Okay. How much do I owe you?",
+"mt": "సరే. ఎంత ఇవ్వాలి?"
+}
+],
+"words": [
+{
+"en": "I'm here to pick up…",
+"te": "… తీసుకోవడానికి వచ్చాను.",
+"why": "Works for medicine, food orders, a child, anything."
+},
+{
+"en": "Will it make me sleepy?",
+"te": "దీనితో నిద్ర వస్తుందా?",
+"why": "A good question for any new medicine."
+},
+{
+"en": "How much do I owe you?",
+"te": "ఎంత ఇవ్వాలి?",
+"why": "\"Owe\" sounds like \"oh\". The w is silent."
+}
+],
+"slips": [
+{
+"no": "I came to take tablets.",
+"yes": "I'm here to pick up my medicine.",
+"why": "మందులు \"pick up\" చేస్తాం. \"take\" అంటే వేసుకోవడం."
+}
+],
+"sur": [
+{
+"a": "It is not ready yet. Can you come back in twenty minutes?",
+"at": "ఇంకా సిద్ధం కాలేదు. ఇరవై నిమిషాల తర్వాత వస్తారా?",
+"me": "No problem. I will wait here.",
+"mt": "పర్వాలేదు. ఇక్కడే ఆగుతాను."
+},
+{
+"a": "Your insurance didn't cover this one.",
+"at": "దీనికి ఇన్సూరెన్స్ వర్తించలేదు.",
+"me": "Is there a cheaper one that works the same?",
+"mt": "ఇదే పని చేసే తక్కువ ధర మందు ఉందా?"
+}
+]
+},
+{
+"id": "food",
+"i": "🍽️",
+"lv": 1,
+"t": "Ordering at a restaurant",
+"te": "రెస్టారెంట్‌లో ఆర్డర్",
+"who": "Josh, your server",
+"v": "A",
+"at": "You want food with no meat.",
+"turns": [
+{
+"a": "Hi, I'm Josh. Can I get you something to drink?",
+"at": "హాయ్, నేను జాష్. తాగడానికి ఏమైనా తీసుకురానా?",
+"me": "Just water for now, please.",
+"mt": "ప్రస్తుతానికి నీళ్ళు చాలు."
+},
+{
+"a": "Sure. Are you ready to order?",
+"at": "సరే. ఆర్డర్ ఇస్తారా?",
+"me": "I don't eat meat. What do you recommend?",
+"mt": "నేను మాంసం తినను. మీరు ఏది బాగుంటుందంటారు?"
+},
+{
+"a": "The veggie bowl is really good.",
+"at": "వెజ్జీ బౌల్ చాలా బాగుంటుంది.",
+"me": "Is there any egg in it?",
+"mt": "అందులో గుడ్డు ఉంటుందా?"
+},
+{
+"a": "No egg, but it does have cheese.",
+"at": "గుడ్డు లేదు, కానీ చీజ్ ఉంటుంది.",
+"me": "That's fine. I will have that, and make it spicy, please.",
+"mt": "పర్వాలేదు. అదే ఇవ్వండి, కారంగా చేయండి."
+}
+],
+"words": [
+{
+"en": "I don't eat meat.",
+"te": "నేను మాంసం తినను.",
+"why": "Clearer than \"pure veg\", which people here may not know."
+},
+{
+"en": "What do you recommend?",
+"te": "మీరు ఏది బాగుంటుందంటారు?",
+"why": "Servers like this question."
+},
+{
+"en": "I will have that.",
+"te": "అదే ఇవ్వండి.",
+"why": "Say this in place of \"Give me that\"."
+}
+],
+"slips": [
+{
+"no": "Give me one water.",
+"yes": "Can I have some water, please?",
+"why": "\"Give me\" కఠినంగా వినిపిస్తుంది."
+},
+{
+"no": "I am pure veg.",
+"yes": "I'm vegetarian.",
+"why": "\"I'm vegetarian\" అనండి. తర్వాత \"no egg\" అని చెప్పండి."
+}
+],
+"sur": [
+{
+"a": "How is everything so far?",
+"at": "ఇప్పటివరకు అంతా బాగుందా?",
+"me": "It is delicious, thank you.",
+"mt": "చాలా రుచిగా ఉంది, ధన్యవాదాలు."
+},
+{
+"a": "Would you like a box for that?",
+"at": "మిగిలింది ప్యాక్ చేయనా?",
+"me": "Yes, please. And can we have the check?",
+"mt": "అవును. బిల్లు కూడా ఇస్తారా?"
+}
+]
+},
+{
+"id": "teacher",
+"i": "👩‍🏫",
+"lv": 3,
+"t": "Meeting a teacher",
+"te": "టీచర్‌ని కలవడం",
+"who": "Ms. Davis, the math teacher",
+"v": "E",
+"at": "A parent meeting at school.",
+"turns": [
+{
+"a": "Thank you for coming in. She's a pleasure to have in class.",
+"at": "వచ్చినందుకు ధన్యవాదాలు. తను క్లాసులో చాలా బాగుంటుంది.",
+"me": "Thank you. How is she doing in math?",
+"mt": "ధన్యవాదాలు. లెక్కల్లో ఎలా చేస్తోంది?"
+},
+{
+"a": "She does well on homework, but tests are harder for her.",
+"at": "హోంవర్క్ బాగా చేస్తుంది, కానీ పరీక్షలు కష్టంగా ఉన్నాయి.",
+"me": "What can we do at home to help her?",
+"mt": "తనకు సహాయంగా ఇంట్లో ఏం చేయాలి?"
+},
+{
+"a": "Ten minutes of practice every day would help a lot.",
+"at": "రోజూ పది నిమిషాల ప్రాక్టీస్ చాలా ఉపయోగపడుతుంది.",
+"me": "We can do that. Is there extra help after school?",
+"mt": "అలాగే చేస్తాం. స్కూల్ తర్వాత అదనపు సహాయం ఉంటుందా?"
+},
+{
+"a": "Yes, I stay on Tuesdays and Thursdays.",
+"at": "ఉంది, మంగళ, గురువారాల్లో ఉంటాను.",
+"me": "That's great. What is the best way to reach you?",
+"mt": "చాలా బాగుంది. మిమ్మల్ని ఎలా సంప్రదించాలి?"
+}
+],
+"words": [
+{
+"en": "How is she doing?",
+"te": "తను ఎలా చేస్తోంది?",
+"why": "Use it for school, health or a new job."
+},
+{
+"en": "What can we do at home?",
+"te": "ఇంట్లో ఏం చేయాలి?",
+"why": "Teachers love this question. It shows you care."
+},
+{
+"en": "What is the best way to reach you?",
+"te": "మిమ్మల్ని ఎలా సంప్రదించాలి?",
+"why": "They will give an email or an app name."
+}
+],
+"slips": [
+{
+"no": "She is good in maths.",
+"yes": "She is good at math.",
+"why": "\"good at\" అనండి. ఇక్కడ \"math\", \"maths\" కాదు."
+},
+{
+"no": "I have one doubt.",
+"yes": "I have a question.",
+"why": "\"doubt\" అంటే నమ్మకం లేదు అని. \"question\" అనండి."
+}
+],
+"sur": [
+{
+"a": "Do you have any concerns?",
+"at": "మీకు ఏమైనా ఆందోళనలు ఉన్నాయా?",
+"me": "Yes. She worries a lot before tests.",
+"mt": "ఉన్నాయి. పరీక్షల ముందు చాలా కంగారు పడుతుంది."
+},
+{
+"a": "Does she have a quiet place to study?",
+"at": "చదువుకోవడానికి ప్రశాంతమైన చోటు ఉందా?",
+"me": "Yes, she has her own desk.",
+"mt": "ఉంది, తనకు సొంత డెస్క్ ఉంది."
+}
+]
+},
+{
+"id": "repair",
+"i": "🔧",
+"lv": 2,
+"t": "A repair person at home",
+"te": "ఇంటికి రిపేర్ మనిషి",
+"who": "Dave, the plumber",
+"v": "B",
+"at": "The kitchen sink is leaking.",
+"turns": [
+{
+"a": "Hi, I'm Dave from the plumbing company. What's going on?",
+"at": "హాయ్, నేను ప్లంబింగ్ కంపెనీ నుంచి డేవ్. ఏమైంది?",
+"me": "Please come in. The kitchen sink is leaking.",
+"mt": "లోపలికి రండి. కిచెన్ సింక్ లీక్ అవుతోంది."
+},
+{
+"a": "When did it start?",
+"at": "ఎప్పుడు మొదలైంది?",
+"me": "It started yesterday, and it is getting worse.",
+"mt": "నిన్న మొదలైంది, ఇంకా ఎక్కువ అవుతోంది."
+},
+{
+"a": "I see the problem. I need to replace this pipe.",
+"at": "సమస్య తెలిసింది. ఈ పైపు మార్చాలి.",
+"me": "How much will it cost?",
+"mt": "ఎంత ఖర్చు అవుతుంది?"
+},
+{
+"a": "About one hundred fifty dollars, with parts.",
+"at": "సుమారు నూట యాభై డాలర్లు, సామానుతో కలిపి.",
+"me": "Let me check with my husband first. One minute, please.",
+"mt": "ముందు మా ఆయనను అడుగుతాను. ఒక్క నిమిషం."
+}
+],
+"words": [
+{
+"en": "It is getting worse.",
+"te": "ఇంకా ఎక్కువ అవుతోంది.",
+"why": "For a leak, a pain, a noise. The opposite is \"getting better\"."
+},
+{
+"en": "How much will it cost?",
+"te": "ఎంత అవుతుంది?",
+"why": "Always ask before the work begins."
+},
+{
+"en": "Let me check first.",
+"te": "ముందు కనుక్కుంటాను.",
+"why": "You never have to decide at the door."
+}
+],
+"slips": [
+{
+"no": "Water is coming from down.",
+"yes": "It is leaking from the bottom.",
+"why": "నీళ్ళు కారుతుంటే \"leaking\" ఒక్క మాట చాలు."
+}
+],
+"sur": [
+{
+"a": "Can you sign here, please?",
+"at": "ఇక్కడ సంతకం చేస్తారా?",
+"me": "What is this for? I would like to read it first.",
+"mt": "ఇది దేనికి? ముందు చదువుతాను."
+},
+{
+"a": "It will take about two hours. Is that okay?",
+"at": "సుమారు రెండు గంటలు పడుతుంది. సరేనా?",
+"me": "That's fine. Please let me know when you are done.",
+"mt": "సరే. పని అయ్యాక చెప్పండి."
+}
+]
+},
+{
+"id": "bill",
+"i": "💡",
+"lv": 3,
+"t": "A wrong bill, by phone",
+"te": "తప్పు బిల్లు, ఫోన్‌లో",
+"who": "Customer service",
+"v": "A",
+"at": "Your bill is higher than usual.",
+"turns": [
+{
+"a": "Customer service, this is Mike. How can I help?",
+"at": "కస్టమర్ సర్వీస్, నేను మైక్. ఎలా సహాయం చేయగలను?",
+"me": "Hi Mike. I have a question about my bill.",
+"mt": "హాయ్ మైక్. నా బిల్లు గురించి అడగాలి."
+},
+{
+"a": "Sure, what seems to be the problem?",
+"at": "తప్పకుండా, సమస్య ఏమిటి?",
+"me": "It is higher than last month, and I don't know why.",
+"mt": "పోయిన నెల కంటే ఎక్కువ ఉంది, ఎందుకో తెలియడం లేదు."
+},
+{
+"a": "I see a late fee of twenty dollars.",
+"at": "ఇరవై డాలర్ల లేట్ ఫీజు కనిపిస్తోంది.",
+"me": "I paid on time. Could you check again, please?",
+"mt": "నేను సమయానికి కట్టాను. మళ్ళీ చూస్తారా?"
+},
+{
+"a": "You're right, I'm sorry. I'll take it off.",
+"at": "మీరు చెప్పింది నిజమే, క్షమించండి. తీసేస్తాను.",
+"me": "Thank you. Can you send me an email about that?",
+"mt": "ధన్యవాదాలు. దాని గురించి ఈమెయిల్ పంపుతారా?"
+}
+],
+"words": [
+{
+"en": "I have a question about my bill.",
+"te": "నా బిల్లు గురించి అడగాలి.",
+"why": "Calm and clear. You need no apology."
+},
+{
+"en": "Could you check again, please?",
+"te": "మళ్ళీ చూస్తారా?",
+"why": "Polite, but it does not give up."
+},
+{
+"en": "Can you send me an email?",
+"te": "ఈమెయిల్ పంపుతారా?",
+"why": "Then you have it in writing."
+}
+],
+"slips": [
+{
+"no": "Why you are charging more?",
+"yes": "Why is it higher this month?",
+"why": "\"Why is…\" అనండి. \"Why you are\" కాదు."
+},
+{
+"no": "Kindly do the needful.",
+"yes": "Could you please fix this?",
+"why": "ఇక్కడ \"do the needful\" అనరు."
+}
+],
+"sur": [
+{
+"a": "Can I have your account number?",
+"at": "మీ అకౌంట్ నంబర్ చెప్తారా?",
+"me": "One moment, please. I am getting the bill.",
+"mt": "ఒక్క క్షణం. బిల్లు తీస్తున్నాను."
+},
+{
+"a": "Is there anything else I can help with?",
+"at": "ఇంకేమైనా సహాయం కావాలా?",
+"me": "No, that's all. Thanks for your help.",
+"mt": "లేదు, అంతే. సహాయానికి ధన్యవాదాలు."
+}
+]
+},
+{
+"id": "party",
+"i": "🎉",
+"lv": 3,
+"t": "Small talk at a party",
+"te": "పార్టీలో మాటామంతీ",
+"who": "Lisa, a guest",
+"v": "E",
+"at": "You know only a few people here.",
+"turns": [
+{
+"a": "Hi! How do you know the family?",
+"at": "హాయ్! ఈ కుటుంబం మీకు ఎలా తెలుసు?",
+"me": "We are neighbors. And you?",
+"mt": "మేము పక్కింటి వాళ్ళం. మీరు?"
+},
+{
+"a": "We work together. Did you make this? It's amazing!",
+"at": "మేము కలిసి పని చేస్తాం. ఇది మీరు చేశారా? అద్భుతం!",
+"me": "Yes, I did. It is lentils with spices.",
+"mt": "అవును, నేనే చేశాను. పప్పు, మసాలాలతో."
+},
+{
+"a": "You have to teach me. What do you do?",
+"at": "నాకు నేర్పించాలి. మీరు ఏం చేస్తారు?",
+"me": "I take care of my family, and I am learning to sew blouses.",
+"mt": "కుటుంబాన్ని చూసుకుంటాను, బ్లౌజులు కుట్టడం నేర్చుకుంటున్నాను."
+},
+{
+"a": "That is so cool! I can't even sew a button.",
+"at": "చాలా బాగుంది! నాకు గుండీ కుట్టడం కూడా రాదు.",
+"me": "It is easy. I can show you sometime.",
+"mt": "సులువే. ఎప్పుడైనా చూపిస్తాను."
+}
+],
+"words": [
+{
+"en": "And you?",
+"te": "మీరు?",
+"why": "The secret of small talk. Answer, then ask back."
+},
+{
+"en": "I can show you sometime.",
+"te": "ఎప్పుడైనా చూపిస్తాను.",
+"why": "Friendly, with no fixed date."
+},
+{
+"en": "It was nice talking to you.",
+"te": "మీతో మాట్లాడటం బాగుంది.",
+"why": "Use it to leave politely."
+}
+],
+"slips": [
+{
+"no": "I am just a housewife.",
+"yes": "I take care of my family.",
+"why": "\"just\" అనకండి. మీరు చేసేది పెద్ద పని."
+},
+{
+"no": "What is your good name?",
+"yes": "What is your name?",
+"why": "\"good name\" ఇక్కడ అనరు."
+}
+],
+"sur": [
+{
+"a": "Do you have any plans for the weekend?",
+"at": "వారాంతంలో ఏమైనా ప్లాన్ ఉందా?",
+"me": "Nothing big. We may go to the park.",
+"mt": "పెద్దగా ఏం లేదు. పార్కుకి వెళ్ళొచ్చు."
+},
+{
+"a": "Is this your first time in Texas?",
+"at": "టెక్సస్‌కి ఇదే మొదటిసారా?",
+"me": "No, we live here. We like it a lot.",
+"mt": "కాదు, మేము ఇక్కడే ఉంటాం. మాకు చాలా ఇష్టం."
+}
+]
+},
+{
+"id": "drive",
+"i": "🚗",
+"lv": 2,
+"t": "Stopped by the police",
+"te": "పోలీసులు ఆపినప్పుడు",
+"who": "The officer",
+"v": "B",
+"at": "You are driving. A police car turns its lights on. Pull over, stay in the car, hands on the wheel.",
+"turns": [
+{
+"a": "Good afternoon, ma'am. Do you know why I stopped you?",
+"at": "శుభ మధ్యాహ్నం. మిమ్మల్ని ఎందుకు ఆపానో తెలుసా?",
+"me": "No, officer. Please tell me.",
+"mt": "లేదు ఆఫీసర్. చెప్పండి."
+},
+{
+"a": "You were going a little fast. License and insurance, please.",
+"at": "కొంచెం వేగంగా వెళ్తున్నారు. లైసెన్స్, ఇన్సూరెన్స్ ఇవ్వండి.",
+"me": "They are in my bag. May I get them?",
+"mt": "నా బ్యాగులో ఉన్నాయి. తీయవచ్చా?"
+},
+{
+"a": "Go ahead. Are you in a hurry today?",
+"at": "తీయండి. ఈరోజు తొందరలో ఉన్నారా?",
+"me": "My English is not perfect. Could you speak slowly, please?",
+"mt": "నా ఇంగ్లీష్ అంత బాగా రాదు. నెమ్మదిగా మాట్లాడతారా?"
+},
+{
+"a": "No problem. I'll give you a warning this time.",
+"at": "పర్వాలేదు. ఈసారి హెచ్చరికతో వదిలేస్తున్నాను.",
+"me": "Thank you, officer. I will be careful.",
+"mt": "ధన్యవాదాలు ఆఫీసర్. జాగ్రత్తగా ఉంటాను."
+}
+],
+"words": [
+{
+"en": "May I get them?",
+"te": "తీయవచ్చా?",
+"why": "Ask before you reach into a bag. It keeps everyone calm."
+},
+{
+"en": "Could you speak slowly, please?",
+"te": "నెమ్మదిగా మాట్లాడతారా?",
+"why": "Useful everywhere, not only here."
+},
+{
+"en": "I will be careful.",
+"te": "జాగ్రత్తగా ఉంటాను.",
+"why": "Short and polite."
+}
+],
+"slips": [
+{
+"no": "Sorry sir, sorry sir.",
+"yes": "Yes, officer.",
+"why": "కంగారుగా పదే పదే \"sorry\" అనకండి. ప్రశాంతంగా ఉండండి."
+}
+],
+"sur": [
+{
+"a": "Is this your car?",
+"at": "ఇది మీ కారేనా?",
+"me": "Yes, it is our family car.",
+"mt": "అవును, మా కుటుంబం కారు."
+},
+{
+"a": "Please sign here. It only says you received it.",
+"at": "ఇక్కడ సంతకం చేయండి. అందింది అని మాత్రమే.",
+"me": "Okay. What do I do next?",
+"mt": "సరే. తర్వాత ఏం చేయాలి?"
+}
+]
+},
+{
+"id": "nine",
+"i": "🚨",
+"lv": 2,
+"t": "An emergency call: 911",
+"te": "అత్యవసర కాల్: 911",
+"who": "The 911 operator",
+"v": "E",
+"at": "Practice only, so you are ready. This does not call anyone.",
+"turns": [
+{
+"a": "911, what is the address of your emergency?",
+"at": "911, అత్యవసరం ఎక్కడ, చిరునామా?",
+"me": "I will give you my address first.",
+"mt": "ముందు నా చిరునామా చెప్తాను."
+},
+{
+"a": "Okay. Tell me exactly what happened.",
+"at": "సరే. ఏం జరిగిందో చెప్పండి.",
+"me": "My mother fell down, and she is not waking up.",
+"mt": "మా అమ్మ పడిపోయింది, లేవడం లేదు."
+},
+{
+"a": "Is she breathing?",
+"at": "ఊపిరి తీసుకుంటోందా?",
+"me": "Yes, she is breathing. Please send an ambulance.",
+"mt": "అవును, ఊపిరి తీసుకుంటోంది. అంబులెన్స్ పంపండి."
+},
+{
+"a": "Help is on the way. Stay on the phone with me.",
+"at": "సహాయం వస్తోంది. ఫోన్ పెట్టేయకండి.",
+"me": "Okay, I am here. I speak Telugu. Do you have an interpreter?",
+"mt": "సరే, ఇక్కడే ఉన్నాను. నేను తెలుగు మాట్లాడతాను. ఇంటర్‌ప్రిటర్ ఉన్నారా?"
+}
+],
+"words": [
+{
+"en": "Please send an ambulance.",
+"te": "అంబులెన్స్ పంపండి.",
+"why": "If you can say only one thing after the address, say this."
+},
+{
+"en": "She is not waking up.",
+"te": "లేవడం లేదు.",
+"why": "Simple words are best. Nobody checks grammar here."
+},
+{
+"en": "Do you have an interpreter?",
+"te": "ఇంటర్‌ప్రిటర్ ఉన్నారా?",
+"why": "Say \"Telugu interpreter\". It is free."
+}
+],
+"slips": [
+{
+"no": "Immediately you come.",
+"yes": "Please come quickly.",
+"why": "\"Please come quickly\" అనండి."
+}
+],
+"sur": [
+{
+"a": "Is the front door open?",
+"at": "ముందు తలుపు తీసి ఉందా?",
+"me": "I will open it now.",
+"mt": "ఇప్పుడే తీస్తాను."
+},
+{
+"a": "How old is she?",
+"at": "తన వయసు ఎంత?",
+"me": "She is sixty eight years old.",
+"mt": "అరవై ఎనిమిది ఏళ్ళు."
+}
+]
+},
+{
+"id": "job",
+"i": "💼",
+"lv": 3,
+"t": "Talking about yourself for work",
+"te": "పని కోసం మీ గురించి చెప్పడం",
+"who": "Karen, a shop owner",
+"v": "E",
+"at": "A small shop needs someone for a few hours a week.",
+"turns": [
+{
+"a": "Thanks for coming in. Tell me a little about yourself.",
+"at": "వచ్చినందుకు ధన్యవాదాలు. మీ గురించి కొంచెం చెప్పండి.",
+"me": "I am organized, and I am good with numbers.",
+"mt": "నేను పనులు క్రమంగా చేస్తాను, లెక్కలు బాగా వచ్చు."
+},
+{
+"a": "Do you have any experience with bookkeeping?",
+"at": "బుక్‌కీపింగ్‌లో అనుభవం ఉందా?",
+"me": "I am learning it now, and I practice every day.",
+"mt": "ఇప్పుడు నేర్చుకుంటున్నాను, రోజూ ప్రాక్టీస్ చేస్తాను."
+},
+{
+"a": "What would you do if you made a mistake?",
+"at": "తప్పు చేస్తే ఏం చేస్తారు?",
+"me": "I would tell you right away, and fix it.",
+"mt": "వెంటనే మీకు చెప్పి, సరిచేస్తాను."
+},
+{
+"a": "I like that. Do you have any questions for me?",
+"at": "బాగుంది. నన్ను ఏమైనా అడగాలా?",
+"me": "Yes. Can I do some of the work from home?",
+"mt": "అవును. కొంత పని ఇంటి నుంచి చేయవచ్చా?"
+}
+],
+"words": [
+{
+"en": "I am good with numbers.",
+"te": "నాకు లెక్కలు బాగా వచ్చు.",
+"why": "\"good with\" people, numbers, children, money."
+},
+{
+"en": "I am learning it now.",
+"te": "ఇప్పుడు నేర్చుకుంటున్నాను.",
+"why": "Honest and strong. Never say \"I don't know anything\"."
+},
+{
+"en": "I would tell you right away.",
+"te": "వెంటనే మీకు చెప్తాను.",
+"why": "This one line builds trust."
+}
+],
+"slips": [
+{
+"no": "I don't have any experience only.",
+"yes": "I am new, but I learn fast.",
+"why": "ముందు మీ బలం చెప్పండి."
+}
+],
+"sur": [
+{
+"a": "When can you start?",
+"at": "ఎప్పుడు మొదలుపెట్టగలరు?",
+"me": "I need to check a few things first. Can I tell you next week?",
+"mt": "ముందు కొన్ని విషయాలు చూసుకోవాలి. వచ్చే వారం చెప్పవచ్చా?"
+},
+{
+"a": "How is your English?",
+"at": "మీ ఇంగ్లీష్ ఎలా ఉంది?",
+"me": "I understand well, and I get better every week.",
+"mt": "బాగా అర్థమవుతుంది, ప్రతి వారం మెరుగవుతోంది."
+}
+]
+}
+],
+"book": [
+{
+"te": [
+"నాకు అర్థం కాలేదు",
+"అర్థం కావడం లేదు",
+"మీరు చెప్పింది అర్థం కాలేదు"
+],
+"en": "Sorry, I didn't catch that. Could you say it again?",
+"how": "Say it with a smile and look at them. Everyone asks this, even people born here.",
+"no": "Avoid a flat \"What?\". It can sound angry.",
+"they": "They will say it again, often slower."
+},
+{
+"te": [
+"నెమ్మదిగా మాట్లాడండి",
+"కొంచెం నెమ్మదిగా చెప్పండి"
+],
+"en": "Could you speak a little slower, please?",
+"how": "Put your hand up a little, then ask. Thank them when they slow down.",
+"no": "Avoid \"Talk slowly\". \"Could you\" makes it kind.",
+"they": "\"Oh, of course!\""
+},
+{
+"te": [
+"సహాయం చేస్తారా",
+"నాకు సహాయం కావాలి",
+"కొంచెం సహాయం చేయండి"
+],
+"en": "Excuse me, could you help me, please?",
+"how": "Start with \"Excuse me\" and wait until they look at you.",
+"no": "Avoid \"Help me!\". That means danger.",
+"they": "\"Sure, what do you need?\""
+},
+{
+"te": [
+"ఇది ఎంత",
+"ధర ఎంత",
+"దీని ధర ఎంత"
+],
+"en": "How much is this?",
+"how": "Hold the thing up or point to it.",
+"no": "Avoid \"What is the cost of this one?\". It is right, but long.",
+"they": "They say the price, then tax is added."
+},
+{
+"te": [
+"ఇంకా తక్కువకు ఇస్తారా",
+"డిస్కౌంట్ ఉందా",
+"తగ్గింపు ఉందా"
+],
+"en": "Is there any discount on this?",
+"how": "Fine at a garage sale or a furniture store. Regular stores have fixed prices, so ask for a coupon there.",
+"no": "Avoid \"Reduce the price\".",
+"they": "\"Let me check for you.\""
+},
+{
+"te": [
+"బాత్రూమ్ ఎక్కడ ఉంది",
+"టాయిలెట్ ఎక్కడ"
+],
+"en": "Excuse me, where is the restroom?",
+"how": "In a shop or restaurant say \"restroom\". At a home say \"bathroom\".",
+"no": "Avoid \"toilet\". It sounds rough here.",
+"they": "\"In the back, on your left.\""
+},
+{
+"te": [
+"నేను శాకాహారిని",
+"నేను మాంసం తినను",
+"నేను వెజిటేరియన్"
+],
+"en": "I'm vegetarian. I don't eat meat or fish.",
+"how": "Say it before you order. Then ask about egg if you avoid it.",
+"no": "Avoid \"pure veg\". Many people do not know it.",
+"they": "\"Is cheese okay?\""
+},
+{
+"te": [
+"ఇందులో గుడ్డు ఉందా",
+"ఇందులో మాంసం ఉందా",
+"ఇందులో ఏముంది"
+],
+"en": "What is in this? Is there any meat or egg?",
+"how": "Ask the person who serves it, and point to the dish.",
+"no": "Avoid \"Is it veg?\". Ask about each thing.",
+"they": "\"Let me ask the kitchen.\""
+},
+{
+"te": [
+"కారం తగ్గించండి",
+"కారం వద్దు",
+"కారం ఎక్కువ వద్దు"
+],
+"en": "Can you make it mild, please?",
+"how": "\"Mild\" means not hot. \"Medium\" is in between. \"Spicy\" is hot.",
+"no": "Avoid \"less chilli\".",
+"they": "\"Sure, no problem.\""
+},
+{
+"te": [
+"బిల్లు ఇవ్వండి",
+"బిల్లు కావాలి"
+],
+"en": "Could we have the check, please?",
+"how": "In a restaurant it is \"the check\". Raise your hand a little.",
+"no": "Avoid \"Bill please\" across the room.",
+"they": "\"One check or separate?\""
+},
+{
+"te": [
+"మిగిలింది ప్యాక్ చేయండి",
+"పార్సెల్ చేయండి"
+],
+"en": "Could I get a box for this, please?",
+"how": "Taking food home is normal here.",
+"no": "Avoid \"parcel\". Here that means a mail package.",
+"they": "\"Of course, I will bring one.\""
+},
+{
+"te": [
+"నాకు అపాయింట్మెంట్ కావాలి",
+"అపాయింట్‌మెంట్ బుక్ చేయాలి",
+"డాక్టర్ అపాయింట్‌మెంట్"
+],
+"en": "Hi, I'd like to make an appointment, please.",
+"how": "Have your insurance card and two free times ready.",
+"no": "Avoid \"I want appointment\".",
+"they": "\"Is this your first visit?\""
+},
+{
+"te": [
+"అపాయింట్‌మెంట్ మార్చాలి",
+"వేరే రోజుకు మార్చండి",
+"టైం మార్చాలి"
+],
+"en": "I need to change my appointment. Do you have another day?",
+"how": "Call at least one day before. Some offices charge for a late change.",
+"no": "Avoid \"Postpone it\".",
+"they": "\"How about next Tuesday?\""
+},
+{
+"te": [
+"అపాయింట్‌మెంట్ రద్దు చేయాలి",
+"క్యాన్సిల్ చేయాలి"
+],
+"en": "I need to cancel my appointment, please.",
+"how": "Say your name and the day first.",
+"no": "Do not just stay away. There may be a fee.",
+"they": "\"Would you like to pick a new time?\""
+},
+{
+"te": [
+"నాకు జ్వరం ఉంది",
+"జ్వరం వచ్చింది"
+],
+"en": "I have a fever.",
+"how": "Tell the number and since when: \"one hundred and one, since last night\".",
+"no": "Avoid \"I am having fever\".",
+"they": "\"Did you take anything for it?\""
+},
+{
+"te": [
+"నాకు తలనొప్పి",
+"తల నొప్పిగా ఉంది",
+"తలనొప్పి ఉంది"
+],
+"en": "I have a bad headache.",
+"how": "Point to the place and say how long.",
+"no": "Avoid \"My head is paining\".",
+"they": "\"How long have you had it?\""
+},
+{
+"te": [
+"కడుపు నొప్పి",
+"కడుపులో నొప్పిగా ఉంది"
+],
+"en": "My stomach hurts.",
+"how": "\"Hurts\" works for every body part: my back hurts, my knee hurts.",
+"no": "Avoid \"stomach is paining\".",
+"they": "\"Where exactly?\""
+},
+{
+"te": [
+"నాకు ఒంట్లో బాలేదు",
+"ఆరోగ్యం బాలేదు",
+"నలతగా ఉంది"
+],
+"en": "I'm not feeling well today.",
+"how": "Good for any plan you need to cancel. You need no details.",
+"no": "Avoid \"My health is not good\". It sounds like a long illness.",
+"they": "\"I hope you feel better soon!\""
+},
+{
+"te": [
+"మా అమ్మాయికి ఒంట్లో బాలేదు స్కూల్‌కి రాదు",
+"అమ్మాయి ఈరోజు స్కూల్‌కి రాదు",
+"ఈరోజు స్కూల్‌కి పంపను"
+],
+"en": "My daughter is sick, so she won't be in school today.",
+"how": "Call or email before the first bell. Say the name and the grade.",
+"no": "Avoid \"She is on leave\".",
+"they": "\"Thank you for letting us know.\""
+},
+{
+"te": [
+"మా అమ్మాయి ఆలస్యంగా వస్తుంది",
+"స్కూల్‌కి ఆలస్యం అవుతుంది",
+"లేట్‌గా వస్తుంది"
+],
+"en": "My daughter will be late to school today.",
+"how": "Give a time: \"She will be there by ten.\"",
+"no": "Avoid \"She will come lately\". Lately means these days.",
+"they": "\"Please sign her in at the office.\""
+},
+{
+"te": [
+"మా అమ్మాయిని ముందుగా తీసుకెళ్ళాలి",
+"స్కూల్ నుంచి త్వరగా తీసుకెళ్ళాలి"
+],
+"en": "I need to pick up my daughter early today.",
+"how": "Bring your ID to the front office.",
+"no": "Avoid \"I came to take her\".",
+"they": "\"Do you have an ID with you?\""
+},
+{
+"te": [
+"టీచర్‌తో మాట్లాడాలి",
+"టీచర్‌ని కలవాలి"
+],
+"en": "I'd like to talk to her teacher. When is a good time?",
+"how": "Email works best. Offer two times.",
+"no": "Avoid going to the classroom without asking.",
+"they": "\"I can meet on Thursday.\""
+},
+{
+"te": [
+"ఇది వాపసు ఇవ్వాలి",
+"రిటర్న్ చేయాలి",
+"తిరిగి ఇవ్వాలి"
+],
+"en": "I'd like to return this, please.",
+"how": "Keep the receipt and the card you paid with in your hand.",
+"no": "Avoid \"return back\".",
+"they": "\"Was anything wrong with it?\""
+},
+{
+"te": [
+"సైజు మార్చుకోవాలి",
+"వేరే సైజు కావాలి",
+"ఎక్స్చేంజ్ చేయాలి"
+],
+"en": "Can I exchange this for a bigger size?",
+"how": "Say \"bigger\" or \"smaller\", then the size.",
+"no": "Avoid \"Change this\".",
+"they": "\"Let me see if we have it.\""
+},
+{
+"te": [
+"ఇది పని చేయడం లేదు",
+"పాడైపోయింది",
+"ఇది పనిచేయట్లేదు"
+],
+"en": "This isn't working. Can you help me fix it?",
+"how": "Show what happens. Say when it began.",
+"no": "Avoid \"It got spoiled\". Only food gets spoiled.",
+"they": "\"Have you tried turning it off and on?\""
+},
+{
+"te": [
+"రసీదు పోయింది",
+"బిల్లు పోయింది",
+"రసీదు లేదు"
+],
+"en": "I lost the receipt. Can you look it up with my card?",
+"how": "Many stores can find it from the card you used.",
+"no": "Avoid \"I missed the bill\".",
+"they": "\"Sure, put your card in, please.\""
+},
+{
+"te": [
+"నేను చూస్తున్నాను అంతే",
+"ఊరికే చూస్తున్నా",
+"ఏమీ వద్దు చూస్తున్నాను"
+],
+"en": "I'm just looking, thank you.",
+"how": "The easy answer when a shop person comes to you.",
+"no": "Avoid only \"No\". Add \"thank you\".",
+"they": "\"Let me know if you need anything.\""
+},
+{
+"te": [
+"ఇది ఎక్కడ దొరుకుతుంది",
+"ఎక్కడ ఉంటుంది",
+"ఈ వస్తువు ఎక్కడ"
+],
+"en": "Excuse me, where can I find this?",
+"how": "Show a picture on your phone if you do not know the English name.",
+"no": "Avoid \"Where it is?\".",
+"they": "\"Aisle five, on the right.\""
+},
+{
+"te": [
+"నేను ఆలస్యంగా వస్తాను",
+"కొంచెం లేట్ అవుతుంది",
+"ఆలస్యం అవుతోంది"
+],
+"en": "I'm running a little late. I'll be there in ten minutes.",
+"how": "Send it before the time, not after.",
+"no": "Avoid \"I will come lately\".",
+"they": "\"No worries, take your time.\""
+},
+{
+"te": [
+"క్షమించండి ఆలస్యమైంది",
+"సారీ లేట్ అయింది"
+],
+"en": "Sorry I'm late. Thank you for waiting.",
+"how": "One short sorry is enough. Then thank them.",
+"no": "Avoid a long story.",
+"they": "\"No problem at all.\""
+},
+{
+"te": [
+"మా ఇంటికి రండి",
+"భోజనానికి రండి",
+"మా ఇంటికి భోజనానికి రండి"
+],
+"en": "Would you like to come over for dinner on Saturday?",
+"how": "Give a day and time. Ask if there is anything they do not eat.",
+"no": "Avoid \"Come to my home any time\". People wait for a real day.",
+"they": "\"We would love to! What can we bring?\""
+},
+{
+"te": [
+"నేను రాలేను",
+"కుదరదు",
+"నాకు వీలు కాదు"
+],
+"en": "I'm sorry, I can't make it. Maybe next time.",
+"how": "Thank them for asking. You do not need a reason.",
+"no": "Avoid \"It is not possible\". It sounds cold.",
+"they": "\"No worries, we will miss you.\""
+},
+{
+"te": [
+"ధన్యవాదాలు",
+"చాలా థాంక్స్",
+"సహాయానికి ధన్యవాదాలు"
+],
+"en": "Thank you so much. I really appreciate it.",
+"how": "Say what for, if you can: \"Thank you for waiting\".",
+"no": "Avoid only \"Thanks\" for big help.",
+"they": "\"Of course!\" or \"Any time!\""
+},
+{
+"te": [
+"క్షమించండి",
+"సారీ",
+"నా తప్పే"
+],
+"en": "I'm so sorry. That was my mistake.",
+"how": "Look at them, say it once, then say what you will do.",
+"no": "Avoid saying it five times.",
+"they": "\"It's okay, don't worry.\""
+},
+{
+"te": [
+"పర్వాలేదు",
+"ఏం ఫర్వాలేదు",
+"ఇబ్బంది లేదు"
+],
+"en": "No problem at all.",
+"how": "The usual answer to \"Sorry\" or \"Thank you\".",
+"no": "Avoid \"No mention\". People here do not know it.",
+"they": "They smile, and you go on."
+},
+{
+"te": [
+"మీ పేరు ఏమిటి",
+"మీ పేరేంటి"
+],
+"en": "Hi, I'm Teja. What's your name?",
+"how": "Say your own name first. It is friendlier.",
+"no": "Avoid \"your good name\".",
+"they": "\"I'm Lisa. Nice to meet you!\""
+},
+{
+"te": [
+"మీ పేరు మళ్ళీ చెప్పండి",
+"పేరు మర్చిపోయాను"
+],
+"en": "I'm sorry, could you tell me your name again?",
+"how": "Very normal. People prefer this to a wrong name.",
+"no": "Avoid guessing.",
+"they": "\"It's Lisa.\""
+},
+{
+"te": [
+"మీరు ఎలా ఉన్నారు",
+"బాగున్నారా",
+"ఎలా ఉన్నారు"
+],
+"en": "Hi! How are you doing?",
+"how": "It is a hello, not a real question. Answer \"Good, and you?\".",
+"no": "Avoid a long answer about health.",
+"they": "\"Good, how are you?\""
+},
+{
+"te": [
+"నాకు ఇంగ్లీష్ అంత బాగా రాదు",
+"ఇంగ్లీష్ సరిగ్గా రాదు",
+"నేను ఇంగ్లీష్ నేర్చుకుంటున్నాను"
+],
+"en": "I'm still learning English. Thank you for being patient.",
+"how": "Say it once, with your head up. Learning is something to be proud of.",
+"no": "Avoid \"Sorry for my bad English\".",
+"they": "\"Your English is great!\""
+},
+{
+"te": [
+"దీన్ని ఇంగ్లీష్‌లో ఏమంటారు",
+"ఇంగ్లీష్‌లో ఏమంటారు"
+],
+"en": "What do you call this in English?",
+"how": "Point to it. This one sentence teaches you ten new words a week.",
+"no": "Avoid staying quiet.",
+"they": "\"Oh, that's a ladle.\""
+},
+{
+"te": [
+"ఇది ఎలా పలకాలి",
+"ఎలా పలుకుతారు"
+],
+"en": "How do you say this word?",
+"how": "Show the word, listen, then repeat it at once.",
+"no": "Avoid being shy. They like to help.",
+"they": "They say it slowly for you."
+},
+{
+"te": [
+"రాసి ఇస్తారా",
+"అది రాసి ఇవ్వండి"
+],
+"en": "Could you write that down for me, please?",
+"how": "Offer your phone notes or a pen.",
+"no": "Avoid nodding when you did not follow.",
+"they": "\"Sure, here you go.\""
+},
+{
+"te": [
+"తెలుగు మాట్లాడే వాళ్ళు ఉన్నారా",
+"ఇంటర్‌ప్రిటర్ కావాలి",
+"తెలుగులో మాట్లాడేవారు"
+],
+"en": "Can I have a Telugu interpreter, please?",
+"how": "Say it at the start of the call. Hospitals and government offices give one free.",
+"no": "Avoid using your child for a doctor visit.",
+"they": "\"One moment while I connect you.\""
+},
+{
+"te": [
+"నా బిల్లు ఎక్కువ వచ్చింది",
+"బిల్లు తప్పుగా ఉంది",
+"ఎందుకు ఎక్కువ వేశారు"
+],
+"en": "I have a question about my bill. It looks higher than usual.",
+"how": "Have the last bill open. Stay calm and ask for the reason.",
+"no": "Avoid \"Why you charged more?\".",
+"they": "\"Let me pull up your account.\""
+},
+{
+"te": [
+"ఎంత ఖర్చు అవుతుంది",
+"ఎంత అవుతుంది",
+"మొత్తం ఎంత"
+],
+"en": "How much will it cost in total?",
+"how": "Ask before any work begins, and ask if tax is included.",
+"no": "Avoid saying yes first.",
+"they": "\"About two hundred dollars.\""
+},
+{
+"te": [
+"మా ఆయనను అడిగి చెప్తాను",
+"ఇంట్లో అడిగి చెప్తాను",
+"ఆలోచించి చెప్తాను"
+],
+"en": "Let me think about it and get back to you.",
+"how": "You can say this to anyone who sells. No reason needed.",
+"no": "Avoid \"Okay, okay\" just to end the talk.",
+"they": "\"Sure, here is my number.\""
+},
+{
+"te": [
+"నాకు అవసరం లేదు",
+"వద్దు",
+"నాకు వద్దు"
+],
+"en": "No, thank you. I'm not interested.",
+"how": "For sellers at the door or on the phone. Then close the door or hang up.",
+"no": "Avoid \"Maybe later\". They will come back.",
+"they": "\"Okay, have a nice day.\""
+},
+{
+"te": [
+"దయచేసి మళ్ళీ కాల్ చేయండి",
+"తర్వాత ఫోన్ చేయండి",
+"తర్వాత మాట్లాడతాను"
+],
+"en": "I can't talk right now. Can I call you back?",
+"how": "Then ask for the name and number.",
+"no": "Avoid ending the call with no words.",
+"they": "\"Sure, my number is…\""
+},
+{
+"te": [
+"మీరు ఎవరు మాట్లాడుతున్నారు",
+"ఎవరు మాట్లాడేది"
+],
+"en": "May I ask who is calling?",
+"how": "Ask before you give any detail. Never read out a code or a card number.",
+"no": "Avoid \"Who are you?\".",
+"they": "\"This is Anna from the clinic.\""
+},
+{
+"te": [
+"ఒక్క నిమిషం ఆగండి",
+"ఆగండి",
+"కొంచెం ఆగండి"
+],
+"en": "One moment, please.",
+"how": "Works on the phone and at the door.",
+"no": "Avoid \"Wait!\".",
+"they": "\"Sure, take your time.\""
+},
+{
+"te": [
+"ఈ దారి ఎటు వెళ్తుంది",
+"దారి చెప్తారా",
+"ఎలా వెళ్ళాలి"
+],
+"en": "Excuse me, how do I get to the library?",
+"how": "Change the last word to your place. Show the map if it helps.",
+"no": "Avoid \"How to go to library?\".",
+"they": "\"Go straight, then turn left.\""
+},
+{
+"te": [
+"సింక్ లీక్ అవుతోంది",
+"నీళ్ళు కారుతున్నాయి",
+"పైపు లీక్"
+],
+"en": "My sink is leaking. Can someone come today?",
+"how": "Say what, where and since when.",
+"no": "Avoid \"Water is coming\".",
+"they": "\"We can be there at three.\""
+},
+{
+"te": [
+"ఏసీ పని చేయడం లేదు",
+"హీటర్ పని చేయడం లేదు"
+],
+"en": "Our AC stopped working. How soon can you come?",
+"how": "In summer say it is urgent, and tell them if children or parents are at home.",
+"no": "Avoid \"AC is not coming\".",
+"they": "\"What is your address?\""
+},
+{
+"te": [
+"పార్సిల్ రాలేదు",
+"ప్యాకేజీ రాలేదు",
+"డెలివరీ రాలేదు"
+],
+"en": "My package didn't arrive. Can you check where it is?",
+"how": "Keep the order number ready.",
+"no": "Avoid \"It has not come only\".",
+"they": "\"It says it was left at the front door.\""
+},
+{
+"te": [
+"మీ వంట చాలా బాగుంది",
+"భోజనం బాగుంది",
+"చాలా రుచిగా ఉంది"
+],
+"en": "This is delicious! Can I have the recipe?",
+"how": "The best praise a cook can get.",
+"no": "Avoid only \"Nice\".",
+"they": "\"I am so glad you like it!\""
+},
+{
+"te": [
+"ఇది నేనే చేశాను",
+"నేనే వండాను",
+"నేను కుట్టాను"
+],
+"en": "I made it myself.",
+"how": "Say it proudly. Add one detail: \"It took two days.\"",
+"no": "Avoid \"It is nothing\".",
+"they": "\"Wow, really?\""
+},
+{
+"te": [
+"మీకు కారం పర్వాలేదా",
+"మీరు కారం తింటారా"
+],
+"en": "Are you okay with spicy food?",
+"how": "Ask before you serve. Keep yogurt on the table.",
+"no": "Avoid \"It is not spicy\". It may be, for them.",
+"they": "\"A little is fine.\""
+},
+{
+"te": [
+"నేను ఏమి తీసుకురావాలి",
+"ఏమైనా తీసుకురానా"
+],
+"en": "What can I bring?",
+"how": "Always ask this when someone invites you.",
+"no": "Avoid coming with nothing and no question.",
+"they": "\"Just yourself!\" Bring something small anyway."
+},
+{
+"te": [
+"ఫోటో తీస్తారా",
+"మా ఫోటో తీయండి"
+],
+"en": "Would you mind taking a picture of us?",
+"how": "Hold out the phone with the camera open.",
+"no": "Avoid \"Take our photo\".",
+"they": "\"Sure! Say cheese!\""
+},
+{
+"te": [
+"ఇక్కడ కూర్చోవచ్చా",
+"ఈ సీటు ఖాళీనా"
+],
+"en": "Is anyone sitting here?",
+"how": "If they say \"No\", the seat is free.",
+"no": "Avoid sitting down first.",
+"they": "\"No, go ahead.\""
+},
+{
+"te": [
+"నాకు ఉద్యోగం కావాలి",
+"పని కోసం చూస్తున్నాను"
+],
+"en": "I'm looking for part-time work. Are you hiring?",
+"how": "Ask for the manager, at a quiet time of day.",
+"no": "Avoid \"Give me job\".",
+"they": "\"You can fill out a form online.\""
+},
+{
+"te": [
+"నా అకౌంట్ తెరవాలి",
+"బ్యాంక్ అకౌంట్ కావాలి"
+],
+"en": "I'd like to open an account, please.",
+"how": "Bring your ID and one letter with your address.",
+"no": "Never give your password to anyone, also not to the bank.",
+"they": "\"Checking or savings?\""
+},
+{
+"te": [
+"నా కార్డు పోయింది",
+"కార్డు పనిచేయడం లేదు"
+],
+"en": "I lost my card. Please block it right away.",
+"how": "Call the number on the bank's own website or on your statement.",
+"no": "Never call a number from a text message.",
+"they": "\"When did you last use it?\""
+},
+{
+"te": [
+"అత్యవసరం",
+"అంబులెన్స్ పిలవండి",
+"ఎమర్జెన్సీ"
+],
+"en": "This is an emergency. Please send an ambulance.",
+"how": "Call 911. Say the address first, then what happened.",
+"no": "Do not worry about grammar.",
+"they": "\"What is your address?\""
+}
+],
+"guide": [
+{
+"id": "g1",
+"t": "Sounds that trip us up",
+"te": "కష్టమైన శబ్దాలు",
+"rt": "V కి పళ్ళు పెదవికి తగలాలి. W కి పెదవులు గుండ్రంగా పెట్టాలి.",
+"r": "V: teeth touch the lip. W: round lips, no teeth.",
+"ex": [
+{
+"en": "very well",
+"te": "చాలా బాగా"
+},
+{
+"en": "a van in the west",
+"te": "పడమరలో ఒక వ్యాన్"
+},
+{
+"en": "I live here. I will leave at five.",
+"te": "నేను ఇక్కడ ఉంటాను. ఐదుకి వెళ్తాను."
+},
+{
+"en": "Please sit on this seat.",
+"te": "ఈ సీటులో కూర్చోండి."
+}
+],
+"qz": [
+{
+"q": "Which word has round lips at the start?",
+"c": [
+"vest",
+"west"
+],
+"a": 1,
+"w": "West starts with W."
+},
+{
+"q": "Which one is long?",
+"c": [
+"ship",
+"sheep"
+],
+"a": 1,
+"w": "\"ee\" is long."
+}
+]
+},
+{
+"id": "g2",
+"t": "Soft, polite words",
+"te": "మర్యాద మాటలు",
+"rt": "\"I want\" బదులు \"I'd like\". \"Give me\" బదులు \"Could I have\".",
+"r": "Could, would and please make any sentence kind.",
+"ex": [
+{
+"en": "Could I have some water, please?",
+"te": "కొంచెం నీళ్ళు ఇస్తారా?"
+},
+{
+"en": "Would you mind closing the door?",
+"te": "తలుపు వేస్తారా?"
+},
+{
+"en": "I'd like to sit outside.",
+"te": "బయట కూర్చోవాలనుంది."
+},
+{
+"en": "May I come in?",
+"te": "లోపలికి రావచ్చా?"
+}
+],
+"qz": [
+{
+"q": "The most polite one?",
+"c": [
+"Give me a pen.",
+"I want a pen.",
+"Could I borrow a pen?"
+],
+"a": 2,
+"w": "\"Could I\" asks, it does not order."
+},
+{
+"q": "In a shop you say…",
+"c": [
+"I'd like to return this.",
+"Take this back."
+],
+"a": 0,
+"w": "\"I'd like to\" is soft."
+}
+]
+},
+{
+"id": "g3",
+"t": "Am, is, are",
+"te": "Am, is, are",
+"rt": "I am, he or she is, we, you, they are. \"is\" మర్చిపోకండి.",
+"r": "Telugu can skip this word. English never does.",
+"ex": [
+{
+"en": "I am ready.",
+"te": "నేను సిద్ధం."
+},
+{
+"en": "She is my sister.",
+"te": "తను నా చెల్లి."
+},
+{
+"en": "They are at school.",
+"te": "వాళ్ళు స్కూల్లో ఉన్నారు."
+},
+{
+"en": "Is it far?",
+"te": "దూరమా?"
+}
+],
+"qz": [
+{
+"q": "She ___ a teacher.",
+"c": [
+"is",
+"are",
+"(nothing)"
+],
+"a": 0,
+"w": "One person: is."
+},
+{
+"q": "Where ___ my keys?",
+"c": [
+"is",
+"are"
+],
+"a": 1,
+"w": "Keys are many: are."
+}
+]
+},
+{
+"id": "g4",
+"t": "Every day: I cook, she cooks",
+"te": "రోజూ చేసే పనులు",
+"rt": "he, she, it తో క్రియకు \"s\" చేర్చాలి.",
+"r": "Add s for he, she and it.",
+"ex": [
+{
+"en": "I cook every day.",
+"te": "నేను రోజూ వండుతాను."
+},
+{
+"en": "She cooks on Sunday.",
+"te": "తను ఆదివారం వండుతుంది."
+},
+{
+"en": "He doesn't like cheese.",
+"te": "అతనికి చీజ్ ఇష్టం లేదు."
+},
+{
+"en": "Do you drink coffee?",
+"te": "మీరు కాఫీ తాగుతారా?"
+}
+],
+"qz": [
+{
+"q": "My daughter ___ milk.",
+"c": [
+"drink",
+"drinks"
+],
+"a": 1,
+"w": "She drinks."
+},
+{
+"q": "He ___ know.",
+"c": [
+"don't",
+"doesn't"
+],
+"a": 1,
+"w": "He, she, it: doesn't."
+}
+]
+},
+{
+"id": "g5",
+"t": "I have, not I am having",
+"te": "\"I have\" సరిగ్గా",
+"rt": "కలిగి ఉండటానికి \"I have\". \"I am having\" తినేటప్పుడు మాత్రమే.",
+"r": "For things, family and illness: I have.",
+"ex": [
+{
+"en": "I have two sisters.",
+"te": "నాకు ఇద్దరు చెల్లెళ్ళు."
+},
+{
+"en": "She has a cold.",
+"te": "తనకు జలుబు."
+},
+{
+"en": "We have a question.",
+"te": "మాకు ఒక ప్రశ్న ఉంది."
+},
+{
+"en": "I am having lunch.",
+"te": "నేను భోజనం చేస్తున్నాను."
+}
+],
+"qz": [
+{
+"q": "I ___ a headache.",
+"c": [
+"am having",
+"have"
+],
+"a": 1,
+"w": "Illness: have."
+},
+{
+"q": "Which one is right?",
+"c": [
+"I have a doubt.",
+"I have a question."
+],
+"a": 1,
+"w": "Doubt means you do not trust it."
+}
+]
+},
+{
+"id": "g6",
+"t": "Yesterday",
+"te": "నిన్న జరిగింది",
+"rt": "జరిగిపోయిన పనికి క్రియ మారుతుంది: go, went. buy, bought.",
+"r": "The word changes for the past.",
+"ex": [
+{
+"en": "I went to the store yesterday.",
+"te": "నిన్న షాపుకి వెళ్ళాను."
+},
+{
+"en": "We bought rice.",
+"te": "బియ్యం కొన్నాం."
+},
+{
+"en": "She didn't call me.",
+"te": "తను నాకు ఫోన్ చేయలేదు."
+},
+{
+"en": "Did you eat?",
+"te": "తిన్నారా?"
+}
+],
+"qz": [
+{
+"q": "Yesterday I ___ a cake.",
+"c": [
+"make",
+"made"
+],
+"a": 1,
+"w": "Make, made."
+},
+{
+"q": "Did you ___ him?",
+"c": [
+"see",
+"saw"
+],
+"a": 0,
+"w": "After did, use the plain word."
+}
+]
+},
+{
+"id": "g7",
+"t": "Tomorrow",
+"te": "రేపు",
+"rt": "ప్లాన్ ఉంటే \"I'm going to\". అప్పుడే నిర్ణయిస్తే \"I'll\".",
+"r": "Plan: going to. Just decided: will.",
+"ex": [
+{
+"en": "I'm going to visit my friend.",
+"te": "నా స్నేహితురాలిని కలవబోతున్నాను."
+},
+{
+"en": "I'll help you.",
+"te": "నేను సహాయం చేస్తాను."
+},
+{
+"en": "We won't be late.",
+"te": "మాకు ఆలస్యం కాదు."
+},
+{
+"en": "Are you going to cook?",
+"te": "వండబోతున్నారా?"
+}
+],
+"qz": [
+{
+"q": "The phone rings. You say:",
+"c": [
+"I'll get it.",
+"I am going to get it."
+],
+"a": 0,
+"w": "You decided just now."
+},
+{
+"q": "\"will not\" is short for…",
+"c": [
+"won't",
+"willn't"
+],
+"a": 0,
+"w": "Won't. It sounds like \"don't\"."
+}
+]
+},
+{
+"id": "g8",
+"t": "Asking questions",
+"te": "ప్రశ్నలు అడగడం",
+"rt": "ప్రశ్నలో is, are, do, can ముందు వస్తాయి.",
+"r": "The small word comes before the person.",
+"ex": [
+{
+"en": "Where is the bus stop?",
+"te": "బస్ స్టాప్ ఎక్కడ?"
+},
+{
+"en": "What time does it open?",
+"te": "ఎన్ని గంటలకు తెరుస్తారు?"
+},
+{
+"en": "Why is she crying?",
+"te": "తను ఎందుకు ఏడుస్తోంది?"
+},
+{
+"en": "Can you hear me?",
+"te": "నా మాట వినిపిస్తోందా?"
+}
+],
+"qz": [
+{
+"q": "Which one is right?",
+"c": [
+"Why you are late?",
+"Why are you late?"
+],
+"a": 1,
+"w": "Are comes before you."
+},
+{
+"q": "What time ___ the store close?",
+"c": [
+"do",
+"does"
+],
+"a": 1,
+"w": "The store is it: does."
+}
+]
+},
+{
+"id": "g9",
+"t": "A, an, the",
+"te": "A, an, the",
+"rt": "మొదటిసారి చెప్పేటప్పుడు \"a\". ఇద్దరికీ తెలిసినదైతే \"the\".",
+"r": "New thing: a. The one we both know: the.",
+"ex": [
+{
+"en": "I need a bag.",
+"te": "నాకు ఒక బ్యాగు కావాలి."
+},
+{
+"en": "The bag is in the car.",
+"te": "ఆ బ్యాగు కారులో ఉంది."
+},
+{
+"en": "She ate an apple.",
+"te": "తను ఆపిల్ తిన్నది."
+},
+{
+"en": "Close the door, please.",
+"te": "తలుపు వేయండి."
+}
+],
+"qz": [
+{
+"q": "I saw ___ dog. ___ dog was big.",
+"c": [
+"a, The",
+"the, A"
+],
+"a": 0,
+"w": "First time a, then the."
+},
+{
+"q": "___ hour",
+"c": [
+"a",
+"an"
+],
+"a": 1,
+"w": "The h is silent, so an."
+}
+]
+},
+{
+"id": "g10",
+"t": "In, on, at",
+"te": "In, on, at",
+"rt": "రోజుకు \"on\", సమయానికి \"at\", నెలకు \"in\".",
+"r": "Day: on. Clock time: at. Month: in.",
+"ex": [
+{
+"en": "See you on Monday.",
+"te": "సోమవారం కలుద్దాం."
+},
+{
+"en": "The class is at nine.",
+"te": "క్లాసు తొమ్మిదికి."
+},
+{
+"en": "My birthday is in May.",
+"te": "నా పుట్టినరోజు మేలో."
+},
+{
+"en": "I am at the store.",
+"te": "నేను షాపులో ఉన్నాను."
+}
+],
+"qz": [
+{
+"q": "The party is ___ Saturday.",
+"c": [
+"on",
+"at",
+"in"
+],
+"a": 0,
+"w": "Days take on."
+},
+{
+"q": "Come ___ six.",
+"c": [
+"on",
+"at"
+],
+"a": 1,
+"w": "Clock time takes at."
+}
+]
+},
+{
+"id": "g11",
+"t": "On the phone",
+"te": "ఫోన్‌లో",
+"rt": "ఫోన్‌లో \"This is Teja\" అనండి, \"I am Teja\" కాదు.",
+"r": "Say \"This is\", not \"I am\".",
+"ex": [
+{
+"en": "Hi, this is Teja.",
+"te": "హాయ్, నేను తేజ."
+},
+{
+"en": "Can I leave a message?",
+"te": "ఒక మెసేజ్ చెప్పవచ్చా?"
+},
+{
+"en": "You're breaking up.",
+"te": "మీ మాట తెగిపోతోంది."
+},
+{
+"en": "Let me call you back.",
+"te": "నేను మళ్ళీ ఫోన్ చేస్తాను."
+}
+],
+"qz": [
+{
+"q": "On the phone you say…",
+"c": [
+"I am Teja speaking here.",
+"Hi, this is Teja."
+],
+"a": 1,
+"w": "\"This is\" plus your name."
+},
+{
+"q": "You cannot hear. You say…",
+"c": [
+"You're breaking up.",
+"You are cutting."
+],
+"a": 0,
+"w": "Breaking up means the sound comes and goes."
+}
+]
+},
+{
+"id": "g12",
+"t": "What people really say",
+"te": "నిజంగా ఎలా మాట్లాడతారు",
+"rt": "వేగంగా మాట్లాడేటప్పుడు మాటలు కలిసిపోతాయి: going to, gonna.",
+"r": "You do not have to say these. You only need to know them.",
+"ex": [
+{
+"en": "What's up?",
+"te": "ఏంటి విశేషాలు?"
+},
+{
+"en": "I'm good, thanks.",
+"te": "పర్వాలేదు, వద్దు."
+},
+{
+"en": "No worries.",
+"te": "ఏం పర్వాలేదు."
+},
+{
+"en": "Sounds good!",
+"te": "సరే, బాగుంది!"
+}
+],
+"qz": [
+{
+"q": "\"I'm good\" when offered food means…",
+"c": [
+"Yes, please",
+"No, thank you"
+],
+"a": 1,
+"w": "It is a soft no."
+},
+{
+"q": "\"gonna\" is short for…",
+"c": [
+"going to",
+"got to"
+],
+"a": 0,
+"w": "Gonna is going to."
+}
+]
+}
+]
+}

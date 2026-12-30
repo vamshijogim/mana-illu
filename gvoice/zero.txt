@@ -1,0 +1,362 @@
+# English from zero, voice only (12/27). L id | title | Telugu title | what the teacher says first (Telugu)
+# I english | telugu | tip in Telugu (may be empty)      T english | telugu   = a new sentence she builds herself      D they say | telugu | she says | telugu
+L a1 | Yes, no, good | అవును, కాదు, మంచిది | నమస్కారం! మనం ఇంగ్లీష్‌ని మొట్టమొదటి మాట నుంచి మొదలుపెడదాం. ఒక్కసారి ఒక్క మాటే. తొందర లేదు. వినండి, తర్వాత గట్టిగా చెప్పండి.
+I Yes | అవును |
+I No | కాదు |
+I Good | మంచిది |
+I Bad | చెడ్డది |
+I Okay | సరే |
+I Please | దయచేసి | ఏది అడిగినా చివర ఈ మాట చేర్చండి.
+T Yes, please | అవును, దయచేసి
+D Is it good? | ఇది బాగుందా? | Yes, good | అవును, బాగుంది
+D Okay? | సరేనా? | Okay | సరే
+L a2 | People | మనుషులు | ఈ రోజు మన చుట్టూ ఉన్న వాళ్ళ గురించి. ఒక్కొక్క మాట వినండి, చెప్పండి.
+I Me | నేను |
+I You | మీరు |
+I Mother | అమ్మ | "మదర్" లో నాలుక కొన పళ్ళ మధ్య పెట్టండి.
+I Father | నాన్న |
+I Daughter | కూతురు | "గ" శబ్దం పలకరు. "డాటర్" అనండి.
+I Friend | స్నేహితురాలు |
+T My friend | నా స్నేహితురాలు
+D Who is this? | వీరు ఎవరు? | My mother | మా అమ్మ
+D And who is she? | మరి ఆమె ఎవరు? | My daughter | నా కూతురు
+L a3 | Things at home | ఇంట్లో వస్తువులు | ఇంట్లో చూసే వస్తువుల పేర్లు నేర్చుకుందాం. పాఠం తర్వాత ఆ వస్తువుని చూసినప్పుడల్లా దాని పేరు చెప్పండి.
+I Water | నీళ్ళు | "వాటర్" అనేటప్పుడు పెదాలు గుండ్రంగా పెట్టండి.
+I Food | భోజనం |
+I Door | తలుపు |
+I Key | తాళం చెవి |
+I Chair | కుర్చీ |
+I Phone | ఫోన్ |
+T My phone | నా ఫోన్
+D What do you need? | మీకు ఏం కావాలి? | Water, please | నీళ్ళు ఇవ్వండి
+D Is this your phone? | ఇది మీ ఫోనా? | Yes, my phone | అవును, నా ఫోన్
+L a4 | Doing words | పని మాటలు | ఇప్పుడు పనులు చెప్పే మాటలు. ఇవి తెలిస్తే ఒక్క మాటతోనే పని చెప్పవచ్చు.
+I Come | రండి |
+I Go | వెళ్ళండి |
+I Sit | కూర్చోండి |
+I Eat | తినండి |
+I Drink | తాగండి |
+I Give me | నాకు ఇవ్వండి |
+T Please sit | దయచేసి కూర్చోండి
+D Can I come in? | లోపలికి రావచ్చా? | Yes, come | అవును, రండి
+D Where can I sit? | ఎక్కడ కూర్చోవాలి? | Sit here | ఇక్కడ కూర్చోండి
+L a5 | What is it like? | ఎలా ఉంది? | రంగులు, పరిమాణం, వేడి, చల్లదనం. వస్తువు పేరు ముందు ఈ మాట చేర్చితే చాలు.
+I Big | పెద్దది |
+I Small | చిన్నది |
+I Hot | వేడి |
+I Cold | చల్లగా |
+I Red | ఎరుపు |
+I White | తెలుపు | "వైట్" అనేటప్పుడు పెదాలు గుండ్రంగా పెట్టండి.
+T Hot water | వేడి నీళ్ళు
+D Which color do you want? | ఏ రంగు కావాలి? | Red, please | ఎరుపు ఇవ్వండి
+D Big or small? | పెద్దదా, చిన్నదా? | Small, please | చిన్నది ఇవ్వండి
+L a6 | Letters and days | అక్షరాలు, రోజులు | అక్షరాల పేర్లు, వారం రోజులు. వీటిని పాటలా చెప్పండి, తొందరగా గుర్తుంటాయి.
+I A, B, C, D, E | ఏ, బీ, సీ, డీ, ఈ |
+I Monday, Tuesday, Wednesday | సోమవారం, మంగళవారం, బుధవారం | "వెడ్‌నెస్‌డే" కాదు. "వెన్జ్‌డే" అనండి.
+I Thursday, Friday | గురువారం, శుక్రవారం | "థర్స్‌డే" కి నాలుక పళ్ళ మధ్య పెట్టండి.
+I Saturday, Sunday | శనివారం, ఆదివారం |
+I Today | ఈ రోజు |
+I Tomorrow | రేపు |
+T Today is Monday | ఈ రోజు సోమవారం
+D What day is it today? | ఈ రోజు ఏ వారం? | Today is Sunday | ఈ రోజు ఆదివారం
+D Can you come on Friday? | శుక్రవారం రాగలరా? | Yes, Friday is good | అవును, శుక్రవారం సరే
+L z1 | Hello | పలకరింపు | ఇప్పుడు మాటల నుంచి చిన్న చిన్న వాక్యాలకు వెళ్దాం. ఈ రోజు పలకరింపులు. వినండి, తర్వాత నాతో పాటు గట్టిగా చెప్పండి.
+I Hello | నమస్కారం | ఎవరిని కలిసినా, ఎప్పుడైనా ఇదే మాట.
+I Good morning | శుభోదయం | మధ్యాహ్నం పన్నెండు లోపు ఇలా అనండి.
+I How are you? | మీరు ఎలా ఉన్నారు? |
+I I'm good | నేను బాగున్నాను |
+I Thank you | ధన్యవాదాలు | "థాంక్" అనేటప్పుడు నాలుక కొన పళ్ళ మధ్య పెట్టండి.
+I Bye | వెళ్ళొస్తాను |
+T I'm good, thank you | నేను బాగున్నాను, ధన్యవాదాలు
+D Hello! How are you? | నమస్కారం! మీరు ఎలా ఉన్నారు? | I'm good, thank you | నేను బాగున్నాను, ధన్యవాదాలు
+D Okay, bye! | సరే, వెళ్ళొస్తాను! | Bye | వెళ్ళొస్తాను
+L z2 | Polite words | మర్యాద మాటలు | అమెరికాలో ఈ చిన్న మాటలు చాలా ముఖ్యం. ఇవి ఉంటే తప్పుగా మాట్లాడినా ఎవరూ ఏమీ అనుకోరు.
+I Yes, please | అవును, ఇవ్వండి | ఏదైనా కావాలంటే ఇలా అనండి.
+I No, thank you | వద్దు, ధన్యవాదాలు | ఉత్త "నో" అంటే కఠినంగా వినిపిస్తుంది.
+I Sorry | క్షమించండి |
+I Excuse me | ఒక్క నిమిషం, వినండి | ఎవరినైనా పిలవడానికి, దారి అడగడానికి ఇదే మాట.
+I It's okay | పర్వాలేదు |
+I You're welcome | మీకు స్వాగతం | ఎవరైనా థాంక్యూ అంటే ఇలా బదులివ్వండి.
+T Sorry, no, thank you | క్షమించండి, వద్దు, ధన్యవాదాలు
+D Would you like some water? | నీళ్ళు కావాలా? | Yes, please | అవును, ఇవ్వండి
+D Thank you! | ధన్యవాదాలు! | You're welcome | మీకు స్వాగతం
+L z3 | When you do not understand | అర్థం కానప్పుడు | ఇది అన్నిటికన్నా ముఖ్యమైన పాఠం. అర్థం కాకపోతే నవ్వి ఊరుకోకండి. ఈ మాటలు వాడండి.
+I I don't understand | నాకు అర్థం కాలేదు |
+I Say it again, please | మళ్ళీ చెప్పండి |
+I Slowly, please | మెల్లగా చెప్పండి |
+I One minute, please | ఒక్క నిమిషం |
+I I speak a little English | నాకు కొంచెం ఇంగ్లీష్ వచ్చు | ఇది ముందే చెబితే వాళ్ళు మెల్లగా మాట్లాడతారు.
+I I speak Telugu | నేను తెలుగు మాట్లాడతాను |
+T Sorry, I don't understand | క్షమించండి, నాకు అర్థం కాలేదు
+D Do you have your ID with you today? | ఈ రోజు మీ ఐడీ తెచ్చారా? | Sorry, say it again, please | క్షమించండి, మళ్ళీ చెప్పండి
+D Do you speak English? | మీకు ఇంగ్లీష్ వచ్చా? | I speak a little English | నాకు కొంచెం ఇంగ్లీష్ వచ్చు
+L z4 | About me | నా గురించి | ఇప్పుడు మీ గురించి చెప్పడం నేర్చుకుందాం. "ఐ యామ్" అంటే "నేను". మాట్లాడేటప్పుడు దాన్ని కలిపి "ఐమ్" అంటారు.
+I I'm from India | నేను ఇండియా నుంచి వచ్చాను |
+I I live in Texas | నేను టెక్సాస్‌లో ఉంటాను |
+I I'm married | నాకు పెళ్ళి అయింది |
+I I have two daughters | నాకు ఇద్దరు కూతుళ్ళు | "ఐ హావ్" అంటే "నాకు ఉంది". "ఐ యామ్ హావింగ్" అనకండి.
+I I'm a homemaker | నేను ఇంటి పనులు చూసుకుంటాను |
+I Nice to meet you | మిమ్మల్ని కలవడం సంతోషం |
+T I'm from India, I live in Texas | నేను ఇండియా నుంచి వచ్చాను, టెక్సాస్‌లో ఉంటాను
+D Where are you from? | మీది ఏ ఊరు? | I'm from India | నేను ఇండియా నుంచి వచ్చాను
+D Nice to meet you! | మిమ్మల్ని కలవడం సంతోషం! | Nice to meet you | మిమ్మల్ని కలవడం సంతోషం
+L z5 | This and that | ఇది, అది | దగ్గర ఉన్నది "దిస్". దూరంగా ఉన్నది "దట్". పేరు తెలియకపోయినా ఈ రెండు మాటలతో షాపులో పని జరుగుతుంది.
+I This | ఇది |
+I That | అది | నాలుక కొన పళ్ళ మధ్య పెట్టి "దట్" అనండి.
+I What is this? | ఇది ఏమిటి? |
+I This one, please | ఇది ఇవ్వండి |
+I This is my bag | ఇది నా బ్యాగ్ |
+I That is my car | అది నా కారు |
+T What is that? | అది ఏమిటి?
+D Which one do you want? | మీకు ఏది కావాలి? | This one, please | ఇది ఇవ్వండి
+D Is this your bag? | ఇది మీ బ్యాగా? | Yes, this is my bag | అవును, ఇది నా బ్యాగ్
+L z6 | Numbers | అంకెలు | అంకెలు డబ్బుకి, టైముకి, ఫోన్ నంబరుకి కావాలి. ముందు వినండి, తర్వాత చెప్పండి.
+I One, two, three | ఒకటి, రెండు, మూడు | "త్రీ" అనేటప్పుడు నాలుక పళ్ళ మధ్య పెట్టండి.
+I Four, five, six | నాలుగు, ఐదు, ఆరు |
+I Seven, eight, nine, ten | ఏడు, ఎనిమిది, తొమ్మిది, పది |
+I Two, please | రెండు ఇవ్వండి |
+I Ten dollars | పది డాలర్లు |
+I Twenty dollars | ఇరవై డాలర్లు | "ట్వెంటీ" లో మొదటి శబ్దానికి పెదాలు గుండ్రంగా పెట్టండి.
+T Five dollars | ఐదు డాలర్లు
+D How many do you want? | ఎన్ని కావాలి? | Three, please | మూడు ఇవ్వండి
+D That will be ten dollars. | పది డాలర్లు అవుతుంది. | Okay, thank you | సరే, ధన్యవాదాలు
+L z7 | I want, I need | నాకు కావాలి | ఒక్క వాక్యం నేర్చుకుంటే వంద వాక్యాలు వస్తాయి. "ఐ నీడ్" తర్వాత ఏ వస్తువు పేరు చెప్పినా సరిపోతుంది.
+I I need water | నాకు నీళ్ళు కావాలి |
+I I need help | నాకు సహాయం కావాలి |
+I I want coffee | నాకు కాఫీ కావాలి | "వాంట్" లో "వ" కి పెదాలు గుండ్రంగా పెట్టండి.
+I I need a bag | నాకు ఒక బ్యాగ్ కావాలి |
+I I don't need it | అది నాకు అవసరం లేదు |
+I I'd like tea, please | నాకు టీ ఇవ్వండి | "ఐ వాంట్" కన్నా "ఐడ్ లైక్" మర్యాదగా ఉంటుంది.
+T I need two bags | నాకు రెండు బ్యాగులు కావాలి
+D Do you need a bag? | బ్యాగ్ కావాలా? | Yes, please, I need a bag | అవును, నాకు ఒక బ్యాగ్ కావాలి
+D What would you like? | మీకు ఏం కావాలి? | I'd like tea, please | నాకు టీ ఇవ్వండి
+L z8 | I have, I don't have | నా దగ్గర ఉంది, లేదు | "ఐ హావ్" అంటే నా దగ్గర ఉంది. "ఐ డోంట్ హావ్" అంటే నా దగ్గర లేదు.
+I I have a card | నా దగ్గర కార్డు ఉంది |
+I I don't have cash | నా దగ్గర నగదు లేదు |
+I I have a question | నాకు ఒక ప్రశ్న ఉంది | "డౌట్" అనకండి. ఇక్కడ "క్వశ్చన్" అంటారు.
+I I have an appointment | నాకు అపాయింట్‌మెంట్ ఉంది |
+I I don't have time | నాకు టైం లేదు |
+I Do you have milk? | మీ దగ్గర పాలు ఉన్నాయా? |
+T Do you have a bag? | మీ దగ్గర బ్యాగ్ ఉందా?
+D Cash or card? | నగదా, కార్డా? | I have a card | నా దగ్గర కార్డు ఉంది
+D Can I help you? | మీకు సహాయం చేయనా? | Yes, I have a question | అవును, నాకు ఒక ప్రశ్న ఉంది
+L z9 | I like, I don't like | నాకు ఇష్టం | ఇష్టం చెప్పడం చాలా తేలిక. "ఐ లైక్" అంటే ఇష్టం. "ఐ డోంట్ లైక్" అంటే ఇష్టం లేదు.
+I I like it | ఇది నాకు ఇష్టం |
+I I like cooking | నాకు వంట చేయడం ఇష్టం |
+I I don't like coffee | నాకు కాఫీ ఇష్టం లేదు |
+I I love music | నాకు సంగీతం చాలా ఇష్టం | బాగా ఇష్టమైతే "లవ్" అంటారు. ఇక్కడ అది మామూలు మాట.
+I Do you like it? | మీకు నచ్చిందా? |
+I It's very good | చాలా బాగుంది |
+T I don't like it | ఇది నాకు ఇష్టం లేదు
+D What do you like to do? | మీకు ఏం చేయడం ఇష్టం? | I like cooking | నాకు వంట చేయడం ఇష్టం
+D Do you like the food? | భోజనం నచ్చిందా? | Yes, it's very good | అవును, చాలా బాగుంది
+L z10 | Where is it? | ఎక్కడ ఉంది? | వస్తువు కనపడకపోతే వెతుకుతూ తిరగక్కర్లేదు. "వేర్ ఈజ్" అని అడగండి.
+I Where is the milk? | పాలు ఎక్కడ ఉన్నాయి? |
+I Where is the restroom? | బాత్రూమ్ ఎక్కడ ఉంది? | ఇక్కడ "టాయిలెట్" అనరు, "రెస్ట్‌రూమ్" అంటారు.
+I It's here | ఇక్కడ ఉంది |
+I It's over there | అక్కడ ఉంది |
+I On the left | ఎడమ వైపు |
+I On the right | కుడి వైపు |
+T Excuse me, where is the rice? | ఒక్క నిమిషం, బియ్యం ఎక్కడ ఉంది?
+D Can I help you find something? | ఏదైనా వెతుకుతున్నారా? | Where is the milk? | పాలు ఎక్కడ ఉన్నాయి?
+D It's over there, on the left. | అక్కడ, ఎడమ వైపు ఉంది. | On the left, thank you | ఎడమ వైపు, ధన్యవాదాలు
+L z11 | How much? | ధర ఎంత? | ధర అడగడం, ఎక్కువైతే చెప్పడం నేర్చుకుందాం.
+I How much is this? | ఇది ఎంత? |
+I It's too much | ఇది చాలా ఎక్కువ |
+I Is it on sale? | దీనికి తగ్గింపు ఉందా? |
+I I'll take it | ఇది తీసుకుంటాను |
+I I'm just looking | ఊరికే చూస్తున్నాను | కొనకుండా చూస్తున్నప్పుడు షాపు వాళ్ళకి ఇలా చెప్పండి.
+I Can I have a receipt? | రసీదు ఇస్తారా? | "రిసీట్" అనండి. "పీ" శబ్దం పలకరు.
+T How much is that bag? | ఆ బ్యాగ్ ఎంత?
+D Hi, can I help you? | మీకు సహాయం చేయనా? | No, thank you, I'm just looking | వద్దు, ఊరికే చూస్తున్నాను
+D It's ten dollars. | పది డాలర్లు. | Okay, I'll take it | సరే, ఇది తీసుకుంటాను
+L z12 | Can you, can I | చేస్తారా, చేయవచ్చా | సహాయం అడగడానికి "కెన్ యూ". అనుమతి అడగడానికి "కెన్ ఐ". చివర "ప్లీజ్" చేర్చండి.
+I Can you help me, please? | నాకు సహాయం చేస్తారా? |
+I Can you write it down? | అది రాసి ఇస్తారా? | వినడం కష్టమైతే ఇది చాలా ఉపయోగం.
+I Can I sit here? | ఇక్కడ కూర్చోవచ్చా? |
+I Can I come in? | లోపలికి రావచ్చా? |
+I Can I pay by card? | కార్డుతో కట్టవచ్చా? |
+I Can you call me? | నాకు ఫోన్ చేస్తారా? |
+T Can you say it again, please? | మళ్ళీ చెబుతారా?
+D The office is on Main Street, number twelve. | ఆఫీసు మెయిన్ స్ట్రీట్‌లో, పన్నెండో నంబరు. | Can you write it down? | అది రాసి ఇస్తారా?
+D Of course. Anything else? | తప్పకుండా. ఇంకేమైనా? | No, thank you | వద్దు, ధన్యవాదాలు
+L z13 | Family | కుటుంబం | ఇప్పుడు కుటుంబం గురించి. "మై" అంటే "నా".
+I My husband | నా భర్త |
+I My daughter | నా కూతురు |
+I My mother | మా అమ్మ |
+I My daughter is in high school | మా అమ్మాయి హైస్కూల్లో చదువుతోంది |
+I My husband is at work | మా ఆయన ఆఫీసులో ఉన్నారు |
+I She is my daughter | ఆమె నా కూతురు | అమ్మాయికి "షీ", అబ్బాయికి "హీ".
+T My mother is in India | మా అమ్మ ఇండియాలో ఉన్నారు
+D Do you have children? | మీకు పిల్లలు ఉన్నారా? | Yes, I have two daughters | అవును, నాకు ఇద్దరు కూతుళ్ళు
+D Is your husband home? | మీ ఆయన ఇంట్లో ఉన్నారా? | No, my husband is at work | లేదు, మా ఆయన ఆఫీసులో ఉన్నారు
+L z14 | He, she, they | అతను, ఆమె, వాళ్ళు | "ఐ యామ్", "షీ ఈజ్", "దే ఆర్". ఈ మూడు గుర్తుంటే సగం వ్యాకరణం వచ్చినట్టే.
+I He is tall | అతను పొడుగు |
+I She is busy | ఆమె బిజీగా ఉంది |
+I They are here | వాళ్ళు ఇక్కడ ఉన్నారు |
+I We are ready | మేము సిద్ధంగా ఉన్నాము |
+I You are right | మీరు చెప్పింది నిజం |
+I It is hot | వేడిగా ఉంది |
+T She is ready | ఆమె సిద్ధంగా ఉంది
+D Are you ready? | మీరు సిద్ధంగా ఉన్నారా? | Yes, we are ready | అవును, మేము సిద్ధంగా ఉన్నాము
+D Where are the girls? | అమ్మాయిలు ఎక్కడ? | They are here | వాళ్ళు ఇక్కడ ఉన్నారు
+L z15 | Every day | రోజూ చేసే పనులు | రోజూ చేసే పనులు చెప్పడానికి చిన్న వాక్యాలు చాలు.
+I I wake up at six | నేను ఆరింటికి లేస్తాను |
+I I make breakfast | నేను టిఫిన్ చేస్తాను | ఇక్కడ "టిఫిన్" అంటే ఎవరికీ తెలియదు. "బ్రేక్‌ఫాస్ట్" అనండి.
+I I cook every day | నేను రోజూ వంట చేస్తాను |
+I I go for a walk | నేను నడకకు వెళ్తాను |
+I I clean the house | నేను ఇల్లు శుభ్రం చేస్తాను |
+I I go to bed at ten | నేను పదింటికి పడుకుంటాను |
+T I wake up at five | నేను ఐదింటికి లేస్తాను
+D What do you do in the morning? | ఉదయం ఏం చేస్తారు? | I make breakfast | నేను టిఫిన్ చేస్తాను
+D Do you cook every day? | రోజూ వంట చేస్తారా? | Yes, I cook every day | అవును, రోజూ వంట చేస్తాను
+L z16 | He cooks, she works | అతను చేస్తాడు, ఆమె చేస్తుంది | అతని గురించి, ఆమె గురించి చెప్పేటప్పుడు పని మాటకి చివర "స్" చేర్చండి. ఐ కుక్. షీ కుక్స్.
+I She cooks | ఆమె వంట చేస్తుంది |
+I He works in an office | అతను ఆఫీసులో పని చేస్తాడు |
+I She goes to school | ఆమె స్కూలుకి వెళ్తుంది |
+I He likes tea | అతనికి టీ ఇష్టం |
+I She has a car | ఆమెకు కారు ఉంది | "షీ హావ్" కాదు, "షీ హాజ్".
+I He doesn't eat meat | అతను మాంసం తినడు | "డోంట్" కాదు, "డజంట్".
+T She likes coffee | ఆమెకు కాఫీ ఇష్టం
+D What does your husband do? | మీ ఆయన ఏం చేస్తారు? | He works in an office | ఆయన ఆఫీసులో పని చేస్తారు
+D Does she go to school? | ఆమె స్కూలుకి వెళ్తుందా? | Yes, she goes to school | అవును, ఆమె స్కూలుకి వెళ్తుంది
+L z17 | Right now | ఇప్పుడు జరుగుతున్నది | ఇప్పుడే చేస్తున్న పనికి చివర "ఇంగ్" వస్తుంది. ఐమ్ కుకింగ్ అంటే ఇప్పుడు వంట చేస్తున్నాను.
+I I'm cooking | నేను వంట చేస్తున్నాను |
+I I'm coming | నేను వస్తున్నాను |
+I She is sleeping | ఆమె నిద్రపోతోంది |
+I I'm waiting for my daughter | మా అమ్మాయి కోసం ఎదురు చూస్తున్నాను |
+I What are you doing? | మీరు ఏం చేస్తున్నారు? |
+I I'm learning English | నేను ఇంగ్లీష్ నేర్చుకుంటున్నాను |
+T She is cooking | ఆమె వంట చేస్తోంది
+D What are you doing? | మీరు ఏం చేస్తున్నారు? | I'm cooking | నేను వంట చేస్తున్నాను
+D Are you waiting for someone? | ఎవరికోసమైనా ఎదురు చూస్తున్నారా? | I'm waiting for my daughter | మా అమ్మాయి కోసం ఎదురు చూస్తున్నాను
+L z18 | Yesterday | నిన్న | జరిగిపోయిన పనికి మాట మారుతుంది. గో అనేది వెంట్ అవుతుంది. ఈట్ అనేది ఏట్ అవుతుంది.
+I I went to the store | నేను షాపుకి వెళ్ళాను |
+I I cooked dinner | నేను రాత్రి వంట చేశాను |
+I I ate lunch | నేను మధ్యాహ్నం భోజనం చేశాను |
+I I called you yesterday | నేను నిన్న మీకు ఫోన్ చేశాను |
+I I didn't go | నేను వెళ్ళలేదు | "డిడంట్ వెంట్" కాదు, "డిడంట్ గో".
+I I forgot | నేను మర్చిపోయాను |
+T I went to school yesterday | నేను నిన్న స్కూలుకి వెళ్ళాను
+D What did you do yesterday? | నిన్న ఏం చేశారు? | I went to the store | నేను షాపుకి వెళ్ళాను
+D Did you eat? | భోజనం చేశారా? | Yes, I ate lunch | అవును, భోజనం చేశాను
+L z19 | Tomorrow | రేపు | జరగబోయే పనికి "ఐల్" చేర్చండి. ఐ విల్ అనేదాన్ని కలిపి "ఐల్" అంటారు.
+I I'll come tomorrow | నేను రేపు వస్తాను |
+I I'll call you | నేను మీకు ఫోన్ చేస్తాను |
+I I'll be there at ten | పదింటికి అక్కడ ఉంటాను |
+I I'll ask my husband | మా ఆయన్ని అడుగుతాను |
+I I can't come today | నేను ఈ రోజు రాలేను | "క్యాంట్" ని కొంచెం గట్టిగా, పొడుగ్గా అనండి.
+I See you tomorrow | రేపు కలుద్దాం |
+T I'll call you tomorrow | నేను రేపు మీకు ఫోన్ చేస్తాను
+D Can you come tomorrow? | రేపు రాగలరా? | Yes, I'll come tomorrow | అవును, రేపు వస్తాను
+D Great, see you! | సరే, కలుద్దాం! | See you tomorrow | రేపు కలుద్దాం
+L z20 | Time and days | టైము, రోజులు | అపాయింట్‌మెంట్లకి రోజు, టైము సరిగ్గా వినాలి, సరిగ్గా చెప్పాలి.
+I What time is it? | టైం ఎంత? |
+I It's three o'clock | మూడు గంటలు అయింది |
+I On Monday | సోమవారం | రోజుకి ముందు "ఆన్" వస్తుంది.
+I At ten thirty | పదిన్నరకి | టైముకి ముందు "ఆట్" వస్తుంది.
+I In the morning | ఉదయం |
+I This evening | ఈ రోజు సాయంత్రం |
+T On Monday at ten | సోమవారం పదింటికి
+D What day works for you? | మీకు ఏ రోజు వీలవుతుంది? | On Monday, in the morning | సోమవారం ఉదయం
+D Is ten thirty okay? | పదిన్నర సరేనా? | Yes, ten thirty is okay | అవును, పదిన్నర సరే
+L z21 | Asking questions | ప్రశ్నలు అడగడం | వాట్ అంటే ఏమిటి. వెన్ అంటే ఎప్పుడు. వై అంటే ఎందుకు. హూ అంటే ఎవరు.
+I What do you want? | మీకు ఏం కావాలి? |
+I When are you coming? | మీరు ఎప్పుడు వస్తున్నారు? | "వెన్ యూ ఆర్" కాదు. "వెన్ ఆర్ యూ".
+I Why are you late? | ఎందుకు ఆలస్యం అయింది? |
+I Who is it? | ఎవరు? | తలుపు కొట్టినప్పుడు ఇలా అడగండి.
+I Which one is good? | ఏది బాగుంటుంది? |
+I How do I use it? | దీన్ని ఎలా వాడాలి? |
+T When is my appointment? | నా అపాయింట్‌మెంట్ ఎప్పుడు?
+D Knock knock! | టక్ టక్! | Who is it? | ఎవరు?
+D We have two kinds of rice. | మా దగ్గర రెండు రకాల బియ్యం ఉన్నాయి. | Which one is good? | ఏది బాగుంటుంది?
+L z22 | In the kitchen | వంటింట్లో | మీకు బాగా తెలిసిన వంటింటి మాటలతో ఇంగ్లీష్ తొందరగా వస్తుంది.
+I Cut the onions | ఉల్లిపాయలు కోయండి |
+I Add some salt | కొంచెం ఉప్పు వేయండి |
+I It's too spicy | చాలా కారంగా ఉంది |
+I The rice is ready | అన్నం అయింది |
+I Turn off the stove | స్టవ్ ఆపండి |
+I Would you like some more? | ఇంకొంచెం వేయనా? |
+T Add some water | కొంచెం నీళ్ళు పోయండి
+D It smells good! What is it? | మంచి వాసన వస్తోంది! ఏమిటి అది? | I'm cooking rice | నేను అన్నం వండుతున్నాను
+D Is it spicy? | కారంగా ఉందా? | No, it's not spicy | లేదు, కారంగా లేదు
+L z23 | How I feel | నా ఒంట్లో ఎలా ఉంది | ఒంట్లో బాగాలేనప్పుడు చెప్పడం తెలియాలి. నొప్పికి "హర్ట్స్" అంటారు.
+I I'm tired | నాకు అలసటగా ఉంది |
+I I'm hungry | నాకు ఆకలిగా ఉంది |
+I I don't feel well | నాకు ఒంట్లో బాగాలేదు |
+I My head hurts | నాకు తలనొప్పిగా ఉంది | "హెడ్ పెయినింగ్" అనకండి.
+I It hurts here | ఇక్కడ నొప్పిగా ఉంది |
+I I have a fever | నాకు జ్వరం వచ్చింది |
+T My back hurts | నాకు నడుము నొప్పిగా ఉంది
+D How do you feel today? | ఈ రోజు ఎలా ఉంది? | I don't feel well | నాకు ఒంట్లో బాగాలేదు
+D Where does it hurt? | ఎక్కడ నొప్పి? | It hurts here | ఇక్కడ నొప్పిగా ఉంది
+L z24 | On the phone | ఫోన్‌లో | ఫోన్‌లో ముఖం కనపడదు, అందుకే భయం. ఈ ఆరు వాక్యాలు ఉంటే చాలు.
+I Hello, who is this? | హలో, ఎవరు మాట్లాడుతున్నారు? |
+I Can you speak slowly, please? | కొంచెం మెల్లగా మాట్లాడతారా? |
+I I can't hear you | మీ మాట వినపడటం లేదు |
+I My husband is not here | మా ఆయన ఇక్కడ లేరు |
+I Please call back later | తర్వాత ఫోన్ చేయండి |
+I I'm not interested, thank you | నాకు అవసరం లేదు, ధన్యవాదాలు | అమ్మేవాళ్ళు ఫోన్ చేస్తే ఇది చెప్పి పెట్టేయండి.
+T I can't hear you, please call back | మీ మాట వినపడటం లేదు, మళ్ళీ ఫోన్ చేయండి
+D Hello, may I speak to your husband? | హలో, మీ ఆయనతో మాట్లాడవచ్చా? | My husband is not here | మా ఆయన ఇక్కడ లేరు
+D When should I call? | ఎప్పుడు ఫోన్ చేయాలి? | Please call back later | తర్వాత ఫోన్ చేయండి
+L z25 | Spelling and phone numbers | స్పెల్లింగ్, నంబర్లు | ఫోన్‌లో పేరు, నంబరు ఒక్కొక్కటిగా చెప్పాలి. సున్నాని "జీరో" లేదా "ఓ" అంటారు.
+I Can you spell it? | స్పెల్లింగ్ చెబుతారా? |
+I A as in apple | యాపిల్ లో ఏ | అక్షరం సరిగ్గా వినపడటానికి ఇలా ఒక మాటతో చెబుతారు.
+I B as in boy | బాయ్ లో బీ |
+I My phone number is | నా ఫోన్ నంబరు |
+I That's right | అవును, సరిగ్గా ఉంది |
+I No, that's wrong | కాదు, అది తప్పు |
+T Can you spell it, please? | దయచేసి స్పెల్లింగ్ చెబుతారా?
+D My name is Kathryn. | నా పేరు క్యాథరిన్. | Can you spell it, please? | దయచేసి స్పెల్లింగ్ చెబుతారా?
+D So, B as in boy? | అంటే, బాయ్ లో బీ నా? | Yes, that's right | అవును, సరిగ్గా ఉంది
+L z26 | Joining sentences | వాక్యాలు కలపడం | అండ్, బట్, బికాజ్. ఈ మూడు మాటలతో చిన్న వాక్యాలు కలిపి పెద్ద వాక్యాలు చెప్పవచ్చు.
+I I like tea and coffee | నాకు టీ, కాఫీ ఇష్టం |
+I I'm tired, but I'm happy | అలసిపోయాను, కానీ సంతోషంగా ఉన్నాను |
+I I'm late because of traffic | ట్రాఫిక్ వల్ల ఆలస్యం అయింది |
+I I think so | అవుననుకుంటున్నాను |
+I I don't know | నాకు తెలియదు |
+I Maybe tomorrow | బహుశా రేపు |
+T I like it, but it's too much | ఇది నచ్చింది, కానీ చాలా ఎక్కువ
+D You are late today. | ఈ రోజు ఆలస్యం అయింది. | Sorry, I'm late because of traffic | క్షమించండి, ట్రాఫిక్ వల్ల ఆలస్యం అయింది
+D Will it rain? | వర్షం పడుతుందా? | I don't know, maybe | తెలియదు, పడవచ్చు
+L z27 | Talking with a neighbor | పక్కింటి వాళ్ళతో | ఇక్కడ పరిచయం వాతావరణంతో మొదలవుతుంది. ఒక్క వాక్యం చాలు, స్నేహం మొదలవుతుంది.
+I It's a nice day | ఈ రోజు వాతావరణం బాగుంది |
+I It's cold today | ఈ రోజు చలిగా ఉంది |
+I How was your weekend? | శని ఆదివారాలు ఎలా గడిచాయి? |
+I I like your garden | మీ తోట బాగుంది |
+I Please come in | లోపలికి రండి |
+I Have a good day | మంచి రోజు కావాలి |
+T It's hot today | ఈ రోజు వేడిగా ఉంది
+D Good morning! It's cold today. | శుభోదయం! ఈ రోజు చలిగా ఉంది. | Yes, it's very cold | అవును, చాలా చలిగా ఉంది
+D Have a good day! | మంచి రోజు కావాలి! | Thank you, you too | ధన్యవాదాలు, మీకు కూడా
+L z28 | At the store | షాపులో | ఇప్పటివరకు నేర్చుకున్నవి కలిపి షాపులో మాట్లాడదాం.
+I I'm looking for rice flour | బియ్యప్పిండి కోసం చూస్తున్నాను |
+I Do you have a smaller size? | ఇంకా చిన్న సైజు ఉందా? |
+I I want to return this | ఇది వాపసు ఇవ్వాలి | "రిటర్న్ బ్యాక్" అనకండి. "రిటర్న్" చాలు.
+I It doesn't fit | ఇది సరిపోలేదు |
+I It's broken | ఇది పాడైపోయింది |
+I Can I try it on? | వేసుకుని చూడవచ్చా? |
+T I want to return this, it's broken | ఇది వాపసు ఇవ్వాలి, పాడైపోయింది
+D Is something wrong with it? | దీనిలో ఏమైనా సమస్య ఉందా? | It doesn't fit | ఇది సరిపోలేదు
+D What are you looking for? | దేని కోసం చూస్తున్నారు? | I'm looking for rice flour | బియ్యప్పిండి కోసం చూస్తున్నాను
+L z29 | At the doctor | డాక్టర్ దగ్గర | డాక్టర్ దగ్గర భయపడకండి. ఎప్పటి నుంచి, ఎక్కడ నొప్పి అని చెబితే చాలు.
+I I have an appointment at ten | నాకు పదింటికి అపాయింట్‌మెంట్ ఉంది |
+I For two days | రెండు రోజుల నుంచి | "సిన్స్ టూ డేస్" అనకండి. "ఫర్ టూ డేస్" అనండి.
+I I take one medicine | నేను ఒక మందు వేసుకుంటున్నాను |
+I Is it serious? | ఇది ప్రమాదమా? |
+I How many times a day? | రోజుకి ఎన్నిసార్లు? |
+I I need a Telugu interpreter | నాకు తెలుగు అనువాదకులు కావాలి | ఆసుపత్రిలో ఇలా అడగడానికి మొహమాటపడకండి.
+T I have a fever for two days | రెండు రోజుల నుంచి జ్వరం ఉంది
+D How long have you had the pain? | నొప్పి ఎప్పటి నుంచి ఉంది? | For two days | రెండు రోజుల నుంచి
+D Take this medicine. | ఈ మందు వేసుకోండి. | How many times a day? | రోజుకి ఎన్నిసార్లు?
+L z30 | You can talk now | మీరు మాట్లాడగలరు | మొదటి రోజు ఒక్క మాటతో మొదలుపెట్టారు. ఈ రోజు మీ గురించి మీరే చెప్పగలరు. గర్వపడండి!
+I Let me tell you about myself | నా గురించి చెబుతాను |
+I I came here with my family | నేను నా కుటుంబంతో వచ్చాను |
+I I'm learning something new every day | రోజూ ఏదో ఒకటి కొత్తగా నేర్చుకుంటున్నాను |
+I I can speak English now | నేను ఇప్పుడు ఇంగ్లీష్ మాట్లాడగలను |
+I Please correct me | నా తప్పులు సరిదిద్దండి |
+I I enjoyed talking with you | మీతో మాట్లాడటం బాగుంది |
+T I'm from India and I like cooking | నేను ఇండియా నుంచి వచ్చాను, నాకు వంట ఇష్టం
+D Tell me about yourself. | మీ గురించి చెప్పండి. | I'm from India, I have two daughters | నేను ఇండియా నుంచి వచ్చాను, నాకు ఇద్దరు కూతుళ్ళు
+D Your English is good! | మీ ఇంగ్లీష్ బాగుంది! | Thank you, I'm learning | ధన్యవాదాలు, నేర్చుకుంటున్నాను

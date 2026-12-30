@@ -1,0 +1,780 @@
+{
+ "app": "Mana Illu",
+ "items": [
+  {
+   "id": "fore-1230",
+   "d": "2026-12-30",
+   "t": "Horoscope: the full reading of any day to 2071, and you can mark it right or wrong",
+   "w": "Seven clear calls for every day: career, money, family, children, home, health, papers and travel, each with the hour, the reason and what to do. Week, Month and Year lead to the day. In the evening tap what really happened and the page keeps the score.",
+   "go": "jy",
+   "kids": "Not for them: the horoscope stays out of their apps."
+  },
+  {
+   "id": "poker-taps-1230",
+   "d": "2026-12-30",
+   "t": "Poker: every tap gets an answer",
+   "w": "In Put them in order a wrong tap now names the hand and its place, and stays marked. If no sound comes, the Listen button says so. One scroll bar on the laptop.",
+   "go": "poker",
+   "kids": "no: poker is not for the girls"
+  },
+  {
+   "id": "horo1230b",
+   "d": "2026-12-30",
+   "t": "Horoscope: one answer on every page",
+   "w": "Day, Week, Month, Year and Best time to… now follow one rule, checked to 2071. Year opens with the months that suit each part of life.",
+   "go": "jy",
+   "kids": "Not for them: the horoscope stays out of their apps."
+  },
+  {
+   "id": "poker1230",
+   "d": "2026-12-30",
+   "t": "Poker: a real table, and which hand wins",
+   "w": "A new table where cards are dealt and chips move. \"Hand ranks\" shows the ten hands in order, with five games, 11 real World Series hands and \"Cards I have\". After every hand you see who won and why, on the ladder of ten.",
+   "go": "https://vamshijogim.github.io/mana-illu/poker/",
+   "kids": "no: poker is not for the girls"
+  },
+  {
+   "id": "leaks1230",
+   "d": "2026-12-30",
+   "t": "Leaks and spam calls",
+   "w": "Type an email and see if it is in a known leak, which passwords to change, and tick them off. Type a number that called and it joins one block list for the phone. Also the two free switches that stop most spam calls.",
+   "go": "leaks",
+   "kids": "Not in their apps: an email would go to an outside company. A parent checks their emails here."
+  },
+  {
+   "id": "birth1230",
+   "d": "2026-12-30",
+   "t": "Horoscope: read from your whole birth chart",
+   "w": "The advice now comes from your birth date, time and place: rising sign, houses, the running period and the planets of the day. New: \"How to handle it\" for the day, week, month and year, with the problem that can come up and the way to solve it, and \"My birth chart\".",
+   "go": "jy",
+   "kids": "Not for them: the horoscope stays out of their apps."
+  },
+  {
+   "id": "follow1229",
+   "d": "2026-12-29",
+   "t": "Horoscope: ask a follow-up, and office hours for offices",
+   "w": "Under every \"Best time to\" answer there is now a box, \"Ask a follow-up\": can I do it now, why this time, what if I miss it, what should I say, or any day and time. A lawyer or an office is only offered hours when someone is there to answer, 9 AM to 4 PM on working days.",
+   "go": "jy",
+   "kids": "Not for them: the horoscope stays out of their apps."
+  },
+  {
+   "id": "phys1229",
+   "d": "2026-12-29",
+   "t": "Physics, unit practice, and lessons that move from the first second",
+   "w": "In both girls' apps: 37 physics lessons with moving pictures, \"Practice this unit\" with 8 questions in every subject, and a moving opening for all 59 maths lessons. The computer voice is gone: a line is spoken by the human voice, or it is read until that recording arrives.",
+   "go": "tools",
+   "kids": "Open School, then any subject, and press \"Practice this unit\". Physics is the new subject in the list."
+  },
+  {
+   "id": "back1229",
+   "d": "2026-12-29",
+   "t": "Back goes to where you came from",
+   "w": "A maths lesson opened from School, or from the search box, now goes back there in one step: the arrow, the phone's back button, Esc, \"stop\" and the button at the end. The list stays at the same place.",
+   "go": "tools",
+   "kids": "In the School tab, open Geometry or Algebra I, then a maths lesson, and press the arrow at the top."
+  },
+  {
+   "id": "films1229c",
+   "d": "2026-12-28",
+   "t": "Lessons that move: all six 12th grade subjects",
+   "w": "All 136 lessons of the 12th grade School subjects now show a moving picture for each step: AP Statistics, AP Environmental Science, AP 2-D Art and Design, English IV, Government and Economics.",
+   "go": "tools",
+   "kids": "In the School tab, open any of the six 12th grade subjects, then any lesson. The 9th grade subjects moved already."
+  },
+  {
+   "id": "films1229b",
+   "d": "2026-12-28",
+   "t": "Lessons that move: all eight 9th grade subjects",
+   "w": "All 216 lessons of the 9th grade School subjects now show a moving picture for each step. New today: Geometry, Algebra I, English I, Spanish, Health and PE, and Professional Communication.",
+   "go": "tools",
+   "kids": "In the School tab, open any of the eight 9th grade subjects, then any lesson. The 12th grade subjects follow."
+  },
+  {
+   "id": "films1229",
+   "d": "2026-12-28",
+   "t": "School lessons that move: Biology and Geography",
+   "w": "All 32 biology lessons and all 43 human geography lessons now show a real moving picture for each step, large, inside the lesson. Some have a slider to try things out. The other subjects follow.",
+   "go": "tools",
+   "kids": "In the School tab, Biology and AP Human Geography. The word boxes are gone; a round button plays each picture again."
+  },
+  {
+   "id": "check1228c",
+   "d": "2026-12-28",
+   "t": "Search goes to the right place",
+   "w": "Press Enter for passport: immigration. Knee pain: health. A price: deals. VamFit and Gunateja’s app open without jumping.",
+   "go": "home",
+   "kids": "Their first screens open without jumping too. Every app is now tested as a whole before anything goes live."
+  },
+  {
+   "id": "sell1228b",
+   "d": "2026-12-28",
+   "t": "Gunateja’s Sell app: grams, pieces, real prices, places",
+   "w": "Every size shows pieces, grams or liters and one price to ask. Shop prices are listed dish by dish. New tabs: Where to sell and Measures.",
+   "go": "https://vamshijogim.github.io/learn-hub/gunateja/",
+   "kids": "Not for the girls: selling food stays in Gunateja’s app."
+  },
+  {
+   "id": "school1228",
+   "d": "2026-12-28",
+   "t": "School: every subject, topic by topic",
+   "w": "Both girls' apps have a School tab. Pick a subject, take the next topic, see it, do it, answer two questions. 14 subjects and 389 topics, checked against the Texas standards, with the real state tests and AP questions next to the matching topic. The first screen shows one next lesson.",
+   "go": "tools",
+   "kids": "Made for both girls. Subjects can be hidden, and any Frisco ISD class can be added."
+  },
+  {
+   "id": "short1228",
+   "d": "2026-12-28",
+   "t": "Short exercise videos",
+   "w": "Every gym move in VamFit now opens a video that shows it in about a minute. The middle one is 44 seconds long. Long talks are gone, and new picks are checked every day.",
+   "go": "https://vamshijogim.github.io/vamfit/",
+   "kids": "The workouts in both girls' apps use the same list, so they get the short videos too."
+  },
+  {
+   "id": "top1228",
+   "d": "2026-12-28",
+   "t": "The search box on top finds everything",
+   "w": "Type a health problem, an item to buy or the name of a tool. It used to know only bills, labs and dates and said Nothing found. Press Search or Enter.",
+   "go": "home",
+   "kids": "Not needed: the girls' apps have no such box; their subject search comes with the School tab"
+  },
+  {
+   "id": "help1228",
+   "d": "2026-12-28",
+   "t": "Health search answers any words",
+   "w": "Type any problem in your own words. It now looks through all 1,017 topics of the US National Library of Medicine, inside the app. New full answers: sudden temper (with a Calm down now button) and waking up with a heavy head.",
+   "go": "health",
+   "kids": "Not in the girls' apps as is, because it is written for adults. Their own Feel good page stays."
+  },
+  {
+   "id": "sync1228",
+   "d": "2026-12-28",
+   "t": "Phone and laptop show the same thing",
+   "w": "Progress, notes and lessons in Study Notes, poker, VamFit ticks, both girls' apps and Gunateja's app are shared between each person's own devices. If two devices changed different things, both are kept. It starts once the new script file is pasted.",
+   "go": "https://vamshijogim.github.io/learn-hub/",
+   "kids": "Both girls' apps, on devices Dad approved: progress, notes, homework and lessons."
+  },
+  {
+   "id": "path1228",
+   "d": "2026-12-28",
+   "t": "Girls' maths: one path, moving pictures, a human voice",
+   "w": "Maths is now one path where each lesson opens the next. Every step has a picture that moves, with Watch again. Only the recorded human voice speaks, never the computer voice. Know a lesson already? Three questions tick it off.",
+   "go": "https://vamshijogim.github.io/jeevika/",
+   "kids": "Both girls' apps: Today, Practice and Coach in Jeevika's, Today and Learn in Vibha's."
+  },
+  {
+   "id": "sell1228",
+   "d": "2026-12-28",
+   "t": "Gunateja's app: new look, search and Sell from home",
+   "w": "A calmer home with one search box for everything. A new tab, Sell from home: what to ask for 83 Indian dishes from a taste pack to a full tray, beside local shop prices, with orders, a menu message, labels and where to advertise. Pickup only.",
+   "go": "https://vamshijogim.github.io/learn-hub/gunateja/",
+   "kids": "Only for Gunateja: selling food is not for the girls' apps"
+  },
+  {
+   "id": "teen1228",
+   "d": "2026-12-28",
+   "t": "The girls' apps, new for teenagers",
+   "w": "New first screen: one real question of the day and three short steps. A maths tutor that talks, asks why and answers the exact mistake. Class questions with new ones added by themselves, school plan first. For college: each path with classes, pay, credit and volunteering, two paths side by side.",
+   "go": "devices",
+   "kids": "Today, Learn and Practice in both apps; career paths under Pick a path in Vibha's app."
+  },
+  {
+   "id": "gchat1227",
+   "d": "2026-12-27",
+   "t": "Gunateja's app: long talks in English",
+   "w": "Talk tab: Emma asks, listens, answers back and corrects at the end, for 5, 10, 20 minutes or as long as wanted. Over 100 subjects from easy to free talk, a new one every day from the news, and a box for her own subject. Six new lessons start from the very first words. The teacher now speaks Indian English.",
+   "go": "devices",
+   "kids": "Not for the girls: they speak English every day. Their own speaking coach stays as it is."
+  },
+  {
+   "id": "dealsearch1227",
+   "d": "2026-12-27",
+   "t": "Deals search, written new",
+   "w": "Type it your way: “samsung tablet a11+ screenguard” is now understood as Samsung Galaxy Tab A11+ screen protector. Found deals come first, then one button compares every seller on the internet, then the shops that suit the item, best rated or lowest price first.",
+   "go": "deals",
+   "kids": "Not for the girls: shopping stays with the parents."
+  },
+  {
+   "id": "gzero1227",
+   "d": "2026-12-27",
+   "t": "English from zero, by voice only, for Gunateja",
+   "w": "30 lessons that start with the very first words. One tap, then no reading and no more tapping: the teacher speaks Telugu, says the English, waits, listens, corrects and goes on. Top of the Talk tab in Gunateja’s app.",
+   "go": "devices",
+   "kids": "Not for the girls: they speak English already. Their own lessons keep their voices."
+  },
+  {
+   "id": "gunateja-class",
+   "d": "2026-12-27",
+   "t": "Gunateja's app is new",
+   "w": "Live talks for real situations, say it in Telugu and hear it in English, a stitching course from zero to expert, a new dish to try each day, learn anything, and a mentor. New videos come in by themselves every day.",
+   "go": "devices",
+   "kids": "The girls keep their own lessons and mentor; this course is made for one person."
+  },
+  {
+   "id": "food-week",
+   "d": "2026-12-27",
+   "t": "Food: the week in one look, and what to buy by store",
+   "w": "Under today's meals: the next 7 days in one table, then the shopping by store with prices. Tap a day or a store to open it.",
+   "go": "food",
+   "kids": "yes: Gunateja's Food page is the same page; the girls' apps have no family menu"
+  },
+  {
+   "id": "mi-hot1",
+   "d": "2026-12-27",
+   "t": "Hot now: the deals everyone is talking about",
+   "w": "The most liked deals online right now, with photos, by kind, read again every few hours. Search finds them too, and each opens the deal.",
+   "go": "deals:hot",
+   "kids": "no: shopping page is for the parents"
+  },
+  {
+   "id": "food-ahead",
+   "d": "2026-12-27",
+   "t": "Food: shop for the days ahead",
+   "w": "The shopping list covers the next 7 days, weekends open next week's plan, your next meal is marked, and the plate and flour match the dish.",
+   "go": "food",
+   "kids": "yes: Gunateja's Food page is the same page; the girls' apps have no family menu"
+  },
+  {
+   "id": "jy-agree",
+   "d": "2026-12-27",
+   "t": "Horoscope: Day, Week and Month now agree",
+   "w": "Hours that are over are no longer offered, special days show what is coming, and a subject no longer lands on a day when most people are away.",
+   "go": "jy",
+   "kids": "no: personal to one birth chart; the girls have no horoscope page"
+  },
+  {
+   "id": "jy-from-to",
+   "d": "2026-12-27",
+   "t": "Best time to: from and to, not one minute",
+   "w": "Say when you are free, from and to. The answer is a clear stretch inside it, with the bad hours named.",
+   "go": "jy",
+   "kids": "no: personal to one birth chart; the girls have no horoscope page"
+  },
+  {
+   "id": "hl-steps",
+   "d": "2026-12-27",
+   "t": "Body check: every step is a button",
+   "w": "Photos, Copy in OneDrive and Your numbers now open what they name. The same in VamFit.",
+   "go": "health",
+   "kids": "the girls' apps have no body photo steps; the crash and spacing fixes are in both of theirs"
+  },
+  {
+   "id": "jy-dates",
+   "d": "2026-12-27",
+   "t": "Best time to: your date, your topic",
+   "w": "Pick a date and press Get my answer. Type any topic of your own and it joins the list.",
+   "go": "jy",
+   "kids": "no: personal to one birth chart; the girls have no horoscope page"
+  },
+  {
+   "id": "mi-send",
+   "d": "2026-12-27",
+   "t": "Submit buttons everywhere",
+   "w": "Every box you type in has a button, and it says Working, then Saved with the time, or Not saved.",
+   "go": "tools",
+   "kids": "yes: every box in both girls' apps"
+  },
+  {
+   "id": "jy-front",
+   "d": "2026-12-27",
+   "t": "Horoscope on one screen",
+   "w": "One verdict on top, best time and Rahu Kalam as tiles. Tap a tile for the rest.",
+   "go": "jy",
+   "kids": "no: personal to one birth chart; the girls have no horoscope page"
+  },
+  {
+   "id": "health-front",
+   "d": "2026-12-27",
+   "t": "Health on one screen",
+   "w": "Your latest numbers as tiles, and one box for what is bothering you.",
+   "go": "health",
+   "kids": "no: adult labs and medicines"
+  },
+  {
+   "id": "food-front",
+   "d": "2026-12-27",
+   "t": "Food plan on one screen",
+   "w": "Today's three meals first. The week, shopping and new dishes are one tap away.",
+   "go": "food",
+   "kids": "yes: Gunateja's food page; the girls see their own meal cards"
+  },
+  {
+   "id": "mi-glance1",
+   "d": "2026-12-27",
+   "t": "Money in five seconds",
+   "w": "One answer on top, then tiles: this month, cash, next bill, where it went. Tap a tile for its details.",
+   "go": "money",
+   "kids": "no: money is only for the parents"
+  },
+  {
+   "id": "mi-glance2",
+   "d": "2026-12-27",
+   "t": "Immigration, Tools and Deals on one screen",
+   "w": "No more long pages. Each part opens with one tap and has a button back.",
+   "go": "tools",
+   "kids": "no: immigration, tools and deals are parent pages; the girls apps already open on tiles"
+  },
+  {
+   "id": "mi-casino1",
+   "d": "2026-12-27",
+   "t": "A real casino poker table",
+   "w": "Poker, Casino table: nine seats, players who call a lot and raise big, WinStar or Choctaw stakes, 18 real spots and the house rules.",
+   "go": "poker",
+   "kids": "no: poker is not for the girls"
+  },
+  {
+   "id": "mi-dev2",
+   "d": "2026-12-27",
+   "t": "Every family device, by name",
+   "w": "Tools, Family devices: your own and the family’s devices, with name, model and last use. Removing one needs a name and a tick first.",
+   "go": "devices",
+   "kids": "no: only the parent sees and manages the device list; the girls apps report their device by themselves"
+  },
+  {
+   "id": "mi-upgrade",
+   "d": "2026-12-27",
+   "t": "Automatic upgrades",
+   "w": "Every app is tested and upgraded every three days, and goes back by itself if something breaks. See Tools, What runs by itself.",
+   "go": "auto",
+   "kids": "both girls apps are upgraded the same way; nothing to see in them"
+  },
+  {
+   "id": "mi-deals7",
+   "d": "2026-12-27",
+   "t": "Deals search finds places and monthly plans",
+   "w": "Type a wish, press Search or Enter, and see Searching, then what was found. It now finds car washes, haircuts, oil change and more near home, nearest first, with monthly plan prices where the shop lists them.",
+   "go": "deals",
+   "kids": "no: shopping for the home; their own search boxes got the same Search button"
+  },
+  {
+   "id": "mi-list1",
+   "d": "2026-12-27",
+   "t": "My list closes finished items",
+   "w": "Tap the circle when you bought it, or Not buying when you changed your mind. It folds into Done with the date. Undo and Put back are there.",
+   "go": "deals",
+   "kids": "no: shopping list; their to-dos already close with a tap and an Undo"
+  },
+  {
+   "id": "mi-photo4",
+   "d": "2026-12-27",
+   "t": "Body photos show a receipt",
+   "w": "After each photo you see its name, the date and time, the size, and Uploaded, Waiting or Failed with Try again.",
+   "go": "health",
+   "kids": "no: this is the parent's own body check; the girls have their own progress pictures on their device"
+  },
+  {
+   "id": "mi-deals6",
+   "d": "2026-12-27",
+   "t": "Deals is short and starts with you",
+   "w": "Five groups instead of sixteen tabs. Today opens with picks for the things you buy, then gas, coupons and what ends today. Every item is one row: price, saving, store, Open.",
+   "go": "deals",
+   "kids": "no: shopping page for the parents"
+  },
+  {
+   "id": "mi-photo3",
+   "d": "2026-12-27",
+   "t": "Body photos file themselves",
+   "w": "You only upload in the app. When Mana Illu is next open on your laptop it puts the photos in 05. Health, 07. Body-Check. It starts after the new family script is pasted; until then the full folder path is shown.",
+   "go": "health",
+   "kids": "no: this is the parent's own body check; the girls have their own progress pictures on their device"
+  },
+  {
+   "id": "mi-qr1",
+   "d": "2026-12-27",
+   "t": "Put Gunateja's app on the tablet with a scan",
+   "w": "Tools, Family devices: point the tablet's camera at the code on your screen. No message, no typing.",
+   "go": "devices",
+   "kids": "Family devices makes the same scan code for the girls' phones and laptops"
+  },
+  {
+   "id": "mi-tax1",
+   "d": "2026-12-27",
+   "t": "Tax is no longer a tab",
+   "w": "It is a yearly list of papers, so it is the last card in Money and a card in Tools. Home shows it only from January 15 until the return is due.",
+   "go": "money",
+   "kids": "no: tax is for the parents only"
+  },
+  {
+   "id": "mi-proof1",
+   "d": "2026-12-27",
+   "t": "See the purchases behind every number",
+   "w": "In Money, tap any row, or See the purchases under an alert: date, store, amount and card, and what was not there last month. Food is split into groceries and eating out, and insurance and school are no longer hidden in Services.",
+   "go": "money",
+   "kids": "no: money is for the parents only"
+  },
+  {
+   "id": "mi-alert1",
+   "d": "2026-12-26",
+   "t": "Money tells you when to stop",
+   "w": "When a kind of spending goes over your usual amount or your own limit, Home shows it with what to do. Money is now one page: alerts, what you kept, where it went, bills, accounts and savings advice.",
+   "go": "money",
+   "kids": "no: money is for the parents only"
+  },
+  {
+   "id": "mi-fin1",
+   "d": "2026-12-26",
+   "t": "Money and Tax read your banks by themselves",
+   "w": "Balances, bills, spending and tax figures now come from your linked banks a few times a day. Nothing to paste.",
+   "go": "money",
+   "kids": "no: money and tax are for grown-ups only"
+  },
+  {
+   "id": "mi-week1",
+   "d": "2026-12-26",
+   "t": "My week, 7-day goal, Meeting plan, Ask better and Loans",
+   "w": "Home, tile Plan and decide. Five new parts: a week report you can print, one small goal for seven days, a meeting with a clock, a clear request in four lines, and a loan calculator.",
+   "go": "life",
+   "kids": "Study room, Plan and decide: 7-day goal, Study hour, Ask better, My week (loans: no, that is money)"
+  },
+  {
+   "id": "mi-tsize1",
+   "d": "2026-12-26",
+   "t": "Text size, and what stays here",
+   "w": "Tools, under Use now: bigger words and buttons in all your apps on this device, and a short list of what stays here and what goes out.",
+   "go": "tools",
+   "kids": "Study room, Keep: Text size"
+  },
+  {
+   "id": "mi-ideas357",
+   "d": "2026-12-26",
+   "t": "All 220 new ideas answered",
+   "w": "Tools, your approved ideas: each one says Built and where, How to use it, or why not.",
+   "go": "tools",
+   "kids": "no: the list belongs to the parent app"
+  },
+  {
+   "id": "mi-life1",
+   "d": "2026-12-26",
+   "t": "Plan and decide",
+   "w": "Home, tile Plan and decide. Six advisors help with a hard choice, projects move their own dates, and What I improved turns small fixes into a report. The same on phone and laptop. The girls and Gunateja have it too.",
+   "go": "life",
+   "kids": "Study room: Plan and decide"
+  },
+  {
+   "id": "mi-board1",
+   "d": "2026-12-26",
+   "t": "Big screen",
+   "w": "Home, tile Big screen: clock, what is next, today’s food and reminders in large letters, for a TV browser or a tablet.",
+   "go": "home",
+   "kids": "no: it shows the parents’ day plan"
+  },
+  {
+   "id": "mi-hide1",
+   "d": "2026-12-26",
+   "t": "Hide amounts",
+   "w": "The eye button at the top covers money and health numbers on this device.",
+   "go": "money",
+   "kids": "no: their apps hold no money or lab numbers"
+  },
+  {
+   "id": "mi-ideas137",
+   "d": "2026-12-26",
+   "t": "All your selected ideas have an answer",
+   "w": "Tools, Your approved ideas. Each one says what was built and where, or why not.",
+   "go": "tools",
+   "kids": "no: the list belongs to the parent app"
+  },
+  {
+   "id": "mi-gymrun1",
+   "d": "2026-12-26",
+   "t": "VamFit: Check my form and Cardio ride",
+   "w": "VamFit, Gym tools. Film a set and check four points, or ride a road that tells you when to push.",
+   "go": "health",
+   "kids": "Study room, Move: Cardio ride and Check my form"
+  },
+  {
+   "id": "mi-games1",
+   "d": "2026-12-26",
+   "t": "Three new games for the girls",
+   "w": "Study room, Labs and games: Surf the answer, Mouse and cheese, State race.",
+   "go": "https://vamshijogim.github.io/vibha/",
+   "kids": "Study room: Labs and games"
+  },
+  {
+   "id": "mi-salepg1",
+   "d": "2026-12-26",
+   "t": "Sale dates open the sale page",
+   "w": "Deals, Sale dates: 52 more stores now open their sale page instead of their front page.",
+   "go": "deals",
+   "kids": "no: store sales are for the parents"
+  },
+  {
+   "id": "mi-brands1",
+   "d": "2026-12-26",
+   "t": "Shopping list with brand names and Bobby Approved picks",
+   "w": "Food, under What to buy: the brand under each item, and a green line for a product Bobby Parrish named, with store and price. The same in VamFit, and all of them by store in Deals, tab Food. His new store videos are read every day.",
+   "go": "food",
+   "kids": "no: the shopping list is for the parents"
+  },
+  {
+   "id": "mi-devices1",
+   "d": "2026-12-26",
+   "t": "Family devices",
+   "w": "Tools, first card. See every phone and laptop that runs the family's apps, add one with a link that works once, rename or remove it. Starts after the new family script is pasted.",
+   "go": "tools",
+   "kids": "no: only a parent manages the devices"
+  },
+  {
+   "id": "mi-speak1",
+   "d": "2026-12-26",
+   "t": "Gunateja's app, and your speaking mentor",
+   "w": "Home, tile Gunateja: one app with Speak (English, Telugu, Kannada, Hindi), Food (the same plan as yours; dishes can be changed there too), Bookkeeping (12 talking lessons, practice, words), Notes and Calendar. Your own speaking mentor for work is in Study Notes, tab Speak well.",
+   "go": "home",
+   "kids": "Study room: Speak well"
+  },
+  {
+   "id": "mi-notes1",
+   "d": "2026-12-26",
+   "t": "Notes and reminders",
+   "w": "Home, under Needs you now. Type or say a few things at once, like: milk and eggs, call Ravi tomorrow 5 pm, pay water bill Jan 5. Each goes to its own group with its date. Same list on phone and laptop.",
+   "go": "home",
+   "kids": "Today: Notes and reminders"
+  },
+  {
+   "id": "mi-receipt1",
+   "d": "2026-12-24",
+   "t": "Costco and Indian store prices",
+   "w": "Deals, Food, on top: take a photo of a receipt and its prices fill your shopping table, read on your own device. Costco's own monthly price list is under Deals, My stores, Costco, and is read again every morning.",
+   "go": "deals"
+  },
+  {
+   "id": "mi-subs1",
+   "d": "2026-12-24",
+   "t": "Subscriptions and renewals",
+   "w": "Money, below Balances. Type each one once: you see the next charge, the cost of a year, free trials that end soon, and price rises.",
+   "go": "money"
+  },
+  {
+   "id": "mi-follow1",
+   "d": "2026-12-24",
+   "t": "Follow a YouTube host",
+   "w": "Tools, near the top. Paste one or more YouTube links and tap Follow this host. The topic is chosen for you, and the hosts and their new videos are read every night.",
+   "go": "tools"
+  },
+  {
+   "id": "mi-fix1",
+   "d": "2026-12-24",
+   "t": "Fix a health problem, now on Home",
+   "w": "Tap Hair fall, Eyes, Back pain, Sleep, Stomach or Skin, or type your own. You get steps, food and warning signs. The FSA amount on Home and Money now always match.",
+   "go": "health"
+  },
+  {
+   "id": "mi-me1",
+   "d": "2026-12-24",
+   "t": "About me now: say it once, every app follows",
+   "w": "Type your job and the next one, choose your visa stage and your egg and meat days. Study Notes, Immigration, Food, VamFit and Horoscope change with it. The girls have My direction.",
+   "go": "me"
+  },
+  {
+   "id": "mi-check1",
+   "d": "2026-12-24",
+   "t": "The apps now check themselves every day",
+   "w": "Every app is opened and tested on phone and laptop size without Claude. The result is on top of What runs by itself. The girls’ Study room also has Labs and games.",
+   "go": "auto"
+  },
+  {
+   "id": "mi-lead1",
+   "d": "2026-12-24",
+   "t": "Work mentor, and a real video for every exercise",
+   "w": "Study Notes, Program Manager: 17 leadership lessons to watch or just listen to. Exercises and dinners now open one chosen video instead of a search page.",
+   "go": "notes"
+  },
+  {
+   "id": "mi-check1",
+   "d": "2026-12-23",
+   "t": "Full check of every screen",
+   "w": "Ended deals now leave the page completely, Immigration counts days correctly and says when USCIS was really read, and only the girls' apps can be shared by link.",
+   "go": "home"
+  },
+  {
+   "id": "mi-food9",
+   "d": "2026-12-23",
+   "t": "Food: copy a week or a day",
+   "w": "Copy this week puts the same menu in another week, Copy this day in another day, with Undo. Dishes you add to your playlists now reach the menu by themselves.",
+   "go": "food"
+  },
+  {
+   "id": "mi-food8",
+   "d": "2026-12-23",
+   "t": "Food: many more dishes, no quick repeats",
+   "w": "377 more dishes from your playlists, for breakfast, lunch and dinner. Foods you add under What should I do? now show here, in the week and in the shopping list.",
+   "go": "food"
+  },
+  {
+   "id": "mi-deals6",
+   "d": "2026-12-23",
+   "t": "Deals: single items with prices",
+   "w": "Sale dates list the items on sale. Local sales show photos and what is there. Returns start with the shops closest to home.",
+   "go": "deals"
+  },
+  {
+   "id": "mi-poker4",
+   "d": "2026-12-23",
+   "t": "Poker: learn it by playing",
+   "w": "Twelve short lessons that talk. You tap the cards and choose the moves, and win practice chips. Two quick games, and every poker word explains itself when you tap it.",
+   "go": "poker"
+  },
+  {
+   "id": "mi-deals5",
+   "d": "2026-12-23",
+   "t": "Deals: links checked every morning",
+   "w": "Dead links and ended deals are hidden. Returns shops now show ratings, best on top, with the price of each day.",
+   "go": "deals"
+  },
+  {
+   "id": "mi-approve",
+   "d": "2026-12-23",
+   "t": "Approve a device",
+   "w": "The girls' apps now open only on a phone or laptop you approve. There is no link or PIN to pass on.",
+   "go": "approve"
+  },
+  {
+   "id": "mi-immig",
+   "d": "2026-12-23",
+   "t": "Immigration: its own page",
+   "w": "Law and rule updates every morning, visa guides with pictures and voice, what to ask before a big decision, lawyers with prices, and a box for anything you want checked.",
+   "go": "immig"
+  },
+  {
+   "id": "mi-cook",
+   "d": "2026-12-23",
+   "t": "Food: how to make each dish",
+   "w": "Every dish now has cooking steps with moving pictures and a voice, right on the Food page. A YouTube button sits next to it if you want to watch someone cook it.",
+   "go": "food"
+  },
+  {
+   "id": "mi-poker3",
+   "d": "2026-12-23",
+   "t": "Poker: rebuilt from zero",
+   "w": "Sit in a real champion's seat. Every move is explained: their cards, why they did it, what you should do, and how it was won. New: pick any two cards and see how to play them, and how to read players and when to quit.",
+   "go": "poker"
+  },
+  {
+   "id": "mi-ask-horo",
+   "d": "2026-12-23",
+   "t": "Horoscope: ask about your plan",
+   "w": "Type what you want to do, such as talking to a team member about a rating. It says go or wait, the best time, why, and how to begin.",
+   "go": "jy"
+  },
+  {
+   "id": "mi-today-fest",
+   "d": "2026-12-23",
+   "t": "Horoscope: what is today?",
+   "w": "One answer for the day, from your own birth chart, with the reason and steps. The festival card only says what it is and what to do.",
+   "go": "jy"
+  },
+  {
+   "id": "mi-ask-health",
+   "d": "2026-12-23",
+   "t": "Health: write your problem in your own words",
+   "w": "An open box right on the Health page. Eyesight and dry eyes are new, with steps, warning signs and eye doctors.",
+   "go": "health"
+  },
+  {
+   "id": "mi-help",
+   "d": "2026-12-23",
+   "t": "What should I do?",
+   "w": "Type any health problem. Get tested remedies with their source, food to eat and skip, what to buy, and the best rated doctors nearby if you want one.",
+   "go": "health"
+  },
+  {
+   "id": "mi-search",
+   "d": "2026-12-23",
+   "t": "Deals search picks the best buy",
+   "w": "Type any item. It names one best buy with the price, the store and why, then ranks the rest by value, price, saving or rating.",
+   "go": "deals"
+  },
+  {
+   "id": "mi-kalam2",
+   "d": "2026-12-23",
+   "t": "Horoscope: every kalam explained in its own row",
+   "w": "Next to each time of the day: what it means, what not to start, and what is fine.",
+   "go": "jy"
+  },
+  {
+   "id": "mi-costco",
+   "d": "2026-12-23",
+   "t": "Deals: Costco Allen gas",
+   "w": "Costco Allen is in the gas list every morning, with the difference to the cheapest pump.",
+   "go": "deals:gas"
+  },
+  {
+   "id": "mi-auto",
+   "d": "2026-12-23",
+   "t": "What runs by itself",
+   "w": "Which jobs work without Claude, which still need it, and when each one last ran. Deals now refresh without Claude.",
+   "go": "auto"
+  },
+  {
+   "id": "kid-v-study",
+   "d": "2026-12-22",
+   "t": "Study room added for Vibha",
+   "w": "Everything from Study Notes: mentor with two checks, learn any topic, question bank, interview practice, notes, library, progress and backup. In the app: Learn, then Open Study room.",
+   "go": "https://vamshijogim.github.io/vibha/",
+   "app": "Vibha’s app"
+  },
+  {
+   "id": "kid-j-study",
+   "d": "2026-12-22",
+   "t": "Study room added for Jeevika",
+   "w": "The same Study room, fitted to 9th grade and health programs. In the app: Practice, then Open Study room.",
+   "go": "https://vamshijogim.github.io/jeevika/",
+   "app": "Jeevika’s app"
+  },
+  {
+   "id": "mi-fun",
+   "d": "2026-12-22",
+   "t": "Deals: Movies and trips",
+   "w": "Cinemark gift card price checked daily, free weekend events, Avelo sales from McKinney, flights from Dallas and trips.",
+   "go": "deals:fun"
+  },
+  {
+   "id": "mi-horo2",
+   "d": "2026-12-22",
+   "t": "Horoscope: best time to…",
+   "w": "Every subject now has a drop-down of about 13 good dates, a next date button, and a plain comparison of Rahu, Yama and Gulika.",
+   "go": "jy"
+  },
+  {
+   "id": "mi-stores",
+   "d": "2026-12-22",
+   "t": "Deals: My stores",
+   "w": "Single items with prices from Costco, eBay, Target, Walmart and Kroger.",
+   "go": "deals:stores"
+  },
+  {
+   "id": "mi-near",
+   "d": "2026-12-22",
+   "t": "Deals: any place",
+   "w": "Type a ZIP or city when you travel. Gas, stores and sales follow it.",
+   "go": "deals:gas"
+  },
+  {
+   "id": "mi-returns",
+   "d": "2026-12-22",
+   "t": "Deals: Returns",
+   "w": "Shops that sell what people returned to Amazon, Target and Walmart.",
+   "go": "deals:returns"
+  },
+  {
+   "id": "mi-outlet",
+   "d": "2026-12-22",
+   "t": "Deals: Allen outlets by item",
+   "w": "Items on sale from brands with a store there, not store names.",
+   "go": "deals:outlet"
+  },
+  {
+   "id": "mi-money",
+   "d": "2026-12-22",
+   "t": "Money: Money right now",
+   "w": "Bills due next and your monthly plan, read from your notes. Bank balances show their age and you can update them in one tap.",
+   "go": "money"
+  },
+  {
+   "id": "mi-ask",
+   "d": "2026-12-22",
+   "t": "Ask Claude buttons check the answer",
+   "w": "Every Ask Claude button now asks Claude to repeat your goal first and finish with yes or no checks.",
+   "go": "tools"
+  }
+ ]
+}

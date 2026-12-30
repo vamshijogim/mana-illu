@@ -1,0 +1,37 @@
+name: App upgrade (shared by all apps)
+# Called by upgrade.yml of each app. Tests a copy on phone, laptop and tablet, then publishes a new version, or goes back to the last good one. See tools/upgrade.mjs.
+on:
+  workflow_call:
+    inputs:
+      app: { type: string, required: true }
+      force: { type: string, default: '' }
+jobs:
+  upgrade:
+    runs-on: ubuntu-latest
+    continue-on-error: true # a failed run never emails him; Mana Illu shows it
+    timeout-minutes: 40
+    permissions:
+      contents: write
+    steps:
+      - env:
+          TOKEN: ${{ github.token }}
+          APP: ${{ inputs.app }}
+          FORCE: ${{ inputs.force }}
+        run: |
+          mkdir w && cd w; O=https://github.com/${GITHUB_REPOSITORY_OWNER}
+          git clone -q --depth 1 "$O/mana-illu.git"
+          for r in $(python3 -c 'import json;print(" ".join(a["id"] for a in json.load(open("mana-illu/tools/apps.json"))["apps"] if a["id"]!="mana-illu"))'); do git clone -q --depth 1 "$O/$r.git" || true; done
+          rm -rf "$APP"; git clone -q --depth 120 "https://x-access-token:${TOKEN}@github.com/${GITHUB_REPOSITORY}.git" "$APP"
+          npm init -y >/dev/null && npm i --silent playwright && npx playwright install --with-deps chromium >/dev/null
+          [ "$APP" = mana-illu ] && node mana-illu/tools/upgrade.mjs find
+          NODE_PATH=$PWD/node_modules node mana-illu/tools/upgrade.mjs "$APP" || exit 0
+          cd "$APP"; git config user.name "upgrade-bot"; git config user.email "upgrade-bot@users.noreply.github.com"
+          git add -A; git diff --cached --quiet && { echo "nothing to publish"; exit 0; }
+          git commit -qm "$(cat ../msg.txt 2>/dev/null || echo 'New app found')"
+          V=$(git ls-files | grep -E '(^|docs/)version.json$' | head -1)
+          for i in 1 2 3 4 5; do
+            git pull -q --rebase origin main || { git rebase --abort 2>/dev/null; echo "somebody else changed the same lines: next run tries again"; exit 0; }
+            if [ -s ../good.txt ]; then python3 -c 'import json,sys;d=json.load(open(sys.argv[1]));d["good"]=sys.argv[2];json.dump(d,open(sys.argv[1],"w"),separators=(",",":"),ensure_ascii=False)' "$V" "$(git rev-parse HEAD)"; git commit -qam "$(cat ../msg.txt): kept as the last good one"; fi
+            git push -q origin HEAD:main && { cat ../msg.txt; exit 0; }
+            [ -s ../good.txt ] && git reset -q --hard HEAD~1; sleep 6
+          done

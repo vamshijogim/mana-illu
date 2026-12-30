@@ -1,0 +1,30 @@
+name: Daily deals refresh
+on:
+  schedule:
+    # GitHub skips or delays clock times when it is busy, so there are five. The first one that runs does the work; the others see today's date and stop.
+    - cron: "43 8 * * *"
+    - cron: "13 10 * * *"
+    - cron: "27 12 * * *"
+    - cron: "51 15 * * *"
+    - cron: "19 20 * * *"
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ["tools/auto_deals.sh", "tools/update_live_v2.py", "tools/costco_gas.py", "tools/costco_month.py", "tools/store_prices.py", "tools/sd_pool.py", "tools/near.py", "tools/immig_news.py", "tools/check_links.py", "shops.json", ".github/workflows/deals.yml"]
+permissions:
+  contents: write
+concurrency: deals
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    continue-on-error: true # a failed run never emails him; the app shows it
+    timeout-minutes: 32
+    steps:
+      # Plain git and python only: no third-party action whose version can be retired.
+      - env:
+          TOKEN: ${{ github.token }}
+        run: |
+          git clone --depth 1 "https://x-access-token:${TOKEN}@github.com/${GITHUB_REPOSITORY}.git" app
+          cd app
+          if [ "${{ github.event_name }}" = "schedule" ] && python3 tools/done_today.py; then exit 0; fi
+          bash tools/auto_deals.sh

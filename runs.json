@@ -1,0 +1,155 @@
+{
+ "checked": "2026-12-24",
+ "items": [
+  {
+   "t": "Mana Illu, VamFit, Poker and Study Notes",
+   "s": "free",
+   "by": "GitHub and Google",
+   "w": "Opening them, using them and saving in them."
+  },
+  {
+   "t": "App upgrades every three days",
+   "s": "free",
+   "by": "GitHub",
+   "w": "Tests every app on phone, laptop and tablet size, gives it a new version, and goes back by itself if something broke. New apps join by themselves. A brand-new feature or a new design still needs you to ask for it."
+  },
+  {
+   "t": "The apps follow what you type, for at least 25 years",
+   "s": "free",
+   "by": "Your own phone and laptop",
+   "w": "Job, visa stage, food days, the girls' goals and their year of study change the topics by themselves. The daily check opens every app with the clock 25 years ahead."
+  },
+  {
+   "t": "Opening when a website is down",
+   "s": "free",
+   "by": "Your own phone and laptop",
+   "w": "Each device keeps the last good copy of the apps it has opened. Voice recordings and videos still need the internet."
+  },
+  {
+   "t": "AI radar",
+   "s": "free",
+   "by": "GitHub and free Google AI, twice a week",
+   "w": "Reads what the leading AI builders publish. Useful methods are tested, then added to the working rules of these apps.",
+   "date": "radar",
+   "max": 6
+  },
+  {
+   "t": "Notes from YouTube videos",
+   "s": "free",
+   "by": "GitHub and Google AI",
+   "w": "Google watches a public video and writes notes. Paste a link in Study Notes, Learn."
+  },
+  {
+   "t": "All apps check themselves",
+   "s": "free",
+   "by": "GitHub, every day",
+   "w": "Opens every app as phone and laptop, presses the buttons, opens the live pages and looks whether every list is fresh.",
+   "date": "health",
+   "max": 2
+  },
+  {
+   "t": "Deals, gas, coupons, flights and trips",
+   "s": "free",
+   "by": "GitHub, every morning",
+   "date": "deals"
+  },
+  {
+   "t": "VamFit food list",
+   "s": "free",
+   "by": "GitHub, every morning",
+   "date": "food"
+  },
+  {
+   "t": "Immigration news and rule changes",
+   "s": "free",
+   "by": "GitHub, every morning",
+   "w": "Reads public pages of USCIS and Murthy Law Firm."
+  },
+  {
+   "t": "Study Notes episodes and ideas",
+   "s": "free",
+   "by": "GitHub and free Google AI",
+   "date": "notes"
+  },
+  {
+   "t": "New moving lessons (school classes and SAP)",
+   "s": "free",
+   "by": "GitHub and free Google AI, every night",
+   "date": "lessons"
+  },
+  {
+   "t": "SAP and tech news in Study Notes",
+   "s": "free",
+   "by": "GitHub and free Google AI, twice a week",
+   "date": "news",
+   "max": 6
+  },
+  {
+   "t": "Work mentor lessons",
+   "s": "free",
+   "by": "Saved in the app",
+   "w": "Pictures, voice and the listen-only file are all stored. Nothing has to run."
+  },
+  {
+   "t": "Videos for exercises and dinners",
+   "s": "free",
+   "by": "GitHub, every day",
+   "w": "New dishes get a video, and 25 older choices are checked each day. A video that was taken down is replaced."
+  },
+  {
+   "t": "Vibha's app",
+   "s": "free",
+   "by": "GitHub and free Google AI",
+   "w": "Lessons, Study room, Mentor, Homework coach and countdowns."
+  },
+  {
+   "t": "Jeevika's app",
+   "s": "free",
+   "by": "GitHub and free Google AI",
+   "w": "Lessons, Study room, Mentor, Homework coach and progress."
+  },
+  {
+   "t": "Memory update and backup",
+   "s": "next",
+   "by": "Claude, every morning",
+   "w": "Free version ready: Mana helper on your laptop saves a daily copy. Install it once from OneDrive.",
+   "date": "memory"
+  },
+  {
+   "t": "To-do list from your email",
+   "s": "next",
+   "by": "Claude, every morning",
+   "w": "Can be partly replaced by simple rules (bills, appointments). Judging a letter still needs an AI or you."
+  },
+  {
+   "t": "Sorting files into folders",
+   "s": "next",
+   "by": "Claude, every morning",
+   "w": "Free version ready: Mana helper on your laptop moves files with a clear name after 2 days. A scan with no clear name waits for you."
+  },
+  {
+   "t": "Safety copy of all app code",
+   "s": "next",
+   "by": "Mana helper on your laptop, weekly",
+   "w": "First copy is saved. The weekly copy starts once Mana helper is installed (OneDrive, If Claude stops working)."
+  },
+  {
+   "t": "New dates and opportunities in the girls' apps",
+   "s": "claude",
+   "by": "Claude",
+   "w": "Dates already in the apps keep counting down. New ones need an AI or you to read the email or website."
+  },
+  {
+   "t": "Grocery prices from store fliers",
+   "s": "free",
+   "by": "GitHub and free Google AI, each new flier",
+   "w": "Each page is read twice and a price shows only when both readings agree. Otherwise it stays blank. Claude still adds the Costco and Indian store lists."
+  },
+  {
+   "t": "New features and fixes",
+   "s": "claude",
+   "by": "Claude",
+   "w": "Another AI can take over from the guide AGENTS.md kept with the app."
+  }
+ ]
+}
