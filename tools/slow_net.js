@@ -1,0 +1,5 @@
+/* A real connection for any test (12/30: "Searching" never ended, because in the tests every list came at once).
+   NODE_OPTIONS="--require $PWD/slow_net.js" node check_ask.js phone     every data file (.json) comes SLOW ms late, 1500 without a number. */
+const M = require('module'), load = M._load, ms = +process.env.SLOW || 1500; let done = false;
+const late = c => { const route = c.route.bind(c); c.route = (u, f, o) => route(u, (r, q) => { const p = new URL(r.request().url()).pathname; return /\.json$/.test(p) ? new Promise(k => setTimeout(k, ms)).then(() => f(r, q)).catch(() => {}) : f(r, q); }, o); return c; };
+M._load = function (n) { const x = load.apply(this, arguments); if (n === 'playwright' && !done) { done = true; const l = x.chromium.launch.bind(x.chromium); x.chromium.launch = async o => { const b = await l(o), nc = b.newContext.bind(b), np = b.newPage.bind(b); b.newContext = async a => late(await nc(a)); b.newPage = async a => late(await np(a)); return b; }; } return x; };

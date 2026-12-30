@@ -16,6 +16,7 @@ B="$(state)"
   [ -n "$HUB_PAGE" ] && for z in phone laptop; do echo "$D|node check_year.js $z"; done
   for z in phone laptop; do echo "$D|node check_whatsnew.js $z"; done
   [ -n "$HUB_PAGE" ] && for z in phone laptop; do echo "$D|node check_bobby.js $z"; echo "$D|node check_ask.js $z"; done
+  for t in food search ${HUB_PAGE:+"ask phone" "ask laptop"}; do set -- $t; echo "$D|NODE_OPTIONS='--require $D/slow_net.js' node check_$1.js $2"; done
   for z in phone laptop tablet; do echo "$D|PART=1 node check_gunateja.js $z"; echo "$D|PART=2 node check_gunateja.js $z"; done
   [ -n "$SYNC_GS" ] && for a in J V G S K F; do echo "$D|node check_sync2.js $a"; done
   for a in food poker vamfit notes vibha jeevika gunateja ${HUB_PAGE:+hub}; do for p in store files days sizes monkey; do echo "$D|STEPS=60 PART=$p node check_odd.js $a"; done; done
