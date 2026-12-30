@@ -2,6 +2,54 @@
  "app": "Mana Illu",
  "items": [
   {
+   "id": "slots-1230",
+   "d": "2026-12-30",
+   "t": "Zeus and Kronos, to practice",
+   "w": "Poker, tab Zeus and Kronos: seven short steps, a guided round, then your own spins with play credits. Every win is drawn line by line. Which picture pays most, 12 tips, and what an evening costs.",
+   "go": "https://vamshijogim.github.io/mana-illu/poker/",
+   "kids": "no: poker is not for the girls"
+  },
+  {
+   "id": "yearmap-1230",
+   "d": "2026-12-30",
+   "t": "The year map answers a tap",
+   "w": "Horoscope, Year: month names instead of single letters. Tap any square, area or month for what to do and the best dates.",
+   "go": "jy",
+   "kids": "Not for them: the horoscope stays out of their apps."
+  },
+  {
+   "id": "ask-1230",
+   "d": "2026-12-30",
+   "t": "One search bar that understands a question",
+   "w": "Ask from any tab: a plan or a date opens Horoscope with the answer for that month, a visa question opens Immigration, a product opens Deals.",
+   "go": "home",
+   "kids": "no: their apps have no shop search, so a question can not land there."
+  },
+  {
+   "id": "bobby-1230",
+   "d": "2026-12-30",
+   "t": "Bobby's picks come first wherever food is suggested",
+   "w": "The shopping list, meals, What should I do? and the Deals search show his pick with its store and price. No pick known: it says so.",
+   "go": "https://vamshijogim.github.io/mana-illu/food/",
+   "kids": "In both apps: Feel good, food ideas show his pick as plain words."
+  },
+  {
+   "id": "stores-1230",
+   "d": "2026-12-30",
+   "t": "A store name opens the store",
+   "w": "Deals, Food: Weekly ads for Patel Brothers, India Bazaar, Desi Mandi and eight more. Bobby's videos have their own row.",
+   "go": "deals",
+   "kids": "no: shopping deals are for the parents."
+  },
+  {
+   "id": "five-1230",
+   "d": "2026-12-30",
+   "t": "Five questions now come from every subject",
+   "w": "Five different subjects in each round, the one they chose first. Nothing their class has not reached yet, and a missed question comes back.",
+   "go": "https://vamshijogim.github.io/jeevika/",
+   "kids": "In both apps: Today, Five questions."
+  },
+  {
    "id": "pick-1230",
    "d": "2026-12-30",
    "t": "The girls choose the subject on their first screen",

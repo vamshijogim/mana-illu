@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="color-scheme" content="light dark"><title>Poker Coach</title><script src="../fresh.js?v=1" data-build="9aa71e1d07" defer></script><meta name="claude:search" content="A Texas Hold'em poker coach that teaches the game from the rules to advanced strategy. You work through short lessons and quizzes, run drills on hand rankings, outs and pot odds, and play practice hands on a green felt table against five computer players while a coach explains every decision. Also replays famous championship hands. Practice chips only, like a poker trainer or poker school app.">
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="color-scheme" content="light dark"><title>Poker Coach</title><script src="../fresh.js?v=1" data-build="9d28359caa" defer></script><meta name="claude:search" content="A Texas Hold'em poker coach that teaches the game from the rules to advanced strategy. You work through short lessons and quizzes, run drills on hand rankings, outs and pot odds, and play practice hands on a green felt table against five computer players while a coach explains every decision. Also replays famous championship hands. Practice chips only, like a poker trainer or poker school app.">
 <style>:root{--bg:#f5f5f7;--card:#fff;--ink:#1d1d1f;--ink2:#6e6e73;--line:#e5e5ea;--ac:#0066cc;--acs:#e8f1fd;--g:#15703a;--gb:#dcfce7;--r:#b91c1c;--rb:#fee2e2;--a:#b45309;--ab:#fef3c7;--felt:#0f5132;--felt2:#14633e;--pcbg:#fff;--red:#d1221b;--blk:#111}
 [data-theme=dark]{--bg:#000;--card:#1c1c1e;--ink:#f5f5f7;--ink2:#a1a1a6;--line:#2c2c2e;--ac:#2997ff;--acs:#0b2a4a;--g:#4ade80;--gb:#14301f;--r:#f87171;--rb:#3b1515;--a:#f7cf85;--ab:#3a321a;--felt:#0b3b25;--felt2:#0f4a2f;--pcbg:#f2f2f2}
 *{box-sizing:border-box}html,body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;-webkit-text-size-adjust:100%}
@@ -9,7 +9,7 @@ header.top{position:sticky;top:0;z-index:20;background:var(--bg);background:colo
 .hrow{display:flex;align-items:center;gap:8px;max-width:760px;margin:0 auto;padding:calc(8px + env(safe-area-inset-top)) 12px 4px}
 .hrow h1{font-size:19px;margin:0;flex:1;letter-spacing:-.2px}.badge{font-size:12px;padding:3px 8px;border-radius:99px;background:var(--acs);color:var(--ac);white-space:nowrap}
 nav.tabs{display:flex;gap:6px;overflow-x:auto;max-width:760px;margin:0 auto;padding:4px 12px 8px;scrollbar-width:none}nav.tabs::-webkit-scrollbar{display:none}
-nav.tabs button{border:0;background:var(--card);border:1px solid var(--line);border-radius:99px;padding:7px 13px;font-size:14px;white-space:nowrap;min-height:44px}@media(min-width:900px){nav.tabs,.hrow{max-width:1100px}}
+nav.tabs button{border:0;background:var(--card);border:1px solid var(--line);border-radius:99px;padding:7px 13px;font-size:14px;white-space:nowrap;min-height:44px}@media(min-width:900px){nav.tabs,.hrow{max-width:1100px}nav.tabs{gap:4px}nav.tabs button{padding:7px 10px}}
 nav.tabs .mo{display:none}@media(max-width:699px){nav.tabs{flex-wrap:wrap;gap:6px 4px}nav.tabs button{padding:7px 4px;flex:1 1 auto;font-size:13px}nav.tabs.all button{flex:1 1 auto;padding:7px 11px}nav.tabs .mo{display:block}nav.tabs:not(.all) .xt{display:none}}nav.tabs button.on{background:#0066cc;border-color:#0066cc;color:#fff}
 h2{font-size:18px;margin:18px 0 8px}h3{font-size:16px;margin:12px 0 6px}
 .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;margin:10px 0}
@@ -53,7 +53,7 @@ input[type=range]{width:100%}
 </head><body>
 <header class="top"><div class="hrow"><a id="bk" href="../" hidden style="text-decoration:none;color:var(--ac);font-weight:600;padding:10px 4px;margin:-6px 0">‹ Mana Illu</a><h1>Poker Coach</h1><span class="badge" id="rank">Rookie</span></div><nav class="tabs" id="tabs" aria-label="Sections"></nav></header>
 <main class="wrap" id="main"></main><div class="toast hide" id="toast" role="status"></div>
-<script src="felt.js?v=20261230a"></script><script src="ladder.js?v=20261230b"></script><script src="hands.js?v=20261223r"></script><script src="odds.js?v=20261223r"></script><script src="table.js?v=20261230a"></script><script src="school.js?v=20261227a"></script><script src="casino.js?v=2"></script><script src="guide.js?v=20261230b"></script>
+<script src="felt.js?v=20261230a"></script><script src="ladder.js?v=20261230b"></script><script src="hands.js?v=20261223r"></script><script src="odds.js?v=20261223r"></script><script src="table.js?v=20261230a"></script><script src="school.js?v=20261227a"></script><script src="casino.js?v=3"></script><script src="guide.js?v=20261230c"></script><script src="slots.js?v=20261230a"></script>
 <script>/* Poker Coach engine: cards, 7-card evaluator, equity, ranges, side pots. No network, no libraries. */
 var PE = (function () {
   var RANKS = '23456789TJQKA', SUITS = 'shdc', SUITSYM = ['♠', '♥', '♦', '♣'];
@@ -642,17 +642,19 @@ if (typeof module !== 'undefined') module.exports = PK;
   function pick(a) { return a[Math.floor(Math.random() * a.length)]; }
   var tt; function toast(t, ms) { var el = $('#toast'); el.innerHTML = t; el.classList.remove('hide'); clearTimeout(tt); tt = setTimeout(function () { el.classList.add('hide'); }, ms || 2600); }
   var main = $('#main'), view = 'start', sub = null;
-  var TABS = [['start', 'Start here'], ['ranks', 'Hand ranks'], ['casino', 'Casino table'], ['table', 'Practice'], ['cards', 'My cards'], ['read', 'Read players'], ['learn', 'Learn'], ['drills', 'Drills'], ['play', 'Full table'], ['tips', 'Coach tips'], ['real', 'My results'], ['me', 'Progress'], ['home', 'Overview']];
-  function nav() { $('#tabs').innerHTML = TABS.map(function (t, i) { return '<button' + (i > 3 && view !== t[0] ? ' class="xt"' : '') + ' data-v="' + t[0] + '" ' + (view === t[0] ? 'class="on"' : '') + '>' + t[1] + '</button>'; }).join('') + '<button class="mo" data-more aria-expanded="false">More</button>'; }
+  var TABS = [['start', 'Start here'], ['ranks', 'Hand ranks'], ['casino', 'Casino table'], ['slots', 'Zeus and Kronos'], ['table', 'Practice'], ['cards', 'My cards'], ['read', 'Read players'], ['learn', 'Learn'], ['drills', 'Drills'], ['play', 'Full table'], ['tips', 'Coach tips'], ['real', 'My results'], ['me', 'Progress'], ['home', 'Overview']];
+  function nav() { $('#tabs').innerHTML = TABS.map(function (t, i) { return '<button' + (i > 4 && view !== t[0] ? ' class="xt"' : '') + ' data-v="' + t[0] + '" ' + (view === t[0] ? 'class="on"' : '') + '>' + t[1] + '</button>'; }).join('') + '<button class="mo" data-more aria-expanded="false">More</button>'; }
   $('#tabs').addEventListener('click', function (e) { var b = e.target.closest('button'); if (!b) return; if ('more' in b.dataset) { var o = this.classList.toggle('all'); b.setAttribute('aria-expanded', o); b.textContent = o ? 'Less' : 'More'; return; } this.classList.remove('all'); go(b.dataset.v); });
   function go(v, s) { view = v; sub = s || null; nav(); window.scrollTo(0, 0); draw(); try { localStorage.setItem(KEY + '.tab', v); } catch (e) {} }
   function paintBadge() { $('#rank').textContent = rankOf(S.xp).name; }
   var want = null;
   function table() { var w = want; want = null; var real = sub && window.PH.some(function (h) { return h.id === sub; }) ? sub : null; PT.mount(main, w ? { cards: w } : real ? { real: real } : null); }
   function start() { PG.start(); } function cards() { PG.cards(); } function read() { PG.read(); }
-  function draw() { PG.quiet(); PL.stop(); if (TB && view !== 'play') { TB.stop(); TB = null; } main.onclick = null; main.classList.remove('gw'); document.body.classList.toggle('vt', view === 'table'); document.body.classList.toggle('vp', view === 'play' && !!G); PT.unmount(main); var f = { start: start, cards: cards, read: read, table: table, ranks: ranks, casino: casino, home: home, learn: learn, drills: drills, play: play, tips: tips, real: real, me: me }[view] || start; f(); }
+  function draw() { PG.quiet(); if (view !== 'slots') SL.quit(); PL.stop(); if (TB && view !== 'play') { TB.stop(); TB = null; } main.onclick = null; main.classList.remove('gw'); document.body.classList.toggle('vt', view === 'table'); document.body.classList.toggle('vp', view === 'play' && !!G); PT.unmount(main); var f = { start: start, cards: cards, read: read, table: table, ranks: ranks, casino: casino, slots: slots, home: home, learn: learn, drills: drills, play: play, tips: tips, real: real, me: me }[view] || start; f(); }
   var PG = window.PG({ main: main, esc: esc, S: function () { return S; }, quiz: function (q, box) { runQuiz(q, box, function () {}); }, home: function () { go('start'); }, sit: function (id) { go('table', id); }, playCards: function (h) { want = h; go('table'); } });
   var CA = window.PCAS({ PE: PE, PC: PC, main: main, esc: esc, LB: PG.LB, listen: PG.listen, quiz: function (q, box) { runQuiz(q, box, function () {}); }, sit: function (r) { newGame('cash', r); go('play'); } });
+  var SL = window.PSLOT({ main: main, esc: esc, LB: PG.LB, listen: PG.listen, quiz: function (q, box) { runQuiz(q, box, function () {}); } });
+  function slots() { SL.view(sub); }
   function casino() { CA.view(sub); }
   function ranks() { PL.view(sub, main, { go: go, playCards: function (h) { want = h; go('table'); } }); }
   PT.onDone = function (id) { if (!S.legends[id]) { S.legends[id] = 1; save(); addXP(25); } }; PT.onMenu = function () { go('start'); }; PT.onPlay = function () { go('table'); };
@@ -1037,7 +1039,7 @@ if (typeof module !== 'undefined') module.exports = PK;
   try { if (window.top === window.self && (/from=mana/.test(location.search) || sessionStorage.getItem('pkMana') || localStorage.getItem('mana.k'))) { sessionStorage.setItem('pkMana', '1'); $('#bk').hidden = false; document.body.classList.add('fm'); } } catch (e) {}
   try { localStorage.setItem('pokerGuide.v1', '1'); } catch (e) {}
   paintBadge(); nav(); draw();
-  window.PokerCoach = { go: go, guide: PG, PK: PK, state: function () { return S; }, game: function () { return G; }, heroAct: heroAct, newGame: newGame, casino: CA };
+  window.PokerCoach = { go: go, guide: PG, PK: PK, state: function () { return S; }, game: function () { return G; }, heroAct: heroAct, newGame: newGame, casino: CA, slots: SL };
 })();
 </script><script src="/learn-hub/sync.js?v=1"></script><script>if(window.SYNC)SYNC.start("K")</script>
 </body></html>
