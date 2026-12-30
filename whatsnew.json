@@ -2,6 +2,14 @@
  "app": "Mana Illu",
  "items": [
   {
+   "id": "horo1230b",
+   "d": "2026-12-30",
+   "t": "Horoscope: one answer on every page",
+   "w": "Day, Week, Month, Year and Best time to… now follow one rule, checked to 2071. Year opens with the months that suit each part of life.",
+   "go": "jy",
+   "kids": "Not for them: the horoscope stays out of their apps."
+  },
+  {
    "id": "poker1230",
    "d": "2026-12-30",
    "t": "Poker: a real table, and which hand wins",
