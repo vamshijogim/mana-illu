@@ -7,7 +7,7 @@ state() { for r in mana-illu learn-hub vamfit jeevika vibha; do git -C "$R/$r" l
 [ "$1" = state ] && { state; exit; }
 B="$(state)"
 { for z in phone laptop tablet; do for t in top dates ${HUB_PAGE:+birth}; do echo "$D|node check_$t.js $z"; done; done
-  for t in chat send search front hot steps food checkin meals casino sync money advice zero; do echo "$D|node check_$t.js"; done
+  for t in leaks chat send search front hot steps food checkin meals casino sync money advice zero; do echo "$D|node check_$t.js"; done
   echo "$D|node check_future.js 2036 2051"; for z in phone laptop; do echo "$D|node check_help.js $z"; for i in 0 1 2 3 4 5; do echo "$D|node check_jy.js $z $i"; done; done
   for z in phone laptop tablet; do echo "$D|PART=1 node check_gunateja.js $z"; echo "$D|PART=2 node check_gunateja.js $z"; done
   [ -n "$SYNC_GS" ] && for a in J V G S K F; do echo "$D|node check_sync2.js $a"; done

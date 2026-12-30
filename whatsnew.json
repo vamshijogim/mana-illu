@@ -2,6 +2,14 @@
  "app": "Mana Illu",
  "items": [
   {
+   "id": "leaks1230",
+   "d": "2026-12-30",
+   "t": "Leaks and spam calls",
+   "w": "Type an email and see if it is in a known leak, which passwords to change, and tick them off. Type a number that called and it joins one block list for the phone. Also the two free switches that stop most spam calls.",
+   "go": "leaks",
+   "kids": "Not in their apps: an email would go to an outside company. A parent checks their emails here."
+  },
+  {
    "id": "birth1230",
    "d": "2026-12-30",
    "t": "Horoscope: read from your whole birth chart",
