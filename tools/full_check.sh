@@ -6,11 +6,13 @@ D="$(cd "$(dirname "$0")" && pwd)"; R="$(cd "$D/../.." && pwd)"; O="${OUT:-$(mkt
 state() { for r in mana-illu learn-hub vamfit jeevika vibha; do git -C "$R/$r" ls-files -co --exclude-standard | grep -vE '\.mp3$|^tools/|/tools/|(live|health|items|detail|hot|costco|fresh|shop|more|pace|index|status)\.json$' | sort | (cd "$R/$r" && xargs -d '\n' sha256sum 2>/dev/null) | sha256sum | cut -c1-16 | sed "s/^/$r /"; done; }
 [ "$1" = state ] && { state; exit; }
 B="$(state)"
-{ for z in phone laptop tablet; do for t in top dates ${HUB_PAGE:+birth}; do echo "$D|node check_$t.js $z"; done; done
+{ for z in phone laptop tablet; do for t in top dates ${HUB_PAGE:+birth fore}; do echo "$D|node check_$t.js $z"; done; done
   for t in leaks chat send search front hot steps food checkin meals casino sync money advice zero; do echo "$D|node check_$t.js"; done
   for z in phone laptop tablet small; do for t in logic table games break; do echo "$D|node check_poker.js $z $t"; done; done
   echo "$D|node check_future.js 2036 2051"; for z in phone laptop; do echo "$D|node check_help.js $z"; for i in 0 1 2 3 4 5; do echo "$D|node check_jy.js $z $i"; done; done
   [ -n "$HUB_PAGE" ] && for i in 0 1 2 3 4 5 6 7; do echo "$D|STEP=22 node check_horo45.js $i"; done
+  for z in phone laptop; do for i in 0 1 2 3 4 5 6 7; do echo "$D|node check_dead.js $z $i"; done; done
+  for z in phone laptop; do echo "$D|node check_whatsnew.js $z"; done
   for z in phone laptop tablet; do echo "$D|PART=1 node check_gunateja.js $z"; echo "$D|PART=2 node check_gunateja.js $z"; done
   [ -n "$SYNC_GS" ] && for a in J V G S K F; do echo "$D|node check_sync2.js $a"; done
   for a in food poker vamfit notes vibha jeevika gunateja ${HUB_PAGE:+hub}; do for p in store files days sizes monkey; do echo "$D|STEPS=60 PART=$p node check_odd.js $a"; done; done

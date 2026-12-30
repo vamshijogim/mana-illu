@@ -14,14 +14,15 @@
   function fit() {
     if (!F || !F.isConnected) return;
     var top = F.getBoundingClientRect().top, nav = innerWidth < 900 ? (M.q('nav') ? M.q('nav').offsetHeight : 0) : 0;
-    F.style.height = Math.max(520, Math.floor(innerHeight - Math.max(0, top) - nav - 8)) + 'px';
+    var h = Math.max(360, Math.floor(innerHeight - Math.max(0, top + scrollY) - nav - 8)); F.style.height = h + 'px';
+    var over = document.documentElement.scrollHeight - innerHeight; if (over > 0) F.style.height = Math.max(360, h - over) + 'px'; // one scroll bar, not two (Vamshi 12/30)
   }
   function frame() {
     if (!F) {
       F = document.createElement('iframe'); F.id = 'mxpoker'; F.title = 'Poker Coach';
       F.src = PAGE + '?t=' + Date.now() + '&theme=' + (dark() ? 'dark' : 'light');
       F.setAttribute('allow', 'clipboard-write');
-      F.style.cssText = 'border:0;width:100%;height:calc(100dvh - 160px);min-height:520px;display:block;border-radius:16px;background:transparent';
+      F.style.cssText = 'border:0;width:100%;height:calc(100dvh - 160px);min-height:360px;display:block;border-radius:16px;background:transparent';
       addEventListener('resize', fit);
     } else {
       try { F.contentWindow.postMessage({ miTheme: dark() ? 'dark' : 'light' }, location.origin); } catch (e) {}
@@ -53,7 +54,7 @@
       out.splice(at < 0 ? out.length : at + 1, 0, ['poker', 'Poker']); return out;
     },
     init: function (m) {
-      M = m; var cs = document.createElement('style'); cs.textContent = 'body:has(#mxpoker) #find{display:none}'; document.head.append(cs);
+      M = m; var cs = document.createElement('style'); cs.textContent = 'body:has(#mxpoker) #find,body:has(#mxpoker) .find{display:none!important}'; document.head.append(cs);
       if (M.P && !M.P.poker) M.P.poker = 'M12 3c3 4 7 6 7 10a4 4 0 0 1-7 2.5V18l2 3H10l2-3v-2.5A4 4 0 0 1 5 13c0-4 4-6 7-10z';
       var oldTools = M.V.tools;
       if (oldTools) M.V.tools = function () {

@@ -9,9 +9,9 @@
   function fresh() { var s = seen(), lim = Date.now() - 5 * 864e5; return ALL.filter(function (x) { return !s[x.id] && new Date(x.d + 'T12:00').getTime() > lim; }); }
   function open(x) {
     mark([x]); var d = document.getElementById('dlg'); if (d.open) d.close();
-    if (/^https:\/\/vamshijogim\.github\.io\/(vibha|jeevika)\/$/.test(x.go)) { location.href = x.go; return; }
+    if (/^https:\/\/vamshijogim\.github\.io\//.test(x.go)) { try { sessionStorage.setItem('fromMana', '1'); } catch (e) {} location.href = x.go + (/(vibha|jeevika)\/$/.test(x.go) ? '#hub' : ''); return; }
     if (x.repo !== 'mana-illu') { try { sessionStorage.setItem('fromMana', '1'); } catch (e) {} location.href = B + x.repo + '/#new-' + x.go; return; }
-    var p = x.go.split(':'); if (p[0] === 'deals' && window.MANA_DEALS) window.MANA_DEALS.open(p[1]); else M.go(p[0]); }
+    var p = x.go.split(':'); if (p[0] === 'deals' && window.MANA_DEALS) window.MANA_DEALS.open(p[1]); else M.go(typeof M.V[p[0]] === 'function' ? p[0] : 'home'); }
   function list() {
     var E = M.el, d = document.getElementById('dlg'), F = fresh(), f = F.map(function (x) { return x.id; }), L = F.concat(ALL.filter(function (x) { return f.indexOf(x.id) < 0; })).slice(0, 20), h = E('h3', '', F.length ? 'New in your apps' : 'Added lately'); h.tabIndex = -1;
     d.replaceChildren(h, E('div', 'wn-l', L.map(function (x) { var b = E('button', 'wn-i', E('div', '', f.indexOf(x.id) >= 0 ? E('i', 'wn-t', 'New') : null, E('b', '', x.t)), E('span', '', x.w), E('small', '', x.app + ' \u00b7 ' + new Date(x.d + 'T12:00').toLocaleDateString('en-US', { month: 'short', day: 'numeric' }))); return M.on(b, function () { open(x); }); })),
