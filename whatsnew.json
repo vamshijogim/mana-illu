@@ -2,6 +2,14 @@
  "app": "Mana Illu",
  "items": [
   {
+   "id": "five-1230",
+   "d": "2026-12-30",
+   "t": "Five questions now come from every subject",
+   "w": "Five different subjects in each round, the one they chose first. Nothing their class has not reached yet, and a missed question comes back.",
+   "go": "https://vamshijogim.github.io/jeevika/",
+   "kids": "In both apps: Today, Five questions."
+  },
+  {
    "id": "pick-1230",
    "d": "2026-12-30",
    "t": "The girls choose the subject on their first screen",
