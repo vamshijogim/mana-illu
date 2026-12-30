@@ -2,6 +2,14 @@
  "app": "Mana Illu",
  "items": [
   {
+   "id": "news-1230",
+   "d": "2026-12-30",
+   "t": "New in your apps: every row opens",
+   "w": "Some rows did nothing when tapped. Each one now opens its app or page.",
+   "go": "home",
+   "kids": "no: this list is only in the family hub, the girls have none."
+  },
+  {
    "id": "fore-1230",
    "d": "2026-12-30",
    "t": "Horoscope: the full reading of any day to 2071, and you can mark it right or wrong",
