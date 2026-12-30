@@ -1,5 +1,5 @@
 {
- "at": "2026-12-30T15:40Z",
+ "at": "2026-12-30T17:10Z",
  "future": [],
  "audit": [],
  "apps": [
@@ -30,13 +30,13 @@
   {
    "app": "gunateja",
    "size": "laptop",
-   "pressed": 17,
+   "pressed": 23,
    "faults": []
   },
   {
    "app": "gunateja",
    "size": "phone",
-   "pressed": 24,
+   "pressed": 21,
    "faults": []
   },
   {
@@ -48,43 +48,43 @@
   {
    "app": "jeevika",
    "size": "phone",
-   "pressed": 619,
+   "pressed": 621,
    "faults": []
   },
   {
    "app": "notes",
    "size": "laptop",
-   "pressed": 1474,
+   "pressed": 1475,
    "faults": []
   },
   {
    "app": "notes",
    "size": "phone",
-   "pressed": 1385,
+   "pressed": 1421,
    "faults": []
   },
   {
    "app": "poker",
    "size": "laptop",
-   "pressed": 346,
+   "pressed": 347,
    "faults": []
   },
   {
    "app": "poker",
    "size": "phone",
-   "pressed": 367,
+   "pressed": 360,
    "faults": []
   },
   {
    "app": "vamfit",
    "size": "laptop",
-   "pressed": 563,
+   "pressed": 568,
    "faults": []
   },
   {
    "app": "vamfit",
    "size": "phone",
-   "pressed": 560,
+   "pressed": 564,
    "faults": []
   },
   {
@@ -110,7 +110,7 @@
   },
   {
    "n": "Deals",
-   "d": "2026-12-29",
+   "d": "2026-12-30",
    "max": 2,
    "ok": true
   },
@@ -122,7 +122,7 @@
   },
   {
    "n": "Immigration news",
-   "d": "2026-12-29",
+   "d": "2026-12-30",
    "max": 3,
    "ok": true
   },
@@ -146,13 +146,13 @@
   },
   {
    "n": "Grocery fliers",
-   "d": "2026-12-29",
+   "d": "2026-12-30",
    "max": 3,
    "ok": true
   },
   {
    "n": "AI radar",
-   "d": "2026-12-27",
+   "d": "2026-12-30",
    "max": 6,
    "ok": true
   }
