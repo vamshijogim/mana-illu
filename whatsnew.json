@@ -2,6 +2,14 @@
  "app": "Mana Illu",
  "items": [
   {
+   "id": "pick-1230",
+   "d": "2026-12-30",
+   "t": "The girls choose the subject on their first screen",
+   "w": "The next lesson is only a suggestion now. One tap on any of their subjects changes it for the day.",
+   "go": "https://vamshijogim.github.io/jeevika/",
+   "kids": "In both apps: Today, choose a subject."
+  },
+  {
    "id": "news-1230",
    "d": "2026-12-30",
    "t": "New in your apps: every row opens",
