@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="color-scheme" content="light dark"><title>Poker Coach</title><script src="../fresh.js?v=1" data-build="5c60e1b3e9" defer></script><meta name="claude:search" content="A Texas Hold'em poker coach that teaches the game from the rules to advanced strategy. You work through short lessons and quizzes, run drills on hand rankings, outs and pot odds, and play practice hands on a green felt table against five computer players while a coach explains every decision. Also replays famous championship hands. Practice chips only, like a poker trainer or poker school app.">
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="color-scheme" content="light dark"><title>Poker Coach</title><script src="../fresh.js?v=1" data-build="ca7d048856" defer></script><meta name="claude:search" content="A Texas Hold'em poker coach that teaches the game from the rules to advanced strategy. You work through short lessons and quizzes, run drills on hand rankings, outs and pot odds, and play practice hands on a green felt table against five computer players while a coach explains every decision. Also replays famous championship hands. Practice chips only, like a poker trainer or poker school app.">
 <style>:root{--bg:#f5f5f7;--card:#fff;--ink:#1d1d1f;--ink2:#6e6e73;--line:#e5e5ea;--ac:#0066cc;--acs:#e8f1fd;--g:#15703a;--gb:#dcfce7;--r:#b91c1c;--rb:#fee2e2;--a:#b45309;--ab:#fef3c7;--felt:#0f5132;--felt2:#14633e;--pcbg:#fff;--red:#d1221b;--blk:#111}
 [data-theme=dark]{--bg:#000;--card:#1c1c1e;--ink:#f5f5f7;--ink2:#a1a1a6;--line:#2c2c2e;--ac:#2997ff;--acs:#0b2a4a;--g:#4ade80;--gb:#14301f;--r:#f87171;--rb:#3b1515;--a:#f7cf85;--ab:#3a321a;--felt:#0b3b25;--felt2:#0f4a2f;--pcbg:#f2f2f2}
 *{box-sizing:border-box}html,body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;-webkit-text-size-adjust:100%}
@@ -34,16 +34,8 @@ h2{font-size:18px;margin:18px 0 8px}h3{font-size:16px;margin:12px 0 6px}
 .chart span.in{background:var(--g);color:#05210f}@media(min-width:500px){.chart{font-size:12px}}
 .rk{display:flex;align-items:center;gap:8px;padding:8px 0;border-bottom:1px solid var(--line)}.rk:last-child{border:0}.rk .n{width:22px;color:var(--ink2);font-size:13px}.rk .d{flex:1}.rk .d b{display:block;font-size:15px}.rk .d span{font-size:12px;color:var(--ink2)}
 /* table */
-.felt{background:radial-gradient(ellipse at center,var(--felt2),var(--felt));border-radius:18px;padding:10px;color:#fff;margin:10px 0;border:3px solid #5b3a1e}
-.seats{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
-.seat{background:rgba(0,0,0,.28);border-radius:10px;padding:6px;font-size:12px;min-height:84px;position:relative;border:2px solid transparent}
-.seat.turn{border-color:#facc15}.seat.fold{opacity:.45}.seat.out{opacity:.25}
-.seat .nm{font-weight:700;font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.seat .st{opacity:.85}.seat .la{font-size:11px;color:#fde68a;min-height:14px}
-.seat .bt{position:absolute;top:4px;right:4px;font-size:11px;background:#fff;color:#111;border-radius:99px;padding:1px 5px;font-weight:700}
-.seat .cs{margin-top:2px;min-height:38px}.chip{display:inline-block;background:#facc15;color:#111;border-radius:99px;padding:1px 6px;font-weight:700;font-size:11px}
-.boardrow{text-align:center;padding:10px 0 6px}.boardrow .pot{font-weight:700;margin-bottom:6px}.boardrow .msg{font-size:13px;min-height:18px;color:#fde68a;margin-top:6px}
-.hero{background:rgba(0,0,0,.3);border-radius:12px;padding:8px;display:flex;gap:10px;align-items:center;border:2px solid transparent}.hero.turn{border-color:#facc15}
-.hero .info{flex:1;font-size:13px}.hero .info b{font-size:15px}
+body.vp .toast{top:calc(6px + env(safe-area-inset-top));bottom:auto;width:max-content;max-width:min(calc(100vw - 16px),520px)}.pst{height:clamp(392px,calc(100dvh - 262px),600px);margin:4px -12px 6px;border-radius:0 0 22px 22px!important}.phv,.phw{font-size:15px;font-weight:600;padding:8px 2px}.phw{color:var(--ink2);min-height:38px}
+@media(min-width:900px){.pst.ft{height:clamp(440px,calc(100dvh - 190px),820px);margin:4px 0 0;border-radius:24px!important;position:sticky;top:116px}.ftg{display:grid;grid-template-columns:minmax(0,1.75fr) minmax(340px,1fr);gap:18px;align-items:start}}@media(orientation:landscape) and (max-height:500px) and (max-width:899px){.pst{height:330px}}
 .acts{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin:8px 0}.acts .btn{padding:10px 6px;font-size:15px}
 .sizes{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0}.sizes button{flex:1;min-width:58px;border:1px solid var(--line);background:var(--card);border-radius:10px;padding:8px 4px;font-size:13px;min-height:40px}.sizes button.on{border-color:var(--ac);background:var(--acs);color:var(--ac)}
 .coach{border-left:4px solid var(--ac)}.coach .say{font-weight:700;font-size:16px;margin-bottom:4px}.coach .meters{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:8px 0}
@@ -61,7 +53,7 @@ input[type=range]{width:100%}
 </head><body>
 <header class="top"><div class="hrow"><a id="bk" href="../" hidden style="text-decoration:none;color:var(--ac);font-weight:600;padding:10px 4px;margin:-6px 0">‹ Mana Illu</a><h1>Poker Coach</h1><span class="badge" id="rank">Rookie</span></div><nav class="tabs" id="tabs" aria-label="Sections"></nav></header>
 <main class="wrap" id="main"></main><div class="toast hide" id="toast" role="status"></div>
-<script src="hands.js?v=20261223r"></script><script src="odds.js?v=20261223r"></script><script src="table.js?v=20261223s"></script><script src="school.js?v=20261227a"></script><script src="casino.js?v=1"></script><script src="guide.js?v=20261223s"></script>
+<script src="felt.js?v=20261230a"></script><script src="ladder.js?v=20261230a"></script><script src="hands.js?v=20261223r"></script><script src="odds.js?v=20261223r"></script><script src="table.js?v=20261230a"></script><script src="school.js?v=20261227a"></script><script src="casino.js?v=2"></script><script src="guide.js?v=20261230a"></script>
 <script>/* Poker Coach engine: cards, 7-card evaluator, equity, ranges, side pots. No network, no libraries. */
 var PE = (function () {
   var RANKS = '23456789TJQKA', SUITS = 'shdc', SUITSYM = ['♠', '♥', '♦', '♣'];
@@ -576,7 +568,7 @@ PK.levels = [
     'Start at the <b>lowest stakes</b> the room offers, such as $1/$2 or $1/$3 no-limit. Buy in for an amount you are fine losing, and set your stop limit before you sit down.',
     'Many players keep a separate poker bankroll of 20 to 30 buy-ins for the stakes they play, so a bad night does not hurt the family budget.',
     '<b>Table selection</b> matters as much as skill: a table full of quiet, careful regulars is hard to beat. A table with loose, chatty players calling a lot is easier.',
-    'Live play is slower than online: about 30 hands an hour. That means 2,000 hands is roughly 65 hours of real play, so results take months to mean anything. Log every session in Real games.',
+    'Live play is slower than online: about 30 hands an hour. That means 2,000 hands is roughly 65 hours of real play, so results take months to mean anything. Log every session in My results.',
     'Before real money, use Pro mode in Play. It has solid regulars and the fee built in. If you cannot win there after fees over 2,000 hands, you will not win in the room yet.'
   ], quiz: [
     { q: 'Why can a player who breaks even against the other players still lose money in a casino?', a: ['The rake or seat fee', 'Bad luck only', 'The dealer'], c: 0, why: 'The fee comes out of every pot or every hour.' },
@@ -650,7 +642,7 @@ if (typeof module !== 'undefined') module.exports = PK;
   function pick(a) { return a[Math.floor(Math.random() * a.length)]; }
   var tt; function toast(t, ms) { var el = $('#toast'); el.innerHTML = t; el.classList.remove('hide'); clearTimeout(tt); tt = setTimeout(function () { el.classList.add('hide'); }, ms || 2600); }
   var main = $('#main'), view = 'start', sub = null;
-  var TABS = [['start', 'Start here'], ['casino', 'Casino table'], ['table', 'Practice'], ['cards', 'My cards'], ['read', 'Read players'], ['learn', 'Learn'], ['drills', 'Drills'], ['play', 'Full table'], ['tips', 'Coach tips'], ['real', 'Real games'], ['me', 'Progress'], ['home', 'Overview']];
+  var TABS = [['start', 'Start here'], ['ranks', 'Hand ranks'], ['casino', 'Casino table'], ['table', 'Practice'], ['cards', 'My cards'], ['read', 'Read players'], ['learn', 'Learn'], ['drills', 'Drills'], ['play', 'Full table'], ['tips', 'Coach tips'], ['real', 'My results'], ['me', 'Progress'], ['home', 'Overview']];
   function nav() { $('#tabs').innerHTML = TABS.map(function (t, i) { return '<button' + (i > 3 && view !== t[0] ? ' class="xt"' : '') + ' data-v="' + t[0] + '" ' + (view === t[0] ? 'class="on"' : '') + '>' + t[1] + '</button>'; }).join('') + '<button class="mo" data-more aria-expanded="false">More</button>'; }
   $('#tabs').addEventListener('click', function (e) { var b = e.target.closest('button'); if (!b) return; if ('more' in b.dataset) { var o = this.classList.toggle('all'); b.setAttribute('aria-expanded', o); b.textContent = o ? 'Less' : 'More'; return; } this.classList.remove('all'); go(b.dataset.v); });
   function go(v, s) { view = v; sub = s || null; nav(); window.scrollTo(0, 0); draw(); try { localStorage.setItem(KEY + '.tab', v); } catch (e) {} }
@@ -658,10 +650,11 @@ if (typeof module !== 'undefined') module.exports = PK;
   var want = null;
   function table() { var w = want; want = null; var real = sub && window.PH.some(function (h) { return h.id === sub; }) ? sub : null; PT.mount(main, w ? { cards: w } : real ? { real: real } : null); }
   function start() { PG.start(); } function cards() { PG.cards(); } function read() { PG.read(); }
-  function draw() { PG.quiet(); main.onclick = null; main.classList.remove('gw'); document.body.classList.toggle('vt', view === 'table'); document.body.classList.toggle('vp', view === 'play' && !!G && !!G.room); PT.unmount(main); var f = { start: start, cards: cards, read: read, table: table, casino: casino, home: home, learn: learn, drills: drills, play: play, tips: tips, real: real, me: me }[view] || start; f(); }
+  function draw() { PG.quiet(); PL.stop(); if (TB && view !== 'play') { TB.stop(); TB = null; } main.onclick = null; main.classList.remove('gw'); document.body.classList.toggle('vt', view === 'table'); document.body.classList.toggle('vp', view === 'play' && !!G); PT.unmount(main); var f = { start: start, cards: cards, read: read, table: table, ranks: ranks, casino: casino, home: home, learn: learn, drills: drills, play: play, tips: tips, real: real, me: me }[view] || start; f(); }
   var PG = window.PG({ main: main, esc: esc, S: function () { return S; }, quiz: function (q, box) { runQuiz(q, box, function () {}); }, home: function () { go('start'); }, sit: function (id) { go('table', id); }, playCards: function (h) { want = h; go('table'); } });
   var CA = window.PCAS({ PE: PE, PC: PC, main: main, esc: esc, LB: PG.LB, listen: PG.listen, quiz: function (q, box) { runQuiz(q, box, function () {}); }, sit: function (r) { newGame('cash', r); go('play'); } });
   function casino() { CA.view(sub); }
+  function ranks() { PL.view(sub, main, { go: go, playCards: function (h) { want = h; go('table'); } }); }
   PT.onDone = function (id) { if (!S.legends[id]) { S.legends[id] = 1; save(); addXP(25); } }; PT.onMenu = function () { go('start'); }; PT.onPlay = function () { go('table'); };
   main.addEventListener('click', function (e) { var b = e.target.closest('[data-go]'); if (b) { var p = b.dataset.go.split(':'); go(p[0], p[1]); } });
   function allLessons() { var L = []; PK.levels.forEach(function (lv) { lv.lessons.forEach(function (x) { L.push({ lv: lv, l: x }); }); }); return L; }
@@ -763,7 +756,8 @@ if (typeof module !== 'undefined') module.exports = PK;
   }
   window.__drillGen = drillView;
   /* ---------- PLAY: practice table ---------- */
-  var G = null, timer = null;
+  var G = null, timer = null, TB = null;
+  function busy() { return TB ? TB.busy() : 0; }
   var BOTS = ['rock', 'maniac', 'station', 'shark', 'rookie'];
   var LV = [[10, 20], [15, 30], [25, 50], [50, 100], [75, 150], [100, 200], [150, 300], [200, 400], [300, 600], [400, 800], [600, 1200], [1000, 2000]];
   var FEES = { none: { t: 'No fee' }, rake: { t: 'Casino rake: 10% of the pot up to $5, only when a flop is dealt', pct: 0.10, cap: 5 }, seat: { t: 'Card house seat fee: $12 an hour, charged every 15 hands (about 30 minutes)', hour: 12, every: 15 } };
@@ -772,7 +766,7 @@ if (typeof module !== 'undefined') module.exports = PK;
     var start = mode === 'tour' ? 1500 : room ? room.buy : pro ? 300 : 200, seats = [{ id: 0, name: 'You', hero: true, stack: start }];
     var line = room ? CA.LINE.slice() : pro ? [['pro', 'Dan'], ['pro', 'Priya'], ['pro', 'Marco'], ['pro', 'Lena'], ['pro', 'Kenji']] : table === 'tough' ? [['shark', 'Sharkey'], ['shark', 'Nina'], ['shark', 'Omar'], ['rock', 'Rocky'], ['maniac', 'Max']] : BOTS.map(function (s) { return [s, PC.STYLES[s].name]; });
     line.sort(function () { return Math.random() - 0.5; }).forEach(function (x, i) { seats.push({ id: i + 1, name: x[1], style: x[0], base: PC.STYLES[x[0]].base || x[0], stack: start }); });
-    G = { mode: mode, table: table, tough: table === 'tough', pro: pro, room: room, rid: rid, str: 0, fee: room ? 'rake' : pro ? (fee || 'rake') : 'none', raked: 0, fees: 0, heroFees: 0, hs: { faced: 0, folded: 0, opp: 0, bet: 0 }, p: seats, btn: Math.floor(Math.random() * seats.length), handNo: 0, lvl: 0, sb: mode === 'tour' ? 10 : 1, bb: mode === 'tour' ? 20 : room ? room.bb : pro ? 3 : 2, start: start, over: false, log: [], decisions: [], phase: 'idle', place: 0 };
+    G = { uid: Date.now().toString(36), mode: mode, table: table, tough: table === 'tough', pro: pro, room: room, rid: rid, str: 0, fee: room ? 'rake' : pro ? (fee || 'rake') : 'none', raked: 0, fees: 0, heroFees: 0, hs: { faced: 0, folded: 0, opp: 0, bet: 0 }, p: seats, btn: Math.floor(Math.random() * seats.length), handNo: 0, lvl: 0, sb: mode === 'tour' ? 10 : 1, bb: mode === 'tour' ? 20 : room ? room.bb : pro ? 3 : 2, start: start, over: false, log: [], decisions: [], phase: 'idle', place: 0 };
     startHand();
   }
   function alive() { return G.p.filter(function (p) { return !p.out; }); }
@@ -806,8 +800,10 @@ if (typeof module !== 'undefined') module.exports = PK;
     var p = G.p[G.cur]; if (!canAct(p) || (p.acted && p.bet === G.curBet)) { G.cur = nxt(G.cur, canAct); return turn(); }
     if (p.hero) { G.phase = 'hero'; G.adv = advise(p); if (view === 'play') drawTable(); return; }
     G.phase = 'bot'; if (view === 'play') drawTable();
-    timer = setTimeout(function () { if (!G || G.over) return; botAct(p); }, window.__pcTest ? 0 : G.room && G.p[0].folded ? 110 : S.set.speed === 'fast' ? 220 : G.room ? 420 : 650);
+    timer = setTimeout(function () { if (!G || G.over) return; botAct(p); }, window.__pcTest ? 0 : wait(p));
   }
+  function think() { return S.set.speed === 'fast' ? 260 : G.p[0].folded ? 330 : 750; }
+  function wait() { return busy() + think(); }
   function ctxFor(p) {
     var toCall = G.curBet - p.bet, opps = G.p.filter(function (o) { return inHand(o) && o !== p; });
     var limpers = G.street === 0 ? G.p.filter(function (o) { return o !== p && o.pfCalled && !o.pfRaised && o.contrib === Math.max(G.bb, G.str); }).length : 0;
@@ -880,7 +876,7 @@ if (typeof module !== 'undefined') module.exports = PK;
     G.street++; if (G.street === 1) G.sawFlop = true; G.deck.pop(); if (G.street === 1) G.board.push(G.deck.pop(), G.deck.pop(), G.deck.pop()); else G.board.push(G.deck.pop());
     log(['', 'Flop', 'Turn', 'River'][G.street] + ': ' + G.board.map(PE.cstr).join(' '));
     var actors = G.p.filter(canAct);
-    if (actors.length <= 1) { if (view === 'play') drawTable(); timer = setTimeout(function () { nextStreet(); }, window.__pcTest ? 0 : S.set.speed === 'fast' ? 350 : 900); return; }
+    if (actors.length <= 1) { if (G.p.filter(inHand).length > 1) G.p.forEach(function (p) { if (inHand(p)) p.shown = true; }); if (view === 'play') drawTable(); timer = setTimeout(function () { nextStreet(); }, window.__pcTest ? 0 : busy() + (S.set.speed === 'fast' ? 350 : 900)); return; }
     G.cur = nxt(G.btn, canAct); turn();
   }
   function finish() {
@@ -912,11 +908,13 @@ if (typeof module !== 'undefined') module.exports = PK;
     if (S.set.hints || g.grade === 'mistake') toast('<span class="g-' + g.grade + '">' + { great: 'Great', ok: 'OK', mistake: 'Coach disagrees' }[g.grade] + '</span> ' + esc(g.note), 3200);
     G.phase = 'bot'; doAct(p, type, to);
   }
-  function seatH(p) {
-    var showCards = p.shown || (G.phase === 'done' && G.reveal), cards = p.out ? '' : !p.hand.length ? '' : p.folded && !G.reveal ? '' : showCards ? cardsH(p.hand, 'sm') : cardH('back', 'sm') + cardH('back', 'sm');
-    var tg = G.room && !p.hero ? '<div class="tg">' + esc(PC.STYLES[p.style].tag) + '</div>' : '', cls = 'seat' + (G.cur === p.id && G.phase !== 'done' ? ' turn' : '') + (p.folded ? ' fold' : '') + (p.out ? ' out' : '');
-    return '<div class="' + cls + '"><div class="nm">' + esc(p.name) + '</div>' + tg + '<div class="st">' + (p.out ? 'Out' : fmt(p.stack)) + '</div>' + (p.pos && !p.out ? '<span class="bt">' + (p.lab || p.pos) + '</span>' : '') + '<div class="cs">' + cards + '</div><div class="la">' + esc(p.last || '') + (p.bet && G.phase !== 'done' ? ' <span class="chip">' + fmt(p.bet) + '</span>' : '') + '</div></div>';
-  }
+  var SHORT = { 'Calls everything': 'Caller', 'Waits for aces': 'Careful', 'Wants action': 'Wild', 'Chases every draw': 'Chaser', 'On vacation': 'Relaxed', 'Plays here every week': 'Regular', 'Tight and careful': 'Careful', 'Wild, bets a lot': 'Wild', 'Calls almost everything': 'Caller', 'Solid pro': 'Solid', 'Casino regular': 'Regular', 'Still learning': 'New' };
+  /* what the table shows: everything a person sitting there would see */
+  function felt() { var done = G.phase === 'done', w = G.p.filter(function (p) { return p.won > 0 && !p.folded; }), up = G.p.filter(inHand).length > 1, hi = null, msg = '';
+    if (done) { var tp = w.slice().sort(function (a, b) { return b.won - a.won; })[0]; if (tp && up) hi = PL.best(tp.hand.concat(G.board)); msg = !tp ? '' : w.length > 1 ? 'The pot is shared' : (tp.hero ? 'You win' : tp.name + ' wins') + (up ? ' with ' + PL.told(PE.eval7(tp.hand.concat(G.board))) : '. Everybody else folded'); }
+    else msg = G.phase === 'bot' ? '' : G.cur === 0 ? 'Your turn' : '';
+    return { key: 'g' + G.uid + '-' + G.handNo, dealer: G.btn, pot: pot(), unit: G.bb >= 20 ? G.bb / 5 : 1, board: G.board.slice(), hi: hi, msg: msg, seats: G.p.map(function (p, i) { var t = String(p.last || '').replace(/ (to )?\$.*$/, '').replace(/^SB$/, 'Small blind').replace(/^BB$/, 'Big blind');
+      return { name: p.name, me: p.hero, stack: p.stack - (done ? 0 : 0), out: p.out, fold: p.folded, cards: p.out ? [] : p.hand, up: !p.hero && (p.shown || (done && G.reveal)), bet: done ? 0 : p.bet, won: done && w.indexOf(p) >= 0 ? p.won : 0, act: done ? (w.indexOf(p) >= 0 ? 'Wins' : p.folded ? 'Folded' : '') : t, turn: !done && G.cur === i && canAct(p), think: p.hero ? 0 : think(), note: p.hero ? (G.room ? p.lab : ({ UTG: 'Early', HJ: 'Middle', CO: 'Late', BTN: 'Dealer', SB: 'Small blind', BB: 'Big blind' })[p.pos] || p.pos) || '' : SHORT[PC.STYLES[p.style].tag] || '' }; }) }; }
   function readyH() {
     var ph = S.pro.hands || 0, rate = ph ? S.pro.bb / ph * 100 : 0, g = S.grades, tot = g.great + g.ok + g.mistake, cs = tot ? Math.round((g.great + g.ok * 0.5) / tot * 100) : 0;
     var checks = [[ph >= 2000, 'Play 2,000 casino hands (' + ph.toLocaleString('en-US') + ' so far)'], [ph >= 2000 && rate > 0, 'Win after fees over those hands (' + (ph ? (rate >= 0 ? '+' : '') + Math.round(rate) + ' big blinds per 100' : 'not started') + ')'], [cs >= 80, 'Coach score 80% or more (' + (tot ? cs + '%' : 'not started') + ')'], [Object.keys(S.done).length >= allLessons().length, 'Finish all ' + allLessons().length + ' lessons (' + Object.keys(S.done).length + ' done)']];
@@ -929,7 +927,7 @@ if (typeof module !== 'undefined') module.exports = PK;
       '<div class="card" style="border-left:4px solid var(--a)"><b>Strong table: harder than a real $1/$3 game</b><div class="muted small">Five solid players who adapt to you, $300 each, with the fee a room takes.</div>' + readyH() +
       '<div class="grid2" style="margin-top:8px"><button class="btn" id="gpro">Casino (rake)</button><button class="btn" id="gpros">Card house (seat fee)</button></div><div class="muted small" style="margin-top:6px">Fees here are example amounts. Each room sets its own, so check before you play.</div></div>' + settingsH();
       $('#gcash').onclick = function () { newGame('cash'); drawTable(); }; $('#gtour').onclick = function () { newGame('tour'); drawTable(); }; $('#gtough').onclick = function () { newGame('cash', 'tough'); drawTable(); }; $('#gpro').onclick = function () { newGame('cash', 'pro', 'rake'); drawTable(); }; $('#gpros').onclick = function () { newGame('cash', 'pro', 'seat'); drawTable(); }; bindSettings(); return; }
-    drawTable(); if (G.phase === 'bot' && !timer) turn();
+    document.body.classList.add('vp'); drawTable(); if (G.phase === 'bot' && !timer) turn();
   }
   function settingsH() { return '<div class="card"><label class="row"><input type="checkbox" id="shint" ' + (S.set.hints ? 'checked' : '') + '> <span>Coach hints during the hand (turn off to test yourself; the review still grades you)</span></label><label class="row" style="margin-top:8px"><input type="checkbox" id="sfast" ' + (S.set.speed === 'fast' ? 'checked' : '') + '> <span>Fast opponents</span></label></div>'; }
   function bindSettings() { var h = $('#shint'), f = $('#sfast'); if (h) h.onchange = function () { S.set.hints = h.checked; save(); if (G) drawTable(); }; if (f) f.onchange = function () { S.set.speed = f.checked ? 'fast' : 'normal'; save(); }; }
@@ -938,9 +936,9 @@ if (typeof module !== 'undefined') module.exports = PK;
     if (view !== 'play' || !G) return; var hero = G.p[0], bots = G.p.slice(1), my = G.phase === 'hero' && G.cur === 0, toCall = G.curBet - hero.bet;
     var h = '<div class="row" style="justify-content:space-between;margin-top:8px"><div class="muted small">' + (G.mode === 'tour' ? 'Tournament' : G.room ? esc(G.room.n.split(',')[0]) + ' style' : G.pro ? 'Strong table, ' + (G.fee === 'seat' ? 'card house' : 'casino') : G.tough ? 'Tough table' : 'Home game') + ' · hand ' + G.handNo + ' · blinds ' + fmt(G.sb) + '/' + fmt(G.bb) + '</div><button class="btn ghost" id="gquit" style="min-height:44px;padding:8px 12px;font-size:13px">New game</button></div>';
     if (G.pro) { var ph = S.pro.hands || 0; h += '<div class="muted small">You so far: ' + ph + ' hands, ' + (ph ? ((S.pro.bb / ph) * 100 >= 0 ? '+' : '') + Math.round(S.pro.bb / ph * 100) + ' big blinds per 100 hands after fees' : 'no hands yet') + '. Fees at this table: ' + fmt(G.fee === 'seat' ? G.fees : G.raked) + '.</div>'; }
-    h += '<div class="pl2"><div class="felt"><div class="seats' + (G.room ? ' nine' : '') + '">' + bots.map(seatH).join('') + '</div><div class="boardrow"><div class="pot">Pot ' + fmt(pot()) + '</div>' + [0, 1, 2, 3, 4].map(function (i) { return cardH(G.board[i] != null ? G.board[i] : null); }).join('') + '<div class="msg">' + esc(G.result || (G.phase === 'bot' ? (G.p[G.cur].name + ' is thinking…') : my ? 'Your turn' : '')) + '</div></div>';
-    var hd = hero.hand.length && G.board.length ? PE.describe(PE.eval7(hero.hand.concat(G.board))) : hero.hand.length ? PE.code(hero.hand[0], hero.hand[1]) + ' (top ' + PC.handTop(hero.hand) + '% of hands)' : '';
-    h += '<div class="hero' + (my ? ' turn' : '') + '"><div>' + (hero.out ? '' : cardsH(hero.hand, 'lg')) + '</div><div class="info"><b>You · ' + (G.room ? hero.lab : hero.pos || '') + '</b><br>' + fmt(hero.stack) + (hero.bet && G.phase !== 'done' ? ' · in this round <span class="chip">' + fmt(hero.bet) + '</span>' : '') + '<br>' + esc(hd) + (hero.folded ? ' · folded' : '') + '</div></div></div><div>';
+    if (!TB || !$('#pst')) { if (TB) TB.stop(); main.innerHTML = '<div id="phd"></div><div class="pl2 ftg"><div class="pst" id="pst" aria-label="Poker table"></div><div id="psd"></div></div>'; TB = FT.make($('#pst'), { usd: fmt }); }
+    $('#phd').innerHTML = h; TB.render(felt()); h = '';
+    var hd = !hero.hand.length || hero.folded || G.phase === 'done' ? '' : G.board.length ? PL.strip(hero.hand, G.board) : '<div class="phv">You have ' + PT.nameHand(hero.hand) + ', in the best ' + Math.max(1, Math.round(PC.handTop(hero.hand))) + '% of starting hands.</div>';
     if (my) {
       var minTo = Math.min(hero.bet + hero.stack, G.curBet + G.minRaise), maxTo = hero.bet + hero.stack, P = pot();
       if (!raiseTo || raiseTo < minTo || raiseTo > maxTo) raiseTo = G.adv && G.adv.size && G.adv.size >= minTo ? Math.min(G.adv.size, maxTo) : minTo;
@@ -948,25 +946,26 @@ if (typeof module !== 'undefined') module.exports = PK;
       h += '<div class="acts"><button class="btn red" id="afold"' + (toCall === 0 ? ' disabled style="opacity:.4"' : '') + '>Fold</button><button class="btn" id="acall">' + (toCall === 0 ? 'Check' : callAmt >= hero.stack ? 'All-in ' + fmt(callAmt) : 'Call ' + fmt(callAmt)) + '</button><button class="btn green" id="araise"' + (canRaise && callAmt < hero.stack ? '' : ' disabled style="opacity:.4"') + '>' + (G.curBet === 0 ? 'Bet ' : 'Raise to ') + fmt(raiseTo) + '</button></div>';
       if (canRaise && callAmt < hero.stack) { var sz = [['Min', minTo]]; (G.room && G.street === 0 ? (G.raises ? [[G.curBet * 3, '3 times'], [G.curBet * 4, '4 times']] : [[Math.max(G.bb, G.str) * 5, 'Normal'], [Math.max(G.bb, G.str) * 5 + G.bb * 5, 'Many called']]) : G.street === 0 ? [[G.bb * 3 + (G.curBet > G.bb ? G.curBet * 2 : 0), '3x'], [P + G.curBet, 'Pot']] : [[Math.round(P * 0.33) + G.curBet, '1/3'], [Math.round(P * 0.5) + G.curBet, '1/2'], [Math.round(P * 0.75) + G.curBet, '3/4'], [P + G.curBet * 2 - hero.bet, 'Pot']]).forEach(function (x) { var v = Math.max(minTo, Math.min(maxTo, x[0])); sz.push([x[1], v]); }); sz.push(['All-in', maxTo]);
         h += '<div class="sizes" id="sizes">' + sz.map(function (s) { return '<button data-v="' + s[1] + '" class="' + (s[1] === raiseTo ? 'on' : '') + '">' + s[0] + '<br><b>' + fmt(s[1]) + '</b></button>'; }).join('') + '</div><input type="range" id="rslide" min="' + minTo + '" max="' + maxTo + '" step="' + (G.bb >= 20 ? 10 : 1) + '" value="' + raiseTo + '" aria-label="Raise amount">'; }
-      h += coachH(G.adv, !S.set.hints);
+      h += hd + coachH(G.adv, !S.set.hints);
     }
+    if (!my && G.phase !== 'done') h += '<div class="phw" role="status">' + (hero.folded ? 'You folded. Watch how it ends.' : 'The others are playing.') + '</div>' + hd;
+    var nt1 = '';
     if (G.phase === 'done') {
-      if (G.room) { var nt = CA.notes(G); if (nt.length) h += '<div class="card ca-s"><b>What you just learned</b>' + nt.map(function (t) { return '<div style="margin-top:6px">' + esc(t) + '</div>'; }).join('') + '</div>'; }
+      if (G.room) { var nt = CA.notes(G); if (nt.length) nt1 = '<div class="card ca-s"><b>What you just learned</b>' + nt.map(function (t) { return '<div style="margin-top:6px">' + esc(t) + '</div>'; }).join('') + '</div>'; }
       h += '<div class="card">' + (G.over ? '<div class="fb ' + (G.overMsg.indexOf('won') > 0 ? 'good' : 'mid') + '">' + esc(G.overMsg) + '</div>' : '') + '<div class="grid2">' + (G.over ? '<button class="btn" id="gnew">New game</button>' : '<button class="btn" id="gnext">Next hand</button>') + '<button class="btn ghost" id="grev">' + (G.reveal ? 'Hide review' : 'Review this hand') + '</button></div>' +
         (G.mode === 'cash' && hero.stack < G.start * 0.5 && !G.over ? '<button class="btn ghost wide" style="margin-top:8px" id="gtop">Top up to ' + fmt(G.start) + '</button>' : '') + '</div>';
-      if (G.reveal) h += reviewH();
+      h += '<div class="phw" role="status">' + esc(G.result || '') + '</div>'; if (G.reveal) h += reviewH(); var lv = G.p.filter(inHand).map(function (p) { return { name: p.name, me: p.hero, hand: p.hand }; }); h += PL.why(lv, lv.length > 1 ? G.board : G.board) + (hero.folded && lv.length > 1 ? '<button class="btn ghost wide" id="grev2">What if I had stayed?</button>' : '') + nt1;
     }
-    h += '<details class="card"><summary>Hand log</summary><div class="log">' + G.log.map(esc).join('<br>') + '</div></details>' + settingsH() + '</div></div>';
-    main.innerHTML = h; bindSettings();
-    $('#gquit').onclick = function () { if (!G) return; var rm = G.room; clearTimeout(timer); timer = null; G = null; if (rm) go('casino'); else play(); };
+    h += '<details class="card"><summary>Hand log</summary><div class="log">' + G.log.map(esc).join('<br>') + '</div></details>' + settingsH(); $('#psd').innerHTML = h; bindSettings();
+    $('#gquit').onclick = function () { if (!G) return; var rm = G.room; clearTimeout(timer); timer = null; G = null; if (TB) { TB.stop(); TB = null; } document.body.classList.remove('vp'); if (rm) go('casino'); else play(); };
     if (my) { $('#afold').onclick = function () { heroAct('fold'); }; $('#acall').onclick = function () { heroAct(toCall === 0 ? 'check' : 'call'); };
       var ar = $('#araise'); ar.onclick = function () { heroAct(raiseTo >= hero.bet + hero.stack ? 'allin' : 'raise', raiseTo); };
       var szb = $('#sizes'); if (szb) szb.onclick = function (e) { var b = e.target.closest('button'); if (!b) return; raiseTo = +b.dataset.v; drawTable(); };
       var sl = $('#rslide'); if (sl) sl.oninput = function () { raiseTo = +sl.value; ar.textContent = (G.curBet === 0 ? 'Bet ' : 'Raise to ') + fmt(raiseTo); };
       var ask = $('#askc'); if (ask) ask.onclick = function () { $('#coachbox').outerHTML = coachH(G.adv, false); };
     } else raiseTo = 0;
-    if (G.phase === 'done') { var nb = $('#gnext'); if (nb) nb.onclick = function () { G.reveal = false; raiseTo = 0; startHand(); drawTable(); }; var ng = $('#gnew'); if (ng) ng.onclick = function () { G = null; play(); };
-      $('#grev').onclick = function () { G.reveal = !G.reveal; drawTable(); }; var tp = $('#gtop'); if (tp) tp.onclick = function () { G.added = (G.added || 0) + G.start - hero.stack; hero.stack = G.start; drawTable(); }; }
+    if (G.phase === 'done') { var nb = $('#gnext'); if (nb) nb.onclick = function () { G.reveal = false; raiseTo = 0; startHand(); if (!window.__pcTest) scrollTo(0, 0); }; var ng = $('#gnew'); if (ng) ng.onclick = function () { G = null; if (TB) { TB.stop(); TB = null; } document.body.classList.remove('vp'); play(); };
+      $('#grev').onclick = function () { G.reveal = !G.reveal; drawTable(); }; if ($('#grev2')) $('#grev2').onclick = function () { G.reveal = true; drawTable(); $('#grev').scrollIntoView({ block: 'start' }); }; var tp = $('#gtop'); if (tp) tp.onclick = function () { G.added = (G.added || 0) + G.start - hero.stack; hero.stack = G.start; drawTable(); }; }
   }
   var ACTN = { fold: 'FOLD', check: 'CHECK', call: 'CALL', raise: 'RAISE', bet: 'BET', allin: 'ALL-IN' };
   function coachH(a, hidden) {
@@ -995,7 +994,7 @@ if (typeof module !== 'undefined') module.exports = PK;
   function real() {
     var L = S.sessions || [], net = 0, hrs = 0, worst = 0; L.forEach(function (x) { var n = x.out - x.inn; net += n; hrs += x.h; worst = Math.min(worst, n); });
     var d0 = new Date(), today = d0.getFullYear() + '-' + ('0' + (d0.getMonth() + 1)).slice(-2) + '-' + ('0' + d0.getDate()).slice(-2);
-    var h = '<h2>Real games</h2><div class="muted">Log each real session to see if you actually win after fees. Results stay on this device only. Poker winnings are taxable income, so keep this log.</div>' +
+    var h = '<h2>My results</h2><div class="muted">Log each real session to see if you actually win after fees. Results stay on this device only. Poker winnings are taxable income, so keep this log.</div>' +
       '<div class="card"><div class="grid2"><div class="meter"><b class="' + (net >= 0 ? 'g-great' : 'g-mistake') + '">' + (net >= 0 ? '+' : '') + fmt(net) + '</b><span>total over ' + L.length + ' session' + (L.length === 1 ? '' : 's') + '</span></div><div class="meter"><b>' + (hrs ? (net >= 0 ? '+' : '') + fmt(net / hrs) : '-') + '</b><span>per hour</span></div><div class="meter"><b>' + fmt(-worst) + '</b><span>worst night</span></div><div class="meter"><b>' + fmt(S.stopLoss) + '</b><span>your stop limit</span></div></div>' +
       (L.length && L.length < 30 ? '<div class="muted small" style="margin-top:8px">Under 30 sessions, results are mostly luck. Keep logging before you judge.</div>' : '') + '</div>' +
       '<div class="card"><b>Add a session</b><div class="grid2" style="margin-top:8px"><label class="small">Date<input id="sd" type="date" value="' + today + '" class="inp"></label><label class="small">Where<select id="sr" class="inp">' + ROOMS.map(function (r) { return '<option>' + esc(r) + '</option>'; }).join('') + '</select></label>' +

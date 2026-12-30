@@ -2,6 +2,14 @@
  "app": "Mana Illu",
  "items": [
   {
+   "id": "poker1230",
+   "d": "2026-12-30",
+   "t": "Poker: a real table, and which hand wins",
+   "w": "A new table where cards are dealt and chips move. \"Hand ranks\" shows the ten hands in order, with five games, 11 real World Series hands and \"Cards I have\". After every hand you see who won and why, on the ladder of ten.",
+   "go": "https://vamshijogim.github.io/mana-illu/poker/",
+   "kids": "no: poker is not for the girls"
+  },
+  {
    "id": "leaks1230",
    "d": "2026-12-30",
    "t": "Leaks and spam calls",
