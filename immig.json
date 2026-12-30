@@ -1,9 +1,9 @@
 {
- "at": "2026-12-29T16:49Z",
+ "at": "2026-12-30T16:33Z",
  "old": [
   "guide cit"
  ],
- "uscis": "2026-12-29",
+ "uscis": "2026-12-30",
  "chart": {
   "m": "2027-01",
   "use": "filing"
@@ -80,7 +80,7 @@
    "id": "aos",
    "t": "Green card form I-485",
    "u": "https://www.uscis.gov/i-485",
-   "d": "2026-12-01"
+   "d": "2026-12-29"
   },
   {
    "id": "trip",
@@ -126,6 +126,13 @@
   }
  ],
  "news": [
+  {
+   "d": "2026-12-29",
+   "k": "Rules",
+   "t": "USCIS changed its page: Green card form I-485",
+   "u": "https://www.uscis.gov/i-485",
+   "s": "USCIS"
+  },
   {
    "d": "2026-12-23",
    "k": "Green card",
