@@ -1,5 +1,5 @@
 """Record the Poker Coach lines in a natural voice (Kokoro, open licence, no key, no cost).
-1. Open poker/index.html and save PokerCoach.guide.lines(PokerCoach.PK).concat(PokerCoach.casino.lines()) as lines.json
+1. Open poker/index.html and save PokerCoach.guide.lines(PokerCoach.PK).concat(PokerCoach.casino.lines(), PokerCoach.slots.lines()) as lines.json
 2. python tools/poker_voice.py <kokoro.onnx> <voices.bin> lines.json
 Writes poker/voice/<key>.mp3 and poker/voice/index.json. Only new or changed lines are recorded."""
 import json, os, re, subprocess, sys, tempfile

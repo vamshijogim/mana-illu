@@ -32,7 +32,7 @@
   function full() { location.href = PAGE + '?from=mana&theme=' + (dark() ? 'dark' : 'light'); }
   function pokerView() {
     if (!wide()) return [E('div', 'card pad', E('b', '', '\u2660 Poker Coach'), E('p', 'mu', 'Twelve short lessons that talk. You tap the cards and choose the moves. Then two quick games and real hands.'), M.on(E('button', 'btn', 'Start here'), full))];
-    var bar = E('div', 'snbar', E('span', 'mu', 'Short talking lessons you play, two quick games, then real hands. Practice chips only.'),
+    var bar = E('div', 'snbar', E('span', 'mu', 'Short talking lessons you play, two quick games, then real hands. Also Zeus and Kronos, the slot machines. Practice chips only.'),
       M.out(new URL(PAGE, location.href).href, 'Open full screen', 'chip', 'share'));
     var f = frame();
     requestAnimationFrame(fit); setTimeout(fit, 300);
@@ -40,7 +40,7 @@
   }
   function toolsCard() {
     return E('div', 'card pad mxpokercard', E('b', '', '\u2660 Poker Coach'),
-      E('div', 'mu', 'Short talking lessons you play, two quick games, then real hands step by step.'),
+      E('div', 'mu', 'Short talking lessons you play, two quick games, then real hands step by step. Zeus and Kronos slots to practice, too.'),
       E('div', 'chips', M.on(E('button', 'btn', 'Open Poker Coach'), full)));
   }
 

@@ -2,6 +2,22 @@
  "app": "Mana Illu",
  "items": [
   {
+   "id": "slots-1230",
+   "d": "2026-12-30",
+   "t": "Zeus and Kronos, to practice",
+   "w": "Poker, tab Zeus and Kronos: seven short steps, a guided round, then your own spins with play credits. Every win is drawn line by line. Which picture pays most, 12 tips, and what an evening costs.",
+   "go": "https://vamshijogim.github.io/mana-illu/poker/",
+   "kids": "no: poker is not for the girls"
+  },
+  {
+   "id": "yearmap-1230",
+   "d": "2026-12-30",
+   "t": "The year map answers a tap",
+   "w": "Horoscope, Year: month names instead of single letters. Tap any square, area or month for what to do and the best dates.",
+   "go": "jy",
+   "kids": "Not for them: the horoscope stays out of their apps."
+  },
+  {
    "id": "ask-1230",
    "d": "2026-12-30",
    "t": "One search bar that understands a question",

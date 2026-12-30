@@ -12,6 +12,8 @@ B="$(state)"
   echo "$D|node check_future.js 2036 2051"; for z in phone laptop; do echo "$D|node check_help.js $z"; for i in 0 1 2 3 4 5; do echo "$D|node check_jy.js $z $i"; done; done
   [ -n "$HUB_PAGE" ] && for i in 0 1 2 3 4 5 6 7; do echo "$D|STEP=22 node check_horo45.js $i"; done
   for z in phone laptop; do for i in 0 1 2 3 4 5 6 7; do echo "$D|node check_dead.js $z $i"; done; done
+  for z in phone laptop tablet small; do for t in logic teach zeus kronos odd; do [ $t = logic ] && [ $z != phone ] || echo "$D|node check_slots.js $z $t"; done; done
+  [ -n "$HUB_PAGE" ] && for z in phone laptop; do echo "$D|node check_year.js $z"; done
   for z in phone laptop; do echo "$D|node check_whatsnew.js $z"; done
   [ -n "$HUB_PAGE" ] && for z in phone laptop; do echo "$D|node check_bobby.js $z"; echo "$D|node check_ask.js $z"; done
   for z in phone laptop tablet; do echo "$D|PART=1 node check_gunateja.js $z"; echo "$D|PART=2 node check_gunateja.js $z"; done
