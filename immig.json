@@ -1,9 +1,9 @@
 {
- "at": "2026-12-30T16:33Z",
+ "at": "2026-12-31T16:46Z",
  "old": [
   "guide cit"
  ],
- "uscis": "2026-12-30",
+ "uscis": "2026-12-31",
  "chart": {
   "m": "2027-01",
   "use": "filing"
@@ -126,6 +126,13 @@
   }
  ],
  "news": [
+  {
+   "d": "2026-12-30",
+   "k": "Green card",
+   "t": "How and Why Employees and Employers Can Comment on the Proposed PERM Rule",
+   "u": "https://www.murthy.com/2026/12/30/how-and-why-employees-and-employers-can-comment-on-the-proposed-perm-rule/",
+   "s": "Murthy Law Firm"
+  },
   {
    "d": "2026-12-29",
    "k": "Rules",
