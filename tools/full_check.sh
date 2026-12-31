@@ -14,7 +14,7 @@ B="$(state)"
   for z in phone laptop; do for i in 0 1 2 3 4 5 6 7; do echo "$D|node check_dead.js $z $i"; done; done
   for z in phone laptop tablet small; do for t in logic learn pages tables odd bets; do [ $t = logic ] && [ $z != phone ] || echo "$D|node check_slots.js $z $t"; done; done
   [ -n "$HUB_PAGE" ] && for z in phone laptop; do echo "$D|node check_year.js $z"; echo "$D|node check_quiet.js $z"; done; [ -n "$HUB_PAGE" ] && echo "$D|node check_months.js"
-  for z in phone laptop; do echo "$D|node check_whatsnew.js $z"; for a in notes vamfit vibha jeevika ${HUB_PAGE:+hub}; do echo "$D|node check_have.js $z $a"; done; [ -n "$HUB_PAGE" ] && echo "$D|node check_ideas.js $z"; done
+  for z in phone laptop; do echo "$D|node check_whatsnew.js $z"; [ -n "$HUB_PAGE" ] && echo "$D|node check_clips.js $z"; for a in notes vamfit vibha jeevika ${HUB_PAGE:+hub}; do echo "$D|node check_have.js $z $a"; done; [ -n "$HUB_PAGE" ] && echo "$D|node check_ideas.js $z"; done
   [ -n "$HUB_PAGE" ] && for z in phone laptop; do echo "$D|node check_bobby.js $z"; echo "$D|node check_ask.js $z"; done
   for t in food search ${HUB_PAGE:+"ask phone" "ask laptop"}; do set -- $t; echo "$D|NODE_OPTIONS='--require $D/slow_net.js' node check_$1.js $2"; done
   for z in phone laptop tablet; do echo "$D|PART=1 node check_gunateja.js $z"; echo "$D|PART=2 node check_gunateja.js $z"; done
