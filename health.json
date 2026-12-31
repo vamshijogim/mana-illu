@@ -1,5 +1,5 @@
 {
- "at": "2026-12-31T19:10Z",
+ "at": "2026-12-31T20:02Z",
  "future": [],
  "audit": [],
  "apps": [
@@ -30,61 +30,61 @@
   {
    "app": "gunateja",
    "size": "laptop",
-   "pressed": 20,
+   "pressed": 17,
    "faults": []
   },
   {
    "app": "gunateja",
    "size": "phone",
-   "pressed": 21,
+   "pressed": 19,
    "faults": []
   },
   {
    "app": "jeevika",
    "size": "laptop",
-   "pressed": 562,
+   "pressed": 563,
    "faults": []
   },
   {
    "app": "jeevika",
    "size": "phone",
-   "pressed": 593,
+   "pressed": 585,
    "faults": []
   },
   {
    "app": "notes",
    "size": "laptop",
-   "pressed": 1650,
+   "pressed": 1686,
    "faults": []
   },
   {
    "app": "notes",
    "size": "phone",
-   "pressed": 1578,
+   "pressed": 1617,
    "faults": []
   },
   {
    "app": "poker",
    "size": "laptop",
-   "pressed": 468,
+   "pressed": 394,
    "faults": []
   },
   {
    "app": "poker",
    "size": "phone",
-   "pressed": 400,
+   "pressed": 428,
    "faults": []
   },
   {
    "app": "vamfit",
    "size": "laptop",
-   "pressed": 558,
+   "pressed": 555,
    "faults": []
   },
   {
    "app": "vamfit",
    "size": "phone",
-   "pressed": 549,
+   "pressed": 554,
    "faults": []
   },
   {
@@ -116,9 +116,9 @@
   },
   {
    "n": "Great Clips coupons",
-   "d": "",
+   "d": "2026-12-31",
    "max": 4,
-   "ok": false
+   "ok": true
   },
   {
    "n": "Food list",
@@ -163,5 +163,5 @@
    "ok": true
   }
  ],
- "faults": 1
+ "faults": 0
 }
