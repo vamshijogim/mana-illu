@@ -2,6 +2,15 @@
  "app": "Mana Illu",
  "items": [
   {
+   "id": "salon-1231",
+   "d": "2026-12-31",
+   "t": "Great Clips: your salon first",
+   "was": "Coupons for any salon came first, and your salon had no place of its own.",
+   "w": "Deals, Coupons: Frisco Marketplace is on top with Call, check-in and Directions. Its own coupon comes first on any day it has one; today it has none. The other salons follow below, Frisco first.",
+   "go": "deals",
+   "kids": "no: shopping deals are not in their apps"
+  },
+  {
    "id": "clips-1231",
    "d": "2026-12-31",
    "t": "Great Clips: a $9.99 haircut, and new coupons every morning",

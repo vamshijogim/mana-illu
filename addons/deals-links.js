@@ -417,22 +417,29 @@
   }
   function clipCard(x, t0, d) { return E('section', 'card dx-card', E('div', 'dx-top', E('span', 'dx-shop', 'Great Clips'), endTag(x.by || x.e, t0)), E('div', 'dx-price', E('span', 'dx-p', x.o), x.o.indexOf('off') < 0 ? E('span', 'mu', 'haircut') : null), E('div', 'dx-n', x.w), E('div', 'dx-act', OUT(x.u, x.mail ? 'Get coupon' : 'Open coupon', 'btn'), x.w.indexOf('Any') ? OUT(mapTo('Great Clips ' + x.w), 'Directions', 'chip') : null), E('div', 'dx-n dx-end', (x.mail ? 'Type your name and email there. The coupon comes by email in 30 to 45 minutes. Use it by ' + shortD(dayOf(x.e)) + '. Phone and newsletter are optional: leave them empty. ' : x.e ? '' : 'Tap Redeem at the salon: the code lasts 14 days. ') + 'Read on Great Clips\u2019 own page ' + readOn(d, t0))); }
   // clips.json (tools/clips.py) adds the coupons of usnri.info and the $9.99 email form he sent 12/31. One card for each salon and price, the later end date wins; a flat price for any salon first, then the nearest towns.
-  var CLX = null, CLT = 0, NEARBY = ['Plano', 'Frisco', 'Allen', 'The Colony', 'Lewisville', 'Carrollton', 'McKinney', 'Richardson', 'Addison', 'Farmers Branch', 'Dallas'];
+  var CLX = null, CLT = 0, SALON = { n: 'Frisco Marketplace', a: '7010 Preston Rd Ste 130, Frisco, TX 75034', tel: '214-387-4644', u: 'https://salons.greatclips.com/us/tx/frisco/7010-preston-rd', re: /7010 Preston|Frisco Marketplace/i }, NEARBY = ['Frisco', 'Plano', 'Allen', 'The Colony', 'Lewisville', 'Carrollton', 'McKinney', 'Richardson', 'Addison', 'Farmers Branch', 'Dallas'];
   function loadClips() { if (Date.now() - CLT < 9e5) return; CLT = Date.now(); fetch(LIVE_URL.replace('live.json', 'clips.json'), { cache: 'no-cache' }).then(function (r) { return r.ok ? r.json() : null; }).then(function (j) { if (j && Array.isArray(j.L)) { CLX = j; redraw(); } }).catch(function () { CLT = Date.now() - 6e5; }); }
   function clipsNow(t0) { loadClips(); var a = part('clips', 7, t0), by = {}, out = [];
     [[a, a && a.d], [CLX && ago(CLX.d, t0) <= 7 ? CLX : null, CLX && CLX.d]].forEach(function (s) { (s[0] && s[0].L || []).forEach(function (x) { if (!x || !x.u || !x.o || !x.w || x.e && dayOf(x.e) < t0 || x.by && dayOf(x.by) < t0 || !check(x.u).ok) return; var k = x.w + '|' + x.o, y = by[k]; if (y && (y.e || '9') >= (x.e || '9')) return; x.d = s[1]; if (y) out[out.indexOf(y)] = x; else out.push(x); by[k] = x; }); });
-    function rank(x) { if (!x.w.indexOf('Any')) return x.o.indexOf('off') < 0 ? 0 : 1; var i = NEARBY.findIndex(function (c) { return x.w.indexOf(' in ' + c + ',') > 0; }); return 2 + (i < 0 ? 99 : i); }
+    function rank(x) { if (SALON.re.test(x.w)) return -1; if (!x.w.indexOf('Any')) return x.o.indexOf('off') < 0 ? 0 : 1; var i = NEARBY.findIndex(function (c) { return x.w.indexOf(' in ' + c + ',') > 0; }); return 2 + (i < 0 ? 99 : i); }
     return out.sort(function (x, y) { return rank(x) - rank(y); }); }
+  // His salon first (12/31): its own coupons, then the ones for any participating salon with a way to ask, then the other salons.
+  function clipPart(t0, C) {
+    if (!C.length) return [];
+    var own = C.filter(function (x) { return SALON.re.test(x.w); }), any = C.filter(function (x) { return !x.w.indexOf('Any'); }), rest = C.filter(function (x) { return own.indexOf(x) < 0 && any.indexOf(x) < 0; }), call = E('a', 'btn', 'Call to ask'), g = function (L) { return E('div', 'dx-grid', L.map(function (x) { return clipCard(x, t0, x.d); })); }; call.href = 'tel:+1' + SALON.tel.replace(/\D/g, '');
+    return [head('Great Clips', 'One coupon for each person. Prices are for a haircut.'),
+      E('section', 'card pad dx-salon', E('b', '', 'Your salon: ' + SALON.n), E('div', 'dx-n', SALON.a), E('div', 'dx-n', SALON.tel), E('p', 'dx-n', own.length ? 'It has its own coupon today, first below.' : 'No coupon of its own today; we look every morning.' + (any.length ? ' The ' + (any.length > 1 ? any.length + ' coupons' : 'coupon') + ' below work only at salons that take part, and Great Clips does not list them. Ask before you go: \u201cDo you take the ' + any.map(function (x) { return x.o; }).join(' or ') + ' coupon?\u201d' : '')), E('div', 'dx-act', call, OUT(SALON.u, 'Hours and check-in', 'chip'), OUT(mapTo('Great Clips ' + SALON.n + ', ' + SALON.a), 'Directions', 'chip'))),
+      own.length + any.length ? g(own.concat(any)) : null, rest.length ? head('Other Great Clips salons', 'Nearest towns first. Each works only at the salon it names.') : null, rest.length ? g(rest) : null];
+  }
   function coupons(t0) {
     if (!LV) return [none('Loading coupons\u2026')];
     var G = codeGroups(t0), am = G.filter(function (g) { return g.st === 'Amazon'; }), ot = G.filter(function (g) { return g.st !== 'Amazon'; }), C = clipsNow(t0), ch = (LV.codes && LV.codes.checked || []).filter(function (s) { return !G.some(function (g) { return g.st === s; }); });
     var T = (LV && LV.tryc || []).filter(function (x) { return check(x.u).ok && ago(x.c, t0) <= 10; });
-    return [E('p', 'mu', 'Tap a code to copy it, then paste it at checkout. Only codes re-checked in the last few days are here. A store can still end one early.'),
+    return clipPart(t0, C).concat([E('p', 'mu', 'Tap a code to copy it, then paste it at checkout. Only codes re-checked in the last few days are here. A store can still end one early.'),
       head('Amazon', 'Amazon codes work on one product each.'), am.length ? E('div', 'dx-grid', am.map(function (g) { return codeCard(g, t0); })) : none('No checked Amazon code today.'),
       T.length ? E('section', 'card pad dx-try', E('b', '', 'Blue light glasses'), E('p', 'dx-n', 'No current coupon was found for the two pairs on your list. This other pair may have one:'), T.map(function (x) { return E('div', 'dx-on', OUT(x.u, x.t, ''), E('span', 'dx-n', x.n)); })) : null,
-      C.length ? head('Great Clips', 'One coupon for each person. Prices are for a haircut.') : null, C.length ? E('div', 'dx-grid', C.map(function (x) { return clipCard(x, t0, x.d); })) : null,
       head('Other stores'), ot.length ? E('div', 'dx-grid', ot.map(function (g) { return codeCard(g, t0); })) : none('No checked code today.'),
-      ch.length ? E('p', 'dx-n', 'Checked, no working code right now: ' + ch.join(', ') + '. Their sales without a code are under the other tabs.') : null];
+      ch.length ? E('p', 'dx-n', 'Checked, no working code right now: ' + ch.join(', ') + '. Their sales without a code are under the other tabs.') : null]);
   }
 
   // Local sales, Allen outlets, sale dates
