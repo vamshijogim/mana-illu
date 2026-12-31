@@ -40,7 +40,7 @@
   }
   function toolsCard() {
     return E('div', 'card pad mxpokercard', E('b', '', '\u2660 Poker Coach'),
-      E('div', 'mu', 'Short talking lessons you play, two quick games, then real hands step by step. Casino games too: blackjack, video poker, craps and baccarat, which bet to press on a slot, and the real Zeus as a free app.'),
+      E('div', 'mu', 'Short talking lessons you play, two quick games, then real hands step by step. Casino games too: blackjack, video poker, craps and baccarat, which bet to press on a slot, and Jackpot Party, a free slots app.'),
       E('div', 'chips', M.on(E('button', 'btn', 'Open Poker Coach'), full)));
   }
 
