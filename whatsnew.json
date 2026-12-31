@@ -2,6 +2,22 @@
  "app": "Mana Illu",
  "items": [
   {
+   "id": "slotbet-1231",
+   "d": "2026-12-31",
+   "t": "Slots: 50, 100 or 200, and when",
+   "w": "Poker Coach, Casino games: every Zeus and Kronos now has the price buttons 50, 100 and 200, as you saw them at Choctaw. New page Which bet, and when? Say what you bring and what you want, and it tells you the button. It also shows, from millions of counted spins, that the third spin is not better, and it plays your own plan 6,000 times.",
+   "go": "poker",
+   "kids": "no: poker is not for the girls"
+  },
+  {
+   "id": "months-1231",
+   "d": "2026-12-31",
+   "t": "Money: the month graph in plain words",
+   "w": "Money, This month: for each month one blue bar for money in, one gray bar for money out, and the result in words: Left over or Short. A month far from usual says why. Tap a month, then the button shows where that money went.",
+   "go": "money",
+   "kids": "no: money pages are not for the girls"
+  },
+  {
    "id": "slotcoach-1230",
    "d": "2026-12-30",
    "t": "Zeus and Kronos: the machine teaches you",
