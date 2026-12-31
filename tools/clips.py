@@ -1,12 +1,13 @@
 #!/usr/bin/env python3
 """Great Clips coupons beyond the ones in live.json (asked 12/31/2026). No AI, no keys, sends nothing.
-Finds links on usnri.info (its public Great Clips list) and the one the owner shared, then reads price, place and dates only from
+Finds links on usnri.info (its public Great Clips list), a Frisco list and the ones the owner shared, plus yesterday's links (usnri.info did not answer GitHub on 12/31 and two coupons were lost), then reads price, place and dates only from
 Great Clips' own pages. What cannot be read there is left out. Writes clips.json. python3 tools/clips.py [out.json] | --test"""
 import datetime as dt, html, json, re, sys, urllib.request
 from zoneinfo import ZoneInfo
 D = dt.datetime.now(ZoneInfo('America/Chicago')).date()
 SEED = ['https://experiences.greatclips.com/7ib8Rog', 'https://offers.greatclips.com/wc38aOZ']
 LIST = 'https://usnri.info/api/posts?page=1&limit=12&categoryIds=17&status=approved'
+MORE = ['https://dealsfinders.com/coupons/texas/frisco/']
 CITY = 'Plano|Allen|Frisco|McKinney|Richardson|Garland|Wylie|Murphy|Sachse|The Colony|Carrollton|Lewisville|Addison|Dallas|Farmers Branch|Little Elm|Prosper|Rowlett|Rockwall|Coppell|Flower Mound'
 OK = re.compile(r'https://(offers|experiences)\.greatclips\.com/\w{5,12}')
 def get(u):
@@ -30,14 +31,21 @@ def read(url):
     p = get(url)
     if '//offers.' in url: return offer(url, p)
     f = re.search(r'https://us-x\.wayin\.com/display/container/dc/[0-9a-f-]{36}', p); return form(url, p, get(f[0] + '?mode=fixed')) if f else None
+def old(out):
+    try: return {x['u']: x for x in json.load(open(out, encoding='utf-8'))['L'] if OK.fullmatch(x.get('u', ''))}
+    except Exception: return {}
 def main(out):
-    urls, bad = list(SEED), []
+    urls, bad, was = list(SEED), [], old(out)
     try: urls += [l.get('url', '') for x in json.loads(get(LIST)).get('data', []) for l in x.get('postLinks') or []]
     except Exception: bad.append('usnri.info')
+    for m in MORE:
+        try: urls += [x[0] for x in OK.finditer(get(m))]
+        except Exception: bad.append(m.split('/')[2])
+    urls += list(was)
     L = []
     for u in dict.fromkeys(m[0] for m in (OK.fullmatch(u.strip()) for u in urls) if m):
         try: r = read(u)
-        except Exception: r = None
+        except Exception: r = was[u] if was.get(u, {}).get('e') else None   # the page did not answer: keep a dated coupon until its last day
         if not r: bad.append(u)
         elif min(r.get('by') or '9', r.get('e') or '9') >= D.isoformat(): L.append(r)
     assert L, 'nothing could be read'
@@ -48,5 +56,7 @@ def test():
     assert form('u', '<title>Hello</title>', I) is None and form('u', P, 'no dates') is None
     a = '<p>Get a great haircut for $6.00 off at Great Clips X. To redeem it</p><p>Terms and Conditions Valid only at Great Clips Coit Main at 1 Coit Rd in %s, TX. Not valid with</p> Expires Jan 05, 2027'
     assert offer('u', a % 'Frisco') == {'o': '$6 off', 'w': 'Coit Main at 1 Coit Rd in Frisco, TX', 'u': 'u', 'e': '2027-01-05'} and offer('u', a % 'Houston') is None
+    m = offer('u', a.replace('Coit Main at 1 Coit Rd', 'Frisco Marketplace at 7010 Preston Rd Ste. 130') % 'Frisco'); assert m and '7010 Preston' in m['w']
+    assert old('/nowhere.json') == {}
     assert not OK.fullmatch('https://offers.greatclips.com.evil.com/abcdefg') and not OK.fullmatch('javascript:1'); print('ALL OK')
 if __name__ == '__main__': test() if '--test' in sys.argv else main(sys.argv[1] if len(sys.argv) > 1 else 'clips.json')
