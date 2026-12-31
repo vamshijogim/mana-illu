@@ -2,6 +2,14 @@
  "app": "Mana Illu",
  "items": [
   {
+   "id": "slotcoach-1230",
+   "d": "2026-12-30",
+   "t": "Zeus and Kronos: the machine teaches you",
+   "w": "Poker Coach, Casino games: tap Zeus and you stand at the machine. A yellow line and a hand show the one thing to tap: your money, the bet, SPIN, STOP, CASH OUT. A tip after each spin, a bar that shows when to stop, and new pictures close to the casino. In the blackjack chart the reason now opens under the row you tap.",
+   "go": "poker",
+   "kids": "no: poker is not for the girls"
+  },
+  {
    "id": "casino-1230",
    "d": "2026-12-30",
    "t": "Casino games like the real ones",

@@ -103,5 +103,5 @@ window.PG = function (x) {
   function lines(PK) { var o = [], add = function (t) { t = say4(t || ''); if (t && o.indexOf(t) < 0) o.push(t); }; window.PH.forEach(function (h) { add(h.intro); h.steps.forEach(function (s) { add(s.why); add(s.so); add(s.after); add(s.note); add(s.end); }); }); SC.lines().forEach(add); readL().forEach(add);
     for (var a = 12; a >= 0; a--) for (var b = a; b >= 0; b--) [false, true].forEach(function (su) { if (a === b && su) return; [false, true].forEach(function (sm) { (sm ? ['BTN'] : SEAT.map(function (s) { return s[0]; })).forEach(function (seat) { [0, 1, 2].forEach(function (bf) { var p = plan({ a: a, b: b, s: su, seat: seat, bf: bf, small: sm }); add(p.say); add(p.why); add(p.K.like); add(p.K.fear); add(p.K.quit); }); }); }); });
     PK.levels.forEach(function (l) { l.lessons.forEach(function (q) { q.cards.forEach(add); }); }); PK.playbook.forEach(function (p) { add(p[0] + '. ' + p[1]); }); PK.tips.forEach(add); return o; }
-  return { start: start, cards: cards, read: read, quiet: quiet, listen: listen, LB: LB, school: SC, lines: lines, plan: plan, say4: say4, C: C, SEAT: SEAT, flops: flops };
+  return { start: start, cards: cards, read: read, quiet: quiet, say: function (L) { play(L); }, listen: listen, LB: LB, school: SC, lines: lines, plan: plan, say4: say4, C: C, SEAT: SEAT, flops: flops };
 };
