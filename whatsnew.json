@@ -2,6 +2,14 @@
  "app": "Mana Illu",
  "items": [
   {
+   "id": "casino-1230",
+   "d": "2026-12-30",
+   "t": "Casino games like the real ones",
+   "w": "Poker Coach, Casino games: which game gives the best chances, then learn and practise blackjack, video poker, craps, baccarat and six slot machines with rolling reels, free spins and re-spins. New tips with their sources.",
+   "go": "poker",
+   "kids": "no: poker is not for the girls"
+  },
+  {
    "id": "quiet-1230",
    "d": "2026-12-30",
    "t": "What you leave goes quiet",
