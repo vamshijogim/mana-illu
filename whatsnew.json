@@ -2,10 +2,20 @@
  "app": "Mana Illu",
  "items": [
   {
-   "id": "reels-1231",
+   "id": "approved-1231",
    "d": "2026-12-31",
-   "t": "Slots: the reels now move like the real ones",
-   "w": "Poker Coach, Casino games: on all six machines the reels start together, stay sharp while they roll and stop one after the other, as measured in the film on choctawslots.com. When you win, the other places go dark and the line under the reels says it like the machine: 3 of a picture, on which line, how much. The tips now stand under the machine, not inside it.",
+   "t": "Your approved ideas: what is really new",
+   "was": "All answers in one pile, 259 of your 531 approved ideas not shown at all, and things you already had were called Built.",
+   "w": "Tools, My ideas: New for you is kept apart from You had it, each with a button that opens it. Tap Build this and you see at once whether you have it already. When an answer comes, Home says so.",
+   "go": "tools",
+   "kids": "no: the list of ideas is for a parent"
+  },
+  {
+   "id": "realslots-1231",
+   "d": "2026-12-31",
+   "t": "Zeus: the real machine, free",
+   "was": "Six imitation machines that did not feel real.",
+   "w": "Poker Coach, Casino games, Play the real machines: a link to the maker’s own free app, how to block buying coins first, and what to try in it. The imitations are gone.",
    "go": "poker",
    "kids": "no: poker is not for the girls"
   },
@@ -13,9 +23,10 @@
    "id": "slotbet-1231",
    "d": "2026-12-31",
    "t": "Slots: 50, 100 or 200, and when",
-   "w": "Poker Coach, Casino games: every Zeus and Kronos now has the price buttons 50, 100 and 200, as you saw them at Choctaw. New page Which bet, and when? Say what you bring and what you want, and it tells you the button. It also shows, from millions of counted spins, that the third spin is not better, and it plays your own plan 6,000 times.",
+   "w": "Poker Coach, Casino games, Which bet, and when? Say what you bring and what you want, and it plays thousands of visits on 50, 100 and 200 and tells you the button. It also counts whether the third spin is better (it is not).",
    "go": "poker",
-   "kids": "no: poker is not for the girls"
+   "kids": "no: poker is not for the girls",
+   "was": "No answer to which button to press."
   },
   {
    "id": "months-1231",
@@ -23,23 +34,17 @@
    "t": "Money: the month graph in plain words",
    "w": "Money, This month: for each month one blue bar for money in, one gray bar for money out, and the result in words: Left over or Short. A month far from usual says why. Tap a month, then the button shows where that money went.",
    "go": "money",
-   "kids": "no: money pages are not for the girls"
-  },
-  {
-   "id": "slotcoach-1230",
-   "d": "2026-12-30",
-   "t": "Zeus and Kronos: the machine teaches you",
-   "w": "Poker Coach, Casino games: tap Zeus and you stand at the machine. A yellow line and a hand show the one thing to tap: your money, the bet, SPIN, STOP, CASH OUT. A tip after each spin, a bar that shows when to stop, and new pictures close to the casino. In the blackjack chart the reason now opens under the row you tap.",
-   "go": "poker",
-   "kids": "no: poker is not for the girls"
+   "kids": "no: money pages are not for the girls",
+   "was": "Red and blue bars without a word about what they mean."
   },
   {
    "id": "casino-1230",
    "d": "2026-12-30",
-   "t": "Casino games like the real ones",
-   "w": "Poker Coach, Casino games: which game gives the best chances, then learn and practise blackjack, video poker, craps, baccarat and six slot machines with rolling reels, free spins and re-spins. New tips with their sources.",
+   "t": "Casino games: best chances first",
+   "w": "Poker Coach, Casino games: which game gives the best chances, then learn and practise blackjack, video poker, craps and baccarat.",
    "go": "poker",
-   "kids": "no: poker is not for the girls"
+   "kids": "no: poker is not for the girls",
+   "was": "Poker only, no casino games."
   },
   {
    "id": "quiet-1230",
@@ -47,7 +52,8 @@
    "t": "What you leave goes quiet",
    "w": "Study Notes and Immigration stop talking when you open another tab. Come back and press Play: it goes on from the same place.",
    "go": "notes",
-   "kids": "In both apps: a voice on Feel good stops when another tab opens."
+   "kids": "In both apps: a voice on Feel good stops when another tab opens.",
+   "was": "The voice went on after you left the tab."
   },
   {
    "id": "stretch-1230",
@@ -55,15 +61,8 @@
    "t": "A far date explains itself",
    "w": "Horoscope, the full reading: the longer stretch behind a day now says when it began, when it ends, what can come up and what to do now.",
    "go": "jy",
-   "kids": "Not for them: the horoscope stays out of their apps."
-  },
-  {
-   "id": "slots-1230",
-   "d": "2026-12-30",
-   "t": "Zeus and Kronos, to practice",
-   "w": "Poker, tab Zeus and Kronos: seven short steps, a guided round, then your own spins with play credits. Every win is drawn line by line. Which picture pays most, 12 tips, and what an evening costs.",
-   "go": "https://vamshijogim.github.io/mana-illu/poker/",
-   "kids": "no: poker is not for the girls"
+   "kids": "Not for them: the horoscope stays out of their apps.",
+   "was": "A date months away stood there without a reason."
   },
   {
    "id": "yearmap-1230",
@@ -71,7 +70,8 @@
    "t": "The year map answers a tap",
    "w": "Horoscope, Year: month names instead of single letters. Tap any square, area or month for what to do and the best dates.",
    "go": "jy",
-   "kids": "Not for them: the horoscope stays out of their apps."
+   "kids": "Not for them: the horoscope stays out of their apps.",
+   "was": "Single letters, and a tap did nothing."
   },
   {
    "id": "ask-1230",
@@ -79,7 +79,8 @@
    "t": "One search bar that understands a question",
    "w": "Ask from any tab: a plan or a date opens Horoscope with the answer for that month, a visa question opens Immigration, a product opens Deals.",
    "go": "home",
-   "kids": "no: their apps have no shop search, so a question can not land there."
+   "kids": "no: their apps have no shop search, so a question can not land there.",
+   "was": "A plan typed in the search bar opened Deals."
   },
   {
    "id": "bobby-1230",
@@ -87,7 +88,8 @@
    "t": "Bobby's picks come first wherever food is suggested",
    "w": "The shopping list, meals, What should I do? and the Deals search show his pick with its store and price. No pick known: it says so.",
    "go": "https://vamshijogim.github.io/mana-illu/food/",
-   "kids": "In both apps: Feel good, food ideas show his pick as plain words."
+   "kids": "In both apps: Feel good, food ideas show his pick as plain words.",
+   "was": "Food lists named any brand."
   },
   {
    "id": "stores-1230",
@@ -95,7 +97,8 @@
    "t": "A store name opens the store",
    "w": "Deals, Food: Weekly ads for Patel Brothers, India Bazaar, Desi Mandi and eight more. Bobby's videos have their own row.",
    "go": "deals",
-   "kids": "no: shopping deals are for the parents."
+   "kids": "no: shopping deals are for the parents.",
+   "was": "A store name opened a YouTube channel."
   },
   {
    "id": "five-1230",
@@ -103,7 +106,8 @@
    "t": "Five questions now come from every subject",
    "w": "Five different subjects in each round, the one they chose first. Nothing their class has not reached yet, and a missed question comes back.",
    "go": "https://vamshijogim.github.io/jeevika/",
-   "kids": "In both apps: Today, Five questions."
+   "kids": "In both apps: Today, Five questions.",
+   "was": "All five questions from one subject."
   },
   {
    "id": "pick-1230",
@@ -111,7 +115,8 @@
    "t": "The girls choose the subject on their first screen",
    "w": "The next lesson is only a suggestion now. One tap on any of their subjects changes it for the day.",
    "go": "https://vamshijogim.github.io/jeevika/",
-   "kids": "In both apps: Today, choose a subject."
+   "kids": "In both apps: Today, choose a subject.",
+   "was": "The app chose the subject for them."
   },
   {
    "id": "news-1230",
@@ -119,7 +124,8 @@
    "t": "New in your apps: every row opens",
    "w": "Some rows did nothing when tapped. Each one now opens its app or page.",
    "go": "home",
-   "kids": "no: this list is only in the family hub, the girls have none."
+   "kids": "no: this list is only in the family hub, the girls have none.",
+   "was": "Some rows did nothing when tapped."
   },
   {
    "id": "fore-1230",
@@ -127,7 +133,8 @@
    "t": "Horoscope: the full reading of any day to 2071, and you can mark it right or wrong",
    "w": "Seven clear calls for every day: career, money, family, children, home, health, papers and travel, each with the hour, the reason and what to do. Week, Month and Year lead to the day. In the evening tap what really happened and the page keeps the score. Calls are locked before the day, and in the evening Home asks: did today's prediction come true? The people at home count too: add their birth dates once on the Day page and the family and children calls follow them. Only Moon signs and stars are kept. Year also names the months your chart favours for papers.",
    "go": "jy",
-   "kids": "Not for them: the horoscope stays out of their apps."
+   "kids": "Not for them: the horoscope stays out of their apps.",
+   "was": "General advice that could not turn out wrong."
   },
   {
    "id": "poker-taps-1230",
@@ -135,7 +142,8 @@
    "t": "Poker: every tap gets an answer",
    "w": "In Put them in order a wrong tap now names the hand and its place, and stays marked. If no sound comes, the Listen button says so. One scroll bar on the laptop.",
    "go": "poker",
-   "kids": "no: poker is not for the girls"
+   "kids": "no: poker is not for the girls",
+   "was": "A wrong tap got no answer."
   },
   {
    "id": "horo1230b",
@@ -143,7 +151,8 @@
    "t": "Horoscope: one answer on every page",
    "w": "Day, Week, Month, Year and Best time to… now follow one rule, checked to 2071. Year opens with the months that suit each part of life.",
    "go": "jy",
-   "kids": "Not for them: the horoscope stays out of their apps."
+   "kids": "Not for them: the horoscope stays out of their apps.",
+   "was": "Day and Month could disagree."
   },
   {
    "id": "poker1230",
@@ -151,7 +160,8 @@
    "t": "Poker: a real table, and which hand wins",
    "w": "A new table where cards are dealt and chips move. \"Hand ranks\" shows the ten hands in order, with five games, 11 real World Series hands and \"Cards I have\". After every hand you see who won and why, on the ladder of ten.",
    "go": "https://vamshijogim.github.io/mana-illu/poker/",
-   "kids": "no: poker is not for the girls"
+   "kids": "no: poker is not for the girls",
+   "was": "Text about hands, no table."
   },
   {
    "id": "leaks1230",
@@ -159,7 +169,8 @@
    "t": "Leaks and spam calls",
    "w": "Type an email and see if it is in a known leak, which passwords to change, and tick them off. Type a number that called and it joins one block list for the phone. Also the two free switches that stop most spam calls.",
    "go": "leaks",
-   "kids": "Not in their apps: an email would go to an outside company. A parent checks their emails here."
+   "kids": "Not in their apps: an email would go to an outside company. A parent checks their emails here.",
+   "was": "No check for leaked emails or spam numbers."
   },
   {
    "id": "birth1230",
@@ -167,7 +178,8 @@
    "t": "Horoscope: read from your whole birth chart",
    "w": "The advice now comes from your birth date, time and place: rising sign, houses, the running period and the planets of the day. New: \"How to handle it\" for the day, week, month and year, with the problem that can come up and the way to solve it, and \"My birth chart\".",
    "go": "jy",
-   "kids": "Not for them: the horoscope stays out of their apps."
+   "kids": "Not for them: the horoscope stays out of their apps.",
+   "was": "Advice from the Moon sign only."
   },
   {
    "id": "follow1229",

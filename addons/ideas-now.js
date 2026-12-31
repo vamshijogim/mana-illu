@@ -1,8 +1,43 @@
-/* Answers to the 357 ideas Vamshi selected on 12/25 and 12/26. ideas.js reads this list first; the older answers stay in the MANA MADE draft.
+/* Answers to the ideas Vamshi selected since 12/25. ideas.js reads this list first; the older answers stay in the MANA MADE draft.
    One row: ids, status (built, tip, needs, cant), what and where in plain words, where the button goes (a page of this app as view:name, or a link). Nothing personal in this file. */
 (function () {
   'use strict';
   var G = 'https://vamshijogim.github.io/', V = G + 'vamfit/', S = G + 'learn-hub/', KID = G + 'vibha/', N = {}, A = [
+    // the 51 of 12/30 and 12/31, answered 12/31
+    ['q3QhN1Hr8UU-2', 'built', 'Already in both girls\u2019 apps: Study room, Labs and games has ready games they can change. Making a new game from a typed wish would send their words to an outside AI.', KID],
+    ['Ui9M7ojn3JQ-0 e482MEAbCB4-7', 'tip', 'For Claude, not for the apps: ask it for three bigger versions of one thing you use, then pick one.'],
+    ['Ui9M7ojn3JQ-1 e482MEAbCB4-0', 'built', 'Already on Home: Plan and decide, Projects. Steps with days and cost; tap To do, Doing, Done.', 'view:life'],
+    ['pIHG29aMboU-0 e482MEAbCB4-2 _mK0nisq9rQ-3', 'built', 'Already runs: the morning job and the free jobs on GitHub check mail, food, deals and lessons without your laptop. Flight prices are not in it.', 'view:auto'],
+    ['pIHG29aMboU-1', 'cant', 'A tool written by an outside AI and switched on without a test can break the apps or leak data. The focus timer and the subscription list are already there.'],
+    ['pIHG29aMboU-2 IYHjQnyAZlQ-3 noikuIkkBls-1 bmkwoMJo2Pg-3', 'built', 'Already in Study Notes: the picture map moves with the voice, step by step. A real video file is not made.', S],
+    ['pIHG29aMboU-3', 'tip', 'Ask Claude: here are the ten tasks of a resource manager, without names; which can AI do, which stay mine, and what do I learn next?'],
+    ['pIHG29aMboU-4', 'tip', 'Give Claude the files and ask for one page, with the page number behind every figure. Your papers do not go to the free AI.'],
+    ['e482MEAbCB4-1', 'built', 'Already so: every app is a page on GitHub that opens on phone and laptop with your computer switched off.', 'view:home'],
+    ['e482MEAbCB4-3', 'built', 'Already on Home: Notes and reminders, Say it. Speak; a day and a time become a reminder.', 'view:home'],
+    ['e482MEAbCB4-4', 'cant', 'Keys kept in a web page can be read by anyone who gets the phone. Mail, calendar and files are joined in Claude, not in the apps.'],
+    ['e482MEAbCB4-5', 'built', 'Already another way: more than 200 tests press the buttons on phone and laptop size before anything goes live, and again every day.', 'view:auto'],
+    ['e482MEAbCB4-6 bmkwoMJo2Pg-2 zr6kxzhLTU0-1', 'built', 'Already in Study Notes: episodes with two voices, and Drive mode, which only listens and speaks. Recording other people is left out.', S + '#new-drive'],
+    ['KwJ4LEbfRgg-0 _mK0nisq9rQ-0 _mK0nisq9rQ-4', 'cant', 'Many AI helpers at once use up the free daily limit in minutes. Help me decide already lets six advisors answer one question.'],
+    ['KwJ4LEbfRgg-1', 'built', 'Already in Study Notes: Practice and Panel Session ask hard questions one after the other and judge the answer.', S + '#new-qbank'],
+    ['KwJ4LEbfRgg-2', 'built', 'Already in both girls\u2019 apps: Study room, Plan and decide, Projects, with ready steps for a science project.', KID],
+    ['KwJ4LEbfRgg-3', 'cant', 'It answers questions about program code. You study SAP; Check facts in Study Notes looks for a real source there.'],
+    ['KwJ4LEbfRgg-4', 'built', 'Already so: no coding controls are shown in any of your apps.', 'view:home'],
+    ['_mK0nisq9rQ-1', 'built', 'Already runs: the morning job opens each new file in the OneDrive Inbox folder, names it and files it.', 'view:auto'],
+    ['_mK0nisq9rQ-2', 'built', 'Already so: MASTER SNAPSHOT and MASTER INBOX keep the facts, and every chat reads them first.', 'view:auto'],
+    ['IYHjQnyAZlQ-0', 'built', 'Already a rule for every page: plain surfaces, line icons, few words. A test counts them. No family photos on public pages.', 'view:home'],
+    ['IYHjQnyAZlQ-1', 'built', 'Already in Tools: AI news, read every morning, with what it means for you.', 'view:tools'],
+    ['IYHjQnyAZlQ-2', 'built', 'Already checked every day: worn AI words are searched in all apps and count as a fault.', 'view:auto'],
+    ['IYHjQnyAZlQ-4', 'cant', 'Copying another company\u2019s booking app is not right, and the family needs no bookings. Google Calendar and Home already show the week.'],
+    ['noikuIkkBls-0', 'built', 'Already in Food: each dish opens the cooking video, with its steps next to it.', G + 'mana-illu/food/'],
+    ['noikuIkkBls-2 noikuIkkBls-3', 'cant', 'Decoration only: films and pops on tiles slow the phone and tell you nothing.'],
+    ['bmkwoMJo2Pg-0', 'tip', 'Say what you do so that a neighbour understands it in one sentence. In Study Notes, Speak well checks it.'],
+    ['bmkwoMJo2Pg-1', 'tip', 'Four questions for anything that costs money each month: did I look for it, did I choose it, did I get it, would I buy it again? The list is in Money, Subscriptions and renewals.'],
+    ['bmkwoMJo2Pg-4', 'tip', 'After a client meeting give Claude your notes without names: three priorities, then 30, 60 and 90 days.'],
+    ['bmkwoMJo2Pg-5 bmkwoMJo2Pg-8 bmkwoMJo2Pg-9', 'cant', 'Made for people who sell courses. The family apps have no guests, buyers or events.'],
+    ['bmkwoMJo2Pg-6', 'built', 'Already in Food: every dish has the same card, with ingredients, steps, time and protein.', G + 'mana-illu/food/'],
+    ['bmkwoMJo2Pg-7', 'built', 'Already on Home: write who owes you an answer in Notes and reminders with a day; it comes back that morning. The morning job also looks for the reply in your mail.', 'view:home'],
+    ['zr6kxzhLTU0-0 zr6kxzhLTU0-2 zr6kxzhLTU0-3', 'cant', 'For woodworkers: it needs a 3D scanner, timber and tools. It has nothing to do with SAP or the family.'],
+    ['9Fh08Al6QiA-0 9Fh08Al6QiA-1', 'built', 'Already in Tools: What stays here and what goes out, and My devices, which lists every phone and laptop that opened the apps.', 'view:tools'],
     // the 220 ideas of 12/26, evening. New today:
     ['iGh7BjicHRk-0 -ZTxheGwcu0-0 Z8lf5oWKfj0-3', 'built', 'New. Home, Plan and decide, 7-day goal. One small thing, why it matters, and a tick for each day. Both girls have it too.', 'view:life'],
     ['iGh7BjicHRk-1 vsGwx28z4jk-0 vsGwx28z4jk-1', 'built', 'New. Home, Plan and decide, Meeting plan. Pick the kind and the minutes; each part gets its time, with a running clock. The girls have it as Study hour.', 'view:life'],

@@ -82,7 +82,7 @@ function spy() {
   }
   if (z === 'laptop') {
     await go('poker'); const q = await frame(/poker\//); await q.waitForFunction(() => window.PokerCoach && PokerCoach.slots);
-    await q.evaluate(() => PokerCoach.go('slots', 'learn-zeus')); await wait(500);
+    await q.evaluate(() => PokerCoach.go('slots', 'tips')); await wait(500);
     await q.evaluate(() => { [...document.querySelectorAll('button')].find(k => /Listen/.test(k.textContent)).click(); });
     await leave('Poker, Listen', 'jy');
   }
