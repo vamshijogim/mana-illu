@@ -2,6 +2,22 @@
  "app": "Mana Illu",
  "items": [
   {
+   "id": "quiet-1230",
+   "d": "2026-12-30",
+   "t": "What you leave goes quiet",
+   "w": "Study Notes and Immigration stop talking when you open another tab. Come back and press Play: it goes on from the same place.",
+   "go": "notes",
+   "kids": "In both apps: a voice on Feel good stops when another tab opens."
+  },
+  {
+   "id": "stretch-1230",
+   "d": "2026-12-30",
+   "t": "A far date explains itself",
+   "w": "Horoscope, the full reading: the longer stretch behind a day now says when it began, when it ends, what can come up and what to do now.",
+   "go": "jy",
+   "kids": "Not for them: the horoscope stays out of their apps."
+  },
+  {
    "id": "slots-1230",
    "d": "2026-12-30",
    "t": "Zeus and Kronos, to practice",
