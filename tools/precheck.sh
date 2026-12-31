@@ -12,6 +12,8 @@ done
 if [ -f whatsnew.json ]; then python3 - <<'P' || bad=1
 import json,sys
 m=[x['id'] for x in json.load(open('whatsnew.json',encoding='utf8'))['items'] if x.get('d','')>='2026-12-26' and len(str(x.get('kids','')))<6]
+b=[x['id'] for x in json.load(open('whatsnew.json',encoding='utf8'))['items'] if x.get('d','')>='2026-12-31' and len(str(x.get('was','')))<10]
+if b: print('BEFORE MISSING for '+', '.join(b)+': add "was": how it was before, in one line (rule 57)'); sys.exit(1)
 if m: print('KIDS VERSION MISSING for '+', '.join(m)+': add "kids": where it is in their apps, or "no: reason"'); sys.exit(1)
 P
 fi
