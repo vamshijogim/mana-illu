@@ -5,6 +5,7 @@
 D="$(cd "$(dirname "$0")" && pwd)"; R="$(cd "$D/../.." && pwd)"; O="${OUT:-$(mktemp -d)}"; mkdir -p "$O"; STAMP="${STAMP:-$O/passed}"; export D R O OUT="$O"
 state() { for r in mana-illu learn-hub vamfit jeevika vibha; do git -C "$R/$r" ls-files -co --exclude-standard | grep -vE '\.mp3$|^tools/|/tools/|(live|health|items|detail|hot|costco|fresh|shop|more|pace|index|status)\.json$' | sort | (cd "$R/$r" && xargs -d '\n' sha256sum 2>/dev/null) | sha256sum | cut -c1-16 | sed "s/^/$r /"; done; }
 [ "$1" = state ] && { state; exit; }
+{ # read whole before it starts: on 12/31 an edit during the run emptied the results and "0 tests, 0 not passed" was published
 B="$(state)"
 { for z in phone laptop tablet; do for t in top dates ${HUB_PAGE:+birth fore}; do echo "$D|node check_$t.js $z"; done; done
   for t in leaks chat send search front hot steps food checkin meals casino sync money advice zero; do echo "$D|node check_$t.js"; done
@@ -26,6 +27,7 @@ B="$(state)"
   echo "$L|python3 check_school_text.py"; echo "$L|python3 voice_lines.py --check"; echo "$L|node check_films.js"; echo "$L|python3 sellprices.py --test"; echo "$L|python3 fliers.py --test"; echo "$L|python3 bobby.py --test"; } > "$O/list"
 run() { d="${1%%|*}"; c="${1#*|}"; n=$(echo "$c" | tr -c 'a-zA-Z0-9\n' _); cd "$d" && s=$SECONDS; timeout 200 sh -c "$c" > "$O/$n.txt" 2>&1; x=$?; if [ $x != 0 ]; then timeout 200 sh -c "$c" > "$O/$n.txt" 2>&1; x=$?; fi; echo "$x|$c"; }
 export -f run; xargs -a "$O/list" -d '\n' -P "${JOBS:-4}" -I{} bash -c 'run "$1"' _ {} > "$O/result"
-F=$(grep -vc '^0|' "$O/result"); echo "$(grep -c . "$O/result") tests, $F not passed"
+N=$(grep -c . "$O/result"); W=$(grep -c . "$O/list"); F=$(grep -vc '^0|' "$O/result"); if [ "$N" != "$W" ] || [ "$W" -lt 150 ]; then echo "INCOMPLETE: $N of $W tests have a result"; exit 1; fi; echo "$N tests, $F not passed"
 grep -v '^0|' "$O/result" | while IFS='|' read -r x c; do echo "--- $c (exit $x)"; grep -hE 'FAIL|FAULT|script error|Error:' "$O/$(echo "$c" | tr -c 'a-zA-Z0-9\n' _).txt" | head -4 | cut -c1-260; done
-[ "$F" = 0 ] && [ "$B" = "$(state)" ] && echo "$B" > "$STAMP"; [ "$F" = 0 ]
+[ "$F" = 0 ] && [ "$B" = "$(state)" ] && echo "$B" > "$STAMP"; [ "$F" = 0 ]; exit $?
+}

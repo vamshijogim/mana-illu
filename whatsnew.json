@@ -2,6 +2,15 @@
  "app": "Mana Illu",
  "items": [
   {
+   "id": "clips-1231",
+   "d": "2026-12-31",
+   "t": "Great Clips: a $9.99 haircut, and new coupons every morning",
+   "was": "The $9.99 coupon was missing, and one salon showed twice.",
+   "w": "Deals, Coupons, Great Clips: the $9.99 coupon for any participating US salon is on top, until January 18. Then the nearest salons. New coupons are read each morning from the page you sent and checked on Great Clips’ own site.",
+   "go": "deals",
+   "kids": "no: shopping deals are not in their apps"
+  },
+  {
    "id": "approved-1231",
    "d": "2026-12-31",
    "t": "Your approved ideas: what is really new",
@@ -13,9 +22,9 @@
   {
    "id": "realslots-1231",
    "d": "2026-12-31",
-   "t": "Zeus: the real machine, free",
+   "t": "Jackpot Party: a free slots app with Zeus in it",
    "was": "Six imitation machines that did not feel real.",
-   "w": "Poker Coach, Casino games, Play the real machines: a link to the maker’s own free app, how to block buying coins first, and what to try in it. The imitations are gone.",
+   "w": "Poker Coach, Casino games: a link to Jackpot Party, one free app with many machines; Apple’s page names Zeus and Kronos Unleashed. It also shows how to block buying coins. Our imitations are gone.",
    "go": "poker",
    "kids": "no: poker is not for the girls"
   },
