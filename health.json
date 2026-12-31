@@ -1,5 +1,5 @@
 {
- "at": "2026-12-31T02:10Z",
+ "at": "2026-12-31T02:45Z",
  "future": [],
  "audit": [],
  "apps": [
@@ -30,61 +30,70 @@
   {
    "app": "gunateja",
    "size": "laptop",
-   "pressed": 22,
+   "pressed": 18,
    "faults": []
   },
   {
    "app": "gunateja",
    "size": "phone",
-   "pressed": 20,
+   "pressed": 14,
    "faults": []
   },
   {
    "app": "jeevika",
    "size": "laptop",
-   "pressed": 528,
+   "pressed": 566,
    "faults": []
   },
   {
    "app": "jeevika",
    "size": "phone",
-   "pressed": 561,
+   "pressed": 606,
    "faults": []
   },
   {
    "app": "notes",
    "size": "laptop",
-   "pressed": 1382,
+   "pressed": 1470,
    "faults": []
   },
   {
    "app": "notes",
    "size": "phone",
-   "pressed": 1378,
+   "pressed": 1457,
    "faults": []
   },
   {
    "app": "poker",
    "size": "laptop",
-   "pressed": 468,
+   "pressed": 488,
    "faults": []
   },
   {
    "app": "poker",
    "size": "phone",
-   "pressed": 454,
-   "faults": []
+   "pressed": 298,
+   "faults": [
+    "small button: H 22x30 (71 times)",
+    "small button: H 29x30 (20 times)",
+    "small button: H 23x30 (20 times)",
+    "small button: D 22x30 (48 times)",
+    "small button: D 29x30",
+    "small button: D 23x30",
+    "small button: S 22x30 (57 times)",
+    "small button: S 29x30 (5 times)"
+   ]
   },
   {
    "app": "vamfit",
    "size": "laptop",
-   "pressed": 545,
+   "pressed": 565,
    "faults": []
   },
   {
    "app": "vamfit",
    "size": "phone",
-   "pressed": 544,
+   "pressed": 569,
    "faults": []
   },
   {
@@ -157,5 +166,5 @@
    "ok": true
   }
  ],
- "faults": 0
+ "faults": 8
 }
