@@ -21,7 +21,7 @@
   function hush() { if (AU) { AU.pause(); AU.onended = null; } [].forEach.call(document.querySelectorAll('.im-say'), function (b) { b.classList.remove('on'); b.textContent = 'Listen'; }); }
   function listen(t) {
     if (!VI[vkey(t)]) return null; var b = E('button', 'chip im-say', 'Listen'); b.type = 'button';
-    M.on(b, function () { var was = b.classList.contains('on'); hush(); if (was) return; AU = AU || new Audio(); AU.src = 'immig/voice/' + vkey(t) + '.mp3'; b.classList.add('on'); b.textContent = 'Stop'; AU.onended = hush; AU.play().catch(function () { hush(); M.say('The sound could not start. Check the volume and tap again.'); }); }); return b;
+    M.on(b, function () { var was = b.classList.contains('on'); hush(); if (was) return; AU = AU || new Audio(); AU.src = 'immig/voice/' + vkey(t) + '.mp3'; b.classList.add('on'); b.textContent = 'Stop'; AU.onended = hush; AU.ontimeupdate = function () { if (!b.isConnected) hush(); }; /* you left the page: it stops (12/30) */ AU.play().catch(function () { hush(); M.say('The sound could not start. Check the volume and tap again.'); }); }); return b;
   }
 
   /* ---------- pictures ---------- */

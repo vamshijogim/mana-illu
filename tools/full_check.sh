@@ -13,7 +13,7 @@ B="$(state)"
   [ -n "$HUB_PAGE" ] && for i in 0 1 2 3 4 5 6 7; do echo "$D|STEP=22 node check_horo45.js $i"; done
   for z in phone laptop; do for i in 0 1 2 3 4 5 6 7; do echo "$D|node check_dead.js $z $i"; done; done
   for z in phone laptop tablet small; do for t in logic teach zeus kronos odd; do [ $t = logic ] && [ $z != phone ] || echo "$D|node check_slots.js $z $t"; done; done
-  [ -n "$HUB_PAGE" ] && for z in phone laptop; do echo "$D|node check_year.js $z"; done
+  [ -n "$HUB_PAGE" ] && for z in phone laptop; do echo "$D|node check_year.js $z"; echo "$D|node check_quiet.js $z"; done
   for z in phone laptop; do echo "$D|node check_whatsnew.js $z"; done
   [ -n "$HUB_PAGE" ] && for z in phone laptop; do echo "$D|node check_bobby.js $z"; echo "$D|node check_ask.js $z"; done
   for t in food search ${HUB_PAGE:+"ask phone" "ask laptop"}; do set -- $t; echo "$D|NODE_OPTIONS='--require $D/slow_net.js' node check_$1.js $2"; done
