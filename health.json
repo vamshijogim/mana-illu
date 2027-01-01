@@ -1,5 +1,5 @@
 {
- "at": "2026-12-31T21:05Z",
+ "at": "2027-01-01T21:05Z",
  "future": [],
  "audit": [],
  "apps": [
@@ -18,13 +18,13 @@
   {
    "app": "food",
    "size": "laptop",
-   "pressed": 112,
+   "pressed": 110,
    "faults": []
   },
   {
    "app": "food",
    "size": "phone",
-   "pressed": 111,
+   "pressed": 109,
    "faults": []
   },
   {
@@ -36,67 +36,67 @@
   {
    "app": "gunateja",
    "size": "phone",
-   "pressed": 20,
+   "pressed": 18,
    "faults": []
   },
   {
    "app": "jeevika",
    "size": "laptop",
-   "pressed": 561,
+   "pressed": 525,
    "faults": []
   },
   {
    "app": "jeevika",
    "size": "phone",
-   "pressed": 580,
+   "pressed": 552,
    "faults": []
   },
   {
    "app": "notes",
    "size": "laptop",
-   "pressed": 1640,
+   "pressed": 1318,
    "faults": []
   },
   {
    "app": "notes",
    "size": "phone",
-   "pressed": 1593,
+   "pressed": 1291,
    "faults": []
   },
   {
    "app": "poker",
    "size": "laptop",
-   "pressed": 462,
+   "pressed": 460,
    "faults": []
   },
   {
    "app": "poker",
    "size": "phone",
-   "pressed": 430,
+   "pressed": 378,
    "faults": []
   },
   {
    "app": "vamfit",
    "size": "laptop",
-   "pressed": 550,
+   "pressed": 535,
    "faults": []
   },
   {
    "app": "vamfit",
    "size": "phone",
-   "pressed": 549,
+   "pressed": 530,
    "faults": []
   },
   {
    "app": "vibha",
    "size": "laptop",
-   "pressed": 118,
+   "pressed": 119,
    "faults": []
   },
   {
    "app": "vibha",
    "size": "phone",
-   "pressed": 118,
+   "pressed": 119,
    "faults": []
   }
  ],
@@ -110,25 +110,25 @@
   },
   {
    "n": "Deals",
-   "d": "2026-12-31",
+   "d": "2027-01-01",
    "max": 2,
    "ok": true
   },
   {
    "n": "Great Clips coupons",
-   "d": "2026-12-31",
+   "d": "2027-01-01",
    "max": 4,
    "ok": true
   },
   {
    "n": "Food list",
-   "d": "2026-12-31",
+   "d": "2027-01-01",
    "max": 3,
    "ok": true
   },
   {
    "n": "Immigration news",
-   "d": "2026-12-31",
+   "d": "2027-01-01",
    "max": 3,
    "ok": true
   },
@@ -140,19 +140,19 @@
   },
   {
    "n": "Ideas",
-   "d": "2026-12-31",
+   "d": "2027-01-01",
    "max": 9,
    "ok": true
   },
   {
    "n": "New lessons",
-   "d": "2026-12-31",
+   "d": "2027-01-01",
    "max": 3,
    "ok": true
   },
   {
    "n": "Grocery fliers",
-   "d": "2026-12-31",
+   "d": "2027-01-01",
    "max": 3,
    "ok": true
   },
