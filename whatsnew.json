@@ -2,6 +2,24 @@
  "app": "Mana Illu",
  "items": [
   {
+   "id": "horo-family-0101",
+   "d": "2027-01-01",
+   "t": "Horoscope: your whole family, every day, week, month and year",
+   "was": "The family form was far down, lost what you typed when the page refreshed, and moved only two of the seven calls.",
+   "w": "Horoscope, the line under the day: who has a light or heavy day, what to do about it, what it changes for you, and the best day for all of you. It also shows if the astrologers you follow agree, for each of you, and keeps score of who is right.",
+   "go": "jy",
+   "kids": "no: the Horoscope is not in their apps"
+  },
+  {
+   "id": "long-notes-0101",
+   "d": "2027-01-01",
+   "t": "Notes: long ones too, for Immigration, Vibha and Jeevika",
+   "was": "A note was one short line, and a long text was cut into many.",
+   "w": "Home, Notes and reminders: tap Immigration, Vibha or Jeevika, then write or say as much as you like. Add steps to tick and how it stands, find any word, and print it or save a PDF.",
+   "go": "home",
+   "kids": "Today, Notes and reminders, with School and College"
+  },
+  {
    "id": "salon-1231",
    "d": "2026-12-31",
    "t": "Great Clips: your salon first",
@@ -15,7 +33,7 @@
    "d": "2026-12-31",
    "t": "Great Clips: a $9.99 haircut, and new coupons every morning",
    "was": "The $9.99 coupon was missing, and one salon showed twice.",
-   "w": "Deals, Coupons, Great Clips: the $9.99 coupon for any participating US salon is on top, until January 18. Then the nearest salons. New coupons are read each morning from the page you sent and checked on Great Clips’ own site.",
+   "w": "Deals, Coupons, Great Clips: the $9.99 coupon for any participating US salon is on top, until January 18. Then the nearest salons. New coupons are read each morning from the page you sent and checked on Great Clips\u2019 own site.",
    "go": "deals",
    "kids": "no: shopping deals are not in their apps"
   },
@@ -33,7 +51,7 @@
    "d": "2026-12-31",
    "t": "Jackpot Party: a free slots app with Zeus in it",
    "was": "Six imitation machines that did not feel real.",
-   "w": "Poker Coach, Casino games: a link to Jackpot Party, one free app with many machines; Apple’s page names Zeus and Kronos Unleashed. It also shows how to block buying coins. Our imitations are gone.",
+   "w": "Poker Coach, Casino games: a link to Jackpot Party, one free app with many machines; Apple\u2019s page names Zeus and Kronos Unleashed. It also shows how to block buying coins. Our imitations are gone.",
    "go": "poker",
    "kids": "no: poker is not for the girls"
   },
@@ -167,7 +185,7 @@
    "id": "horo1230b",
    "d": "2026-12-30",
    "t": "Horoscope: one answer on every page",
-   "w": "Day, Week, Month, Year and Best time to… now follow one rule, checked to 2071. Year opens with the months that suit each part of life.",
+   "w": "Day, Week, Month, Year and Best time to\u2026 now follow one rule, checked to 2071. Year opens with the months that suit each part of life.",
    "go": "jy",
    "kids": "Not for them: the horoscope stays out of their apps.",
    "was": "Day and Month could disagree."
@@ -251,17 +269,17 @@
    "id": "check1228c",
    "d": "2026-12-28",
    "t": "Search goes to the right place",
-   "w": "Press Enter for passport: immigration. Knee pain: health. A price: deals. VamFit and Gunateja’s app open without jumping.",
+   "w": "Press Enter for passport: immigration. Knee pain: health. A price: deals. VamFit and Gunateja\u2019s app open without jumping.",
    "go": "home",
    "kids": "Their first screens open without jumping too. Every app is now tested as a whole before anything goes live."
   },
   {
    "id": "sell1228b",
    "d": "2026-12-28",
-   "t": "Gunateja’s Sell app: grams, pieces, real prices, places",
+   "t": "Gunateja\u2019s Sell app: grams, pieces, real prices, places",
    "w": "Every size shows pieces, grams or liters and one price to ask. Shop prices are listed dish by dish. New tabs: Where to sell and Measures.",
    "go": "https://vamshijogim.github.io/learn-hub/gunateja/",
-   "kids": "Not for the girls: selling food stays in Gunateja’s app."
+   "kids": "Not for the girls: selling food stays in Gunateja\u2019s app."
   },
   {
    "id": "school1228",
@@ -339,7 +357,7 @@
    "id": "dealsearch1227",
    "d": "2026-12-27",
    "t": "Deals search, written new",
-   "w": "Type it your way: “samsung tablet a11+ screenguard” is now understood as Samsung Galaxy Tab A11+ screen protector. Found deals come first, then one button compares every seller on the internet, then the shops that suit the item, best rated or lowest price first.",
+   "w": "Type it your way: \u201csamsung tablet a11+ screenguard\u201d is now understood as Samsung Galaxy Tab A11+ screen protector. Found deals come first, then one button compares every seller on the internet, then the shops that suit the item, best rated or lowest price first.",
    "go": "deals",
    "kids": "Not for the girls: shopping stays with the parents."
   },
@@ -347,7 +365,7 @@
    "id": "gzero1227",
    "d": "2026-12-27",
    "t": "English from zero, by voice only, for Gunateja",
-   "w": "30 lessons that start with the very first words. One tap, then no reading and no more tapping: the teacher speaks Telugu, says the English, waits, listens, corrects and goes on. Top of the Talk tab in Gunateja’s app.",
+   "w": "30 lessons that start with the very first words. One tap, then no reading and no more tapping: the teacher speaks Telugu, says the English, waits, listens, corrects and goes on. Top of the Talk tab in Gunateja\u2019s app.",
    "go": "devices",
    "kids": "Not for the girls: they speak English already. Their own lessons keep their voices."
   },
@@ -475,7 +493,7 @@
    "id": "mi-dev2",
    "d": "2026-12-27",
    "t": "Every family device, by name",
-   "w": "Tools, Family devices: your own and the family’s devices, with name, model and last use. Removing one needs a name and a tick first.",
+   "w": "Tools, Family devices: your own and the family\u2019s devices, with name, model and last use. Removing one needs a name and a tick first.",
    "go": "devices",
    "kids": "no: only the parent sees and manages the device list; the girls apps report their device by themselves"
   },
@@ -603,9 +621,9 @@
    "id": "mi-board1",
    "d": "2026-12-26",
    "t": "Big screen",
-   "w": "Home, tile Big screen: clock, what is next, today’s food and reminders in large letters, for a TV browser or a tablet.",
+   "w": "Home, tile Big screen: clock, what is next, today\u2019s food and reminders in large letters, for a TV browser or a tablet.",
    "go": "home",
-   "kids": "no: it shows the parents’ day plan"
+   "kids": "no: it shows the parents\u2019 day plan"
   },
   {
    "id": "mi-hide1",
@@ -718,7 +736,7 @@
    "id": "mi-check1",
    "d": "2026-12-24",
    "t": "The apps now check themselves every day",
-   "w": "Every app is opened and tested on phone and laptop size without Claude. The result is on top of What runs by itself. The girls’ Study room also has Labs and games.",
+   "w": "Every app is opened and tested on phone and laptop size without Claude. The result is on top of What runs by itself. The girls\u2019 Study room also has Labs and games.",
    "go": "auto"
   },
   {
@@ -860,7 +878,7 @@
    "t": "Study room added for Vibha",
    "w": "Everything from Study Notes: mentor with two checks, learn any topic, question bank, interview practice, notes, library, progress and backup. In the app: Learn, then Open Study room.",
    "go": "https://vamshijogim.github.io/vibha/",
-   "app": "Vibha’s app"
+   "app": "Vibha\u2019s app"
   },
   {
    "id": "kid-j-study",
@@ -868,7 +886,7 @@
    "t": "Study room added for Jeevika",
    "w": "The same Study room, fitted to 9th grade and health programs. In the app: Practice, then Open Study room.",
    "go": "https://vamshijogim.github.io/jeevika/",
-   "app": "Jeevika’s app"
+   "app": "Jeevika\u2019s app"
   },
   {
    "id": "mi-fun",
@@ -880,7 +898,7 @@
   {
    "id": "mi-horo2",
    "d": "2026-12-22",
-   "t": "Horoscope: best time to…",
+   "t": "Horoscope: best time to\u2026",
    "w": "Every subject now has a drop-down of about 13 good dates, a next date button, and a plain comparison of Rahu, Yama and Gulika.",
    "go": "jy"
   },
