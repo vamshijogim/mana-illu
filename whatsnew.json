@@ -2,6 +2,15 @@
  "app": "Mana Illu",
  "items": [
   {
+   "id": "videos-inside-0102",
+   "d": "2027-01-02",
+   "t": "Workout and cooking videos play inside the girls' apps",
+   "was": "A workout or cooking video left the app and opened the whole YouTube page beside it.",
+   "w": "In Vibha's and Jeevika's apps, tap the video of a workout or a dish: that one video plays right there. Close brings them back to the same step.",
+   "go": "https://vamshijogim.github.io/vibha/",
+   "kids": "Both apps, workouts and cooking"
+  },
+  {
    "id": "horo-family-0101",
    "d": "2027-01-01",
    "t": "Horoscope: your whole family, every day, week, month and year",
